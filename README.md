@@ -4,6 +4,20 @@ A general mathematical problem solver built on B objects. The current goal is **
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Integrated engine
+
+The [integrated experiment](docs/INTEGRATED.md) brings the older research into the single entry point. The combined state tries learned procedures first and keeps supplied fallbacks available. It uses additional mathematical machinery, so its results are reported separately from the original Stage 1 claim. Python 3.12 and the standard library suffice for solver-only runs.
+
+```sh
+python3 solve.py harness/step1/enc_v188/A01.json --budget 1000000 --reference 313679521 --state harness/integrated/results/combined.json
+python3 harness/integrated/run.py --out my-run --rounds 4
+python3 harness/integrated/verify.py
+```
+
+The first command grades a known example. Omit `--reference` for an unknown answer. Without a feasible independent check the boundary can return `undecided`. Use `--integrated` instead of `--state` for the supplied policy alone. Omitting both preserves legacy behaviour.
+
+On five new draws the combined and supplied policies each solved 224/225 with no wrong answers. The learned agenda transferred to permutations. Freezing the controller gave the same results. The [report and replay commands](docs/INTEGRATED.md) explain what was supplied, what was learned and what remains open.
+
 ## Layout
 
 | Path | Contents |
@@ -27,7 +41,7 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
 
 `solve.py` is the single entry point. It starts the problem's boundary process, hands the engine a handle to it (`engine/entry.py`), and prints a report: the task's root, every route tried with its cost and evidence, the answer, the checker's verdict and the boundary log digest.
 
-## Where things stand
+## Earlier Stage 1 work
 
 - **Done:**
   - The engine is assembled and passes the gate. CP84's learner gets 9/12 on fresh sequences, where CP103 got 4/12.
@@ -90,6 +104,6 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | 2 | **8/40** | 0 | 11.9M | — |
 
     No wrong answers in any generation, and the first arithmetic solve. 8/40 is the best so far. The two generation-0 batches split 4 + 2 and the later ones 3 + 5 and 4 + 4, so the rise from 6 to 8 is still within the noise. The engine's own changes in this series traded a weaker hold-out check (1 point) for more solves, with the guard keeping answers right.
-- **Next (B9):**
+- **Original B9 plan before the integrated experiment**
   1. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
   2. Longer series (3–5 generations) on your machine, then the ablation: rerun the final state's tasks with the seed state.
