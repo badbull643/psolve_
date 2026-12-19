@@ -72,7 +72,16 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | 2 | + eligible ≥ 2 | 7/40 | 15.6M | — |
 
     The engine made two changes to itself, and the edit that would have produced wrong answers was rejected. Work fell about 15% by generation 2. Solves are still within the noise (±2), so this isn't a stage 1 pass.
+  - **Program edits.** The counter can now *grow* objects part by part, abandoning a branch once the condition is definitely false on the partial object. It uses three-valued checking recovered from V112, and gives identical answers. The engine chooses it through the state switch `oc_enumeration`. The proposer now tries edits it hasn't tried in the series first. Series `b9s3` started from the engine's own `b9s2` state, strict arm:
+
+    | Generation | Solved | Wrong | Work | Adopted for the next generation |
+    |---|---:|---:|---:|---|
+    | 0 | 4/40 | 0 | 16.7M | small-case share 1/4 → 1/8 (same solved, 27.5% less work). Knowledge rejected: 3 wrong out of sample |
+    | 1 | 6/40 | 0 | 12.5M | each small case may use all of the remaining small-case budget (7 vs 6 solved on replay). `grow` tried: same solved, 0.6% less work |
+    | 2 | 5/40 | **1** | 14.4M | — |
+
+    The generation 2 wrong answer was Σ (x mod 47) up to 32,351. Its small cases (N ≤ 12) are just triangular numbers, which never reach the period 47. Both arms gave the same wrong answer. It's the all-zero failure in a more general form.
 - **Next (B9):**
-  1. Widen what the engine can change to its programs (the counter's `prog/*` trees), so it can attack the real bottlenecks: description searches that run out of budget, and slow counting.
+  1. A coverage guard: don't extrapolate unless the small cases reach past the problem's other constants. Generalises the non-zero rule; as a state entry the engine can tune.
   2. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
   3. Run generations 1–5 on the strict arm, then the ablation.
