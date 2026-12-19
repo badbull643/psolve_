@@ -29,7 +29,7 @@ def run(job):
 def audit(data, horizon):
     """Rebuild forecasts from previously closed windows, then audit the next receipt."""
     history, prices, checked, spent = {}, {}, {}, set()
-    seen = 0
+    seen = balance = 0
     pending = None
     stats = Counter()
     for row in data['rows']:
@@ -60,7 +60,7 @@ def audit(data, horizon):
         meter = H.E.Meter(H.RESEARCH)
         prior = H.C.decide('rank', rank, frame, meter)
         check(plan['action'] == c['original'], 'wrong starting price')
-        if mode in ('value', 'value-use') and history.get(goal):
+        if mode in ('value', 'value-use', 'sustain') and history.get(goal):
             changes = O.reprice(frame, history[goal])
             check(c['unadjusted'] == prior and c['adjustments'] == changes, 'premature feedback')
             stats['predictions'] += 1
@@ -86,6 +86,15 @@ def audit(data, horizon):
             continue
         check(e['mode'] == mode and live <= e['live_cap'] and live+e['measurement'] == s['work'],
               'wrong comparison bill')
+        if mode == 'sustain':
+            check(e['balance_before'] == balance, 'wrong incoming measurement balance')
+            if balance < 0 and pending is None:
+                check('probe' not in e and 'opened' not in e, 'comparison opened while in debt')
+            if e['status'] == 'paused':
+                check(balance < 0 and pending is None, 'unnecessary pause')
+                stats['paused'] += 1
+            balance += live-e['measurement']
+            check(e['balance_after'] == balance, 'measurement balance mismatch')
         stats['measurement'] += e['measurement']
         if 'probe' in e:
             probe = e['probe']
@@ -136,6 +145,7 @@ def audit(data, horizon):
             pending = None
     saved = data['status']['inventory']['value'].get(data['rows'][0]['mode'], O.initial())
     check(saved['history'] == history and bool(saved['pending']) == bool(pending), 'lost evidence')
+    check(saved.get('balance', 0) == balance, 'lost measurement balance')
     stats['pending'] = int(bool(pending))
     return stats
 

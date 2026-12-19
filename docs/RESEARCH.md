@@ -18,6 +18,8 @@ The [editable controller](CONTROLLER.md) now lets the active generator rewrite t
 
 [Delayed feedback](VALUE.md) now tests skipped searches in isolation and follows acquired changes through later research. A replacement can cost more to find, make future searches dearer and still produce cheaper rules. Count how often the rule actually runs. Keep the cost of measuring an opportunity separate from its estimated return, then charge both to the experiment. Compare workers with identical training before drawing conclusions about reuse. The four-pair window, sampling rule and return calculation remain supplied research choices.
 
+The [sustained study](SUSTAIN.md) follows that question over longer queues. One worker recovered its measurement cost against the controller on one queue. The gain did not generalize, and solving work matched memory alone. Check which stored methods were tried and actually reused. Learning when to consult memory is a promising target because an unsuccessful recall can add work on every subsequent job.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

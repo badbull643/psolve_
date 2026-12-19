@@ -2,6 +2,8 @@
 
 The [editable controller](CONTROLLER.md) sees the bill for every search it orders. Skipping leaves a gap in that evidence. A search could have found a cheaper way to learn, or a replacement that never helped again. This experiment measures the difference over the next four eligible research pairs.
 
+See the [sustained study](SUSTAIN.md) for automatic pacing, cumulative costs and the longer follow-up.
+
 ## Use it on a queue
 
 Run these commands from the repository root with a fresh database. The second invocation continues the first on different problems.

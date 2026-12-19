@@ -25,6 +25,8 @@ The [editable research controller](docs/CONTROLLER.md) lets that same generator 
 
 [Delayed feedback](docs/VALUE.md) lets the controller measure what it missed by skipping a search. Use `--mode value` to learn from isolated comparisons and `--mode value-use` to reuse that evidence without running more comparisons.
 
+The [sustained study](docs/SUSTAIN.md) follows cumulative costs over 512 jobs. Use `--mode sustain` to let V1 pace its own comparisons and the offline chart to inspect when each worker pulls ahead.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

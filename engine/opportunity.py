@@ -6,7 +6,7 @@ import continual
 import invention
 from psolve.universal_discovery import Exhausted, Meter
 
-TRIALS = ('value', 'value-observe')
+TRIALS = ('value', 'value-observe', 'sustain')
 MODES = (*TRIALS, 'value-use')
 FOLLOW = 4  # distinct later pairs, with the same evidence on both paths
 WINDOW = 4
@@ -23,10 +23,13 @@ def initial():
 def describe(data):
     pending = data['pending']
     return dict(history=data['history'], skips=data['skips'],
+                **({'balance': data['balance']} if 'balance' in data else {}),
                 pending={k: v for k, v in pending.items() if k != 'other'} if pending else None)
 
 
 def validate(data, validate_machine):
+    if type(data.get('balance', 0)) is not int:
+        raise ValueError('invalid measurement balance')
     for goal, rows in data['history'].items():
         if goal not in adaptive.GOALS or type(rows) is not list or len(rows) > WINDOW:
             raise ValueError('invalid value history')
@@ -237,10 +240,16 @@ def investigate(machine, state, goal, pair, meter, log, remaining, mode, select_
     divisor = 1
     if pending:
         divisor = 3 if pending['other']['policies'].get(goal) != state['policies'].get(goal) else 2
-    cap = max(0, meter.cap-5)//divisor
+    # This balance only controls when to open another comparison. It
+    # cannot increase a job's allowance or interrupt an existing trial.
+    paced = mode == 'sustain'
+    index_cost = 7 if paced else 5
+    cap = max(0, meter.cap-index_cost)//divisor
     event = dict(mode=mode, live_cap=cap)
+    if paced:
+        event['balance_before'] = data.get('balance', 0)
     before = snapshot(machine, state)
-    evidence = data['history'].get(goal, []) if mode == 'value' else None
+    evidence = data['history'].get(goal, []) if mode != 'value-observe' else None
     # A child can narrow its own retry limit. The enclosing job always
     # retains the original research ceiling.
     live = Meter(cap)
@@ -253,7 +262,7 @@ def investigate(machine, state, goal, pair, meter, log, remaining, mode, select_
     log['value'] = event
     event.update(live_work=live.paid, status='idle')
     try:
-        meter.pay('value_index', 5)
+        meter.pay('value_index', index_cost)
         if log['decision'] == 'budget':
             event['status'] = 'censored'
         elif pending:
@@ -265,6 +274,8 @@ def investigate(machine, state, goal, pair, meter, log, remaining, mode, select_
                     event['status'] = 'following'
         elif log['decision'] == 'reject':
             correct(data, goal, log, live.paid)
+        elif paced and event['balance_before'] < 0:
+            event['status'] = 'paused'
         elif log['decision'] == 'adopt' and remaining >= 2*FOLLOW:
             # Preserve the price/controller update on both sides. Remove
             # only the acquired rule and/or generator in the alternative.
@@ -287,3 +298,6 @@ def investigate(machine, state, goal, pair, meter, log, remaining, mode, select_
     if 'closed' in event:
         event['status'] = 'closed'
     event['measurement'] = meter.paid-live.paid
+    if paced:
+        data['balance'] = event['balance_before']+live.paid-event['measurement']
+        event['balance_after'] = data['balance']
