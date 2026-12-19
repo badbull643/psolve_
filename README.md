@@ -4,6 +4,12 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Start here for research
+
+**Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.
+
+Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
+
 ## Counting with equality constraints
 
 With `--discover`, PSolver can [construct a counting representation](docs/REPRESENTATIONS.md) by grouping positions that must agree. It checks which combinations of groups are needed and builds an expression for the original count. The [comparison](harness/representations/PROTOCOL.md) tests this against fixed averaging and a search restricted to the original comparisons.
@@ -60,7 +66,7 @@ On five new draws the combined and supplied policies each solved 224/225 with no
 | `tasks/` | Stage 1 task generator (frozen) and its protocol |
 | `harness/step1/` | The step 1 comparison of old engines (problems, reference answers, encodings, runners, raw results) |
 | `tests/` | Regression gate |
-| `docs/` | Read in this order: `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
+| `docs/` | Start with `RESEARCH.md` and `FRAMEWORK_AUDIT.md`, then `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
 
 ## Run
 
