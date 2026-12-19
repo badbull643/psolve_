@@ -74,7 +74,7 @@ def workload(seed):
     return cases[:3]+tail
 
 
-def run(job, research_cap=CAP, horizon=None):
+def run(job, research_cap=CAP, horizon=None, second_mode=None):
     mode, cases = job
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -86,7 +86,8 @@ def run(job, research_cap=CAP, horizon=None):
         for first in (0, BLOCK):
             queue.write_text(''.join(json.dumps(dict(id=i, mission=m, reference=answer))+'\n'
                                      for i, (_, m, answer) in enumerate(cases[first:first+BLOCK], first)))
-            output = subprocess.check_output(cmd+['--queue', str(queue), '--mode', mode,
+            worker = second_mode if first and second_mode else mode
+            output = subprocess.check_output(cmd+['--queue', str(queue), '--mode', worker,
                 '--budget', str(BLOCK*CAP), '--research-budget', str(research_cap)], text=True)
             batch = [json.loads(line) for line in output.splitlines()]
             check(len(batch) == BLOCK, 'incomplete batch')

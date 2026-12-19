@@ -23,6 +23,8 @@ With [revisit mode](docs/RECURSIVE.md#reconsidering-a-skipped-search), V1 can gi
 
 The [editable research controller](docs/CONTROLLER.md) lets that same generator rewrite the B expressions that rank investigations and decide when to retry. Use `--mode controller` to learn these expressions and `--mode controller-fixed` to hold them at their starting values.
 
+[Delayed feedback](docs/VALUE.md) lets the controller measure what it missed by skipping a search. Use `--mode value` to learn from isolated comparisons and `--mode value-use` to reuse that evidence without running more comparisons.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

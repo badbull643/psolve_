@@ -16,6 +16,8 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 The [editable controller](CONTROLLER.md) now lets the active generator rewrite two decisions about its own research. A replacement can change which searches run and when earlier failures are reconsidered. Compare full bills and later learning opportunities with the same controller held fixed. The evidence used for replacement is asymmetric. Seeing an unsuccessful search gives the worker evidence for skipping it, while a skip leaves the value of the untried search unknown.
 
+[Delayed feedback](VALUE.md) now tests skipped searches in isolation and follows acquired changes through later research. A replacement can cost more to find, make future searches dearer and still produce cheaper rules. Count how often the rule actually runs. Keep the cost of measuring an opportunity separate from its estimated return, then charge both to the experiment. Compare workers with identical training before drawing conclusions about reuse. The four-pair window, sampling rule and return calculation remain supplied research choices.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

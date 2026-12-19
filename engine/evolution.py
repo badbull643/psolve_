@@ -5,6 +5,7 @@ import adaptive
 import continual
 import controller as C
 import invention
+import opportunity as V
 import rewriter as R
 import search_budget
 from psolve.universal_discovery import Meter, Exhausted
@@ -24,6 +25,9 @@ def validate(data):
     R.validate(data['program'])
     search_budget.validate(data.get('returns', {}))
     search_budget.validate_promising(data.get('promising', {}))
+    for key in V.TRIALS:
+        if key in data:
+            V.validate(data[key], validate)
     if 'controller_state' in data:
         C.validate(data['controller_state'])
     for mode in (*search_budget.REVISIT, *C.MODES):
@@ -191,7 +195,7 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive, dep
         log['decision'] = 'adopt'
 
 
-def select_depth(machine, state, goal, pair, meter, log, remaining, mode):
+def select_depth(machine, state, goal, pair, meter, log, remaining, mode, evidence=None):
     learn = mode != 'selective-static'
     history = machine.get('returns', {}).get(goal, []) if learn else []
     # Prepay the planning and update operations even if an experiment times out.
@@ -218,6 +222,10 @@ def select_depth(machine, state, goal, pair, meter, log, remaining, mode):
         generator = machine['program']
         event = log['controller'] = dict(active=C.describe(policy), original=original,
                                          proposer=invention.digest(generator))
+        if evidence:
+            meter.pay('value_prediction', 3+len(evidence)*len(frame))
+            event['unadjusted'] = C.decide('rank', policy['program']['rank'], frame, meter)
+            event['adjustments'] = V.reprice(frame, evidence)
         choice['action'] = C.vote(policy, 'rank', frame, meter, event)
     log.update(plan=choice, tasks=[s['task'] for s in pair], goal=goal)
     action = choice['action']
@@ -309,7 +317,11 @@ def investigate(state, mission, report, cap, remaining, recursive=True, selectiv
             else:
                 if 'work' not in previous:
                     previous['work'] = max(1, sum(previous['profile'].values()))
-                select_depth(machine, state, goal, (previous, sample), meter, log, remaining, selective)
+                if selective in V.MODES:
+                    V.investigate(machine, state, goal, (previous, sample), meter, log, remaining,
+                                  selective, select_depth, round_trip)
+                else:
+                    select_depth(machine, state, goal, (previous, sample), meter, log, remaining, selective)
         except Exhausted:
             log.update(decision='budget', reason='research limit reached')
         return dict(log, work=meter.paid, ledger=dict(meter.count))

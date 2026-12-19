@@ -2,6 +2,8 @@
 
 In `--mode controller`, the current [B proposal generator](RECURSIVE.md) can rewrite the procedure that decides whether to run it. The generator and controller are separate programs. A generator replacement changes the proposals available to the worker. A controller replacement changes which investigations the worker pays for.
 
+See [delayed feedback](VALUE.md) for the follow-up on missed discoveries, their later use and the cost of measuring them.
+
 ## Watch both kinds of replacement
 
 Run from the repository root with a new database for each horizon. The development stream uses seed 71 and deliberately sets two different estimates of future work. Both workers receive the same problems.

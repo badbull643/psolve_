@@ -1,6 +1,7 @@
 """Choose the depth of a V1 investigation from earlier paid outcomes."""
 from adaptive import GOALS
 import controller
+import opportunity
 
 # One optimistic observation per action, in thousandths of a practice fit.
 # Columns are total price, rule saving per use and search saving per future pair.
@@ -69,7 +70,7 @@ def observe(log, bill):
 # Count only fresh pairs where the learned prices say skip but the original
 # estimates would still justify this particular action.
 REVISIT = ('revisit', 'revisit-fixed')
-SELECTIVE = ('selective', 'selective-static', *REVISIT, *controller.MODES)
+SELECTIVE = ('selective', 'selective-static', *REVISIT, *controller.MODES, *opportunity.MODES)
 CONTEXT_COST = 5
 INITIAL_INTERVAL = 2
 MAX_INTERVAL = 16

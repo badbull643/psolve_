@@ -16,6 +16,7 @@ import entry
 import evolution
 import search_budget
 import invention
+import opportunity
 from psolve import hypersection_discovery as H
 
 FORMAT = 'psolve/session-1'
@@ -38,7 +39,8 @@ def decode(blob, digest):
 def inventory(state):
     memory = state['memory']
     machine = state.get('improver', {})
-    return dict(controller=controller.describe(machine['controller_state']) if 'controller_state' in machine else None,
+    return dict(value={k: opportunity.describe(machine[k]) for k in opportunity.TRIALS if k in machine},
+                controller=controller.describe(machine['controller_state']) if 'controller_state' in machine else None,
                 retry_schedules={k: machine[k] for k in (*search_budget.REVISIT, *controller.MODES) if k in machine},
                 promising=machine.get('promising', {}), search_returns=machine.get('returns', {}),
                 improver=evolution.describe(state['improver']) if 'improver' in state else None,
@@ -143,6 +145,14 @@ class Session:
                     study = evolution.investigate(state, mission, report, research, remaining,
                                                  recursive=mode != 'fixed-search',
                                                  selective=mode if mode in search_budget.SELECTIVE else None)
+            # The two paths must see a contiguous stream under one mode.
+            # A quarantined policy also invalidates its shadow comparison.
+            if mode != 'frozen':
+                for key in opportunity.TRIALS:
+                    trial = state.get('improver', {}).get(key)
+                    if trial and trial['pending'] and (mode != key or action == 'quarantine'):
+                        study['abandoned'] = trial['pending']['tasks'][:2]
+                        trial['pending'] = None
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:
