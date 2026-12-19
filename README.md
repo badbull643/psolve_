@@ -10,7 +10,7 @@ This repository starts fresh from the useful parts of [the old project](https://
 |---|---|
 | `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. 102 modules, standard library only |
 | `boundary/` | Fixed parts the engine can't change: experiment service, checker, no-oracle rule, meter, hash-chained log. Runs in its own process |
-| `tasks/` | Stage 1 problem generator. Spec only so far; frozen before any stage 1 run |
+| `tasks/` | Stage 1 task generator (frozen) and its protocol |
 | `harness/step1/` | The step 1 comparison of old engines (problems, reference answers, encodings, runners, raw results) |
 | `tests/` | Regression gate |
 | `docs/` | Read in this order: `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
@@ -35,7 +35,7 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
   - Whole problems go in through one entry point. Starting point (`harness/entry/runs/entry_v1.json`):
     - 2 of 3 existential sanity problems solved, checked and with replayed proofs. The third is a false claim, left unsolved rather than answered.
     - The 16 step 1 problems all enter as B tasks and come back "unsolved: no route accepts term/count" (or total, minimum, maximum). That's expected: the only route so far is CP70's, for "there exists" claims.
-- **Next (`docs/ENGINES.md`, build plan steps 4–7):**
-  1. Write and freeze the task generator, then run generation 0.
-  2. Port V114's small-case and time-sharing strategies as B programs, as routes for count, total, minimum and maximum.
-  3. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
+  - The stage 1 task generator is frozen (`tasks/PROTOCOL.md`). **Generation 0** (`harness/stage1/runs/gen0_6346ccfecdfb2345.json`): 0/40 training and 0/5 held-out. Every task reached the engine and came back "no route accepts" count, minimum or total. This is the baseline later generations are measured against.
+- **Next (`docs/ENGINES.md`, build plan steps 5–7):**
+  1. Port V114's small-case and time-sharing strategies as B programs, as routes for count, total, minimum and maximum.
+  2. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
