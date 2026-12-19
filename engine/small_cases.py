@@ -92,6 +92,9 @@ def attempt(source, spent, params, p, share, state, st):
     info = dict(constant=p, first=v0, points=len(seq))
     if len(seq) < min_points:
         return dict(status='no_candidate', reason=f'{len(seq)} small cases (last: {last})', **info)
+    if len(seq) - holdout < 6 or holdout < 0:
+        return dict(status='no_candidate', reason=f'too few points for the learner ({len(seq)} with {holdout} held back)',
+                    **info)
     if sum(1 for x in seq if x != 0) < min_nonzero:
         return dict(status='no_candidate', reason=f'small cases nearly all zero ({len(seq)} points)', **info)
 

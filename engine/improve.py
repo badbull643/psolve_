@@ -1,0 +1,90 @@
+"""Self-modification between generations (BASELINE B9 part 2, B10).
+
+The engine proposes edits to its own state (engine/state.py), each a single change:
+
+- an integer constant anywhere in an entry's expression is doubled, halved, or moved by one;
+- a symbol choice is switched to one of its declared alternatives;
+- two neighbouring routes in route_order swap places.
+
+The orchestrator (harness/stage1/improve_generation.py) replays the engine's own records of earlier training
+problems under each proposal and scores it. A proposal is adopted only by the adoption rule below; the parent
+state stays on record for rollback, and the child records the parent's digest and what changed.
+
+Declared seed parts (supplied, to become part of the state in B9 part 3): the edit operators, how many
+proposals are tried, and the adoption rule.
+"""
+import hashlib
+import random
+
+ALTERNATIVES = {'oc_and_order': ('as-written', 'right-first'),
+                'oc_subsets_order': ('by-size', 'by-inclusion')}
+PROPOSALS = 12
+
+
+def _consts(t, path=()):
+    """Paths to integer constants inside an expression."""
+    if t.op == 'term/const':
+        v = t.args[0].atom
+        if type(v) is int:
+            yield path, v
+        return
+    if t.op in ('state/symbol',):
+        return
+    for i, c in enumerate(t.args):
+        if c.kind == 'apply':
+            yield from _consts(c, path + (i,))
+
+
+def _rebuild(a, t, path, value):
+    if not path:
+        return a.call('term/const', a.datum(value))
+    i = path[0]
+    kids = [(_rebuild(a, c, path[1:], value) if j == i else c) for j, c in enumerate(t.args)]
+    return a.call(t.op, *kids)
+
+
+def neighbours(state):
+    """Every single-edit change to the state, as (description, replace) pairs for State.derive."""
+    out = []
+    for name in sorted(state.entries):
+        expr, _ = state.entries[name]
+        if name in ALTERNATIVES:
+            current = expr.args[0].atom
+            for alt in ALTERNATIVES[name]:
+                if alt != current:
+                    out.append((f'{name}: {current} -> {alt}', {name: alt}))
+            continue
+        if name == 'route_order':
+            names = [c.args[0].atom for c in expr.args]
+            for i in range(len(names) - 1):
+                swapped = names[:i] + [names[i + 1], names[i]] + names[i + 2:]
+                out.append((f'route_order: swap {names[i]} and {names[i + 1]}',
+                            {name: (lambda a, s=swapped: a.call('state/seq', *(a.call('state/symbol', a.datum(x))
+                                                                            for x in s)))}))
+            continue
+        for path, v in _consts(expr):
+            for new in sorted({v * 2, v // 2, v + 1, v - 1} - {v}):
+                if new < 0 or (v > 0 and new == 0):
+                    continue
+                where = f'[{".".join(map(str, path))}]' if path else ''
+                out.append((f'{name}{where}: {v} -> {new}',
+                            {name: (lambda a, old, p=path, x=new: _rebuild(a, old, p, x))}))
+    return out
+
+
+def propose(state, generation, k=PROPOSALS):
+    """A deterministic sample of k single edits, seeded by the parent state's digest and the generation."""
+    pool = neighbours(state)
+    seed = int(hashlib.sha256(f'{state.digest}|{generation}'.encode()).hexdigest()[:16], 16)
+    rng = random.Random(seed)
+    return rng.sample(pool, min(k, len(pool))), len(pool)
+
+
+def key(score):
+    """Rank proposals: most solved, then fewest wrong, then least work."""
+    return (-score['solved'], score['wrong'], score['paid'])
+
+
+def adopt(parent, best):
+    """Seed adoption rule: strictly more training problems solved, and no more wrong answers."""
+    return best['solved'] > parent['solved'] and best['wrong'] <= parent['wrong']

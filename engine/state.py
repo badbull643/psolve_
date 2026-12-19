@@ -121,8 +121,9 @@ class State:
         return x
 
     def derive(self, name, origin, replace):
-        """A new state whose parent is this one. replace maps entry names to functions a -> B expression
-        (a is the new arena), or to plain ints, bools or symbol strings. Unmentioned entries are copied."""
+        """A new state whose parent is this one. replace maps entry names to functions a -> B expression or
+        (a, old expression) -> B expression (a is the new arena), or to plain ints, bools or symbol strings.
+        Unmentioned entries are copied."""
         a = O.Arena(U.Meter(10 ** 9))
         root = a.unpack(self.packed)
         entries = []
@@ -130,8 +131,13 @@ class State:
             key = e.args[0].atom
             if key in replace:
                 r = replace[key]
-                expr = r(a) if callable(r) else (a.call('state/symbol', a.datum(r)) if isinstance(r, str)
-                                                 else _const(a, r))
+                if callable(r):
+                    import inspect
+                    required = [q for q in inspect.signature(r).parameters.values()
+                                if q.default is q.empty and q.kind in (q.POSITIONAL_ONLY, q.POSITIONAL_OR_KEYWORD)]
+                    expr = r(a, e.args[1]) if len(required) >= 2 else r(a)
+                else:
+                    expr = a.call('state/symbol', a.datum(r)) if isinstance(r, str) else _const(a, r)
                 e = a.call('state/entry', e.args[0], expr, e.args[2])
             entries.append(e)
         unknown = set(replace) - set(self.entries)
