@@ -22,13 +22,13 @@ The minimum the engine needs for stage 1 (solving with no supplied mathematics, 
 | # | Item | Must do | Recover from |
 |---|---|---|---|
 | A1 | Problem envelope | Take a whole problem written literally: typed domains (integers, including unbounded; subsets, sequences, tuples, functions, permutations, colourings) and the question kinds count, sum, max, min, exists, forall and find-all | `V212/mission.py` (V185 schema), `V212/terms.py` (V105 language) |
-| A2 | Answer checker | Check finite claims by evaluation; check anything else (for example minimality) by a certificate replayed in the proof kernel | `CP86/integrated/panel.py` (`scalar`); kernel `V212/reasoning.py`, `scoped_proof.py`, `proof_rules.py` |
-| A3 | No oracle | Count and limit submissions to the checker. Answer pass or fail only. (Small-instance data comes from A8, never from the checker) | New rule; not built yet (`boundary/`) |
+| A2 | Answer checker | Compare with the problem's hidden reference answer, computed independently. With no reference, check by evaluation when feasible; otherwise `undecided` (a certificate route replayed by the proof kernel is still to be built) | Built: `boundary/session.py`; kernel for the certificate route: `engine/psolve/reasoning.py`, `scoped_proof.py`, `proof_rules.py` |
+| A3 | No oracle | Count and limit submissions to the checker. Answer pass or fail only. (Small-instance data comes from A8, never from the checker) | Built: `boundary/session.py` (3 submissions, pass/fail only) |
 | A4 | Work meter | Charge every step, evaluation and check; enforce budgets | `V212/residual_unified.py` (`Meter`) |
 | A5 | Primitive meanings | Fixed semantics for the elementary instruction set | `V212/elementary.py` |
 | A6 | Objective | Checked solutions per unit of metered work, measured on fresh tasks by an outside harness | `step1/` |
 | A7 | Provenance and isolation | Source hash, append-only log, no access to reference answers, independent replay | `V212/worker.py`; V209–V210 isolation |
-| A8 | Experiment service | `experiment(problem, smaller constants)`: evaluates a version of the stated problem in which at least one constant is smaller and none is larger. Returns the value or "too costly". Its evaluator is hidden from the engine and never runs on the stated problem. Every experiment is charged to the problem's budget and logged in the experience record (B8). Reports show experiment cost separately | Evaluator: `versions/V114/psolve/evaluate.py` (old repo). Service: not built yet (`boundary/`) |
+| A8 | Experiment service | `experiment(problem, smaller constants)`: evaluates a version of the stated problem in which at least one constant is smaller and none is larger. Returns the value or "too costly". Its evaluator is hidden from the engine and never runs on the stated problem. Every experiment is charged to the problem's budget and logged in the experience record (B8). Reports show experiment cost separately | Built: `boundary/session.py`, hidden evaluator `boundary/evaluator/` (V114's, with deterministic work counting) |
 
 ## 3. Foundations (B objects the engine can inspect and replace)
 

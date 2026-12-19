@@ -1,0 +1,189 @@
+"""The fixed boundary for one problem: experiment service (A8), checker with a submission limit (A2, A3),
+metering (A4) and an append-only, hash-chained log (A7).
+
+The engine must not import this module. In a real run it lives in a separate process (boundary/server.py) and the
+engine talks to it through boundary/client.py, which holds no evaluator and no reference answer.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from .convert import to_v114, validate
+
+HERE = Path(__file__).resolve().parent
+EVALUATOR = HERE / 'evaluator' / 'run_eval.py'
+EVALUATOR_PATH = HERE / 'evaluator' / 'v114'
+
+EXPERIMENT_OVERHEAD = 100          # units charged per experiment on top of the work it does
+DEFAULT_SUBMISSIONS = 3            # checker submissions allowed per problem
+CHECK_WORK_CAP = 50_000_000        # the checker's own evaluation limit (never charged to the engine)
+WALL_SECONDS = 120                 # safety limit per evaluator process
+
+
+class BudgetExhausted(Exception):
+    pass
+
+
+class Meter:
+    """Same interface as the engine's residual_unified.Meter (cap, paid, pay(kind, n))."""
+    def __init__(self, cap):
+        self.cap, self.paid, self.count = int(cap), 0, {}
+
+    def pay(self, kind, n=1):
+        if n < 0:
+            raise ValueError('negative charge')
+        if self.paid + n > self.cap:
+            raise BudgetExhausted(kind)
+        self.paid += n
+        self.count[kind] = self.count.get(kind, 0) + n
+
+
+def evaluate(encoding, params, work_cap):
+    """Run the hidden evaluator in its own process. Deterministic in result and work."""
+    env = {'PYTHONPATH': str(EVALUATOR_PATH), 'PATH': os.environ.get('PATH', '/usr/bin:/bin'),
+           'PYTHONHASHSEED': '0', 'PYTHONDONTWRITEBYTECODE': '1'}
+    req = json.dumps(dict(encoding=encoding, params=params, work_cap=int(work_cap)))
+    try:
+        r = subprocess.run([sys.executable, str(EVALUATOR)], input=req, capture_output=True, text=True,
+                           env=env, timeout=WALL_SECONDS)
+        out = json.loads(r.stdout)
+    except subprocess.TimeoutExpired:
+        out = dict(status='too_costly', work=int(work_cap))       # wall safety net; charged as the full cap
+    except (ValueError, json.JSONDecodeError):
+        out = dict(status='error', error='evaluator failure', work=0)
+    return out
+
+
+class Session:
+    def __init__(self, mission, budget=None, meter=None, max_submissions=DEFAULT_SUBMISSIONS, reference=None):
+        """reference: the hidden answer, computed independently (task generator or harness). Without one the
+        checker falls back to evaluating the stated problem, which only works when that is feasible."""
+        validate(mission)
+        self._mission = json.loads(json.dumps(mission))
+        self._encoding = to_v114(self._mission)
+        self._stated = dict(self._mission['parameters'])
+        if meter is None and budget is None:
+            raise ValueError('give a budget or a meter')
+        self.meter = meter if meter is not None else Meter(budget)
+        self.max_submissions = max_submissions
+        self.submissions = 0
+        self.log = []
+        self._reference = ('ok', reference) if reference is not None else None
+        self._cache = {}
+
+    # ------------------------------------------------------------------ what the engine may see
+    def statement(self):
+        """The problem as stated: the mission itself (schema, parameters, term)."""
+        return json.loads(json.dumps(self._mission))
+
+    def status(self):
+        return dict(paid=self.meter.paid, cap=self.meter.cap, submissions=self.submissions,
+                    submissions_left=self.max_submissions - self.submissions, log_digest=self.digest())
+
+    # ------------------------------------------------------------------ A8 experiment service
+    def experiment(self, constants, max_work=None):
+        """max_work: the most the engine is willing to spend on this experiment (default: all that is left)."""
+        problem = self._check_smaller(constants)
+        if problem is None and max_work is not None and (type(max_work) is not int or max_work < 1):
+            problem = 'max_work must be a positive integer'
+        if problem is not None:
+            return self._record('experiment', dict(constants=constants, max_work=max_work), dict(status='refused', reason=problem), 0)
+        key = json.dumps(sorted(constants.items()))
+        left = self.meter.cap - self.meter.paid - EXPERIMENT_OVERHEAD
+        if max_work is not None:
+            left = min(left, max_work)
+        if left <= 0:
+            return self._record('experiment', dict(constants=constants, max_work=max_work), dict(status='too_costly'), 0)
+        if key in self._cache and (self._cache[key]['status'] != 'too_costly' or self._cache[key]['cap'] >= left):
+            r = self._cache[key]
+            work = min(r['work'], left)
+        else:
+            params = dict(self._stated, **constants)
+            r = evaluate(self._encoding, params, left)
+            r['cap'] = left
+            self._cache[key] = r
+            work = r['work']
+        cost = EXPERIMENT_OVERHEAD + work
+        self._pay('experiment', cost)
+        reply = dict(status=r['status'])
+        if r['status'] == 'done':
+            reply['value'] = r['value']
+        return self._record('experiment', dict(constants=constants, max_work=max_work), reply, cost)
+
+    def _check_smaller(self, constants):
+        if not isinstance(constants, dict) or not constants:
+            return 'give at least one constant'
+        smaller = False
+        for k, v in constants.items():
+            if k not in self._stated:
+                return 'unknown constant ' + str(k)
+            s = self._stated[k]
+            if type(v) is not int or type(s) is not int:
+                return 'constants must be integers'
+            if v > s:
+                return 'constants may only be made smaller'
+            smaller = smaller or v < s
+        if not smaller:
+            return 'at least one constant must be smaller than stated'
+        return None
+
+    # ------------------------------------------------------------------ A2/A3 checker with a submission limit
+    def submit(self, answer):
+        if self.submissions >= self.max_submissions:
+            return self._record('submit', dict(answer=answer), dict(status='refused', reason='no submissions left'), 0)
+        ref = self._reference_answer()
+        if ref is None:
+            # The checker cannot decide this claim by evaluation and no certificate route exists yet.
+            return self._record('submit', dict(answer=answer), dict(status='undecided'), 0)
+        self.submissions += 1
+        ok = _same(answer, ref)
+        return self._record('submit', dict(answer=answer), dict(status='pass' if ok else 'fail'), 0)
+
+    def _reference_answer(self):
+        if self._reference is None:
+            r = evaluate(self._encoding, self._stated, CHECK_WORK_CAP)
+            self._reference = ('ok', r['value']) if r['status'] == 'done' else ('undecided', None)
+        return self._reference[1] if self._reference[0] == 'ok' else None
+
+    # ------------------------------------------------------------------ A4 meter, A7 log
+    def _pay(self, kind, n):
+        try:
+            self.meter.pay(kind, n)
+        except Exception:
+            # charge whatever is left, so an experiment can never cost less than its cap
+            left = self.meter.cap - self.meter.paid
+            if left > 0:
+                self.meter.pay(kind, left)
+
+    def _record(self, op, args, reply, cost):
+        prev = self.log[-1]['hash'] if self.log else '0' * 64
+        rec = dict(seq=len(self.log), op=op, args=args, reply=reply, cost=cost, paid=self.meter.paid, prev=prev)
+        rec['hash'] = hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+        self.log.append(rec)
+        return dict(reply)
+
+    def digest(self):
+        return self.log[-1]['hash'] if self.log else '0' * 64
+
+
+def verify_log(log):
+    prev = '0' * 64
+    for i, rec in enumerate(log):
+        body = {k: v for k, v in rec.items() if k != 'hash'}
+        if rec['seq'] != i or rec['prev'] != prev:
+            return False
+        if hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest() != rec['hash']:
+            return False
+        prev = rec['hash']
+    return True
+
+
+def _same(answer, ref):
+    if isinstance(ref, bool) or isinstance(answer, bool):
+        return answer is ref
+    if isinstance(ref, list) and isinstance(answer, (list, tuple)):
+        return sorted(map(repr, answer)) == sorted(map(repr, ref)) if len(answer) == len(ref) else False
+    return answer == ref
