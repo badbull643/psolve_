@@ -20,3 +20,15 @@ python3 harness/discovery/campaign.py --out scratch/campaign
 ## Follow-up on negative transfer
 
 The first campaign identified excess search on unrelated Boolean goals. The next version screens historical operations for lossless substitution before enumeration. Run the same salt once to measure remediation on exposed data, then a new salt for replication. Compare all four arms again with the same budget and report negative results. This follow-up is informed by the initial run. It tests new instances of familiar templates.
+
+## Transfer back to permutations
+
+Use the screened solver unchanged. Run the same two practice problems, freeze their memory and compare the same four arms at **every even size from 12 to 36 inclusive**. This follow-up was chosen to stress repeated evaluation of the same predicates. The four-input logic is familiar. The input representation changes from Cartesian products back to permutations. Use all grid points and the same work cap. Save raw predictions before calling the independent reference. This is a structured development experiment.
+
+The new problem counts involutions. For each ordered pair of indices i < j, an even number of the following must hold. The image of i precedes j, i precedes the image of j, i lies in the first half, and the image of i lies in the first half.
+
+For an independent reference, taking j to be the larger partner in a transposition makes the first two comparisons false, so both endpoints must lie in the same half. The last two comparisons now agree at every i. Thus the first two must also agree. A transposition from i to k greater than i+1 forces the partner of i+1 to be strictly below i, by testing j = i+1. That would give an even earlier nonadjacent transposition, impossible for the leftmost such i. Conversely every tiling of each half by singletons and adjacent swaps satisfies all comparisons. Count each half by splitting on the first tile and multiply. Check this derivation by literal permutation enumeration for sizes 2 through 8.
+
+```sh
+python3 harness/discovery/return_trial.py --out scratch/return
+```
