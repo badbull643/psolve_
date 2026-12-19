@@ -82,7 +82,12 @@ def main():
     tasks = [(b, t) for b in range(TRAIN_BATCHES)
              for t in G.generate(G.seed_for(run['salt'], g, b), PER_FAMILY, G.TRAINING)]
     run_rows = {(r['batch'], r['id']): r for r in run['rows'] if r['arm'] == 'strict' and r['split'] == 'train'}
-    proposals, pool = improve.propose(parent, g)
+    # edits already tried in earlier rounds of this series (same label), from the engine's own logs
+    tried = set()
+    for old in sorted((ROOT / 'harness' / 'stage1' / 'improve').glob(f"from_gen*_{run.get('label', '')}_*.json")):
+        if old.resolve() != log_path.resolve():
+            tried |= {p['edit'] for p in json.loads(old.read_text()).get('proposals', [])}
+    proposals, pool = improve.propose(parent, g, tried=tried)
     save = lambda: log_path.write_text(json.dumps(log, indent=1) + '\n')
     with tempfile.TemporaryDirectory() as td:
         if log is None:
