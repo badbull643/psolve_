@@ -4,6 +4,19 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Reusable set operations
+
+The optional [discovery experiment](docs/DISCOVERY.md) compiles quantified relations into programs that operate on whole sets of assignments. It can carry a checked Boolean program from a permutation problem into a later search on integer pairs. The [paired protocol](harness/discovery/PROTOCOL.md) includes direct execution to measure the contribution of synthesis separately from the supplied counting algorithms.
+
+```sh
+python3 solve.py harness/invention/missions/05.json --budget 1000000 --discover
+python3 harness/discovery/campaign.py --out scratch/campaign
+python3 harness/discovery/verify.py scratch/campaign
+python3 harness/discovery/return_trial.py --out scratch/return
+```
+
+The default solver, `--invent` and original foundation comparisons remain available. Use `--memory FILE` to enable discovery with persistent set operations. A single writer updates that file automatically after a successful construction. Unknown answers can still be undecided at the external checker.
+
 ## Failure-driven operation synthesis
 
 [The twelve-problem replay](harness/invention/README.md) records nine correct answers, three abstentions and no wrong answers on previously seen development tasks. Use `--invent` to enable the experimental route. The default remains the combined engine. A saved report can guide a later search with `--operations`.
