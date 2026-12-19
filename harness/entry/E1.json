@@ -1,0 +1,6 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {},
+ "term": "exists(x,integers(0,100),exists(y,integers(0,100),(x+y==53) and (2*x+3*y==142)))"
+}

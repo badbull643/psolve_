@@ -20,4 +20,10 @@ Where the BASELINE items live:
 | CP84 discovery | `b_streams` (composing discoveries), `b_language` (primitive invention), `b_inquiry` (follow-ups), `b_interventions` (separating examples), `b_generations` (abstraction) |
 | Problem envelope | `mission` (V185 schema), `terms` |
 
-`run_cp70.py` is CP70's runner. It accepts `--term` or `--mission`, but only for nested integer "there exists" claims; anything else is reported as outside.
+`entry.py` is the single entry point: `solve(boundary, budget)` turns any V185 mission into a B task (`base_engine.mission_task`, `freeze_params`), tries each route in `ROUTES` whose `accepts` list contains the task's root, submits a candidate to the checker, and reports. Routes are added, never removed. The registry order and budget rule are a declared seed policy, to become engine-rewritable (B9). The engine never imports `boundary/`; the caller (`../solve.py`) supplies the handle.
+
+| Route | Accepts | Source |
+|---|---|---|
+| `cp70-hypersection` | `term/exists` (nested integer existential claims) | `hypersection_discovery.py` |
+
+`run_cp70.py` is CP70's original standalone runner, kept for reference. It accepts `--term` or `--mission`, but only for nested integer "there exists" claims; anything else is reported as outside.

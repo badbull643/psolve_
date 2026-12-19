@@ -1,0 +1,48 @@
+"""Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
+
+    python3 solve.py MISSION.json --budget N [--reference JSON] [--max-submissions K]
+                     [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'engine'))
+
+from boundary.client import Boundary      # noqa: E402  (the caller wires the boundary; the engine never imports it)
+import entry                               # noqa: E402
+from psolve import hypersection_discovery as H  # noqa: E402
+
+
+def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None):
+    with Boundary(mission, budget=budget, max_submissions=max_submissions, log=log, reference=reference) as b:
+        return entry.solve(b, budget, book=book, record=record or Path(mission).stem)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('mission')
+    ap.add_argument('--budget', type=int, required=True)
+    ap.add_argument('--reference', help='hidden answer as JSON; passed straight to the boundary process')
+    ap.add_argument('--max-submissions', type=int, default=3)
+    ap.add_argument('--book', type=Path, help='learned book to start from (default engine/learned_book.json)')
+    ap.add_argument('--save-book', type=Path, help='write the book after solving')
+    ap.add_argument('--log', type=Path)
+    ap.add_argument('--out', type=Path)
+    a = ap.parse_args()
+    book = H.import_book(json.loads(a.book.read_text())) if a.book else None
+    if a.save_book and book is None:
+        book = H.import_book(json.loads(entry.DEFAULT_BOOK.read_text()))
+    report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log)
+    if a.save_book:
+        a.save_book.write_text(json.dumps(book.snapshot(), indent=2) + '\n')
+    text = json.dumps(report, indent=2)
+    if a.out:
+        a.out.write_text(text + '\n')
+    print(text)
+
+
+if __name__ == '__main__':
+    main()
