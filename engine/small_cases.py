@@ -3,7 +3,8 @@
 1. Vary one integer constant of the problem downward, collecting a contiguous sequence of small-case answers.
    Strict arm: the engine computes them itself (own_cases.py). Control arm: the boundary's experiment service.
 2. Describe the sequence with CP84's learner (psolve.b_streams): the engine's own program search over B
-   objects, not a supplied formula fitter. The last sc_holdout points are withheld from the learner.
+   objects, not a supplied formula fitter. If the engine state carries knowledge (engine/knowledge.py), the
+   search starts from it: the library of programs from earlier fits is tried first. The last sc_holdout points are withheld from the learner.
 3. Accept the description only if it reproduces the withheld points, then run it out to the stated value and
    return that as the candidate answer. A sequence with fewer than sc_min_nonzero non-zero terms is never
    extrapolated (recovered from V114's HARDCODED.md, V104 audit fixes): its small cases haven't reached the
@@ -21,6 +22,7 @@ from psolve import base_objects as O
 from psolve.b_streams import Streams, run, U
 
 import own_cases
+import knowledge as K
 
 # Every number and choice below comes from the engine state (engine/state.py: entries sc_*), not from
 # constants in this file. The seed values are the ones this route was written with.
@@ -89,7 +91,7 @@ def attempt(source, spent, params, p, share, state, st):
             break                               # keep the sequence contiguous
         elif r.get('status') == 'unsupported':
             break                               # the same construct will be unsupported at every value
-    info = dict(constant=p, first=v0, points=len(seq))
+    info = dict(constant=p, first=v0, points=len(seq), sequence=list(seq))
     if len(seq) < min_points:
         return dict(status='no_candidate', reason=f'{len(seq)} small cases (last: {last})', **info)
     if len(seq) - holdout < 6 or holdout < 0:
@@ -99,8 +101,7 @@ def attempt(source, spent, params, p, share, state, st):
         return dict(status='no_candidate', reason=f'small cases nearly all zero ({len(seq)} points)', **info)
 
     desc_budget = share - (spent() - exp_start)
-    s = Streams([])
-    s.submit([seq[:-holdout]] if holdout else [seq])
+    s = K.campaign([seq[:-holdout] if holdout else seq], st.knowledge())   # starts from what the engine knows
     while 0 not in s.models and s.cost < desc_budget:
         if not s.step(cap=max(1, min(desc_budget - s.cost, st.integer('sc_learner_step_cap')))):
             break
