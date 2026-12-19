@@ -20,17 +20,22 @@ This repository starts fresh from the useful parts of [the old project](https://
 Python 3.12 or later.
 
 ```sh
-./tests/run_all.sh                       # regression gate (about 50 s)
-cd engine && PYTHONPATH=. python3 run_cp70.py   # CP70 demo: certified answer with a replayed proof
+./tests/run_all.sh                                          # regression gate (about 55 s)
+python3 solve.py harness/entry/E1.json --budget 300000      # solve one problem through the boundary
+python3 harness/entry/run_entry.py                          # sanity problems + the 16 step 1 problems
 ```
+
+`solve.py` is the single entry point. It starts the problem's boundary process, hands the engine a handle to it (`engine/entry.py`), and prints a report: the task's root, every route tried with its cost and evidence, the answer, the checker's verdict and the boundary log digest.
 
 ## Where things stand
 
 - **Done:**
   - The engine is assembled and passes the gate. CP84's learner gets 9/12 on fresh sequences, where CP103 got 4/12.
   - The boundary is built (`boundary/README.md`).
-- **Next (`docs/ENGINES.md`, build plan steps 3–7):**
-  1. Widen the entry point to whole problems (it currently takes only nested integer "there exists" claims).
-  2. Write and freeze the task generator.
-  3. Port V114's small-case and time-sharing strategies as B programs.
-  4. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
+  - Whole problems go in through one entry point. Starting point (`harness/entry/runs/entry_v1.json`):
+    - 2 of 3 existential sanity problems solved, checked and with replayed proofs. The third is a false claim, left unsolved rather than answered.
+    - The 16 step 1 problems all enter as B tasks and come back "unsolved: no route accepts term/count" (or total, minimum, maximum). That's expected: the only route so far is CP70's, for "there exists" claims.
+- **Next (`docs/ENGINES.md`, build plan steps 4–7):**
+  1. Write and freeze the task generator, then run generation 0.
+  2. Port V114's small-case and time-sharing strategies as B programs, as routes for count, total, minimum and maximum.
+  3. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.

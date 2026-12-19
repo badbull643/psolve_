@@ -1,0 +1,176 @@
+{
+ "budget": 1000000,
+ "rows": [
+  {
+   "problem": "E1",
+   "root": "term/exists",
+   "status": "solved",
+   "answer": true,
+   "reason": null,
+   "paid": 9090,
+   "seconds": 0.17
+  },
+  {
+   "problem": "E2",
+   "root": "term/exists",
+   "status": "solved",
+   "answer": true,
+   "reason": null,
+   "paid": 3286,
+   "seconds": 0.19
+  },
+  {
+   "problem": "E3",
+   "root": "term/exists",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "cp70-hypersection: bounded",
+   "paid": 1000000,
+   "seconds": 0.6
+  },
+  {
+   "problem": "A01",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 150,
+   "seconds": 0.1
+  },
+  {
+   "problem": "A02",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 157,
+   "seconds": 0.08
+  },
+  {
+   "problem": "A03",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 465,
+   "seconds": 0.08
+  },
+  {
+   "problem": "A04",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/minimum",
+   "paid": 246,
+   "seconds": 0.08
+  },
+  {
+   "problem": "A05",
+   "root": "term/total",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/total",
+   "paid": 104,
+   "seconds": 0.07
+  },
+  {
+   "problem": "A06",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 221,
+   "seconds": 0.07
+  },
+  {
+   "problem": "A07",
+   "root": "term/maximum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/maximum",
+   "paid": 196,
+   "seconds": 0.07
+  },
+  {
+   "problem": "A08",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/minimum",
+   "paid": 151,
+   "seconds": 0.06
+  },
+  {
+   "problem": "A09",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 362,
+   "seconds": 0.06
+  },
+  {
+   "problem": "A10",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 150,
+   "seconds": 0.07
+  },
+  {
+   "problem": "A11",
+   "root": "term/maximum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/maximum",
+   "paid": 157,
+   "seconds": 0.08
+  },
+  {
+   "problem": "A12",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 135,
+   "seconds": 0.06
+  },
+  {
+   "problem": "A13",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 184,
+   "seconds": 0.06
+  },
+  {
+   "problem": "A14",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 272,
+   "seconds": 0.07
+  },
+  {
+   "problem": "A15",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/minimum",
+   "paid": 210,
+   "seconds": 0.06
+  },
+  {
+   "problem": "A16",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "no route accepts term/count",
+   "paid": 149,
+   "seconds": 0.07
+  }
+ ]
+}
