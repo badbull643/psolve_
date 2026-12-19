@@ -1,0 +1,276 @@
+{
+ "run": "harness/stage1/runs/gen0_b9s1_344e3e332fc89a86.json",
+ "salt": "344e3e332fc89a86",
+ "generation": 0,
+ "parent": {
+  "name": "seed",
+  "digest": "e33c02afced1e4a54b56a668339fe1a561a81bf0125740314cc82016b5e2ba73",
+  "parent": "",
+  "origin": "seed"
+ },
+ "parent_score": {
+  "solved": 6,
+  "wrong": 0,
+  "paid": 19442619,
+  "tasks": 40
+ },
+ "neighbourhood": 43,
+ "proposals": [
+  {
+   "edit": "sc_experiment_share[1]: 4 -> 8",
+   "state": "17f205ec0d091ee97acbda9a43c6b365dbf2da491259fd6601fd9639f39c487d",
+   "score": {
+    "solved": 4,
+    "wrong": 0,
+    "paid": 16184211,
+    "tasks": 40
+   },
+   "seconds": 13.9,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_constant_key[0]: 0 -> 1",
+   "state": "199edca2981fc2d9deab8f0900f2fa3aff440f79dbe3b8a2346fd0306c701521",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 15.8,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_min_points: 8 -> 7",
+   "state": "3f2957e216a8d566ec79d0bead2b099fe4c1821ffcd74e274090ef906d8f3655",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 15.8,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_min_share: 5000 -> 5001",
+   "state": "d57b527e730b75e075cc411374f965dd4a3d5bf3f64484941711556da0393e64",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 15.8,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_constant_share[0.1]: 1 -> 2",
+   "state": "160f1dd89e9f7e77cda1be7904c6365bfa99f00d3b228402e7973c8e03c8a0f0",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 18741106,
+    "tasks": 40
+   },
+   "seconds": 15.5,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_learner_step_cap: 4000000 -> 2000000",
+   "state": "b701a6591ae57791e39cb5642b5e5796b4b15c9ec6864ddf6ffa4e37cf9b34e3",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 15.8,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_experiment_cap[1]: 2 -> 1",
+   "state": "276cc4e0de9913828a2909b7e5d3b6084833d460aa78642b51b00bbceee6f56b",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 21121100,
+    "tasks": 40
+   },
+   "seconds": 17.5,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_constant_share[2.1]: 2 -> 3",
+   "state": "8ba75b31b5e21cb91f84885250e62d915143389f0eb24309ea7ca9a6a091c216",
+   "score": {
+    "solved": 4,
+    "wrong": 0,
+    "paid": 17583232,
+    "tasks": 40
+   },
+   "seconds": 14.3,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_min_share: 5000 -> 4999",
+   "state": "f416ff5b7be2e26acce2f6619bfb1c85502417a3d10eee188c6a0516c13d6f32",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 15.6,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "oc_subsets_order: by-size -> by-inclusion",
+   "state": "870be2e9c1e1c25b3459fccae0d5e2df3242d1309e4d4db8690aa4ca0bf062ac",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 16.2,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "route_order: swap cp70-hypersection and small-cases",
+   "state": "920d221c59aa29157502644b516cbd258dffa1ddd1e61aa3fdd14500b03c213d",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 19442619,
+    "tasks": 40
+   },
+   "seconds": 16.1,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  {
+   "edit": "sc_experiment_share[1]: 4 -> 3",
+   "state": "d67055dbb764b0a6016519f3225356c9caec8285a84045b07f8e3198b8baccc3",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 21554887,
+    "tasks": 40
+   },
+   "seconds": 17.4,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  }
+ ],
+ "training_work": 231282869,
+ "started": "2026-12-19T03:40:29Z",
+ "decision": {
+  "adopted": false,
+  "edit": null,
+  "best": {
+   "edit": "sc_constant_share[0.1]: 1 -> 2",
+   "state": "160f1dd89e9f7e77cda1be7904c6365bfa99f00d3b228402e7973c8e03c8a0f0",
+   "score": {
+    "solved": 6,
+    "wrong": 0,
+    "paid": 18741106,
+    "tasks": 40
+   },
+   "seconds": 15.5,
+   "solved": [
+    "subsets-04",
+    "strings-00",
+    "strings-02",
+    "strings-00",
+    "strings-01",
+    "strings-02"
+   ]
+  },
+  "state": {
+   "name": "seed",
+   "digest": "e33c02afced1e4a54b56a668339fe1a561a81bf0125740314cc82016b5e2ba73",
+   "parent": "",
+   "origin": "seed"
+  },
+  "out_state": "engine/state/b9s1_gen1.json"
+ }
+}

@@ -55,7 +55,7 @@ def main():
     parent_rows = [r for r in run['rows'] if r['arm'] == 'strict' and r['split'] == 'train']
     proposals, pool = improve.propose(parent, g)
     if log is None:
-        log = dict(run=str(a.run.relative_to(ROOT)), salt=run['salt'], generation=g, parent=parent.summary(),
+        log = dict(run=str(a.run.resolve().relative_to(ROOT)), salt=run['salt'], generation=g, parent=parent.summary(),
                    parent_score=score(parent_rows), neighbourhood=pool, proposals=[], training_work=0,
                    started=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
     done = {p['edit'] for p in log['proposals']}
