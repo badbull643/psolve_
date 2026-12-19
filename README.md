@@ -10,6 +10,10 @@ This repository starts fresh from the useful parts of [the old project](https://
 
 Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
 
+## Changing how PSolver learns
+
+The [cross-method experiment](harness/feedback/README.md) lets PSolver edit how many counterexamples it collects before retrying a fit. It learns on sums and inverse problems, then uses the frozen edit on sequence and symmetry problems. The gains on familiar methods did not carry over reliably. Ordinary solving retains the original rule.
+
 ## Learning when to challenge a rule
 
 The [probing experiment](docs/PROBING.md) lets PSolver choose whether to test a newly learned rule, which edits to try and how many checks to run. A saved controller can train a new observation on another problem. The [paired comparison](harness/probing/README.md) includes the original fixed policy, separate adoption checks and the cost of training.

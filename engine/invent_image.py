@@ -62,12 +62,13 @@ def cutoff(lab, poly, dims):
                     break
                 yield fitted(lab, powers[:width], c)
     def verify(tree):
+        return lab.feedback(points, d+1, violations(tree))
+
+    def violations(tree):
         for s in range(1, d+2):
             value = lab.apply(tree, shell=s)
             if value != required(s):
-                if s not in points:
-                    points.append(s)
-                return dict(shell=s, proposed=str(value), required=required(s))
+                yield s, s, dict(shell=s, proposed=str(value), required=required(s))
     return lab.discover('future lower bound', dict(obstruction='unbounded inverse queries',
                         projected=projected), generate(), verify,
                         'The polynomial agrees at d+1 inputs with the coefficientwise lower envelope. '

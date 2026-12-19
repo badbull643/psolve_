@@ -56,6 +56,33 @@ class Lab:
     def apply(self, term, **env):
         return self.run.value(term, env)
 
+    def feedback(self, failures, cases, violations):
+        """Only an exhausted, empty stream can certify a candidate.
+
+        Each violation supplies a key for the fitter, an ordinal and a
+        diagnostic. Ordinary solving still refits after the first failure.
+        """
+        first = next(violations, None)
+        if first is None:
+            return None
+        key, checked, error = first
+        limit = self.batch_size(cases, checked, len(failures))
+        if type(limit) is not int or not 1 <= limit <= cases:
+            raise ValueError('invalid feedback limit')
+        if key not in failures:
+            failures.append(key)
+        for _ in range(limit-1):
+            more = next(violations, None)
+            if more is None:
+                break
+            self.m.pay('additional_counterexample', 1+len(failures))
+            if more[0] not in failures:
+                failures.append(more[0])
+        return error
+
+    def batch_size(self, cases, checked, known):
+        return 1
+
     def discover(self, goal, witness, candidates, verify, proof, *, adaptive=False):
         """Verifier returns None on success or an explicit counterexample.
 

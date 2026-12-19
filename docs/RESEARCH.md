@@ -14,6 +14,12 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 The original **minimal-foundation experiment** asks how much can arise from elementary operations. Preserve its [starting restrictions and pass criteria](BASELINE.md) as a separate control. Its restrictions apply when making that claim. Giving the full solver a mathematical library does not invalidate the control. Calling a run `strict` only describes access to the experiment service.
 
+## Evidence on changing the learner
+
+The [feedback experiment](../harness/feedback/README.md) tests one editable decision shared by four mathematical methods. PSolver can construct and install an expression that changes how later fits respond to failure. It still relies on a supplied search over those expressions. The mixed workload benefited during execution, but the held-out methods together cost more and training did not pay for itself.
+
+Keep these outcomes separate. A large gain on an expensive familiar problem can conceal a loss on a different method. Check transfer by method and charge for acquiring the proposed change. Retain the original learner for routine use.
+
 ## What belongs where
 
 1. **Fixed foundations for a comparison.** Keep problem meanings, external grading, hidden answers, submission limits, resource accounting and evaluation procedures outside the engine's control. The engine can propose proofs and new internal checks. Independent acceptance remains external.

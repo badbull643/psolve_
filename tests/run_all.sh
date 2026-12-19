@@ -19,3 +19,4 @@ python3 -m unittest -v tests.test_observations
 python3 -m unittest -v tests.test_observation_repair
 python3 -m unittest -v tests.test_probe_policy
 python3 -m unittest -v tests.test_efficiency
+python3 -m unittest -v tests.test_feedback

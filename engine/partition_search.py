@@ -236,13 +236,14 @@ def synthesize(lab, space, group, strict, filters, mode):
             yield fitted(lab, variables, coefficients)
 
     def check(program):
+        return lab.feedback(failures, len(rows), violations(program))
+
+    def violations(program):
         for j, (row, required) in enumerate(rows):
             m.pay('check_profile', len(row))
             actual = lab.run.value(program, dict(zip(names, row)))
             if actual != required:
-                if j not in failures:
-                    failures.append(j)
-                return dict(case=j, actual=str(actual), required=required)
+                yield j, j+1, dict(case=j, actual=str(actual), required=required)
 
     tree = lab.discover(GOAL, dict(obstruction='nonlocal comparisons', actions=len(group)),
                         candidates(), check,

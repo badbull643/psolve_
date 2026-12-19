@@ -115,6 +115,9 @@ def learn_sum(lab, d, h):
                 yield fitted(lab, factors, coeff)
 
     def verify(tree):
+        return lab.feedback(failures, (d+1)**2, violations(tree))
+
+    def violations(tree):
         for k in range(d+1):
             env = {'y'+str(i): i**k for i in range(d+1)}
             prev = lab.apply(tree, n=0, **env)
@@ -122,9 +125,8 @@ def learn_sum(lab, d, h):
             for v in range(d+1):
                 val = lab.apply(tree, n=v+1, **env)
                 if val-prev != v**k:
-                    if (k,v) not in failures:
-                        failures.append((k, v))
-                    return dict(power=k, n=v, increment=str(val-prev), expected=v**k)
+                    error = dict(power=k, n=v, increment=str(val-prev), expected=v**k)
+                    yield (k, v), k*(d+1)+v+1, error
                 prev = val
     return lab.discover('discrete primitive', dict(stride=h, degree=d, obstruction='nonconstant shift'),
                         generate(), verify,
