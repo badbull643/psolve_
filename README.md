@@ -10,6 +10,16 @@ This repository starts fresh from the useful parts of [the old project](https://
 
 Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
 
+## Learning what to observe
+
+The [observation experiment](docs/OBSERVATIONS.md) asks whether PSolver can identify missing information and construct a feature from raw constraints. It can save the resulting program and recheck it in both the finite fold and the quotient counter. The [protocol](harness/observations/README.md) includes an experiment on repairing rules that fail on new read patterns.
+
+```sh
+python3 harness/observations/trial.py --out scratch/observations
+python3 harness/observations/trial.py --out scratch/observations --verify
+python3 solve.py harness/invention/missions/16.json --budget 1000000 --discover --observation scratch/observations/observation.json --max-submissions 0
+```
+
 ## Counting with equality constraints
 
 With `--discover`, PSolver can [construct a counting representation](docs/REPRESENTATIONS.md) by grouping positions that must agree. It checks which combinations of groups are needed and builds an expression for the original count. The [comparison](harness/representations/PROTOCOL.md) tests this against fixed averaging and a search restricted to the original comparisons.

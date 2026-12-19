@@ -16,3 +16,4 @@ python3 -m unittest -v tests.test_masks
 python3 -m unittest -v tests.test_partitions
 python3 -m unittest -v tests.test_framework
 python3 -m unittest -v tests.test_observations
+python3 -m unittest -v tests.test_observation_repair
