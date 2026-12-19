@@ -4,7 +4,7 @@ from heapq import heappop, heappush
 from itertools import count, product
 
 from invention import need
-from invent_sum import fit, fitted, recall
+from invent_sum import fitted, recall
 
 
 def coefficients(lab, t, obj, dimensions):
@@ -57,7 +57,7 @@ def cutoff(lab, poly, dims):
         for width in range(1, d+2):
             yield from recall(lab, 'future lower bound', powers[:width])
             while True:
-                c = fit(lab.m, [([s**i for i in range(width)], required(s)) for s in points], width)
+                c = lab.fit([([s**i for i in range(width)], required(s)) for s in points], width)
                 if c is None:
                     break
                 yield fitted(lab, powers[:width], c)

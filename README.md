@@ -10,6 +10,10 @@ This repository starts fresh from the useful parts of [the old project](https://
 
 Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
 
+## Choosing what to improve
+
+The [target selection experiment](harness/targets/README.md) lets PSolver compare the cost of fitting equations and checking failed candidates across four mathematical methods. It chooses where to investigate and whether to retain a change. The comparison includes all possible choices of two targets and charges for the search.
+
 ## Changing how PSolver learns
 
 The [cross-method experiment](harness/feedback/README.md) lets PSolver edit how many counterexamples it collects before retrying a fit. It learns on sums and inverse problems, then uses the frozen edit on sequence and symmetry problems. The gains on familiar methods did not carry over reliably. Ordinary solving retains the original rule.

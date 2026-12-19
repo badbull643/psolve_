@@ -9,7 +9,7 @@ from collections import Counter
 from fractions import Fraction
 
 from invention import need
-from invent_sum import fit, fitted, recall
+from invent_sum import fitted, recall
 
 GOAL = 'weighted coordinate partitions'
 
@@ -223,7 +223,7 @@ def synthesize(lab, space, group, strict, filters, mode):
         yield fitted(lab, variables, [0]*len(parts))
         while True:
             system = [([rows[j][0][i] for i in simple], rows[j][1]) for j in failures]
-            solution = fit(m, system, len(simple))
+            solution = lab.fit(system, len(simple))
             if solution is None:
                 info['inconsistent'] = dict(columns=simple, cases=failures.copy())
                 if mode == 'search':

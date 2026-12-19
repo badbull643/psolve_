@@ -8,7 +8,11 @@ from invention import need, Refusal
 
 def fit(m, rows, width):
     """Exact row reduction, with unconstrained coefficients set to zero."""
-    basis = {}
+    return extend_fit(m, rows, width, {})
+
+
+def extend_fit(m, rows, width, basis):
+    """Append equations to a basis for the same columns, then backsolve."""
     for row, rhs in rows:
         m.pay('equation', width + 1)
         r = list(map(Fraction, [*row, rhs]))
@@ -109,7 +113,7 @@ def learn_sum(lab, d, h):
                 yield lab.const(0)
             while True:
                 rows = [([i**k * ((v+1)**j - v**j) for i, j in terms], v**k) for k, v in failures]
-                coeff = fit(lab.m, rows, len(terms))
+                coeff = lab.fit(rows, len(terms))
                 if coeff is None:
                     break
                 yield fitted(lab, factors, coeff)

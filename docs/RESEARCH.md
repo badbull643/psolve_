@@ -20,6 +20,12 @@ The [feedback experiment](../harness/feedback/README.md) tests one editable deci
 
 Keep these outcomes separate. A large gain on an expensive familiar problem can conceal a loss on a different method. Check transfer by method and charge for acquiring the proposed change. Retain the original learner for routine use.
 
+## Choosing where to spend improvement work
+
+In the [target selection experiment](../harness/targets/README.md), PSolver measured work across four methods and chose two places to investigate. It selected different interventions for different workloads, both in summation. The developer still supplied the editable mechanisms and the rule for ranking costs. The engine made its choice within those limits.
+
+Keep the default learner. Both adopted changes reduced operating work, but only one search recovered its cost. A cheap validation win can take many more uses to repay than the workload contains. The next question is whether the engine can decide when to **skip an investigation** before spending most of its budget. Compare that decision with doing nothing and with the best simple strategy available in advance. Keep the existing evaluation examples out of any fresh test.
+
 ## What belongs where
 
 1. **Fixed foundations for a comparison.** Keep problem meanings, external grading, hidden answers, submission limits, resource accounting and evaluation procedures outside the engine's control. The engine can propose proofs and new internal checks. Independent acceptance remains external.

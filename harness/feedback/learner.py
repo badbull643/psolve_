@@ -73,10 +73,10 @@ class Learner(invention.Lab):
         return size
 
 
-def run(mission, code, cap=CAP):
+def run(mission, code, cap=CAP, *, learner=Learner):
     meter = Meter(cap)
     try:
-        lab = Learner(task(mission, meter), meter, code)
+        lab = learner(task(mission, meter), meter, code)
         q = lab.task
         if q.op == 'term/total':
             method = repair_sum

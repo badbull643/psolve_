@@ -56,6 +56,10 @@ class Lab:
     def apply(self, term, **env):
         return self.run.value(term, env)
 
+    def fit(self, rows, width):
+        from invent_sum import fit
+        return fit(self.m, rows, width)
+
     def feedback(self, failures, cases, violations):
         """Only an exhausted, empty stream can certify a candidate.
 
