@@ -14,6 +14,7 @@ COMBINED_DEFAULT = '0dd9555395b0eef2740b5cde1a384ff9e83c1f260b94e97e6cec5e8608ce
 
 INVENTION = '7b41a1bfd9f37c44db999277229a708f2e0d74474e7fc22a59ea6055eac2e10a'
 
+PARTITIONS = 'e42b60d9e96a8a96618afc70ad66028459d27eaf04708b775d5f94afd44a01cc'
 SCREENED = '185ed2092221f6d5bb903455c6daf049e60901e87a0830171fc8e0ef3fd7b117'
 MASKS = '04e637280eabe937a2b79130f47fdc361744447c09472a72a00e93b34f3bad5a'
 
@@ -29,7 +30,7 @@ def check(condition, reason):
 
 def audit():
     runtime = fingerprint()
-    check(runtime in (FROZEN, COMBINED_DEFAULT, INVENTION, MASKS, SCREENED), 'unexpected runtime fingerprint')
+    check(runtime in (FROZEN, COMBINED_DEFAULT, INVENTION, MASKS, SCREENED, PARTITIONS), 'unexpected runtime fingerprint')
     if runtime != FROZEN:
         print('Checking historical experiment records against their original freeze.')
     ok, protocol = frozen_ok()

@@ -65,7 +65,7 @@ BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may us
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
-          invent=False, prior=(), ablate=False, memory=None):
+          invent=False, prior=(), ablate=False, memory=None, representation='search'):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
@@ -103,7 +103,8 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         return _finish(report, meter, boundary)
 
     ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state,
-               prior=prior, ablate=ablate, memory=memory)
+               prior=prior, ablate=ablate, memory=memory,
+               representation=representation)
     rejected = set()
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget

@@ -13,3 +13,4 @@ python3 -m unittest -v tests.test_tasks
 python3 -m unittest -v tests.test_integrated
 python3 -m unittest -v tests.test_invention
 python3 -m unittest -v tests.test_masks
+python3 -m unittest -v tests.test_partitions

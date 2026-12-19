@@ -37,6 +37,12 @@ def memory(path=None):
             raise ValueError('invalid mask record')
         if not isinstance(record['id'], str) or digest(record['program']) != record['id']:
             raise ValueError('invalid program digest')
+    stored = data.get('partitions', [])
+    if (not isinstance(stored, list) or len(stored) > 64 or
+            any(not isinstance(r, dict) or r.get('goal') != 'weighted coordinate partitions'
+                or not isinstance(r.get('id'), str) or not isinstance(r.get('coefficients'), list)
+                for r in stored)):
+        raise ValueError('invalid partition recipes')
     return data
 
 
@@ -47,6 +53,15 @@ def learn(book, report):
         if route['name'] != 'invention' or route['status'] != 'candidate':
             continue
         ev = route['evidence']
+        if 'quotients' in ev['details']:
+            # Rebuild these coefficients against local partitions before
+            # use. Neither the subproblem counts nor any grade are stored.
+            recipes = book.setdefault('partitions', [])
+            for op in ev['operations']:
+                if (op.get('goal') == 'weighted coordinate partitions' and op.get('accepted')
+                        and len(recipes) < 64 and all(row['id'] != op['id'] for row in recipes)):
+                    recipes.append(dict(goal=op['goal'], id=op['id'], source=report['task_digest'],
+                                        coefficients=op['coefficients']))
         if 'mask_plan' not in ev['details']:
             continue
         for record in ev['operations']:
