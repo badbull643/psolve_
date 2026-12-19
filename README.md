@@ -4,6 +4,16 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Counting with equality constraints
+
+With `--discover`, PSolver can [construct a counting representation](docs/REPRESENTATIONS.md) by grouping positions that must agree. It checks which combinations of groups are needed and builds an expression for the original count. The [comparison](harness/representations/PROTOCOL.md) tests this against fixed averaging and a search restricted to the original comparisons.
+
+```sh
+python3 solve.py harness/invention/missions/16.json --budget 1000000 --discover --max-submissions 0
+python3 harness/representations/run_trial_partitions.py --out scratch/partitions
+python3 harness/representations/run_trial_partitions.py --out scratch/partitions --verify
+```
+
 ## Reusable set operations
 
 The optional [discovery experiment](docs/DISCOVERY.md) compiles quantified relations into programs that operate on whole sets of assignments. It can carry a checked Boolean program from a permutation problem into a later search on integer pairs. The [paired protocol](harness/discovery/PROTOCOL.md) includes direct execution to measure the contribution of synthesis separately from the supplied counting algorithms.
@@ -15,7 +25,7 @@ python3 harness/discovery/verify.py scratch/campaign
 python3 harness/discovery/return_trial.py --out scratch/return
 ```
 
-The default solver, `--invent` and original foundation comparisons remain available. Use `--memory FILE` to enable discovery with persistent set operations. A single writer updates that file automatically after a successful construction. Unknown answers can still be undecided at the external checker.
+The default solver, `--invent` and original foundation comparisons remain available. Use `--memory FILE` to enable discovery with persistent set operations and counting expressions. A single writer updates that file automatically after a successful construction. Unknown answers can still be undecided at the external checker.
 
 ## Failure-driven operation synthesis
 
@@ -45,7 +55,7 @@ On five new draws the combined and supplied policies each solved 224/225 with no
 
 | Path | Contents |
 |---|---|
-| `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. 102 modules, standard library only |
+| `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. standard library only |
 | `boundary/` | Fixed parts the engine can't change: experiment service, checker, no-oracle rule, meter, hash-chained log. Runs in its own process |
 | `tasks/` | Stage 1 task generator (frozen) and its protocol |
 | `harness/step1/` | The step 1 comparison of old engines (problems, reference answers, encodings, runners, raw results) |
