@@ -109,7 +109,8 @@ def check(flag, message):
 
 
 def run(args):
-    queue, arm, cases, control, out = args
+    queue, arm, cases, control, out, *limits = args
+    per_job = limits[0] if limits else CAP
     command, mode = ARMS[arm]
     root = control if command == 'v2' else ROOT
     block = 8 if queue in ('support', 'transfer') else 32
@@ -122,9 +123,9 @@ def run(args):
             path = Path(tmp)/'batch.jsonl'
             path.write_text(''.join(json.dumps(dict(id=i, mission=p, reference=ref))+'\n'
                                     for i, (_,p,ref) in enumerate(items, first)))
-            cap = CAP*len(items)
+            cap = per_job*len(items)
             raw = subprocess.check_output(cmd+['--queue', str(path), '--budget', str(cap),
-                '--research-budget', str(cap//8), '--horizon', '64', '--mode', mode], cwd=root, text=True)
+                '--per-task', str(per_job), '--research-budget', str(cap//8), '--horizon', '64', '--mode', mode], cwd=root, text=True)
             batch = [json.loads(s) for s in raw.splitlines()]
             check(len(batch) == len(items) and sum(r['paid'] for r in batch) ==
                   cap-batch[-1]['remaining_budget'], 'batch ledger')
@@ -138,7 +139,7 @@ def run(args):
     for i,(row, (_, _, answer)) in enumerate(zip(rows,cases,strict=True)):
         research = row['research']
         check(row['record'] == str(i) and row['mode'] == mode and row['task'], 'queue mismatch')
-        check(row['solve'] <= row['budget'] == CAP and row['paid'] == row['solve']+research['work'],
+        check(row['solve'] <= row['budget'] == per_job and row['paid'] == row['solve']+research['work'],
               'job ledger')
         check(row['boundary']['submissions'] <= 1 and row['boundary']['paid'] == 0, 'boundary')
         if row['status'] == 'solved':

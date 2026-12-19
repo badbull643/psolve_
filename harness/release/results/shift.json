@@ -1,0 +1,27 @@
+{
+  "arms": {
+    "full": {
+      "digest": "2504c90e3c240d6c6335578bd7bf1f6f68e4ba33e34004e89d7865b134e59dae",
+      "events": {},
+      "obligations": 0,
+      "paid": 16036017,
+      "rejected": 0,
+      "research": 714012,
+      "solved": 512,
+      "solving": 15322005
+    },
+    "v2": {
+      "digest": "2504c90e3c240d6c6335578bd7bf1f6f68e4ba33e34004e89d7865b134e59dae",
+      "events": {},
+      "obligations": 0,
+      "paid": 16036017,
+      "rejected": 0,
+      "research": 714012,
+      "solved": 512,
+      "solving": 15322005
+    }
+  },
+  "changed_rows": [],
+  "same_status": false,
+  "seed": 2106460521
+}
