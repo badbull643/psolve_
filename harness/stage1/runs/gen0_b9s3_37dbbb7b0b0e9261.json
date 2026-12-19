@@ -1,0 +1,1655 @@
+{
+ "generation": 0,
+ "label": "b9s3",
+ "arms": [
+  "strict",
+  "experiments"
+ ],
+ "state": {
+  "name": "b9s3-gen0",
+  "digest": "82e026ccb627e881f19efc9db0b8dcf180b4bf5e40e3ba728a0a2b2d604881f7",
+  "parent": "ae2b168fc0a6bced6e3f1cdf7ad27e93eb8ee3d5256d24843ac41cab6077e7dc",
+  "origin": "human: add oc_enumeration (enumerate), behaviour unchanged"
+ },
+ "salt": "37dbbb7b0b0e9261",
+ "protocol": "d614b00e523b78bf6c611276648583e71c7fb8e02b4d5cd132d76f9aa5bf9cc6",
+ "engine_commit": "83b2d7cffb817960a7f18e5ac46c870648edd7ba",
+ "engine_dirty": false,
+ "budget": 1000000,
+ "book": "engine/learned_book.json",
+ "started": "2026-12-19T04:20:33Z",
+ "summary": {
+  "strict/train0/subsets": {
+   "tasks": 5,
+   "solved": 2,
+   "wrong": 0
+  },
+  "strict/train0/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/train0/strings": {
+   "tasks": 5,
+   "solved": 2,
+   "wrong": 0
+  },
+  "strict/train0/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/train1/subsets": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/train1/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/train1/strings": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/train1/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "strict/held0/permutations": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/train0/subsets": {
+   "tasks": 5,
+   "solved": 2,
+   "wrong": 0
+  },
+  "experiments/train0/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/train0/strings": {
+   "tasks": 5,
+   "solved": 2,
+   "wrong": 0
+  },
+  "experiments/train0/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/train1/subsets": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/train1/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/train1/strings": {
+   "tasks": 5,
+   "solved": 3,
+   "wrong": 0
+  },
+  "experiments/train1/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "experiments/held0/permutations": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  }
+ },
+ "rows": [
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "card"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 638255,
+   "reason": "small-cases: n: no description found; k: 0 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.43
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "gap"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 93617,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.18
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603634,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.5
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562593,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.52
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 130884,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.16
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.72
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.78
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 113273,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 3 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.19
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 95612,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 2 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.17
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.67
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 192906,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); L: 0 small cases (last: unsupported: index out of range); q: 1 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.23
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 104519,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.15
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 244140,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); q: 1 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.2
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 103854,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.16
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 299906,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); q: 1 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.22
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251836,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.24
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625036,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.44
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251836,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.21
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 346291,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); a: 0 small cases (last: too_costly); b: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.35
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251834,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.22
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 263831,
+   "reason": "small-cases: n: description failed the withheld points; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.26
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603634,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.45
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562593,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.49
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603634,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.46
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562593,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.48
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.83
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.67
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 355548,
+   "reason": "small-cases: m: 3 small cases (last: too_costly); b: 2 small cases (last: too_costly); a: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.3
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 221329,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 2 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.35
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 109802,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 1 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.18
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 290364,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); L: 0 small cases (last: unsupported: index out of range); q: 1 small cases (last: too_costly); w0: 0 small cases (last: too_costly); w1: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.27
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 290151,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); L: 0 small cases (last: unsupported: index out of range); q: 1 small cases (last: too_costly); w1: 0 small cases (last: too_costly); w2: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.28
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 242054,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); q: 1 small cases (last: too_costly); L: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.2
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 135251,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); q: 1 small cases (last: too_costly); L: 0 small cases (last: unsupported: index out of range)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.16
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 135487,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); q: 1 small cases (last: too_costly); L: 0 small cases (last: unsupported: index out of range)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.17
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625020,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.42
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 609412,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.86
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "squares"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 346014,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); m: 0 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.3
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251832,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.24
+  },
+  {
+   "arm": "strict",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625036,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.42
+  },
+  {
+   "arm": "strict",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-00",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 185340,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.17
+  },
+  {
+   "arm": "strict",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-01",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 185340,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.16
+  },
+  {
+   "arm": "strict",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-02",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 160719,
+   "reason": "small-cases: n: 6 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.17
+  },
+  {
+   "arm": "strict",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-03",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 243788,
+   "reason": "small-cases: n: 5 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.2
+  },
+  {
+   "arm": "strict",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-04",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 160719,
+   "reason": "small-cases: n: 6 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.17
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "card"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 638547,
+   "reason": "small-cases: n: no description found; k: 0 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.39
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "gap"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 33746,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.89
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603865,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.31
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562693,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.22
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 104820,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.87
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.32
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.39
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 110492,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 3 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 3.52
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 94460,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 2 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 4.02
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.47
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 563085,
+   "reason": "small-cases: n: no description found; L: 0 small cases (last: error); q: 1 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.49
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 43057,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.85
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 241604,
+   "reason": "small-cases: n: 7 small cases (last: too_costly); q: 1 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.27
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 51300,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 1.02
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 299949,
+   "reason": "small-cases: n: 7 small cases (last: too_costly); q: 1 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.24
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251167,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.9
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625113,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 2.01
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251167,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.76
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 344577,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); a: 0 small cases (last: too_costly); b: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 2.44
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251167,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.89
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562732,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.24
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603865,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.36
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562693,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.24
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 603865,
+   "reason": "small-cases: n: no description found; d: 0 small cases (last: too_costly); two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.38
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 562693,
+   "reason": "small-cases: n: no description found; two: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.14
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.33
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "divisors"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 1000000,
+   "reason": "small-cases: k: no description found",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.35
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 349028,
+   "reason": "small-cases: m: 3 small cases (last: too_costly); b: 2 small cases (last: too_costly); a: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.15
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 221237,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 2 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 16.8
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 109817,
+   "reason": "small-cases: m: 1 small cases (last: too_costly); b: 1 small cases (last: done)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.61
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 616260,
+   "reason": "small-cases: n: no description found; L: 0 small cases (last: error); q: 1 small cases (last: too_costly); w0: 0 small cases (last: too_costly); w1: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.4
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 616185,
+   "reason": "small-cases: n: no description found; L: 0 small cases (last: error); q: 1 small cases (last: too_costly); w1: 0 small cases (last: too_costly); w2: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.47
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 154523,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.88
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 154538,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.82
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "solved",
+   "paid": 152887,
+   "reason": null,
+   "solved_by": "small-cases",
+   "evidence_kind": "conjecture",
+   "seconds": 0.73
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625113,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.89
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 609587,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.83
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "squares"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 344877,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); m: 0 small cases (last: too_costly); r: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 2.38
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 251167,
+   "reason": "small-cases: N: small cases nearly all zero (12 points); k: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 2.01
+  },
+  {
+   "arm": "experiments",
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 625113,
+   "reason": "small-cases: N: prediction failed: Exhausted; m: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 1.88
+  },
+  {
+   "arm": "experiments",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-00",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 193845,
+   "reason": "small-cases: n: 7 small cases (last: too_costly); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.77
+  },
+  {
+   "arm": "experiments",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-01",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 152854,
+   "reason": "small-cases: n: 7 small cases (last: done); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.66
+  },
+  {
+   "arm": "experiments",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-02",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 140803,
+   "reason": "small-cases: n: 7 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.63
+  },
+  {
+   "arm": "experiments",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-03",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 213896,
+   "reason": "small-cases: n: 7 small cases (last: done); d: 0 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.76
+  },
+  {
+   "arm": "experiments",
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-04",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 140803,
+   "reason": "small-cases: n: 7 small cases (last: too_costly)",
+   "solved_by": null,
+   "evidence_kind": null,
+   "seconds": 0.66
+  }
+ ]
+}

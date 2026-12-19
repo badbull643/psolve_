@@ -63,6 +63,16 @@ class Validity(unittest.TestCase):
                 S.load(p)
 
 
+class Adding(unittest.TestCase):
+    def test_add_entry_records_parent_and_rejects_duplicates(self):
+        seed = S.load()
+        child = seed.derive('add', 'human: add oc_enumeration', {}, add={'oc_enumeration': ('enumerate', ())})
+        self.assertEqual(child.value('oc_enumeration'), 'enumerate')
+        self.assertEqual(child.parent, seed.digest)
+        with self.assertRaises(S.InvalidState):
+            child.derive('again', 'test', {}, add={'oc_enumeration': ('grow', ())})
+
+
 class Behaviour(unittest.TestCase):
     def test_derived_state_records_its_parent_and_changes_behaviour(self):
         seed = S.load()

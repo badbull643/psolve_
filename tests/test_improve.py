@@ -31,6 +31,12 @@ class Proposals(unittest.TestCase):
         self.assertNotEqual([d for d, _ in a], [d for d, _ in c])
         self.assertEqual(len(a), min(I.PROPOSALS, n))
 
+    def test_untried_edits_come_first(self):
+        seed = S.load()
+        first, n = I.propose(seed, 0)
+        second, _ = I.propose(seed, 0, tried={d for d, _ in first})
+        self.assertFalse({d for d, _ in first} & {d for d, _ in second[:min(I.PROPOSALS, n - I.PROPOSALS)]})
+
     def test_edits_change_the_value_they_name(self):
         seed = S.load()
         pool = dict(I.neighbours(seed))

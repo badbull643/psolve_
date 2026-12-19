@@ -130,10 +130,11 @@ class State:
         """What the engine has learned (the small-cases learner's library and priorities), or None."""
         return json.loads(self._knowledge) if self._knowledge is not None else None
 
-    def derive(self, name, origin, replace, knowledge=None):
+    def derive(self, name, origin, replace, knowledge=None, add=None):
         """A new state whose parent is this one. replace maps entry names to functions a -> B expression or
         (a, old expression) -> B expression (a is the new arena), or to plain ints, bools or symbol strings.
-        Unmentioned entries are copied. knowledge replaces the learned knowledge; None keeps the parent's."""
+        Unmentioned entries are copied. knowledge replaces the learned knowledge; None keeps the parent's.
+        add introduces new entries: name -> (value or function a -> B expression, inputs tuple)."""
         a = O.Arena(U.Meter(10 ** 9))
         root = a.unpack(self.packed)
         entries = []
@@ -150,6 +151,11 @@ class State:
                     expr = a.call('state/symbol', a.datum(r)) if isinstance(r, str) else _const(a, r)
                 e = a.call('state/entry', e.args[0], expr, e.args[2])
             entries.append(e)
+        for key, (r, inputs) in sorted((add or {}).items()):
+            if key in self.entries:
+                raise InvalidState('entry already exists: ' + key)
+            expr = r(a) if callable(r) else (a.call('state/symbol', a.datum(r)) if isinstance(r, str) else _const(a, r))
+            entries.append(a.call('state/entry', a.symbol(key), expr, a.seq(*(a.datum(i) for i in inputs))))
         unknown = set(replace) - set(self.entries)
         if unknown:
             raise InvalidState('no such entries: ' + ', '.join(sorted(unknown)))

@@ -70,5 +70,33 @@ class Counter(unittest.TestCase):
         self.assertGreater(m.count['problem_op'], 0)
 
 
+class Grow(unittest.TestCase):
+    def test_grow_gives_the_same_answers_as_full_enumeration(self):
+        import random
+        from psolve import base_engine as B, base_objects as O, universal_discovery as U
+        small = dict(subsets=lambda g: G.subsets_task(g, n=g.randint(5, 9)),
+                     strings=lambda g: G.strings_task(g, n=g.randint(4, 8)),
+                     permutations=lambda g: G.permutations_task(g, n=g.randint(4, 6)),
+                     arithmetic=lambda g: G.arithmetic_task(g, N=g.randint(30, 150)))
+        rng = random.Random(7)
+        for fam, make in small.items():
+            for _ in range(8):
+                m, ref, _ = make(rng)
+                for mode in ('enumerate', 'grow'):
+                    meter = U.Meter(5 * 10 ** 7)
+                    a = O.Arena(meter)
+                    q = B.mission_task(a, m)
+                    t = B.freeze_params(a, q.args[0], m['parameters'])
+                    self.assertEqual(OC.Run(meter, enumeration=mode).value(OC.plan(a, t), {}), ref, (fam, mode, m))
+
+    def test_grow_prunes_where_the_condition_can_be_checked_early(self):
+        import state as S
+        st = S.load().derive('grow', 'test', {}, add={'oc_enumeration': ('grow', ())})
+        plain = OC.evaluate(mission('A01'), {'n': 12, 'gap': 2}, 10 ** 8, S.load())
+        grown = OC.evaluate(mission('A01'), {'n': 12, 'gap': 2}, 10 ** 8, st)
+        self.assertEqual(plain['value'], grown['value'])
+        self.assertLess(grown['work'], plain['work'] // 2)
+
+
 if __name__ == '__main__':
     unittest.main()

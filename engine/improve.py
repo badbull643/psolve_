@@ -13,13 +13,14 @@ state stays on record for rollback, and the child records the parent's digest an
 A knowledge proposal (engine/knowledge.py) is tried every round too, scored out of sample.
 
 Declared seed parts (supplied, to become part of the state in B9 part 3): the edit operators, how many
-proposals are tried, and the adoption rule.
+proposals are tried, untried-first ordering, and the adoption rule.
 """
 import hashlib
 import random
 
 ALTERNATIVES = {'oc_and_order': ('as-written', 'right-first'),
-                'oc_subsets_order': ('by-size', 'by-inclusion')}
+                'oc_subsets_order': ('by-size', 'by-inclusion'),
+                'oc_enumeration': ('enumerate', 'grow')}
 PROPOSALS = 12
 
 
@@ -74,12 +75,18 @@ def neighbours(state):
     return out
 
 
-def propose(state, generation, k=PROPOSALS):
-    """A deterministic sample of k single edits, seeded by the parent state's digest and the generation."""
+def propose(state, generation, k=PROPOSALS, tried=()):
+    """k single edits: ones not tried in earlier rounds of this series first (the engine's own records), then
+    the rest; each group in a deterministic order seeded by the parent state's digest and the generation."""
     pool = neighbours(state)
     seed = int(hashlib.sha256(f'{state.digest}|{generation}'.encode()).hexdigest()[:16], 16)
     rng = random.Random(seed)
-    return rng.sample(pool, min(k, len(pool))), len(pool)
+    tried = set(tried)
+    fresh = [p for p in pool if p[0] not in tried]
+    old = [p for p in pool if p[0] in tried]
+    rng.shuffle(fresh)
+    rng.shuffle(old)
+    return (fresh + old)[:k], len(pool)
 
 
 def key(score):
