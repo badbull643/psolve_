@@ -36,6 +36,13 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     - 2 of 3 existential sanity problems solved, checked and with replayed proofs. The third is a false claim, left unsolved rather than answered.
     - The 16 step 1 problems all enter as B tasks and come back "unsolved: no route accepts term/count" (or total, minimum, maximum). That's expected: the only route so far is CP70's, for "there exists" claims.
   - The stage 1 task generator is frozen (`tasks/PROTOCOL.md`). **Generation 0** (`harness/stage1/runs/gen0_6346ccfecdfb2345.json`): 0/40 training and 0/5 held-out. Every task reached the engine and came back "no route accepts" count, minimum or total. This is the baseline later generations are measured against.
-- **Next (`docs/ENGINES.md`, build plan steps 5–7):**
-  1. Port V114's small-case and time-sharing strategies as B programs, as routes for count, total, minimum and maximum.
-  2. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
+  - **Small-cases route** (`engine/small_cases.py`). It varies a constant downward through the experiment service, describes the sequence with CP84's learner, checks the description against 2 held-back points and extrapolates. Baselines on fresh batches (`harness/stage1/runs/`):
+
+    | Label | Training solved | Wrong | Held-out |
+    |---|---:|---:|---:|
+    | `seed-small-cases` | 7/40 | **4** | 0/5 |
+    | `seed-small-cases-v2` (V114's ≥4 non-zero terms rule recovered) | 6/40 | 0 | 0/5 |
+
+    Remaining misses: the description search runs out of budget (subsets, smallest), small cases get too costly (permutations, smallest), and arithmetic small cases are all zero. These are the obvious targets for the engine's own improvement.
+- **Next:**
+  1. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.

@@ -21,6 +21,8 @@ from psolve import scoped_proof as C
 from psolve import universal_discovery as U
 from psolve.residual_unified import Meter
 
+import small_cases
+
 HERE = Path(__file__).resolve().parent
 DEFAULT_BOOK = HERE / 'learned_book.json'
 FAR = 10 ** 9      # wall deadline far away: budgets are in work units, so results don't depend on machine speed
@@ -51,6 +53,9 @@ def route_cp70(ctx, cap):
 ROUTES = [
     dict(name='cp70-hypersection', accepts=('term/exists',), run=route_cp70,
          origin='old repo 569d923 full_engine/psolve/hypersection_discovery.py (CP70)'),
+    dict(name='small-cases', accepts=('term/count', 'term/total', 'term/minimum', 'term/maximum'),
+         run=small_cases.route,
+         origin='strategy from V105-V114 run.py sweep (F8); describer CP84 b_streams (old repo 80cc62b)'),
 ]
 BUDGET_RULE = 'each applicable route in registry order may use everything left; stop at the first passing answer'
 
@@ -81,7 +86,7 @@ def solve(boundary, budget, book=None, record='task'):
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
 
-    ctx = dict(mission=mission, book=book, record=record, task=task)
+    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary)
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
         if left <= 0:

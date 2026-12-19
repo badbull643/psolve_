@@ -35,12 +35,43 @@ class Solving(unittest.TestCase):
 class WholeProblems(unittest.TestCase):
     def test_every_step1_problem_enters_and_is_never_outside(self):
         for pid, ans in ANSWERS.items():
-            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 100_000, reference=ans, record=pid)
+            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 2_000, reference=ans, record=pid)
             self.assertIn(r['root'], ('term/count', 'term/total', 'term/minimum', 'term/maximum'), pid)
-            self.assertEqual(r['status'], 'unsolved', pid)
-            self.assertEqual(r['reason'], 'no route accepts ' + r['root'], pid)
+            self.assertIn(r['status'], ('solved', 'unsolved'), pid)
             self.assertNotIn('outside', json.dumps(r), pid)
+            self.assertLessEqual(r['paid'], 2_000, pid)
             self.assertEqual(len(r['task_digest']), 64)
+
+
+class SmallCases(unittest.TestCase):
+    """Regression items: problems the small-cases route has solved must stay solved."""
+    def test_solved_items_stay_solved(self):
+        for pid in ('A07', 'A14'):
+            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 1_000_000, reference=ANSWERS[pid], record=pid)
+            self.assertEqual(r['status'], 'solved', pid)
+            self.assertEqual(r['solved_by'], 'small-cases')
+            route = r['routes'][-1]
+            self.assertEqual(route['check'], 'pass')
+            self.assertEqual(route['evidence']['holdout'], 2)
+            self.assertLessEqual(r['paid'], 1_000_000)
+
+    def test_no_answer_without_enough_small_cases(self):
+        r = solve.run(STEP1 / 'enc_v188' / 'A13.json', 1_000_000, reference=ANSWERS['A13'], record='A13')
+        self.assertEqual(r['status'], 'unsolved')
+        self.assertEqual(r['boundary']['submissions'], 0)
+        self.assertIn('small cases', r['reason'])
+
+    def test_degenerate_small_cases_are_not_extrapolated(self):
+        # x // 20 summed up to N is 0 for every N below 20: a sequence of zeros must not become an answer
+        import tempfile
+        m = dict(schema='psolver-v185', kind='evaluate', parameters=dict(N=5000, k=20), term='total(x, integers(1, N), x // k)')
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'floor.json'
+            path.write_text(json.dumps(m))
+            r = solve.run(path, 1_000_000, reference=sum(x // 20 for x in range(1, 5001)), record='floor')
+        self.assertEqual(r['status'], 'unsolved')
+        self.assertEqual(r['boundary']['submissions'], 0)
+        self.assertIn('nearly all zero', r['reason'])
 
 
 class FakeBoundary:
@@ -68,7 +99,7 @@ class Robustness(unittest.TestCase):
         self.assertEqual(r['status'], 'unsolved')
         self.assertIn('could not be read', r['reason'])
 
-    def test_wrong_answer_is_reported_as_wrong(self):
+    def test_wrong_answer_is_reported_as_wrong(self):  # noqa: D102
         m = json.loads((ENTRY / 'E2.json').read_text())
         fb = FakeBoundary(m)
         r = entry.solve(fb, 300_000)

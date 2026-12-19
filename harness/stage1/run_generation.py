@@ -1,6 +1,9 @@
 """Measure one stage 1 generation under tasks/PROTOCOL.md.
 
-    python3 harness/stage1/run_generation.py --generation G [--salt SALT] [--book BOOK.json]
+    python3 harness/stage1/run_generation.py --generation G [--label NAME] [--salt SALT] [--book BOOK.json]
+
+A generation counts toward stage 1 only if the engine changed itself since the last one. After a human design
+change, measure again with --generation 0 and a new --label: that is a new baseline, not progress.
 
 Checks the generator freeze, picks a salt at run time unless one is given (to reproduce a run), generates the
 batches inside this run, solves every task through the single entry point with its hidden reference, and writes
@@ -44,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--generation', type=int, required=True)
     ap.add_argument('--salt', help='reuse a recorded salt to reproduce a run')
+    ap.add_argument('--label', default='', help='names the engine version, e.g. seed-small-cases')
     ap.add_argument('--book', type=Path, help='learned book for this generation (default: engine/learned_book.json)')
     a = ap.parse_args()
     ok, gen_hash = frozen_ok()
@@ -78,12 +82,12 @@ def main():
         s['tasks'] += 1
         s['solved'] += row['status'] == 'solved'
         s['wrong'] += row['status'] == 'wrong'
-    out = dict(generation=a.generation, salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
+    out = dict(generation=a.generation, label=a.label, salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
                engine_dirty=bool(git('status', '--porcelain', '--', 'engine', 'solve.py', 'boundary')),
                budget=BUDGET, book=str(a.book) if a.book else 'engine/learned_book.json',
                started=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start)), summary=summary, rows=rows)
     (ROOT / 'harness' / 'stage1' / 'runs').mkdir(exist_ok=True)
-    dest = ROOT / 'harness' / 'stage1' / 'runs' / f'gen{a.generation}_{salt}.json'
+    dest = ROOT / 'harness' / 'stage1' / 'runs' / f"gen{a.generation}{'_' + a.label if a.label else ''}_{salt}.json"
     dest.write_text(json.dumps(out, indent=1) + '\n')
     for k, s in sorted(summary.items()):
         print(f"{k:28} solved {s['solved']}/{s['tasks']}  wrong {s['wrong']}")
