@@ -87,6 +87,11 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
     named = state.value('route_order')
     ordered = [r for n in named for r in ROUTES if r['name'] == n] + [r for r in ROUTES if r['name'] not in named]
     applicable = [r for r in ordered if task.op in r['accepts']]       # routes the state doesn't name still run, last
+    if 'agenda' in state.entries:
+        import portfolio
+        if task.op in portfolio.SHAPES:
+            slot = 1 if task.op == 'term/exists' else 0
+            applicable.insert(slot, dict(name='portfolio', run=portfolio.route))
     if not applicable:
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
@@ -100,7 +105,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
         try:
             out = r['run'](ctx, left)
         except Exception as e:  # a route failure is recorded, never fatal
-            out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=0)
+            out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=left)
         meter.pay('route/' + r['name'], min(out.get('paid', 0), max(0, meter.cap - meter.paid)))
         rec = dict(name=r['name'], **{k: v for k, v in out.items() if k != 'answer'})
         if out['status'] == 'candidate':

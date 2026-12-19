@@ -38,7 +38,9 @@ def main():
     ap.add_argument('--reference', help='hidden answer as JSON; passed straight to the boundary process')
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--arm', choices=ARMS, default='strict')
-    ap.add_argument('--state', type=Path, help='engine state file (default engine/state/seed.json)')
+    policy = ap.add_mutually_exclusive_group()
+    policy.add_argument('--integrated', action='store_true', help='enable the supplied full portfolio')
+    policy.add_argument('--state', type=Path, help='engine state file (default engine/state/seed.json)')
     ap.add_argument('--book', type=Path, help='learned book to start from (default engine/learned_book.json)')
     ap.add_argument('--save-book', type=Path, help='write the book after solving')
     ap.add_argument('--log', type=Path)
@@ -47,8 +49,10 @@ def main():
     book = H.import_book(json.loads(a.book.read_text())) if a.book else None
     if a.save_book and book is None:
         book = H.import_book(json.loads(entry.DEFAULT_BOOK.read_text()))
+    import portfolio
+    state = portfolio.seed(full=True) if a.integrated else STATE.load(a.state) if a.state else STATE.load()
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
-                 arm=a.arm, state=STATE.load(a.state) if a.state else None)
+                 arm=a.arm, state=state)
     if a.save_book:
         a.save_book.write_text(json.dumps(book.snapshot(), indent=2) + '\n')
     text = json.dumps(report, indent=2)

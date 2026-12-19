@@ -10,3 +10,4 @@ python3 -m unittest -v tests.test_state
 python3 -m unittest -v tests.test_improve
 python3 -m unittest -v tests.test_tasks
 (cd tests/cp84 && PYTHONPATH=../../engine:. python3 -m unittest -v test_cp84)
+python3 -m unittest -v tests.test_integrated
