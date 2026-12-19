@@ -42,7 +42,7 @@ The minimum the engine needs for stage 1 (solving with no supplied mathematics, 
 | B6 | Starting search order | Enumerate compositions of B3 shortest first. Reject only ill-typed and exactly duplicate programs. The order is itself a B program | `CP85/full_engine/psolve/b_rebuild.py` (`generate`), stripped of its fixed language |
 | B7 | Library | Every acquired program, with its name, origin, dependencies, uses and cost | `V212/recursive_programs.py` (`Book`), `program_learning.py` |
 | B8 | Experience record | Every attempt, its outcome and its cost, stored as B objects; no pre-chosen features | CP88 B-graph journal; CP99–CP101 event logs |
-| B9 | Self-reference | Search order, scheduler, scoring, adoption rule and library policy are all B programs the engine can read and replace | Partial: `CP90/evolve.py`, `CP94/engine.py`; strategy objects V192–V193 |
+| B9 | Self-reference | Search order, scheduler, scoring, adoption rule and library policy are all B programs the engine can read and replace | **Part 1 built:** `engine/state.py` holds route order, small-cases policy and counter options as B expressions with a digest and parent chain. Still to come: rewriting them (part 2) and making the rewriter itself rewritable (part 3). Nearest old code: CP90 `evolve.py`, CP94 `engine.py`, CP99 `router.py` |
 | B10 | Self-modification with rollback | Propose a replacement for any B9 component, test it on its own record, adopt it or not, keep the old version | `CP99/router.py` |
 
 ## 4. Discovery features (engine functionality)

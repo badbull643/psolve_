@@ -30,3 +30,19 @@ Where the BASELINE items live:
 **Arms.** `solve(…, arm='strict')` is the stage 1 headline: the experiment service is off and the small-cases route computes small cases with `own_cases.py`, the engine's own counter. It turns the problem term into a B program (`prog/fold`, `prog/enumerate`) and runs it one metered step at a time, through `elementary.step` for the approved instruction set and single `problem_op` steps for operators the statement itself uses. None of V114's evaluator tricks are included. `arm='experiments'` is the labelled control, where small cases come from the boundary.
 
 `run_cp70.py` is CP70's original standalone runner, kept for reference. It accepts `--term` or `--mission`, but only for nested integer "there exists" claims; anything else is reported as outside.
+
+## Engine state
+
+`state.py` holds every choice the engine makes that the boundary doesn't fix, as B objects: `state/engine(name, parent, origin, entries)`. Each entry is an expression over named inputs, built only from the approved instruction set (plus `if`), a constant, or a choice among symbols. The engine evaluates entries with its own metered interpreter, so they can be rewritten as programs.
+
+| Entries | Used by | Seed value |
+|---|---|---|
+| `route_order` | `entry.py` | CP70, then small cases. Routes the state doesn't name still run, last |
+| `sc_eligible`, `sc_constant_key` | `small_cases.py` | vary constants ≥ 3, largest stated value first |
+| `sc_constant_share`, `sc_experiment_share`, `sc_experiment_cap`, `sc_min_share` | `small_cases.py` | half of what's left per constant; a quarter for small cases; each small case at most half the remainder; 5,000 minimum |
+| `sc_first_value`, `sc_max_points`, `sc_min_points`, `sc_holdout`, `sc_min_nonzero`, `sc_learner_step_cap` | `small_cases.py` | 1, 12, 8, 2, 4, 4,000,000 |
+| `oc_and_order`, `oc_subsets_order` | `own_cases.py` | `as-written`, `by-size` |
+
+`state/seed.json` is the seed (origin `seed`, declared as supplied). `State.derive(name, origin, replace)` makes a child state whose `parent` is the old digest, so every change leaves a chain. Every report and generation run records the digest of the state it used (`solve.py --state`, `run_generation.py --state`).
+
+Moving these choices into the state changed nothing: rerunning the `seed-two-arms` measurement with its recorded salt gave identical results on all 90 task runs (`harness/stage1/runs/gen0_state-reproduction_53f0609917bc0149.json`).

@@ -50,6 +50,7 @@ def main():
     ap.add_argument('--arms', nargs='+', default=['strict', 'experiments'], choices=['strict', 'experiments'],
                     help='both arms run on the same tasks (paired); strict is the stage 1 headline')
     ap.add_argument('--label', default='', help='names the engine version, e.g. seed-small-cases')
+    ap.add_argument('--state', type=Path, help='engine state for this generation (default engine/state/seed.json)')
     ap.add_argument('--book', type=Path, help='learned book for this generation (default: engine/learned_book.json)')
     a = ap.parse_args()
     ok, gen_hash = frozen_ok()
@@ -57,6 +58,9 @@ def main():
         sys.exit('tasks/generator.py does not match tasks/FROZEN.sha256: refusing to run')
     salt = a.salt or os.urandom(8).hex()
     book_text = a.book.read_text() if a.book else None
+    sys.path.insert(0, str(ROOT / 'engine'))
+    import state as STATE
+    engine_state = STATE.load(a.state) if a.state else STATE.load()
     batches = [('train', b, G.generate(G.seed_for(salt, a.generation, b), PER_FAMILY, G.TRAINING))
                for b in range(TRAIN_BATCHES)]
     batches.append(('held', 0, G.generate(G.seed_for(salt, a.generation, 0, held_out=True), PER_FAMILY, G.HELD_OUT)))
@@ -73,7 +77,8 @@ def main():
                         from psolve import hypersection_discovery as H
                         book = H.import_book(json.loads(book_text))          # fresh copy: no learning within a run
                     t = time.perf_counter()
-                    r = solve.run(path, BUDGET, reference=task['reference'], book=book, record=task['id'], arm=arm)
+                    r = solve.run(path, BUDGET, reference=task['reference'], book=book, record=task['id'], arm=arm,
+                                  state=engine_state)
                     rows.append(dict(arm=arm, split=split, batch=b, id=task['id'], family=task['family'], kinds=task['kinds'],
                                      root=r.get('root'), status=r['status'], paid=r['paid'], reason=r.get('reason'),
                                      solved_by=r.get('solved_by'), evidence_kind=r.get('evidence_kind'),
@@ -86,7 +91,7 @@ def main():
         s['tasks'] += 1
         s['solved'] += row['status'] == 'solved'
         s['wrong'] += row['status'] == 'wrong'
-    out = dict(generation=a.generation, label=a.label, arms=a.arms, salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
+    out = dict(generation=a.generation, label=a.label, arms=a.arms, state=engine_state.summary(), salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
                engine_dirty=bool(git('status', '--porcelain', '--', 'engine', 'solve.py', 'boundary')),
                budget=BUDGET, book=str(a.book) if a.book else 'engine/learned_book.json',
                started=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start)), summary=summary, rows=rows)

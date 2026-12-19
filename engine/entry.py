@@ -22,6 +22,7 @@ from psolve import universal_discovery as U
 from psolve.residual_unified import Meter
 
 import small_cases
+import state as STATE
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_BOOK = HERE / 'learned_book.json'
@@ -49,7 +50,7 @@ def route_cp70(ctx, cap):
 
 
 # The registry is data: name, the root term operations it accepts, where it came from, and its function.
-# Order and the budget rule below are a declared seed policy (BASELINE B9), to become engine-rewritable.
+# The order routes are tried in comes from the engine state (route_order); the budget rule is a declared seed.
 ROUTES = [
     dict(name='cp70-hypersection', accepts=('term/exists',), run=route_cp70,
          origin='old repo 569d923 full_engine/psolve/hypersection_discovery.py (CP70)'),
@@ -57,17 +58,19 @@ ROUTES = [
          run=small_cases.route,
          origin='strategy from V105-V114 run.py sweep (F8); describer CP84 b_streams (old repo 80cc62b)'),
 ]
-BUDGET_RULE = 'each applicable route in registry order may use everything left; stop at the first passing answer'
+BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may use everything left; stop at the first passing answer'
 
 
 # ---------------------------------------------------------------------------------------------- entry
 
-def solve(boundary, budget, book=None, record='task', arm='strict'):
+def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
         book = H.import_book(json.loads(DEFAULT_BOOK.read_text()))
-    report = dict(record=record, arm=arm, budget=budget, budget_rule=BUDGET_RULE, routes=[], status='unsolved')
+    state = state if state is not None else STATE.load()
+    report = dict(record=record, arm=arm, state=state.summary(), budget=budget, budget_rule=BUDGET_RULE, routes=[],
+                  status='unsolved')
 
     # Turn the whole stated problem into a B task. Any well-formed mission gets this far.
     a = O.Arena(U.Meter(budget))
@@ -81,12 +84,14 @@ def solve(boundary, budget, book=None, record='task', arm='strict'):
     report['root'] = task.op
     report['task_digest'] = hashlib.sha256(json.dumps(a.pack(task), sort_keys=True).encode()).hexdigest()
 
-    applicable = [r for r in ROUTES if task.op in r['accepts']]
+    named = state.value('route_order')
+    ordered = [r for n in named for r in ROUTES if r['name'] == n] + [r for r in ROUTES if r['name'] not in named]
+    applicable = [r for r in ordered if task.op in r['accepts']]       # routes the state doesn't name still run, last
     if not applicable:
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
 
-    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm)
+    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state)
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
         if left <= 0:
