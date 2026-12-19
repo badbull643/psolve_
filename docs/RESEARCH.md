@@ -10,6 +10,8 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 [Recursive mode](RECURSIVE.md) now lets an adopted B program generate new learning rules and its own successors. The same engine can hold the program fixed for comparison. Track whether a successor ran, whether it learned better on fresh tasks and whether the change repaid its acquisition cost. In the first draw the later program could also be reached directly from the seed. A longer lineage alone gives no evidence of compounding improvement.
 
+[Selective search](RECURSIVE.md#choosing-how-much-to-investigate) adds a second control. Keep the same generator, cheap search options and horizon forecast, then freeze only the estimates of their returns. The first comparison attributed most of the savings over recursive mode to those supplied options. Updating estimates avoided additional rejected searches under a long horizon. Short queues could miss a useful change. Evaluate the final learner on fresh fits as well as counting work spent today.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

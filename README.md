@@ -17,6 +17,8 @@ The [V1 guide](docs/V1.md) covers mission files, streaming, budgets, rollback an
 
 V1 can also [rewrite its own proposal generator](docs/RECURSIVE.md) with `--mode recursive`. The CPU demo shows an adopted generator creating its own replacement. Compare it with `--mode fixed-search` to measure the cost of changing the search procedure.
 
+Use [selective search](docs/RECURSIVE.md#choosing-how-much-to-investigate) to let V1 estimate the cost and benefit of investigating a checked pair. It can skip, try a few rule edits, search more broadly or let the generator propose its own replacement.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

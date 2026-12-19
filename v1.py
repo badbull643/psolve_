@@ -17,7 +17,7 @@ import invention
 from psolve import hypersection_discovery as H
 
 FORMAT = 'psolve/session-1'
-MODES = ('live', 'memory', 'frozen', 'recursive', 'fixed-search')
+MODES = ('live', 'memory', 'frozen', 'recursive', 'fixed-search', 'selective', 'selective-static')
 
 
 def encode(state):
@@ -35,7 +35,8 @@ def decode(blob, digest):
 
 def inventory(state):
     memory = state['memory']
-    return dict(improver=evolution.describe(state['improver']) if 'improver' in state else None,
+    return dict(search_returns=state.get('improver', {}).get('returns', {}),
+                improver=evolution.describe(state['improver']) if 'improver' in state else None,
                 recipes=len(state['prior']), masks=len(memory['operations']),
                 partitions=len(memory.get('partitions', [])), book=bool(state['book']),
                 policies=state['policies'], samples={k: len(v) for k, v in state['samples'].items()})
@@ -133,9 +134,10 @@ class Session:
                 continual.remember(state, mission, report, book)
                 if mode == 'live' and ops:
                     study = continual.investigate(state, research, remaining)
-                elif mode in ('recursive', 'fixed-search') and ops:
+                elif mode in ('recursive', 'fixed-search', 'selective', 'selective-static') and ops:
                     study = evolution.investigate(state, mission, report, research, remaining,
-                                                 recursive=mode == 'recursive')
+                                                 recursive=mode != 'fixed-search',
+                                                 selective=mode if mode.startswith('selective') else None)
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:

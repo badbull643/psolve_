@@ -19,6 +19,7 @@ import adaptive
 import evolution as E
 import invention
 import rewriter as R
+import search_budget as B
 
 MODES = (*V.MODES, 'fixed-search', 'recursive')
 RESEARCH = 4*V.CAP
@@ -48,7 +49,11 @@ def audit(data):
             op = checked[task, s['goal']]
             if name in s:
                 edits = R.proposals(code, E.Meter(RESEARCH), s['goal'], op['profile'], s['incumbent'])
-                check(list(edits) == s[name]['proposals'], 'rule proposals differ')
+                edits = list(edits)
+                if s.get('plan', {}).get('action') == 'focus':
+                    edits = [e for i, e in enumerate(edits)
+                             if all(prior['site'] != e['site'] for prior in edits[:i])]
+                check(edits == s[name]['proposals'], 'rule proposals differ')
         if 'successors' in s:
             generated = R.successors(code, E.Meter(RESEARCH))
             check(s['successors'] == [invention.digest(t) for t in generated], 'wrong self edits')
@@ -67,6 +72,54 @@ def audit(data):
     final = data['status']['inventory']['improver'] or E.initial()
     check(final['generation'] == len(forms)-1 and final['program'] == forms[-1], 'persistence mismatch')
     return dict(forms=forms, sources=sources)
+
+
+def audit_prices(data, learn, horizon):
+    """Reconstruct the pre-decision history, including skipped pairs and restarts."""
+    records, checked, spent, decisions = {}, {}, set(), []
+    seen = 0
+    for i, row in enumerate(data['rows']):
+        if row['status'] == 'solved' and not row['rejected'] and row['operations']:
+            seen += 1
+            for op in row['operations']:
+                if not op.get('reused'):
+                    checked[row['task'], op['goal']] = op['work']
+        s = row['research']
+        if 'plan' not in s:
+            check(not s['work'], 'unexplained charge')
+            continue
+        goal, (first, second) = s['goal'], s['tasks']
+        check(first != second and second == row['task'] and (second, goal) in checked
+              and not spent.intersection(s['tasks']), 'bad planning pair')
+        remaining = horizon if horizon is not None else V.BLOCK-1-i%V.BLOCK
+        history = records.get(goal, [])
+        uses = remaining*2//max(2, seen)
+        pairs = remaining*(1+len(spent)//2)//(4+seen)
+        spent.update(s['tasks'])
+        args = checked[first, goal], uses, pairs, s['plan']['available']
+        choice = B.plan(history, *args)
+        check(s['plan'] == choice, 'wrong price or history')
+        check(s['work'] == sum(s['ledger'].values()), 'wrong planning bill')
+        action = choice['action']
+        decisions.append(dict(index=i, action=action, prior=B.plan([], *args)['action']))
+        if action == 'skip':
+            check(s['decision'] == 'skip' and set(s['ledger']) == {'price_search'}
+                  and 'return_observation' not in s, 'skip performed research')
+            continue
+        if action != 'full':
+            check('successors' not in s and 'adopted_program' not in s, 'unauthorized self edit')
+        if 'adopted_policy' in s:
+            check(s['projected_saving'] > s['work'], 'unpaid rule')
+            if action != 'full':
+                check(s['checked_fit'] < s['checked_baseline']
+                      and s['adopted_policy'] == s['practice']['winner'] == s['finalist'],
+                      'wrong validation winner')
+        observation = B.observe(s, s['work'])
+        check(observation == s['return_observation'], 'wrong return')
+        if learn:
+            records[goal] = (history+[observation])[-B.WINDOW:]
+    check(records == data['status']['inventory']['search_returns'], 'history failed to persist')
+    return decisions
 
 
 def held_out(seed, exclude):
@@ -140,6 +193,7 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--verify', action='store_true')
     p.add_argument('--seed', type=int)
+    p.add_argument('--selective', action='store_true', help='also compare learned and fixed prices')
     args = p.parse_args()
     out = args.out
     if args.verify:
@@ -153,25 +207,38 @@ def main():
              ROOT/'harness/representations/reference.py', ROOT/'harness/representations/draw.py',
              ROOT/'harness/integrated/results/combined.json']
     store(out/'run.json', dict(seed=seed, engine=V.fingerprint(), cap=V.CAP, research=RESEARCH,
+          selective=args.selective,
           files={str(p.resolve().relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in paths}),
           args.verify)
     cases = V.workload(seed)
     programs = {}
+    modes = (*MODES, 'selective-static', 'selective') if args.selective else MODES
+    if args.selective:
+        # Frozen first replacement from the preceding experiment. Test only.
+        earlier = ['then', R.SEED, ['merge', ['prune'], ['swap']]]
+        programs[invention.digest(earlier)] = earlier
     with ProcessPoolExecutor(4) as pool:
         for order in ('increasing', 'shuffled'):
             if order == 'shuffled':
                 random.Random('order'+str(seed)).shuffle(cases)
-            jobs = [(k, cases) for k in MODES]
-            data = dict(zip(MODES, pool.map(partial(V.run, research_cap=RESEARCH), jobs), strict=True))
-            store(out/(order+'-rows.json'), data, args.verify)
-            scores = V.grade(cases, data)
-            trace = audit(data['recursive'])
-            store(out/(order+'-scores.json'), dict(scores=scores, trace=trace), args.verify)
-            print(order, trace, flush=True)
-            for k in MODES:
-                print(k, dict(scores[k]['total']), flush=True)
-            for code in trace['forms']:
-                programs[invention.digest(code)] = code
+            for horizon in ((None, 64) if args.selective else (None,)):
+                label = order if horizon is None else order+'-rolling'
+                jobs = [(k, cases) for k in modes]
+                run = partial(V.run, research_cap=RESEARCH, horizon=horizon)
+                data = dict(zip(modes, pool.map(run, jobs), strict=True))
+                store(out/(label+'-rows.json'), data, args.verify)
+                scores = V.grade(cases, data)
+                traces = {}
+                for k in modes:
+                    if k == 'recursive' or k.startswith('selective'):
+                        trace = traces[k] = audit(data[k])
+                        if k.startswith('selective'):
+                            trace['decisions'] = audit_prices(data[k], k == 'selective', horizon)
+                        for code in trace['forms']:
+                            programs[invention.digest(code)] = code
+                    print(label, k, dict(scores[k]['total']), flush=True)
+                store(out/(label+'-scores.json'), dict(scores=scores, traces=traces), args.verify)
+                print(label, traces, flush=True)
     examples = held_out(seed, {r['task'] for r in data['frozen']['rows']})
     results = {}
     for key, code in programs.items():

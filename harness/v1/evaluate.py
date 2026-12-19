@@ -74,13 +74,15 @@ def workload(seed):
     return cases[:3]+tail
 
 
-def run(job, research_cap=CAP):
+def run(job, research_cap=CAP, horizon=None):
     mode, cases = job
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         db = Path(tmp)/'engine.db'
         queue = Path(tmp)/'jobs.jsonl'
         cmd = [sys.executable, str(ROOT/'solve.py'), 'v1', '--db', str(db)]
+        if horizon is not None:
+            cmd.extend(['--horizon', str(horizon)])
         for first in (0, BLOCK):
             queue.write_text(''.join(json.dumps(dict(id=i, mission=m, reference=answer))+'\n'
                                      for i, (_, m, answer) in enumerate(cases[first:first+BLOCK], first)))

@@ -5,6 +5,7 @@ import adaptive
 import continual
 import invention
 import rewriter as R
+import search_budget
 from psolve.universal_discovery import Meter, Exhausted
 
 # Price a learning episode as one search and this many uses of its result.
@@ -20,6 +21,7 @@ def initial():
 
 def validate(data):
     R.validate(data['program'])
+    search_budget.validate(data.get('returns', {}))
     if (data['format'] != FORMAT or data['id'] != invention.digest(data['program'])
             or type(data['generation']) is not int or data['generation'] < 0):
         raise ValueError('invalid improver state')
@@ -54,9 +56,15 @@ class Episode:
         value, price = self.cache[key]
         return value, price+1+len(key)
 
-    def learn(self, form):
+    def learn(self, form, focus=False):
         start = self.m.paid
         edits = list(R.proposals(form, self.m, self.goal, self.sample['profile'], self.incumbent))
+        if focus:
+            first = {}
+            for edit in edits:
+                self.m.pay('focus_site')
+                first.setdefault(edit['site'], edit)
+            edits = list(first.values())
         price = self.cost+self.m.paid-start
         best, winner = self.baseline, self.incumbent
         if best is None or not edits:
@@ -80,21 +88,45 @@ def improvement(baseline, candidate):
                 != set(map(invention.canonical, baseline['proposals'])))
 
 
-def round_trip(machine, state, goal, pair, meter, log, remaining, recursive):
+def round_trip(machine, state, goal, pair, meter, log, remaining, recursive, depth=None):
     """Use the current generator for ordinary edits and for its own successors."""
-    program = machine['program'] if recursive else R.SEED
+    program = machine['program'] if recursive or depth else R.SEED
     log.update(goal=goal, source=invention.digest(program), program=program,
-               generation=machine['generation'] if recursive else 0,
+               generation=machine['generation'] if recursive or depth else 0,
                tasks=[s['task'] for s in pair], decision='reject')
     incumbent = state['policies'].get(goal)
     log['incumbent'] = incumbent
     practice = Episode(pair[0], goal, incumbent, meter)
-    parent = practice.learn(program)
+    parent = practice.learn(program, focus=depth == 'focus')
     if not parent:
         log['reason'] = 'no verified parent search'
         return
     parent['baseline_fit'] = practice.baseline
     log['practice'] = parent
+    if depth in ('focus', 'broad'):
+        # Only the practice winner can reach validation. Unsuccessful
+        # searches stop before rebuilding the second fit.
+        winner = parent['winner']
+        if winner == incumbent:
+            log['reason'] = 'no cheaper rule'
+            return
+        uses = remaining*2//max(2, state['seen'])
+        gain = practice.baseline-parent['fit']
+        if gain*uses <= meter.paid:
+            log['reason'] = 'practice gain cannot repay search'
+            return
+        validation = Episode(pair[1], goal, incumbent, meter)
+        check, _ = validation.fit(winner)
+        log.update(finalist=winner, checked_fit=check, checked_baseline=validation.baseline)
+        if check is None or validation.baseline is None:
+            log['reason'] = 'unverified validation fit'
+            return
+        gain = min(gain, validation.baseline-check)
+        log['projected_saving'] = gain*uses
+        if gain*uses > meter.paid:
+            state['policies'][goal] = winner
+            log.update(adopted_policy=winner, decision='adopt')
+        return
     finalist = None
     if recursive:
         offspring = R.successors(program, meter)
@@ -134,7 +166,8 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive):
             gain = min(practice.baseline-parent['fit'], validation.baseline-check)
             uses = remaining*2//max(2, state['seen'])
             log['projected_saving'] = gain*uses
-            deploy = gain > 0 and gain*uses > parent['search']+control['search']
+            bill = meter.paid if depth else parent['search']+control['search']
+            deploy = gain > 0 and gain*uses > bill
     # No state mutation until all requested evaluations finish within cap.
     if approved:
         machine.update(generation=machine['generation']+1, parent=log['source'],
@@ -147,9 +180,38 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive):
         log['decision'] = 'adopt'
 
 
-def investigate(state, mission, report, cap, remaining, recursive=True):
+def select_depth(machine, state, goal, pair, meter, log, remaining, learn):
+    history = machine.get('returns', {}).get(goal, []) if learn else []
+    # Prepay the planning and update operations even if an experiment times out.
+    meter.pay('price_search', len(search_budget.PRIOR)*(6+len(history)))
+    work = pair[0]['work']
+    uses = remaining*2//max(2, state['seen'])
+    # Before this pair, at most one investigation per two new inventions.
+    # Smooth the observed frequency with one opportunity in four inventions.
+    pairs = remaining*(len(machine['used'])//2)//(4+state['seen'])
+    available = max(0, meter.cap-meter.paid-5)
+    choice = search_budget.plan(history, work, uses, pairs, available)
+    log.update(plan=choice, tasks=[s['task'] for s in pair], goal=goal)
+    if choice['action'] == 'skip':
+        log.update(decision='skip', reason='no affordable positive return')
+        return
+    meter.pay('record_return', 5)
+    try:
+        round_trip(machine, state, goal, pair, meter, log, remaining,
+                   choice['action'] == 'full', depth=choice['action'])
+    except Exhausted:
+        log.update(decision='budget', reason='research limit reached')
+    observation = search_budget.observe(log, meter.paid)
+    log['return_observation'] = observation
+    if learn:
+        machine.setdefault('returns', {})[goal] = (history+[observation])[-search_budget.WINDOW:]
+
+
+def investigate(state, mission, report, cap, remaining, recursive=True, selective=None):
     """Use two distinct checked fits per goal. Do not train on a recalled answer."""
-    if not cap or not remaining:
+    if selective not in (None, 'selective', 'selective-static') or (selective and not recursive):
+        raise ValueError('invalid selective mode')
+    if (not cap and selective is None) or not remaining:
         return dict(decision='skip', reason='no allowance or future work', work=0)
     log = dict(decision='skip', reason='need another checked fit', work=0)
     if report.get('status') != 'solved':
@@ -160,18 +222,26 @@ def investigate(state, mission, report, cap, remaining, recursive=True):
         if goal not in adaptive.GOALS or event.get('reused') or task in machine['used']:
             continue
         sample = dict(task=task, mission=mission, operation=event['id'], profile=event['profile'])
+        if selective is not None:
+            sample['work'] = event['work']
         previous = machine['samples'].get(goal)
         if previous is None:
             machine['samples'][goal] = sample
             continue
-        if previous['task'] == task:
+        if previous['task'] == task or not cap:
             continue
         del machine['samples'][goal]
         machine['used'].extend([previous['task'], task])
         meter = Meter(cap)
         log = {}
         try:
-            round_trip(machine, state, goal, (previous, sample), meter, log, remaining, recursive)
+            if selective is None:
+                round_trip(machine, state, goal, (previous, sample), meter, log, remaining, recursive)
+            else:
+                if 'work' not in previous:
+                    previous['work'] = max(1, sum(previous['profile'].values()))
+                select_depth(machine, state, goal, (previous, sample), meter, log, remaining,
+                             learn=selective == 'selective')
         except Exhausted:
             log.update(decision='budget', reason='research limit reached')
         return dict(log, work=meter.paid, ledger=dict(meter.count))
