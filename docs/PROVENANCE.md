@@ -8,6 +8,7 @@ Old repository: `https://github.com/badbull643/Psolverproj`.
 | `engine/psolve/b_*.py` (9 modules) | Branch `psolver-cp86-information`, commit `80cc62b`, `CP84/full_engine/psolve/` | CP84's 18 other modules are byte-identical to CP70's; CP84's tests pass on the merged package |
 | `engine/run_cp70.py`, `learned_book.json`, `seed_prior.json` | Commit `569d923`, `full_engine/` | Copied unchanged (runner renamed) |
 | `tests/cp84/` | Commit `80cc62b`, `CP84/*.py` | Copied unchanged |
+| `boundary/evaluator/v114/psolve/` | `versions/V114/psolve/` on branch `psolver-cp86-information` | 25 of 26 files unchanged. `terms.py` gains a 13-line counting hook (`_W`); see `boundary/README.md` |
 | `harness/step1/` | Written 19 Dec 2026 for the step 1 comparison | Problem set and encodings hashed before any engine run (`FREEZE_*.sha256`) |
 
 ## Not copied, referenced only
