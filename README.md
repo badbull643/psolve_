@@ -15,6 +15,8 @@ python3 solve.py v1 --db scratch/demo.db --status --history 4
 
 The [V1 guide](docs/V1.md) covers mission files, streaming, budgets, rollback and the end-to-end comparison. Use `--mode memory` for checked reuse without research. The original one-problem interface remains available.
 
+V1 can also [rewrite its own proposal generator](docs/RECURSIVE.md) with `--mode recursive`. The CPU demo shows an adopted generator creating its own replacement. Compare it with `--mode fixed-search` to measure the cost of changing the search procedure.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

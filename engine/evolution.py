@@ -1,0 +1,178 @@
+"""Online self-application of the search program, with external acceptance."""
+from copy import deepcopy
+
+import adaptive
+import continual
+import invention
+import rewriter as R
+from psolve.universal_discovery import Meter, Exhausted
+
+# Price a learning episode as one search and this many uses of its result.
+# This is a selection proxy. The real ledger bills each computation once.
+USES = 8
+FORMAT = 'psolve/improver-1'
+
+
+def initial():
+    return dict(format=FORMAT, generation=0, program=deepcopy(R.SEED),
+                id=invention.digest(R.SEED), parent=None, samples={}, used=[])
+
+
+def validate(data):
+    R.validate(data['program'])
+    if (data['format'] != FORMAT or data['id'] != invention.digest(data['program'])
+            or type(data['generation']) is not int or data['generation'] < 0):
+        raise ValueError('invalid improver state')
+    if not data['generation']:
+        if data['parent'] is not None or data['program'] != R.SEED:
+            raise ValueError('invalid seed')
+    elif not isinstance(data['parent'], str) or len(data['parent']) != 64:
+        raise ValueError('missing predecessor')
+
+
+def describe(state):
+    return {k: state[k] for k in ('generation', 'id', 'parent', 'program')}
+
+
+class Episode:
+    """An isolated cold fit. Alternative paths pay their standalone prices."""
+    def __init__(self, sample, goal, incumbent, meter):
+        self.sample = sample
+        self.goal = goal
+        self.incumbent = incumbent
+        self.m = meter
+        self.cache = {}
+        self.baseline, self.cost = self.fit(incumbent)
+
+    def fit(self, edit):
+        key = invention.canonical(edit)
+        self.m.pay('replay_index', 1+len(key))
+        if key not in self.cache:
+            start = self.m.paid
+            value = continual.replay(self.sample, self.goal, edit, self.m)
+            self.cache[key] = value, self.m.paid-start
+        value, price = self.cache[key]
+        return value, price+1+len(key)
+
+    def learn(self, form):
+        start = self.m.paid
+        edits = list(R.proposals(form, self.m, self.goal, self.sample['profile'], self.incumbent))
+        price = self.cost+self.m.paid-start
+        best, winner = self.baseline, self.incumbent
+        if best is None or not edits:
+            return None
+        for edit in edits:
+            adaptive.validate(edit)
+            value, cost = self.fit(edit)
+            price += cost
+            if value is None:
+                return None
+            if value < best:
+                best, winner = value, edit
+        return dict(proposals=edits, winner=winner, fit=best, search=price, score=price+USES*best)
+
+
+def improvement(baseline, candidate):
+    """Require a real change in search and a strict cost gain at equal validity."""
+    return bool(baseline and candidate and candidate['score'] < baseline['score']
+                and candidate['fit'] <= baseline['fit']
+                and set(map(invention.canonical, candidate['proposals']))
+                != set(map(invention.canonical, baseline['proposals'])))
+
+
+def round_trip(machine, state, goal, pair, meter, log, remaining, recursive):
+    """Use the current generator for ordinary edits and for its own successors."""
+    program = machine['program'] if recursive else R.SEED
+    log.update(goal=goal, source=invention.digest(program), program=program,
+               generation=machine['generation'] if recursive else 0,
+               tasks=[s['task'] for s in pair], decision='reject')
+    incumbent = state['policies'].get(goal)
+    log['incumbent'] = incumbent
+    practice = Episode(pair[0], goal, incumbent, meter)
+    parent = practice.learn(program)
+    if not parent:
+        log['reason'] = 'no verified parent search'
+        return
+    parent['baseline_fit'] = practice.baseline
+    log['practice'] = parent
+    finalist = None
+    if recursive:
+        offspring = R.successors(program, meter)
+        log['successors'] = [invention.digest(child) for child in offspring]
+        candidates = []
+        for child in offspring:
+            meter.pay('assess_program')
+            trial = practice.learn(child)
+            if (improvement(parent, trial)
+                    and any(s != program for s in R.successors(child, meter))):
+                candidates.append((trial['score'], child, trial))
+        if candidates:
+            _, finalist, log['proposed'] = min(candidates, key=lambda row: row[0])
+            log['child'] = finalist
+    # One finalist only. No validation result can change its syntax or
+    # cause another candidate to be selected on this pair.
+    validation = Episode(pair[1], goal, incumbent, meter)
+    control = validation.learn(program)
+    if not control:
+        log['reason'] = 'no verified validation search'
+        return
+    control['baseline_fit'] = validation.baseline
+    log['validation'] = control
+    approved = False
+    if finalist:
+        trial = validation.learn(finalist)
+        log['challenge'] = trial
+        approved = improvement(control, trial)
+
+    # Only deploy an ordinary rule selected on practice by the *current*
+    # generator. Explicitly recheck that same rule on the other fit.
+    winner = parent['winner']
+    deploy = False
+    if winner and winner != incumbent:
+        check, _ = validation.fit(winner)
+        if check is not None:
+            gain = min(practice.baseline-parent['fit'], validation.baseline-check)
+            uses = remaining*2//max(2, state['seen'])
+            log['projected_saving'] = gain*uses
+            deploy = gain > 0 and gain*uses > parent['search']+control['search']
+    # No state mutation until all requested evaluations finish within cap.
+    if approved:
+        machine.update(generation=machine['generation']+1, parent=log['source'],
+                       program=finalist, id=invention.digest(finalist))
+        log['adopted_program'] = describe(machine)
+    if deploy:
+        state['policies'][goal] = winner
+        log['adopted_policy'] = winner
+    if approved or deploy:
+        log['decision'] = 'adopt'
+
+
+def investigate(state, mission, report, cap, remaining, recursive=True):
+    """Use two distinct checked fits per goal. Do not train on a recalled answer."""
+    if not cap or not remaining:
+        return dict(decision='skip', reason='no allowance or future work', work=0)
+    log = dict(decision='skip', reason='need another checked fit', work=0)
+    if report.get('status') != 'solved':
+        return log
+    machine = state.setdefault('improver' if recursive else 'fixed_search', initial())
+    for event in continual.operations(report):
+        goal, task = event['goal'], report['task_digest']
+        if goal not in adaptive.GOALS or event.get('reused') or task in machine['used']:
+            continue
+        sample = dict(task=task, mission=mission, operation=event['id'], profile=event['profile'])
+        previous = machine['samples'].get(goal)
+        if previous is None:
+            machine['samples'][goal] = sample
+            continue
+        if previous['task'] == task:
+            continue
+        del machine['samples'][goal]
+        machine['used'].extend([previous['task'], task])
+        meter = Meter(cap)
+        log = {}
+        try:
+            round_trip(machine, state, goal, (previous, sample), meter, log, remaining, recursive)
+        except Exhausted:
+            log.update(decision='budget', reason='research limit reached')
+        return dict(log, work=meter.paid, ledger=dict(meter.count))
+    return log

@@ -3,6 +3,7 @@ from collections import Counter
 
 import invention
 import portfolio
+import rewriter
 from invent_sum import extend_fit
 
 GOALS = ('discrete primitive', 'future lower bound', 'run debit', 'weighted coordinate partitions')
@@ -30,8 +31,9 @@ def proposals(site):
 def validate(edit):
     if (not isinstance(edit, dict) or set(edit) != {'goal', 'site', 'code'}
             or edit['goal'] not in GOALS or edit['site'] not in SITES
-            or invention.canonical(edit['code']) not in
-            {invention.canonical(p) for p in proposals(edit['site'])}):
+            or not (rewriter.valid_formula(edit['code']) if edit['site'] == 'feedback'
+                    else invention.canonical(edit['code']) in
+                    {invention.canonical(p) for p in proposals('equations')})):
         raise ValueError('invalid learning policy')
 
 

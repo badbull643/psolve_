@@ -12,10 +12,12 @@ from boundary import convert
 from boundary.client import Boundary
 import continual
 import entry
+import evolution
 import invention
 from psolve import hypersection_discovery as H
 
 FORMAT = 'psolve/session-1'
+MODES = ('live', 'memory', 'frozen', 'recursive', 'fixed-search')
 
 
 def encode(state):
@@ -33,7 +35,8 @@ def decode(blob, digest):
 
 def inventory(state):
     memory = state['memory']
-    return dict(recipes=len(state['prior']), masks=len(memory['operations']),
+    return dict(improver=evolution.describe(state['improver']) if 'improver' in state else None,
+                recipes=len(state['prior']), masks=len(memory['operations']),
                 partitions=len(memory.get('partitions', [])), book=bool(state['book']),
                 policies=state['policies'], samples={k: len(v) for k, v in state['samples'].items()})
 
@@ -89,7 +92,7 @@ class Session:
     def process(self, path, budget, *, reference=None, record=None, research=0, remaining=0,
                 mode='live', details=False, submissions=1):
         if (budget < 1 or research < 0 or remaining < 0 or submissions < 1
-                or mode not in ('live', 'memory', 'frozen')):
+                or mode not in MODES):
             raise ValueError('invalid job settings')
         path = Path(path).resolve()
         mission = json.loads(path.read_text())
@@ -130,6 +133,9 @@ class Session:
                 continual.remember(state, mission, report, book)
                 if mode == 'live' and ops:
                     study = continual.investigate(state, research, remaining)
+                elif mode in ('recursive', 'fixed-search') and ops:
+                    study = evolution.investigate(state, mission, report, research, remaining,
+                                                 recursive=mode == 'recursive')
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:
@@ -226,7 +232,7 @@ def main(argv):
     p.add_argument('--per-task', type=int, default=1_000_000)
     p.add_argument('--research-budget', type=int, help='ceiling within the total, default 10 percent')
     p.add_argument('--horizon', type=int, help='planning estimate, defaults to queue length or 32 in streaming mode')
-    p.add_argument('--mode', choices=('live', 'memory', 'frozen'), default='live')
+    p.add_argument('--mode', choices=MODES, default='live')
     p.add_argument('--reference', help='JSON reference for one positional mission')
     p.add_argument('--max-submissions', type=int, default=1)
     p.add_argument('--details', action='store_true')

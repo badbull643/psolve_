@@ -20,6 +20,10 @@ def validate(state):
         if goal != edit['goal']:
             raise ValueError('policy scope mismatch')
     mask_programs.validate_memory(state['memory'])
+    for key in ('improver', 'fixed_search'):
+        if key in state:
+            import evolution
+            evolution.validate(state[key])
 
 
 def operations(report):

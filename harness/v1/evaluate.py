@@ -74,7 +74,7 @@ def workload(seed):
     return cases[:3]+tail
 
 
-def run(job):
+def run(job, research_cap=CAP):
     mode, cases = job
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -85,11 +85,11 @@ def run(job):
             queue.write_text(''.join(json.dumps(dict(id=i, mission=m, reference=answer))+'\n'
                                      for i, (_, m, answer) in enumerate(cases[first:first+BLOCK], first)))
             output = subprocess.check_output(cmd+['--queue', str(queue), '--mode', mode,
-                '--budget', str(BLOCK*CAP), '--research-budget', str(CAP)], text=True)
+                '--budget', str(BLOCK*CAP), '--research-budget', str(research_cap)], text=True)
             batch = [json.loads(line) for line in output.splitlines()]
             check(len(batch) == BLOCK, 'incomplete batch')
             check(sum(r['paid'] for r in batch) == BLOCK*CAP-batch[-1]['remaining_budget'], 'total work')
-            check(sum(r['research']['work'] for r in batch) <= CAP, 'research overrun')
+            check(sum(r['research']['work'] for r in batch) <= research_cap, 'research overrun')
             rows.extend(batch)
         status = json.loads(subprocess.check_output(cmd+['--status'], text=True))
         check(status['events'] == len(rows) and status['paid'] == sum(r['paid'] for r in rows), 'restart')

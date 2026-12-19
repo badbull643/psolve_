@@ -8,6 +8,8 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 [PSolver V1](V1.md) puts discovery, persistent memory, policy search and rollback in the same operating loop. Treat its checked jobs as the starting point for further investigation. The cost of unsuccessful searches and sensitivity to problem order are currently visible limits. The earlier experiments below explain how the components were chosen.
 
+[Recursive mode](RECURSIVE.md) now lets an adopted B program generate new learning rules and its own successors. The same engine can hold the program fixed for comparison. Track whether a successor ran, whether it learned better on fresh tasks and whether the change repaid its acquisition cost. In the first draw the later program could also be reached directly from the seed. A longer lineage alone gives no evidence of compounding improvement.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |
