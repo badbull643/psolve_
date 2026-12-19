@@ -6,7 +6,7 @@ values. Search a circuit for that function, independent of the comparisons.
 A previous circuit can be called on NEW argument circuits. Persist expanded
 B expressions, so no executable host code or external references are needed.
 """
-from itertools import product
+from itertools import permutations, product
 from pathlib import Path
 import json
 import os
@@ -215,9 +215,50 @@ def synthesize(lab, condition, book):
     return atoms, tree
 
 
+def relevant(lab, event, target, n, macros):
+    """Try a learned function as a summary of a subset of inputs.
+
+    Require a lossless substitution somewhere before expanding a macro in
+    unrestricted search. Failure excludes this kind of substitution only.
+    A circuit with overlapping inputs might still have used the macro.
+    """
+    cols = columns(n)
+    full = (1 << (1 << n)) - 1
+    event['screen'] = []
+    for key, k, tree in macros:
+        trial = dict(id=key, eligible=False, checked=0)
+        event['screen'].append(trial)
+        # For a fixed subset, input permutations with identical output
+        # partitions need only one test. Complementary bits partition alike.
+        seen = set()
+        for indices in permutations(range(n), k):
+            values = dict(zip('abcd', (cols[i] for i in indices)))
+            col = interpret(tree, values, full, lab.m)
+            others = ((1 << n) - 1) ^ sum(1 << i for i in indices)
+            signature = (others, min(col, full ^ col))
+            if signature in seen:
+                continue
+            seen.add(signature)
+            trial['checked'] += 1
+            classes = {}
+            for row in range(1 << n):
+                lab.m.pay('summary_test')
+                summary = (row & others, col >> row & 1)
+                earlier = classes.setdefault(summary, row)
+                if (target >> row ^ target >> earlier) & 1:
+                    trial.setdefault('first_collision', dict(ports=list(indices), rows=[earlier, row]))
+                    break
+            else:
+                trial.update(eligible=True, ports=list(indices))
+                yield key, k, tree
+                break
+
+
 def search(lab, book, event, target, names, full):
     n = len(names)
     macros = list(imports(lab, book))
+    if event['mode'] == 'adaptive' and macros:
+        macros = list(relevant(lab, event, target, n, macros))
     # One representative per full truth table. A learned gate has one
     # search step. Execution still pays for every expanded primitive.
     seen, layers = {}, [[]]

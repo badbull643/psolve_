@@ -107,6 +107,20 @@ class TestMasks(unittest.TestCase):
         with self.assertRaises(invention.Refusal):
             execute(target, book)
 
+    def test_negative_transfer(self):
+        _, source = execute(permutation(7, 'not ((p[i]<j and not i<p[j]) or (not p[i]<j and i<p[j]))'))
+        book = learn(source)
+        query = rectangle('(t[0]%d==1 or t[1]%d==0) and (not t[1]%d==2 or t[0]%d==3)')
+        cold, a = execute(query)
+        warm, b = execute(query, book)
+        event = b.events[0]
+        self.assertEqual(cold, warm)
+        self.assertFalse(event['screen'][0]['eligible'])
+        i, j = event['screen'][0]['first_collision']['rows']
+        self.assertNotEqual(event['table'] >> i & 1, event['table'] >> j & 1)
+        self.assertEqual(event['tested'], a.events[0]['tested'])
+        self.assertNotIn('fallback', event)
+
     def test_budget(self):
         run = lab(rectangle('t[0]%d!=1 or t[1]%d!=0'))
         run.memory = mp.memory()

@@ -16,3 +16,7 @@ Run from the repository root with Python 3.12. Use a new output directory.
 ```sh
 python3 harness/discovery/campaign.py --out scratch/campaign
 ```
+
+## Follow-up on negative transfer
+
+The first campaign identified excess search on unrelated Boolean goals. The next version screens historical operations for lossless substitution before enumeration. Run the same salt once to measure remediation on exposed data, then a new salt for replication. Compare all four arms again with the same budget and report negative results. This follow-up is informed by the initial run. It tests new instances of familiar templates.
