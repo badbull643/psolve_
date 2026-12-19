@@ -69,6 +69,24 @@ class SmallCases(unittest.TestCase):
         self.assertEqual(r['boundary']['submissions'], 0)
         self.assertIn('small cases', r['reason'])
 
+    def test_coverage_guard_blocks_small_cases_short_of_other_constants(self):
+        # sum of x mod 47 looks like triangular numbers for N <= 12: with the guard it must not be extrapolated
+        import tempfile
+        import state as S
+        guarded = S.load(ROOT / 'engine' / 'state' / 'b9s4_gen0.json')
+        m = dict(schema='psolver-v185', kind='evaluate', parameters=dict(N=5000, m=47), term='total(x, integers(1, N), x % m)')
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'summod.json'
+            path.write_text(json.dumps(m))
+            r = solve.run(path, 1_000_000, reference=sum(x % 47 for x in range(1, 5001)), record='summod', state=guarded)
+        self.assertEqual(r['status'], 'unsolved')
+        self.assertEqual(r['boundary']['submissions'], 0)
+        self.assertIn('short of the other constants', r['reason'])
+        r = solve.run(STEP1 / 'enc_v188' / 'A14.json', 1_000_000, reference=ANSWERS['A14'], record='A14',
+                      arm='experiments', state=guarded)
+        self.assertEqual(r['status'], 'solved')                 # other constant k = 3 is well covered
+        self.assertNotIn('sc_coverage', S.load().entries)       # the seed state doesn't check: old runs reproduce
+
     def test_degenerate_small_cases_are_not_extrapolated(self):
         # x // 20 summed up to N is 0 for every N below 20: a sequence of zeros must not become an answer
         import tempfile

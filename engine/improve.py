@@ -20,7 +20,8 @@ import random
 
 ALTERNATIVES = {'oc_and_order': ('as-written', 'right-first'),
                 'oc_subsets_order': ('by-size', 'by-inclusion'),
-                'oc_enumeration': ('enumerate', 'grow')}
+                'oc_enumeration': ('enumerate', 'grow'),
+                'sc_coverage': ('on', 'off')}
 PROPOSALS = 12
 
 
