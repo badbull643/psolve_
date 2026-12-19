@@ -6,7 +6,7 @@ import argparse
 import json
 
 import campaign as C
-from run_trial import KEYS, MASKS, SCREENED, PARTITIONS
+from run_trial import KEYS, MASKS, SCREENED, PARTITIONS, OBSERVATIONS
 from references import answers
 from psolve import base_objects as O
 from psolve.universal_discovery import Meter
@@ -22,7 +22,7 @@ def verify(directory):
         return json.loads((directory/(name+'.json')).read_text())
 
     meta = read('run')
-    check(meta['budget'] == C.CAP and meta['runtime'] in (MASKS, SCREENED, PARTITIONS), 'unrecognized runtime')
+    check(meta['budget'] == C.CAP and meta['runtime'] in (MASKS, SCREENED, PARTITIONS, OBSERVATIONS), 'unrecognized runtime')
     check(meta['harness'] == sha256(Path(C.__file__).read_bytes()).hexdigest(), 'campaign changed')
     for path, h in read('hashes').items():
         check(Path(path).name == path and sha256((directory/path).read_bytes()).hexdigest() == h, path)

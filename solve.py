@@ -2,7 +2,7 @@
 
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
                      [--state FILE | --integrated | --legacy]
-                     [--invent | --discover] [--memory FILE] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
+                     [--invent | --discover] [--memory FILE] [--observation FILE] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
 """
 import argparse
 import json
@@ -22,10 +22,15 @@ ARMS = ('strict', 'experiments')
 
 
 def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None,
-        *, invent=False, prior=(), ablate=False, memory=None, representation='search'):
+        *, invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None):
     """Use the combined policy unless the caller passes an explicit state.
     arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
+    if observation is not None:
+        import observations
+        observations.validate(observation)
+        if state is not None and 'agenda' not in state.entries:
+            raise ValueError('an observation needs a portfolio state')
     if representation not in ('off', 'single', 'average', 'search'):
         raise ValueError('unknown representation mode')
     if arm not in ARMS:
@@ -34,7 +39,7 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
                   experiments=arm == 'experiments') as b:
         return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
                            state=state, invent=invent, prior=prior, ablate=ablate, memory=memory,
-                           representation=representation)
+                           representation=representation, observation=observation)
 
 
 def main():
@@ -49,6 +54,8 @@ def main():
     ap.add_argument('--representation', choices=('off', 'single', 'average', 'search'),
                     help='compare partition searches in discovery mode (default search)')
     ap.add_argument('--memory', type=Path, help='load and update a reusable operation library (implies --discover)')
+    ap.add_argument('--observation', type=Path,
+                    help='recheck a frozen observation for projected folds and enabled quotient counts')
     ap.add_argument('--operations', type=Path, help='prioritise verified B programs from a previous --out')
     policy = ap.add_mutually_exclusive_group()
     policy.add_argument('--integrated', action='store_true', help='enable the supplied full portfolio')
@@ -70,6 +77,17 @@ def main():
         state = STATE.load()
     elif a.state:
         state = STATE.load(a.state)
+    observation = None
+    if a.observation:
+        import observations
+        if any(a.observation.resolve() == p.resolve() for p in (a.log, a.out, a.memory, a.save_book) if p):
+            ap.error('use separate paths for the observation and outputs')
+        if state is not None and 'agenda' not in state.entries:
+            ap.error('an observation needs a portfolio state')
+        try:
+            observation = observations.load(a.observation)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
     prior = ()
     if a.operations:
         import invention
@@ -84,7 +102,7 @@ def main():
         ap.error('invention needs a portfolio state')
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
                  arm=a.arm, state=state, invent=a.invent or bool(a.operations), prior=prior, memory=memory,
-                 representation=a.representation or 'search')
+                 representation=a.representation or 'search', observation=observation)
     if a.memory:
         def size():
             return len(memory['operations']) + len(memory.get('partitions', []))

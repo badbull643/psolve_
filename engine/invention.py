@@ -144,6 +144,7 @@ def route(ctx, cap):
             import mask_cover
             import mask_relations
             lab.memory = ctx['memory']
+            lab.observation = ctx.get('observation')
             # Exhaust the old repair queue first. The new interpreters share
             # one synthesizer, selected here by the type of the assignment.
             compiler = {'term/dom_tuples': mask_relations.tuples,

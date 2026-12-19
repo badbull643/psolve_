@@ -9,7 +9,8 @@ def count(problem, part, stats):
     n = len(set(part))
     base = len(problem.symbols)
     ends = [[] for _ in range(n)]
-    last = list(range(n))
+    observation = getattr(problem.lab, 'observation', None)
+    last = list(range(n)) if observation is None else None
     # On the diagonal a repeated read becomes one input. Multiple copies of
     # an identical constraint need only one test. Sum terms keep multiplicity.
     terms = Counter()
@@ -20,15 +21,19 @@ def count(problem, part, stats):
     for (field, scope, table), copies in terms.items():
         end = max(scope, default=0)
         ends[end].append((field, scope, table, copies))
-        for i in scope:
-            last[i] = max(last[i], end)
+        if last is not None:
+            for i in scope:
+                last[i] = max(last[i], end)
+    if observation is not None:
+        from observations import plan
+        schedule = plan(m, n, (scope for _, scope, _ in terms), observation, stats)
     totals = len(problem.sums)
     layer = {((), (0,)*totals): 1}
     kept = ()
     stats.update(dimensions=n, peak=1, states=0)
     for i in range(n):
         keys = kept+(i,)
-        live = tuple(j for j in keys if last[j] > i)
+        live = schedule[i] if observation is not None else tuple(j for j in keys if last[j] > i)
         projection = [keys.index(j) for j in live]
         plans = [(k, [keys.index(j) for j in scope], values, copies)
                  for k, scope, values, copies in ends[i]]
