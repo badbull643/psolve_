@@ -53,7 +53,17 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
 
     The gap is all in `strings`: 2 tasks where the engine's own counting couldn't afford enough small cases. This is the stage 1 starting line.
   - **Engine state, B9 part 1** (`engine/state.py`). Every choice the engine makes is now a versioned B expression with a digest and a parent chain: route order, the small-cases policy, the counter's evaluation order. Every run records which state it used. Reproducing the paired baseline with its recorded salt gave identical results on all 90 task runs.
+  - **Self-modification, B9 part 2** (`engine/improve.py`, `harness/stage1/improve_generation.py`). Between generations, the engine samples 12 single edits to its state, replays its own records of the previous generation's training problems under each (seeing only pass/fail), and adopts an edit only if it solves strictly more with no more wrong answers. First series, `b9s1` (strict arm, 40 training tasks per generation):
+
+    | Step | Result |
+    |---|---|
+    | Generation 0 (seed state) | 6/40 |
+    | Round 1 | nothing adopted. Best edit: same 6 solved, 3.6% less work. 8 of 12 edits changed nothing; 2 made it worse |
+    | Generation 1 (state unchanged) | 4/40 |
+    | Round 2 | nothing adopted. Best edit: same 4 solved, 5.6% less work. 5 of 12 made it worse |
+
+    The loop works end to end. But single-number edits can't reach the real bottlenecks: the learner's description search needs more budget than it gets, and the engine's own counting is too slow for strings. With the same state, two fresh measurements differ by 2 solves.
 - **Next (B9):**
-  1. Part 2: a self-modification loop between generations. The engine proposes edits to its state, tests them by replaying its own records of earlier training problems, adopts improvements and keeps rollback.
+  1. Widen what the engine can change: its knowledge (the learner's library carried between generations) and its programs (the counter's `prog/*` trees), not just its numbers.
   2. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
   3. Run generations 1–5 on the strict arm, then the ablation.
