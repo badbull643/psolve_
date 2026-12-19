@@ -12,8 +12,8 @@ through psolve.elementary.step (the approved instruction set). Operators the pro
 (mod, floordiv, pow, abs, neg) are applied as single metered steps, logged as 'problem_op': reading the
 problem means applying its operators. Every node visited, object built and step taken is charged.
 
-Declared seed parts (supplied, to become engine-rewritable under B9): the planner, the enumeration orders, the
-fold semantics. Deliberately absent, unlike V114's evaluator: compiled conditions, bounding of unbounded
+Declared seed parts (supplied): the planner and the fold semantics. Engine-state choices (engine/state.py):
+oc_and_order (which side of and/or is evaluated first) and oc_subsets_order (by size, or by inclusion). Deliberately absent, unlike V114's evaluator: compiled conditions, bounding of unbounded
 searches, dovetailing, best-first ordering, memoisation. An unbounded domain is supported only where a plain
 ascending search is exact: exists, and minimum of the bound variable itself.
 """
@@ -75,8 +75,10 @@ def plan(a, t):
 # ------------------------------------------------------------------------------------------------ interpreter
 
 class Run:
-    def __init__(self, m):
+    def __init__(self, m, and_order='as-written', subsets_order='by-size'):
         self.m = m
+        self.and_order = and_order          # engine state oc_and_order
+        self.subsets_order = subsets_order  # engine state oc_subsets_order
 
     def value(self, t, env):
         m = self.m
@@ -95,12 +97,13 @@ class Run:
             x, y = (self.value(c, env) for c in t.args)
             return E.step(ELEMENTARY[op], [_num(x), _num(y)], m)
         if op == 'term/and' or op == 'term/or':
-            x = self.value(t.args[0], env)
+            first, second = (t.args[1], t.args[0]) if self.and_order == 'right-first' else (t.args[0], t.args[1])
+            x = self.value(first, env)
             if type(x) is not bool:
                 raise Unsupported('connective on a non-boolean')
             if (op == 'term/and' and not x) or (op == 'term/or' and x):
                 return x                                         # the right side can't change the result
-            y = self.value(t.args[1], env)
+            y = self.value(second, env)
             return E.step(op.split('/')[1], [x, y], m)
         if op == 'term/not':
             return E.step('not', [self.value(t.args[0], env)], m)
@@ -210,6 +213,12 @@ class Run:
         if op == 'term/dom_subsets':
             items = self.finite(D.args[0], env)
             k = self.value(D.args[1], env)
+            if k is None and self.subsets_order == 'by-inclusion':
+                for bits in product((False, True), repeat=len(items)):
+                    chosen = [x for x, b in zip(items, bits) if b]
+                    m.pay('build', len(chosen) + 1)
+                    yield frozenset(chosen)
+                return
             sizes = range(len(items) + 1) if k is None else [k]
             for size in sizes:
                 for c in combinations(items, size):
@@ -268,15 +277,19 @@ def _key(v):
 
 # ------------------------------------------------------------------------------------------------ entry
 
-def evaluate(mission, params, cap):
-    """Answer the mission at these constants with the engine's own program, within cap units."""
+def evaluate(mission, params, cap, state=None):
+    """Answer the mission at these constants with the engine's own program, within cap units.
+    state supplies oc_and_order and oc_subsets_order (default: the seed values)."""
+    opts = {}
+    if state is not None:
+        opts = dict(and_order=state.value('oc_and_order'), subsets_order=state.value('oc_subsets_order'))
     m = U.Meter(cap)
     a = O.Arena(m)
     try:
         q = B.mission_task(a, dict(mission, parameters=params))
         term = B.freeze_params(a, q.args[0], params)
         program = plan(a, term)
-        value = Run(m).value(program, {})
+        value = Run(m, **opts).value(program, {})
     except U.Exhausted:
         return dict(status='too_costly', work=cap)
     except (Unsupported, ZeroDivisionError) as e:

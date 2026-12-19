@@ -52,5 +52,8 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | experiments (control) | 6/40 | 0 | 0/5 |
 
     The gap is all in `strings`: 2 tasks where the engine's own counting couldn't afford enough small cases. This is the stage 1 starting line.
-- **Next:**
-  1. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
+  - **Engine state, B9 part 1** (`engine/state.py`). Every choice the engine makes is now a versioned B expression with a digest and a parent chain: route order, the small-cases policy, the counter's evaluation order. Every run records which state it used. Reproducing the paired baseline with its recorded salt gave identical results on all 90 task runs.
+- **Next (B9):**
+  1. Part 2: a self-modification loop between generations. The engine proposes edits to its state, tests them by replaying its own records of earlier training problems, adopts improvements and keeps rollback.
+  2. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
+  3. Run generations 1–5 on the strict arm, then the ablation.
