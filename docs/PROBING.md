@@ -21,6 +21,10 @@ Use the controls to localise a gain. Forcing every rule to be challenged measure
 
 The engine chooses among supplied operations and composes a decision procedure that affects subsequent fits. The developer supplied the grammar, diagnostics, rival generator, transfer critic, search and adoption criterion. The evaluation concerns rule learning inside the read-scheduling problem. A broader claim about recursive self-improvement needs evidence that the process for producing better controllers itself improved. The default solver, independent verification and original Stage 1 criteria remain unchanged.
 
-## Next question
+## Decision on excess storage
 
-Can the learner estimate the cost of **keeping too much**? The current challenge procedure refits only when a future read would fail. A conservative rule can pass that test while retaining many unnecessary coordinates. Compare a policy that measures excess storage against the present controller, including its training cost and the work spent by both counters on fresh problems. Keep read safety mandatory.
+The [paired follow-up](../harness/efficiency/README.md) holds the controller fixed and adds a developer-written check for values kept past their last use. It helps the learner recover from conservative fits and reduces budget failures on later problems. The supplied direct methods still cover more cases and cost less even when policy training and fitting are excluded.
+
+**Keep the direct methods and park this line of tuning.** There is little reason to chase every remaining schedule failure while a cheaper method already handles the task. Reopen it if a new application lacks that direct method or if the engine itself proposes a materially different learning procedure.
+
+The next useful test is whether PSolver can propose and adopt a change to how it learns, then use that change to learn a different kind of method. Compare against a frozen copy with the same starting knowledge on a mixed batch. Charge the search and keep independent answer checks. Adding another developer-written signal would test the value of that signal again.

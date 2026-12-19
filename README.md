@@ -14,6 +14,8 @@ Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired
 
 The [probing experiment](docs/PROBING.md) lets PSolver choose whether to test a newly learned rule, which edits to try and how many checks to run. A saved controller can train a new observation on another problem. The [paired comparison](harness/probing/README.md) includes the original fixed policy, separate adoption checks and the cost of training.
 
+The [storage experiment](harness/efficiency/README.md) checks whether repairing safe but wasteful rules pays for itself in both counters. The [research decision](docs/PROBING.md#decision-on-excess-storage) explains why the supplied methods remain in use.
+
 ## Learning what to observe
 
 The [observation experiment](docs/OBSERVATIONS.md) asks whether PSolver can identify missing information and construct a feature from raw constraints. It can save the resulting program and recheck it in both the finite fold and the quotient counter. The [protocol](harness/observations/README.md) includes an experiment on repairing rules that fail on new read patterns.
