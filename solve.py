@@ -2,7 +2,7 @@
 
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
                      [--state FILE | --integrated | --legacy]
-                     [--invent] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
+                     [--invent | --discover] [--memory FILE] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
 """
 import argparse
 import json
@@ -22,7 +22,7 @@ ARMS = ('strict', 'experiments')
 
 
 def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None,
-        *, invent=False, prior=(), ablate=False):
+        *, invent=False, prior=(), ablate=False, memory=None):
     """Use the combined policy unless the caller passes an explicit state.
     arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
@@ -31,7 +31,7 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
     with Boundary(mission, budget=budget, max_submissions=max_submissions, log=log, reference=reference,
                   experiments=arm == 'experiments') as b:
         return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
-                           state=state, invent=invent, prior=prior, ablate=ablate)
+                           state=state, invent=invent, prior=prior, ablate=ablate, memory=memory)
 
 
 def main():
@@ -42,6 +42,8 @@ def main():
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--arm', choices=ARMS, default='strict')
     ap.add_argument('--invent', action='store_true', help='try verified B synthesis on a failed probe')
+    ap.add_argument('--discover', action='store_true', help='extend invention with finite-set synthesis')
+    ap.add_argument('--memory', type=Path, help='load and update a reusable set-operation library (implies --discover)')
     ap.add_argument('--operations', type=Path, help='prioritise verified B programs from a previous --out')
     policy = ap.add_mutually_exclusive_group()
     policy.add_argument('--integrated', action='store_true', help='enable the supplied full portfolio')
@@ -67,10 +69,21 @@ def main():
     if a.operations:
         import invention
         prior = invention.prior_from(json.loads(a.operations.read_text()))
-    if a.legacy and (a.operations or a.invent):
+    memory = None
+    if a.discover or a.memory:
+        import mask_programs
+        if a.memory and any(a.memory.resolve() == p.resolve() for p in (a.out, a.log, a.save_book) if p):
+            ap.error('use separate paths for memory and other outputs')
+        memory = mask_programs.memory(a.memory)
+    if a.legacy and (a.operations or a.invent or memory is not None):
         ap.error('invention needs a portfolio state')
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
-                 arm=a.arm, state=state, invent=a.invent or bool(a.operations), prior=prior)
+                 arm=a.arm, state=state, invent=a.invent or bool(a.operations), prior=prior, memory=memory)
+    if a.memory:
+        before = len(memory['operations'])
+        mask_programs.learn(memory, report)
+        if len(memory['operations']) > before:
+            mask_programs.save(a.memory, memory)
     if a.save_book:
         a.save_book.write_text(json.dumps(book.snapshot(), indent=2) + '\n')
     text = json.dumps(report, indent=2)

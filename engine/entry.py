@@ -65,7 +65,7 @@ BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may us
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
-          invent=False, prior=(), ablate=False):
+          invent=False, prior=(), ablate=False, memory=None):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
@@ -94,7 +94,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         if task.op in portfolio.SHAPES:
             slot = 1 if task.op == 'term/exists' else 0
             applicable.insert(slot, dict(name='portfolio', run=portfolio.route))
-    if invent and 'agenda' in state.entries and task.op in ('term/count', 'term/total', 'term/minimum', 'term/maximum'):
+    if (invent or memory is not None) and 'agenda' in state.entries and task.op in ('term/count', 'term/total', 'term/minimum', 'term/maximum'):
         import invention
         applicable.insert(0, dict(name='invention', run=invention.route))
         report['invention'] = 'withheld' if ablate else 'enabled'
@@ -103,7 +103,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         return _finish(report, meter, boundary)
 
     ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state,
-               prior=prior, ablate=ablate)
+               prior=prior, ablate=ablate, memory=memory)
     rejected = set()
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget

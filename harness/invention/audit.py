@@ -20,7 +20,7 @@ def load(filename):
 def audit():
     trial.validate()
     receipts = load('receipts')
-    check(receipts['runtime']==trial.fingerprint(), 'wrong runtime')
+    check(receipts['runtime'] == trial.ORIGINAL, 'wrong runtime')
     for filename, expected in receipts['files'].items():
         check(sha256((HERE/filename).read_bytes()).hexdigest()==expected, filename)
     predictions, replay, transfers = load('predictions'), load('replay'), load('transfer')

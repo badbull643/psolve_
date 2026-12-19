@@ -37,6 +37,7 @@ class Lab:
         self.a = O.Arena(meter)
         self.task = self.a.unpack(O.Arena(meter).pack(task))
         self.run = C.Run(meter)
+        self.memory = None
         self.prior = prior
         self.ablate = ablate
         self.recipes = {}
@@ -138,6 +139,18 @@ def route(ctx, cap):
                     queue.setdefault(repair_pairs, attempt)
             if kind == 'evaluate' and costly:
                 queue.setdefault(repair_image, attempt)
+        if ctx.get('memory') is not None and lab.task.op == 'term/count':
+            import mask_cover
+            import mask_relations
+            lab.memory = ctx['memory']
+            # Exhaust the old repair queue first. The new interpreters share
+            # one synthesizer, selected here by the type of the assignment.
+            compiler = {'term/dom_tuples': mask_relations.tuples,
+                        'term/dom_permutations': mask_cover.reciprocal}.get(lab.task.args[1].op)
+            if compiler:
+                queue[compiler] = next(r for r in failures if r['status'] in ('unsupported', 'too_costly'))
+            else:
+                ev['details']['missing_representation'] = lab.task.args[1].op
         need(queue, 'no repair for observed failures')
         for repair, attempt in queue.items():
             ev['triggers'].append(dict(repair=repair.__name__, program=attempt['program'],
