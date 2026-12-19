@@ -12,8 +12,11 @@ through psolve.elementary.step (the approved instruction set). Operators the pro
 (mod, floordiv, pow, abs, neg) are applied as single metered steps, logged as 'problem_op': reading the
 problem means applying its operators. Every node visited, object built and step taken is charged.
 
-Declared seed parts (supplied): the planner and the fold semantics. Engine-state choices (engine/state.py):
-oc_and_order (which side of and/or is evaluated first) and oc_subsets_order (by size, or by inclusion). Deliberately absent, unlike V114's evaluator: compiled conditions, bounding of unbounded
+Declared seed parts (supplied): the planner, the fold semantics, and the 'grow' strategy with its three-valued
+checking of partial objects (Kleene connectives, recovered from V112's counting-by-parts rules). Engine-state
+choices (engine/state.py): oc_and_order (which side of and/or is evaluated first), oc_subsets_order (by size, or
+by inclusion) and oc_enumeration ('enumerate' builds every object in full; 'grow' builds objects part by part and
+abandons a branch once the condition is definitely false). A state without oc_enumeration enumerates. Deliberately absent, unlike V114's evaluator: compiled conditions, bounding of unbounded
 searches, dovetailing, best-first ordering, memoisation. An unbounded domain is supported only where a plain
 ascending search is exact: exists, and minimum of the bound variable itself.
 """
@@ -35,6 +38,66 @@ PROBLEM_OPS = {'term/mod': lambda x, y: x % y, 'term/floordiv': lambda x, y: x /
 
 class Unsupported(Exception):
     pass
+
+
+class NotYet(Exception):
+    """The value depends on parts of an object that haven't been built yet (three-valued checking, V112)."""
+
+
+class PartialTuple:
+    """A sequence or permutation of length n whose first len(prefix) entries are fixed."""
+    __slots__ = ('prefix', 'n')
+
+    def __init__(self, prefix, n):
+        self.prefix, self.n = tuple(prefix), n
+
+    def __getitem__(self, i):
+        if type(i) is not int or not 0 <= i < self.n:
+            raise IndexError(i)
+        if i >= len(self.prefix):
+            raise NotYet()
+        return self.prefix[i]
+
+    def known(self):
+        return list(self.prefix), len(self.prefix) < self.n
+
+
+class PartialMap:
+    """A function or colouring with some keys assigned."""
+    __slots__ = ('keys', 'assigned')
+
+    def __init__(self, keys, assigned):
+        self.keys, self.assigned = keys, assigned
+
+    def __getitem__(self, k):
+        if k in self.assigned:
+            return self.assigned[k]
+        if k in self.keys:
+            raise NotYet()
+        raise KeyError(k)
+
+
+class PartialSet:
+    """A subset of a ground set with some elements decided in or out."""
+    __slots__ = ('items', 'ground', 'decided')
+
+    def __init__(self, items, ground, decided):
+        self.items, self.ground, self.decided = items, ground, decided
+
+    def member(self, x):
+        if x in self.decided:
+            return self.decided[x]
+        if x in self.ground:
+            raise NotYet()
+        return False
+
+    def known(self):
+        return [x for x in self.items if self.decided.get(x)], len(self.decided) < len(self.items)
+
+
+PARTIAL = (PartialTuple, PartialMap, PartialSet)
+GROWABLE = {'term/dom_sequences', 'term/dom_permutations', 'term/dom_functions', 'term/dom_colourings',
+            'term/dom_subsets'}
 
 
 class FMap:
@@ -75,10 +138,18 @@ def plan(a, t):
 # ------------------------------------------------------------------------------------------------ interpreter
 
 class Run:
-    def __init__(self, m, and_order='as-written', subsets_order='by-size'):
+    def __init__(self, m, and_order='as-written', subsets_order='by-size', enumeration='enumerate'):
         self.m = m
         self.and_order = and_order          # engine state oc_and_order
         self.subsets_order = subsets_order  # engine state oc_subsets_order
+        self.enumeration = enumeration      # engine state oc_enumeration: 'enumerate' or 'grow'
+
+    def known(self, t, env):
+        """(value, False), or (None, True) if the value isn't decided yet."""
+        try:
+            return self.value(t, env), False
+        except NotYet:
+            return None, True
 
     def value(self, t, env):
         m = self.m
@@ -98,12 +169,21 @@ class Run:
             return E.step(ELEMENTARY[op], [_num(x), _num(y)], m)
         if op == 'term/and' or op == 'term/or':
             first, second = (t.args[1], t.args[0]) if self.and_order == 'right-first' else (t.args[0], t.args[1])
-            x = self.value(first, env)
-            if type(x) is not bool:
-                raise Unsupported('connective on a non-boolean')
-            if (op == 'term/and' and not x) or (op == 'term/or' and x):
-                return x                                         # the right side can't change the result
-            y = self.value(second, env)
+            decisive = op == 'term/or'                           # False decides 'and', True decides 'or'
+            x, ux = self.known(first, env)
+            if not ux:
+                if type(x) is not bool:
+                    raise Unsupported('connective on a non-boolean')
+                if x is decisive:
+                    return x                                     # the other side can't change the result
+            y, uy = self.known(second, env)
+            if not uy:
+                if type(y) is not bool:
+                    raise Unsupported('connective on a non-boolean')
+                if y is decisive:
+                    return y
+            if ux or uy:
+                raise NotYet()                                   # Kleene: undecided unless one side decides
             return E.step(op.split('/')[1], [x, y], m)
         if op == 'term/not':
             return E.step('not', [self.value(t.args[0], env)], m)
@@ -120,10 +200,12 @@ class Run:
         if op == 'term/member':
             x, S = (self.value(c, env) for c in t.args)
             m.pay('member')
-            return x in S
+            return S.member(x) if isinstance(S, PartialSet) else x in S
         if op == 'term/card':
             S = self.value(t.args[0], env)
             m.pay('card')
+            if isinstance(S, PARTIAL):
+                raise NotYet()
             return len(S)
         if op == 'term/index':
             x, i = (self.value(c, env) for c in t.args)
@@ -153,10 +235,34 @@ class Run:
             raise Unsupported(f'{kind} over an unbounded domain')
         acc = {'count': 0, 'total': 0, 'minimum': None, 'maximum': None, 'exists': False, 'forall': True,
                'setof': set(), 'image': set()}[kind]
+        D = enum.args[0]
+        incomplete = unknown = False
+        if not D.op.startswith('term/dom_'):
+            S = self.value(D, env)
+            if isinstance(S, (PartialTuple, PartialSet)):
+                source, incomplete = S.known()               # iterate what's decided; the rest is open
+            elif isinstance(S, PartialMap):
+                raise NotYet()
+            else:
+                source = self.enumerate(D, env)
+        elif (self.enumeration == 'grow' and not none(cond) and not unbounded and D.op in GROWABLE
+              and kind in ('count', 'total', 'minimum', 'maximum', 'exists', 'setof')
+              and not (D.op == 'term/dom_subsets' and self.value(D.args[1], env) is not None)):
+            source = self.grow(D, env, name, cond)          # prune objects whose condition is already false
+        else:
+            source = self.enumerate(D, env)
         e = dict(env)
-        for v in self.enumerate(enum.args[0], env):
+        for v in source:
             e[name] = v
-            ok = True if none(cond) else self.value(cond, e)
+            if none(cond):
+                ok = True
+            else:
+                ok, u = self.known(cond, e)
+                if u:
+                    if kind in ('forall', 'exists'):
+                        unknown = True
+                        continue
+                    raise NotYet()
             if type(ok) is not bool:
                 raise Unsupported('condition is not boolean')
             self.m.pay('fold')
@@ -183,7 +289,79 @@ class Run:
                     acc = y if acc is None or y < acc else acc
                 else:
                     acc = y if acc is None or y > acc else acc
+        if unknown or incomplete:
+            raise NotYet()                                   # not decided by anything seen so far
         return frozenset(acc) if kind in ('setof', 'image') else acc
+
+    def grow(self, D, env, name, cond):
+        """Build objects one part at a time; abandon a branch as soon as the condition is definitely false
+        on the partial object (three-valued checking). Yields complete objects only."""
+        m, op = self.m, D.op
+        e = dict(env)
+
+        def alive(partial):
+            e[name] = partial
+            r, u = self.known(cond, e)
+            return u or r is not False
+
+        if op == 'term/dom_subsets':
+            items = self.finite(D.args[0], env)
+            ground = set(items)
+
+            def rec(i, decided):
+                if i == len(items):
+                    m.pay('build')
+                    yield frozenset(x for x in items if decided[x])
+                    return
+                for choice in (False, True):
+                    m.pay('build')
+                    d = dict(decided)
+                    d[items[i]] = choice
+                    if i + 1 < len(items) and not alive(PartialSet(items, ground, d)):
+                        continue
+                    yield from rec(i + 1, d)
+            yield from rec(0, {})
+            return
+        if op in ('term/dom_functions', 'term/dom_colourings'):
+            keys = self.finite(D.args[0], env)
+            values = self.finite(D.args[1], env) if op == 'term/dom_functions' else list(range(self.value(D.args[1], env)))
+            keyset = set(keys)
+
+            def rec(i, assigned):
+                if i == len(keys):
+                    m.pay('build')
+                    yield FMap((k, assigned[k]) for k in keys)
+                    return
+                for val in values:
+                    m.pay('build')
+                    a = dict(assigned)
+                    a[keys[i]] = val
+                    if i + 1 < len(keys) and not alive(PartialMap(keyset, a)):
+                        continue
+                    yield from rec(i + 1, a)
+            yield from rec(0, {})
+            return
+        if op == 'term/dom_sequences':
+            choices = self.finite(D.args[0], env)
+            n = self.value(D.args[1], env)
+            options = lambda prefix: choices
+        else:                                                # permutations
+            items = self.finite(D.args[0], env)
+            n = len(items)
+            options = lambda prefix: [x for x in items if x not in prefix]
+
+        def rec(prefix):
+            if len(prefix) == n:
+                m.pay('build')
+                yield tuple(prefix)
+                return
+            for x in options(prefix):
+                m.pay('build')
+                p = prefix + [x]
+                if len(p) < n and not alive(PartialTuple(p, n)):
+                    continue
+                yield from rec(p)
+        yield from rec([])
 
     def unbounded(self, D, env):
         return D.op == 'term/dom_integers' and self.value(D.args[1], env) is None
@@ -282,7 +460,8 @@ def evaluate(mission, params, cap, state=None):
     state supplies oc_and_order and oc_subsets_order (default: the seed values)."""
     opts = {}
     if state is not None:
-        opts = dict(and_order=state.value('oc_and_order'), subsets_order=state.value('oc_subsets_order'))
+        opts = dict(and_order=state.value('oc_and_order'), subsets_order=state.value('oc_subsets_order'),
+                    enumeration=state.value('oc_enumeration') if 'oc_enumeration' in state.entries else 'enumerate')
     m = U.Meter(cap)
     a = O.Arena(m)
     try:

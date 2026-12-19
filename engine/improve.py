@@ -19,7 +19,8 @@ import hashlib
 import random
 
 ALTERNATIVES = {'oc_and_order': ('as-written', 'right-first'),
-                'oc_subsets_order': ('by-size', 'by-inclusion')}
+                'oc_subsets_order': ('by-size', 'by-inclusion'),
+                'oc_enumeration': ('enumerate', 'grow')}
 PROPOSALS = 12
 
 
