@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "c": 100,
+  "e": 10
+ },
+ "term": "maximum(n, integers(1, None), n, (n ** 3 + c) % (n + e) == 0)"
+}

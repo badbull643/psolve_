@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "n": 30,
+  "m": 3
+ },
+ "term": "count(S, subsets(integers(1, n)), total(a, S, a) % m == 0)"
+}

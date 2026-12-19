@@ -1,0 +1,29 @@
+{
+ "problem": "A04",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 0.32,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A04",
+  "kind": "min",
+  "params": {
+   "c": 41
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "40",
+    "witness": "40",
+    "exhausted": "True",
+    "seconds": "0.118"
+   }
+  },
+  "answer": 40,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 0.2
+ }
+}

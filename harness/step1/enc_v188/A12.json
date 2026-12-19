@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "N": 2026,
+  "m": 5
+ },
+ "term": "count(n, integers(1, N), (n ** 2 + 1) % m == 0)"
+}

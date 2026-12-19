@@ -1,0 +1,52 @@
+{
+ "problem": "A03",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 110.33,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A03",
+  "kind": "count",
+  "params": {
+   "n": 12
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "timeout",
+    "count_so_far": "74006",
+    "checked": "1585153",
+    "seconds": "13.702"
+   },
+   "small_cases": {
+    "n | others_actual": {
+     "values": {
+      "0": "1",
+      "1": "1",
+      "2": "2",
+      "3": "5",
+      "4": "14",
+      "5": "42",
+      "6": "132",
+      "7": "429",
+      "8": "1430",
+      "9": "4862",
+      "10": "16796"
+     },
+     "skipped": [],
+     "description": {
+      "family": "relation from verbs",
+      "formula": "(-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0",
+      "heldout": 6
+     },
+     "prediction": "208012"
+    }
+   }
+  },
+  "answer": 208012,
+  "strength": "pattern",
+  "how": "relation from verbs in n, 6 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0",
+  "seconds": 110.2
+ }
+}

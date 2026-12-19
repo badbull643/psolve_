@@ -1,0 +1,60 @@
+{
+ "problem": "A01",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 26.86,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A01",
+  "kind": "count",
+  "params": {
+   "n": 40,
+   "gap": 2
+  },
+  "budget": 120.0,
+  "stages": {
+   "small_cases": {
+    "n | others_actual": {
+     "values": {
+      "0": "1",
+      "1": "2",
+      "2": "4",
+      "3": "6",
+      "4": "9",
+      "5": "15",
+      "6": "25",
+      "7": "40",
+      "8": "64",
+      "9": "104",
+      "10": "169",
+      "11": "273",
+      "12": "441",
+      "13": "714",
+      "14": "1156",
+      "15": "1870",
+      "16": "3025",
+      "17": "4895",
+      "18": "7921",
+      "19": "12816",
+      "20": "20736",
+      "21": "33552",
+      "22": "54289",
+      "23": "87841"
+     },
+     "skipped": [],
+     "description": {
+      "family": "relation from verbs",
+      "formula": "(-1)*a(n) + (1)*a(n-1) + (1)*a(n-3) + (1)*a(n-4) = 0",
+      "heldout": 15
+     },
+     "prediction": "313679521"
+    }
+   }
+  },
+  "answer": 313679521,
+  "strength": "pattern",
+  "how": "relation from verbs in n, 15 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-3) + (1)*a(n-4) = 0",
+  "seconds": 26.7
+ }
+}

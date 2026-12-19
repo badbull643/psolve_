@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "n": 40,
+  "gap": 2
+ },
+ "term": "count(S, subsets(integers(1, n)), forall(a, S, not member(a + gap, S)))"
+}

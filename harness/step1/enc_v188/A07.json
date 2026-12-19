@@ -1,0 +1,8 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "n": 30
+ },
+ "term": "maximum(S, subsets(integers(1, n)), card(S), forall(a, S, forall(b, S, (a == b) or (b % a != 0))))"
+}

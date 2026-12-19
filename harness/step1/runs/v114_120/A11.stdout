@@ -1,0 +1,18 @@
+EVIDENCE REPORT for A11
+Question kind: max; constants: {'c': 100, 'e': 10}
+Direct evaluation did not finish in 2.002 s; best so far 890
+Direct evaluation did not finish in 35.723 s; best so far 890
+Direct evaluation did not finish in 23.815 s; best so far 890
+Direct evaluation did not finish in 3.971 s; best so far 890
+Full-size stage stopped at the end of its time window.
+Full-size stage stopped at the end of its time window.
+Full-size stage stopped at the end of its time window.
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 65.5 s, gain 1.00; small[c|others_actual] 3.0 s, gain 0.00; small[c|others_small] 17.7 s, gain 0.00; small[e|others_actual] 3.0 s, gain 0.00; small[e|others_small] 0.0 s, gain 0.00; full 19.5 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 4, by the V94 rule 8; planner CPU 46.87 s; 7 s left over, given to discovery
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.011 evidence per second; record 0 of 1
+  Control arm (V77): full did not beat the plain route at equal cost (levels 0 against 1); record 0 won, 1 not
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (max/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['families']; indispensable step: families
+ANSWER: 890   [evidence: partial; best found before the direct search was stopped]

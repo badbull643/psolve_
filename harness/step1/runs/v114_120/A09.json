@@ -1,0 +1,29 @@
+{
+ "problem": "A09",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 1.32,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A09",
+  "kind": "count",
+  "params": {
+   "s": 20,
+   "m": 9
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "36",
+    "exhausted": "True",
+    "seconds": "0.109"
+   }
+  },
+  "answer": 36,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 1.2
+ }
+}

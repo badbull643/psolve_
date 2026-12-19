@@ -1,0 +1,37 @@
+{
+ "problem": "A11",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 115.86,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A11",
+  "kind": "max",
+  "params": {
+   "c": 100,
+   "e": 10
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "timeout",
+    "value": "890",
+    "witness": "890",
+    "checked": "4341761",
+    "exhausted": "False",
+    "seconds": "3.971"
+   },
+   "full_size": {
+    "quick_local_search": {
+     "value": "None"
+    },
+    "monotone": null
+   }
+  },
+  "answer": 890,
+  "strength": "partial",
+  "how": "best found before the direct search was stopped",
+  "seconds": 115.7
+ }
+}

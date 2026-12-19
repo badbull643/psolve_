@@ -1,0 +1,16 @@
+A01 26.9 0 {'answer': 313679521, 'strength': 'pattern', 'status': None, 'chosen': None, 'how': 'relation from verbs in n, 15 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-3) + (1)*a(n-4) = 0'}
+A02 19.0 0 {'answer': 176214841, 'strength': 'pattern', 'status': None, 'chosen': None, 'how': 'relation from verbs in n, 3 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0'}
+A03 110.3 0 {'answer': 208012, 'strength': 'pattern', 'status': None, 'chosen': None, 'how': 'relation from verbs in n, 6 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0'}
+A04 0.3 0 {'answer': 40, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A05 0.3 0 {'answer': 4320, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A06 1.3 0 {'answer': 266, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A07 80.8 0 {'answer': 15, 'strength': 'pattern', 'status': None, 'chosen': None, 'how': 'relation from verbs in n, 16 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * 1) = 0'}
+A08 0.3 0 {'answer': 360, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A09 1.3 0 {'answer': 36, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A10 2.6 0 {'answer': 4368, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A11 115.9 0 {'answer': 890, 'strength': 'partial', 'status': None, 'chosen': None, 'how': 'best found before the direct search was stopped'}
+A12 1.3 0 {'answer': 810, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A13 2.3 0 {'answer': 26, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A14 1.8 0 {'answer': 1026, 'strength': 'exhaustive', 'status': None, 'chosen': None, 'how': 'evaluated exhaustively at the stated size'}
+A15 0.8 0 {'answer': 24, 'strength': 'exact-structure', 'status': None, 'chosen': None, 'how': 'evaluated at the stated size, with a stop rule checked on samples: stop rule: a term equal to a target did not decrease on every value seen, so the search stopped once it passed the target'}
+A16 33.5 0 {'answer': 357914624, 'strength': 'pattern', 'status': None, 'chosen': None, 'how': 'relation from verbs in n, 15 held-out checks: (1/4)*a(n) + (-1/2)*a(n-1) + (-1/2)*a(n-3) + (1)*a(n-4) = 0'}

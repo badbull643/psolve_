@@ -1,0 +1,23 @@
+# Engine
+
+`psolve/` is CP70's complete package (94 modules, byte-identical to the old repo's `v212_self_application/strict_source/psolve` at commit `569d923`) plus CP84's nine `b_*` modules. See `../docs/PROVENANCE.md`.
+
+Where the BASELINE items live:
+
+| Item | Modules |
+|---|---|
+| B objects, identity | `base_objects`, `structural_identity`, `compositional_objects`, `finite_map` |
+| Elementary instruction set | `elementary` |
+| Elementary operations on B objects (V26/V77 verbs) | `operation_algebra` |
+| Proof kernel | `reasoning`, `scoped_proof`, `proof_rules` |
+| Meter | `residual_unified` |
+| Interpreter, dispatch | `learned_dispatch`, `program_kernel` |
+| Search and synthesis | `universal_discovery`, `syntax_growth`, CP66–CP70: `relational_discovery`, `collection_discovery`, `adaptive_collection`, `hypersection_discovery` |
+| Library | `recursive_programs`, `program_learning`, `induce_core` |
+| Tasks, recursive obligations | `task_runtime`, `worklets`, `discovery`, `dependent_build`, `typed_repair`, `proof_frontier` |
+| Information, representation | `information_tasks`, `support_tasks`, `representation_tasks`, `equivalence_graph` |
+| Self-application (partial) | `meta_policy`, `meta_portfolio`, `meta_economics`, `strategy_*` |
+| CP84 discovery | `b_streams` (composing discoveries), `b_language` (primitive invention), `b_inquiry` (follow-ups), `b_interventions` (separating examples), `b_generations` (abstraction) |
+| Problem envelope | `mission` (V185 schema), `terms` |
+
+`run_cp70.py` is CP70's runner. It accepts `--term` or `--mission`, but only for nested integer "there exists" claims; anything else is reported as outside.

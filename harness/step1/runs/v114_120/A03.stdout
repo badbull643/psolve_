@@ -1,0 +1,33 @@
+EVIDENCE REPORT for A03
+Question kind: count; constants: {'n': 12}
+Direct evaluation did not finish in 2.002 s
+Small cases, varying n (others actual): 0: 1, 1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862, 10: 16796
+  Named sequence A03:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0 (checked on 6 terms it was not fitted to)
+  Prediction at n = 12: 208012
+Direct evaluation did not finish in 8.411 s
+Direct evaluation did not finish in 30.837 s
+Direct evaluation did not finish in 20.557 s
+Direct evaluation did not finish in 27.407 s
+Direct evaluation did not finish in 13.702 s
+Time allocation (V111): direct 102.9 s, gain 0.00; small[n|others_actual] 6.2 s, gain 4.10; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 4, by the V94 rule 3; planner CPU 0.09 s; 7 s left over, given to discovery
+  obligations: the plain route is estimated to need 0 s of 101 s, so the escalation was weighted down (estimated, V20)
+  Planner against the V94 rule (planner CPU charged): 0.073 against 0.000 evidence per second; record 1 of 1
+Witnesses (typed; the engine reasons over these):
+  Witness [insufficient information] from necessary information: param=n
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+  Necessary information: 2 of 2 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]
+  Curriculum: 2 variants (one condition dropped each) analysed; 2 summaries named on them
+  Named monovariant: "q14" (the coordinate sum of the positions holding 0) is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named monovariant: "q4" (the largest coordinate among the positions holding 0) is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q12" (the number of the positions holding 0 where coordinate 0 is 0 mod 2, mod 2) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q37" (the coordinate sum of the positions holding 1, mod 3) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q3" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Sequences): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+ANSWER: 208012   [evidence: pattern; relation from verbs in n, 6 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0]
+Named in this run (ranked by compression): condition (count(i in integers(0, ((2 * n) - 1)): (s[i] = 0)) = n) [indispensable condition, score -2]; condition forall(k in integers(0, (2 * n)): (count(i in integers(0, (k [indispensable condition, score -2]; monovariant q14 under rotate [monovariant, score -3]; invariant q12 under rotate [invariant, score -4]

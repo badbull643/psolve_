@@ -1,0 +1,19 @@
+EVIDENCE REPORT for A14
+Question kind: count; constants: {'n': 10, 'k': 3}
+Direct evaluation at the stated size finished in 0.263 s: 1026
+Time allocation (V111): direct 0.3 s, gain 5.00; small[n|others_actual] 0.0 s, gain 0.00; small[n|others_small] 0.0 s, gain 0.00; small[k|others_actual] 0.0 s, gain 0.00; small[k|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 115 s left over, given to discovery
+Witnesses (typed; the engine reasons over these):
+  Witness [insufficient information] from necessary information: param=n
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Implication: "(c[n] != c[1])" implies "forall(i in integers(1, (n - 1)): (c[i] != c[(i + 1)]))" on every small object (6 objects): the second is redundant given the first there
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+  Necessary information: 2 of 2 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]
+  Curriculum: 2 variants (one condition dropped each) analysed; 0 summaries named on them
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Functions): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 1026   [evidence: exhaustive; evaluated exhaustively at the stated size]
+Named in this run (ranked by compression): condition forall(i in integers(1, (n - 1)): (c[i] != c[(i + 1)])) [indispensable condition, score -2]; condition (c[n] != c[1]) [indispensable condition, score -2]

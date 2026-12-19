@@ -1,0 +1,10 @@
+EVIDENCE REPORT for A15
+Question kind: min; constants: {'lo': 1}
+Direct evaluation at the stated size finished in 0.221 s: 24 (example: 24)
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.2 s, gain 4.00; small[lo|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.02 s; 116 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (min/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 24   [evidence: exact-structure; evaluated at the stated size, with a stop rule checked on samples: stop rule: a term equal to a target did not decrease on every value seen, so the search stopped once it passed the target]

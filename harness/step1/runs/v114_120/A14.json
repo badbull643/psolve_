@@ -1,0 +1,29 @@
+{
+ "problem": "A14",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 1.77,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A14",
+  "kind": "count",
+  "params": {
+   "n": 10,
+   "k": 3
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "1026",
+    "exhausted": "True",
+    "seconds": "0.263"
+   }
+  },
+  "answer": 1026,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 1.6
+ }
+}

@@ -1,0 +1,7 @@
+EVIDENCE REPORT for A05
+Question kind: sum; constants: {'N': 2024}
+Direct evaluation at the stated size finished in 0.115 s: 4320
+Time allocation (V111): direct 0.1 s, gain 5.00; small[N|others_actual] 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 116 s left over, given to discovery
+Route record (sum/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 4320   [evidence: exhaustive; evaluated exhaustively at the stated size]

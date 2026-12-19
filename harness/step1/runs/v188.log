@@ -1,0 +1,16 @@
+A01 0.3 0 {'answer': 313679521, 'strength': None, 'status': 'certified_exact', 'chosen': 'synthesized', 'how': None}
+A02 1.0 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A03 0.8 0 {'answer': 208012, 'strength': None, 'status': 'certified_exact', 'chosen': 'lazy', 'how': None}
+A04 0.3 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A05 0.5 0 {'answer': 4320, 'strength': None, 'status': 'certified_exact', 'chosen': 'lazy', 'how': None}
+A06 0.3 0 {'answer': 266, 'strength': None, 'status': 'certified_exact', 'chosen': 'lazy', 'how': None}
+A07 0.3 0 {'answer': 15, 'strength': None, 'status': 'certified_exact', 'chosen': 'synthesized', 'how': None}
+A08 0.3 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A09 0.3 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A10 0.3 0 {'answer': 4368, 'strength': None, 'status': 'certified_exact', 'chosen': 'synthesized', 'how': None}
+A11 0.3 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A12 0.3 0 {'answer': 810, 'strength': None, 'status': 'certified_exact', 'chosen': 'lazy', 'how': None}
+A13 0.3 0 {'answer': 26, 'strength': None, 'status': 'certified_exact', 'chosen': 'literal', 'how': None}
+A14 0.3 0 {'answer': 1026, 'strength': None, 'status': 'certified_exact', 'chosen': 'synthesized', 'how': None}
+A15 0.3 0 {'answer': None, 'strength': None, 'status': 'unresolved', 'chosen': 'lazy', 'how': None}
+A16 1.2 0 {'answer': 357914624, 'strength': None, 'status': 'certified_exact', 'chosen': 'lazy', 'how': None}

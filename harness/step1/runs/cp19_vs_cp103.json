@@ -1,0 +1,368 @@
+[
+ [
+  "B01",
+  "ACTIVE_SCOPED",
+  "Immutable typed B object arena, identity and constructor algebra",
+  4,
+  [
+   "base_objects",
+   "finite_map",
+   "structural_identity"
+  ],
+  [
+   "base_objects",
+   "structural_identity"
+  ]
+ ],
+ [
+  "B02",
+  "PARTIAL",
+  "Literal syntax, binding, typed finite-map data and task/claim envelope",
+  4,
+  [
+   "reasoning",
+   "terms"
+  ],
+  [
+   "reasoning"
+  ]
+ ],
+ [
+  "B03",
+  "PARTIAL",
+  "General recursive task/subtask dispatch, dependent output and naming",
+  3,
+  [],
+  []
+ ],
+ [
+  "B04",
+  "PARTIAL",
+  "Recursive acquired dispatch, matching, substitution, request vectors",
+  2,
+  [],
+  []
+ ],
+ [
+  "B05",
+  "PARTIAL",
+  "Explicit proof context, conditional deductions, local proof kernel",
+  5,
+  [],
+  []
+ ],
+ [
+  "B06",
+  "PARTIAL",
+  "Proof/definition/strategy DAG, proof/result binding, registry and nami",
+  3,
+  [],
+  []
+ ],
+ [
+  "B07",
+  "PARTIAL",
+  "Multi-type construction and return obligation representation",
+  3,
+  [],
+  []
+ ],
+ [
+  "B08",
+  "PARTIAL",
+  "Resumable independent worklets, alternative queues, shared pending/sol",
+  3,
+  [],
+  []
+ ],
+ [
+  "I01",
+  "PARTIAL",
+  "Certified failures vs empirical failures, witness/obligation objects",
+  4,
+  [],
+  []
+ ],
+ [
+  "I02",
+  "PARTIAL",
+  "Necessary information, indispensable conditions and support profiles",
+  2,
+  [],
+  []
+ ],
+ [
+  "I03",
+  "PARTIAL",
+  "Collective avoidance, alternatives and unavoidable families",
+  2,
+  [],
+  []
+ ],
+ [
+  "I04",
+  "PARTIAL",
+  "Recursive cut construction, weaker sufficient lemmas, return obligatio",
+  2,
+  [],
+  []
+ ],
+ [
+  "I05",
+  "PARTIAL",
+  "Representation transport, residual equivalence, lost information certi",
+  4,
+  [],
+  []
+ ],
+ [
+  "I06",
+  "PARTIAL",
+  "Proof-carrying equivalence, congruence/explanations, class matching, c",
+  3,
+  [],
+  []
+ ],
+ [
+  "I07",
+  "PARTIAL",
+  "Question discovery, conflicting evidence/alternative explanations, bou",
+  3,
+  [],
+  []
+ ],
+ [
+  "I08",
+  "PARTIAL",
+  "General structural profiles and interaction/forgetting/quotient/separa",
+  2,
+  [],
+  []
+ ],
+ [
+  "G01",
+  "PARTIAL",
+  "Elementary verb composition, separate/abstract/reify/name, legality/re",
+  4,
+  [
+   "terms"
+  ],
+  []
+ ],
+ [
+  "G02",
+  "PARTIAL",
+  "Typed dynamic grammar, abstract names, definition hierarchy, true exec",
+  2,
+  [],
+  []
+ ],
+ [
+  "G03",
+  "PARTIAL",
+  "General goal-directed candidate generation, open typed holes and failu",
+  3,
+  [],
+  []
+ ],
+ [
+  "G04",
+  "PARTIAL",
+  "Checked guarded lemma/contract acquisition, joint vector anti-unificat",
+  4,
+  [],
+  []
+ ],
+ [
+  "G05",
+  "PARTIAL",
+  "Connected proof DAG cuts, live trace induction/rehearsal, reusable exe",
+  3,
+  [],
+  []
+ ],
+ [
+  "G06",
+  "PARTIAL",
+  "Proof register composition, exact CSE, pruning, plan distillation",
+  3,
+  [
+   "program_kernel"
+  ],
+  []
+ ],
+ [
+  "G07",
+  "PARTIAL",
+  "Recursive and dependent program construction",
+  3,
+  [],
+  []
+ ],
+ [
+  "G08",
+  "PARTIAL",
+  "Selective admission, validation portfolios, actual acquisition/use cos",
+  4,
+  [],
+  []
+ ],
+ [
+  "S01",
+  "PARTIAL",
+  "B representations of strategies, task populations and live ready/work ",
+  4,
+  [],
+  []
+ ],
+ [
+  "S02",
+  "PARTIAL",
+  "Self-application to cost, scheduler, grammar policies and internal val",
+  3,
+  [],
+  []
+ ],
+ [
+  "S03",
+  "PARTIAL",
+  "Scoped live experiments, work/evidence reuse, counterfactual decisions",
+  3,
+  [],
+  []
+ ],
+ [
+  "S04",
+  "PARTIAL",
+  "Proof/region/factor/lane/fusion, compositional self-application",
+  4,
+  [],
+  []
+ ],
+ [
+  "S05",
+  "PARTIAL",
+  "Same-session curriculum, independent train/validation evidence, transf",
+  3,
+  [],
+  []
+ ],
+ [
+  "R01",
+  "PARTIAL",
+  "Resource budgeting, interruption, continuation, checkpoint state inclu",
+  4,
+  [],
+  []
+ ],
+ [
+  "R02",
+  "PARTIAL",
+  "Structural overhead reduction, shared frozen proofs and efficient iden",
+  4,
+  [
+   "structural_identity"
+  ],
+  [
+   "structural_identity"
+  ]
+ ],
+ [
+  "R03",
+  "PARTIAL",
+  "Append-only audit, provenance, no hidden helper/answer input, isolatio",
+  3,
+  [],
+  []
+ ],
+ [
+  "X01",
+  "EXCLUDED_MATH",
+  "Legacy polynomial/number theory, graph/optimization, symbolic carriers",
+  2,
+  [],
+  []
+ ],
+ [
+  "X02",
+  "RESEARCH_ONLY",
+  "Unrestricted conjectures, mathematical universality or representation-",
+  3,
+  [],
+  []
+ ],
+ [
+  "X03",
+  "OUT_OF_CURRENT_G1",
+  "External Qwen encoding/amplification and existing domain adapters",
+  2,
+  [],
+  []
+ ],
+ [
+  "B09",
+  "PARTIAL",
+  "Extensible typed B task-service registry and self-describing request/r",
+  2,
+  [],
+  []
+ ],
+ [
+  "B10",
+  "PARTIAL",
+  "Broader logical root envelopes and context-general proof contracts",
+  3,
+  [],
+  []
+ ],
+ [
+  "G09",
+  "PARTIAL",
+  "Typed structural verb algebra and naming functions by relations/invers",
+  3,
+  [
+   "terms"
+  ],
+  []
+ ],
+ [
+  "I09",
+  "PARTIAL",
+  "Bounded certified exclusion, contrast witnesses and boundary cases",
+  3,
+  [],
+  []
+ ],
+ [
+  "S06",
+  "PARTIAL",
+  "Endogenous internal tasks, evidence questions, validation standards an",
+  3,
+  [],
+  []
+ ],
+ [
+  "S07",
+  "PARTIAL",
+  "Recursive self-application and policy/cost-model construction",
+  3,
+  [],
+  []
+ ],
+ [
+  "R04",
+  "PENDING",
+  "Latest-source independent worker custody and replay",
+  2,
+  [],
+  []
+ ],
+ [
+  "R05",
+  "PARTIAL",
+  "Admission, state/log binding and whole-resource accounting",
+  3,
+  [],
+  []
+ ]
+]

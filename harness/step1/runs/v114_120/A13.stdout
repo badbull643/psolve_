@@ -1,0 +1,15 @@
+EVIDENCE REPORT for A13
+Question kind: count; constants: {'n': 5}
+Direct evaluation at the stated size finished in 0.093 s: 26
+Time allocation (V111): direct 0.1 s, gain 5.00; small[n|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 116 s left over, given to discovery
+Witnesses (typed; the engine reasons over these):
+  Witness [insufficient information] from necessary information: param=n
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Functions): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 26   [evidence: exhaustive; evaluated exhaustively at the stated size]

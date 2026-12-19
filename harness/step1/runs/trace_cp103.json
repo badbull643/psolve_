@@ -1,0 +1,823 @@
+{
+ "loaded": [
+  "CP100/evaluator.py",
+  "CP100/run.py",
+  "CP101/branches.py",
+  "CP101/discover.py",
+  "CP101/run.py",
+  "CP102/diagnose.py",
+  "CP102/intervene.py",
+  "CP102/run.py",
+  "CP85/cp82_worlds.py",
+  "CP85/cp83_worlds.py",
+  "CP85/cp84_worlds.py",
+  "CP85/cp85_experiment.py",
+  "CP85/cp85_fresh.py",
+  "CP85/cp85_worlds.py",
+  "CP85/full_engine/psolve/b_rebuild.py",
+  "CP85/full_engine/psolve/base_objects.py",
+  "CP85/full_engine/psolve/compositional_objects.py",
+  "CP85/full_engine/psolve/finite_map.py",
+  "CP85/full_engine/psolve/program_kernel.py",
+  "CP85/full_engine/psolve/reasoning.py",
+  "CP85/full_engine/psolve/structural_identity.py",
+  "CP85/full_engine/psolve/terms.py",
+  "CP85/verify_cp85.py",
+  "CP86/integrated/campaign.py",
+  "CP86/integrated/engine.py",
+  "CP86/integrated/experiment.py",
+  "CP86/integrated/followup.py",
+  "CP86/integrated/panel.py",
+  "CP88/lab/blind.py",
+  "CP88/lab/blindspot.py",
+  "CP88/lab/campaign_trial.py",
+  "CP88/lab/compare_b.py",
+  "CP88/lab/concept.py",
+  "CP88/lab/continuation.py",
+  "CP88/lab/continue_lab.py",
+  "CP88/lab/continuous.py",
+  "CP88/lab/conversion.py",
+  "CP88/lab/distinguish_growth.py",
+  "CP88/lab/editor_adapt.py",
+  "CP88/lab/editor_lab.py",
+  "CP88/lab/editor_test.py",
+  "CP88/lab/grow.py",
+  "CP88/lab/lab.py",
+  "CP88/lab/learn_concept.py",
+  "CP88/lab/live_loop.py",
+  "CP88/lab/primitive.py",
+  "CP88/lab/request_edit.py",
+  "CP88/lab/reuse_extra.py",
+  "CP88/lab/reuse_lab.py",
+  "CP88/lab/reuse_test.py",
+  "CP88/lab/reuse_tree.py",
+  "CP88/lab/self_edit.py",
+  "CP88/lab/verdicts.py",
+  "CP89/run.py",
+  "CP90/evolve.py",
+  "CP90/search.py",
+  "CP91/probes.py",
+  "CP92/worlds.py",
+  "CP93/policy.py",
+  "CP94/engine.py",
+  "CP95/views.py",
+  "CP96/abstract.py",
+  "CP96/check.py",
+  "CP96/transfer.py",
+  "CP97/refine.py",
+  "CP98/core.py",
+  "CP98/run.py",
+  "CP99/router.py",
+  "full_engine.py",
+  "psolver.py"
+ ],
+ "calls": {
+  "full_engine.py": 466,
+  "CP101/branches.py": 136139,
+  "psolver.py": 6384,
+  "CP85/full_engine/psolve/base_objects.py": 40869800,
+  "CP85/full_engine/psolve/structural_identity.py": 4634098,
+  "CP85/full_engine/psolve/compositional_objects.py": 14180881,
+  "CP100/evaluator.py": 101689,
+  "CP99/router.py": 22207,
+  "CP98/core.py": 57282,
+  "CP90/evolve.py": 425628,
+  "CP93/policy.py": 36954,
+  "CP88/lab/live_loop.py": 11,
+  "CP88/lab/editor_lab.py": 154,
+  "CP88/lab/grow.py": 3894,
+  "CP88/lab/self_edit.py": 24694,
+  "CP88/lab/lab.py": 235760,
+  "CP88/lab/request_edit.py": 17,
+  "CP86/integrated/engine.py": 26549293,
+  "CP86/integrated/campaign.py": 925,
+  "CP96/abstract.py": 8193,
+  "CP95/views.py": 695,
+  "CP91/probes.py": 8454,
+  "CP85/full_engine/psolve/b_rebuild.py": 34540913,
+  "CP88/lab/conversion.py": 580,
+  "CP88/lab/compare_b.py": 26,
+  "CP88/lab/primitive.py": 2,
+  "CP88/lab/continue_lab.py": 126,
+  "CP88/lab/learn_concept.py": 752,
+  "CP88/lab/continuous.py": 7441,
+  "CP88/lab/reuse_lab.py": 27661,
+  "CP88/lab/distinguish_growth.py": 2898,
+  "CP92/worlds.py": 8197,
+  "CP94/engine.py": 2208,
+  "CP97/refine.py": 42,
+  "CP101/run.py": 81,
+  "CP101/discover.py": 52,
+  "CP85/full_engine/psolve/reasoning.py": 646,
+  "CP102/intervene.py": 17,
+  "CP102/diagnose.py": 30
+ },
+ "never_loaded": [
+  "CP103/bundle.py",
+  "CP103/run.py",
+  "CP103/test_full.py"
+ ],
+ "loaded_not_called": [
+  "CP100/run.py",
+  "CP102/run.py",
+  "CP85/cp82_worlds.py",
+  "CP85/cp83_worlds.py",
+  "CP85/cp84_worlds.py",
+  "CP85/cp85_experiment.py",
+  "CP85/cp85_fresh.py",
+  "CP85/cp85_worlds.py",
+  "CP85/full_engine/psolve/finite_map.py",
+  "CP85/full_engine/psolve/program_kernel.py",
+  "CP85/full_engine/psolve/terms.py",
+  "CP85/verify_cp85.py",
+  "CP86/integrated/experiment.py",
+  "CP86/integrated/followup.py",
+  "CP86/integrated/panel.py",
+  "CP88/lab/blind.py",
+  "CP88/lab/blindspot.py",
+  "CP88/lab/campaign_trial.py",
+  "CP88/lab/concept.py",
+  "CP88/lab/continuation.py",
+  "CP88/lab/editor_adapt.py",
+  "CP88/lab/editor_test.py",
+  "CP88/lab/reuse_extra.py",
+  "CP88/lab/reuse_test.py",
+  "CP88/lab/reuse_tree.py",
+  "CP88/lab/verdicts.py",
+  "CP89/run.py",
+  "CP90/search.py",
+  "CP96/check.py",
+  "CP96/transfer.py",
+  "CP98/run.py"
+ ],
+ "top_funcs": [
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "op",
+   22225650
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "<genexpr>",
+   15596472
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "args",
+   11615767
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "run",
+   11585363
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "evaluate",
+   9038733
+  ],
+  [
+   "CP85/full_engine/psolve/compositional_objects.py",
+   "<genexpr>",
+   7303098
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "<genexpr>",
+   6895373
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "apply",
+   6732056
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "pure",
+   4120288
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "<genexpr>",
+   3717532
+  ],
+  [
+   "CP85/full_engine/psolve/compositional_objects.py",
+   "_add",
+   2947617
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "arithmetic",
+   2734896
+  ],
+  [
+   "CP85/full_engine/psolve/structural_identity.py",
+   "resolve",
+   2669010
+  ],
+  [
+   "CP85/full_engine/psolve/structural_identity.py",
+   "intern",
+   1965078
+  ],
+  [
+   "CP85/full_engine/psolve/compositional_objects.py",
+   "_intern",
+   1965078
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "pay",
+   1104582
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "make",
+   982539
+  ],
+  [
+   "CP85/full_engine/psolve/compositional_objects.py",
+   "compose",
+   982539
+  ],
+  [
+   "CP85/full_engine/psolve/compositional_objects.py",
+   "_compose",
+   982539
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "value",
+   755950
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "proposals",
+   707208
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "generate",
+   684378
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "cross",
+   601371
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "atom",
+   586524
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "size",
+   493567
+  ],
+  [
+   "CP90/evolve.py",
+   "evaluate",
+   346792
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "bind",
+   271315
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "pay",
+   255029
+  ],
+  [
+   "CP88/lab/lab.py",
+   "sites",
+   201015
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "call",
+   175351
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "symbol",
+   175351
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "datum",
+   156629
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "loops",
+   135052
+  ],
+  [
+   "CP101/branches.py",
+   "<genexpr>",
+   123289
+  ],
+  [
+   "CP85/full_engine/psolve/base_objects.py",
+   "value",
+   121705
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "conflict",
+   94446
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "put",
+   94163
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "features",
+   94079
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "fill",
+   48540
+  ],
+  [
+   "CP100/evaluator.py",
+   "<genexpr>",
+   45850
+  ],
+  [
+   "CP90/evolve.py",
+   "<genexpr>",
+   43745
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "contains",
+   37444
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "closed",
+   36457
+  ],
+  [
+   "CP90/evolve.py",
+   "<lambda>",
+   29523
+  ],
+  [
+   "CP93/policy.py",
+   "<genexpr>",
+   27888
+  ],
+  [
+   "CP100/evaluator.py",
+   "sign",
+   26807
+  ],
+  [
+   "CP86/integrated/engine.py",
+   "propose",
+   26514
+  ],
+  [
+   "CP88/lab/reuse_lab.py",
+   "val",
+   25410
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "sources",
+   23664
+  ],
+  [
+   "CP98/core.py",
+   "features_of",
+   22493
+  ],
+  [
+   "CP100/evaluator.py",
+   "compare",
+   20684
+  ],
+  [
+   "CP98/core.py",
+   "<genexpr>",
+   20248
+  ],
+  [
+   "CP88/lab/self_edit.py",
+   "rewrite",
+   18404
+  ],
+  [
+   "CP88/lab/lab.py",
+   "<genexpr>",
+   13986
+  ],
+  [
+   "CP101/branches.py",
+   "numbers",
+   12220
+  ],
+  [
+   "CP99/router.py",
+   "attempt",
+   11727
+  ],
+  [
+   "CP88/lab/lab.py",
+   "make",
+   10520
+  ],
+  [
+   "CP93/policy.py",
+   "size",
+   9058
+  ],
+  [
+   "CP85/full_engine/psolve/b_rebuild.py",
+   "replace",
+   8836
+  ],
+  [
+   "CP91/probes.py",
+   "label",
+   8454
+  ]
+ ],
+ "funcs_by_file": {
+  "full_engine.py": [
+   "<lambda>",
+   "__init__",
+   "add",
+   "batch",
+   "enqueue",
+   "explore",
+   "improvement",
+   "replay",
+   "step",
+   "summary",
+   "supported",
+   "validate"
+  ],
+  "CP101/branches.py": [
+   "<genexpr>",
+   "__getattr__",
+   "__init__",
+   "clone",
+   "delta",
+   "numbers",
+   "opposite",
+   "read",
+   "step"
+  ],
+  "psolver.py": [
+   "<genexpr>",
+   "dispatch",
+   "enqueue",
+   "finite_step",
+   "grid",
+   "holes",
+   "integer",
+   "natural",
+   "panel",
+   "require",
+   "row",
+   "step"
+  ],
+  "CP85/full_engine/psolve/base_objects.py": [
+   "<genexpr>",
+   "<lambda>",
+   "__init__",
+   "args",
+   "atom",
+   "call",
+   "datum",
+   "make",
+   "op",
+   "pack",
+   "pay",
+   "seq",
+   "symbol",
+   "unpack",
+   "value",
+   "visit"
+  ],
+  "CP85/full_engine/psolve/structural_identity.py": [
+   "__init__",
+   "intern",
+   "resolve"
+  ],
+  "CP85/full_engine/psolve/compositional_objects.py": [
+   "<genexpr>",
+   "__init__",
+   "_add",
+   "_compose",
+   "_intern",
+   "compose"
+  ],
+  "CP100/evaluator.py": [
+   "<genexpr>",
+   "<lambda>",
+   "assess",
+   "compare",
+   "complete",
+   "dominance",
+   "features",
+   "learn",
+   "observe",
+   "predict",
+   "prepare",
+   "settle",
+   "sign"
+  ],
+  "CP99/router.py": [
+   "<genexpr>",
+   "<lambda>",
+   "__init__",
+   "attempt",
+   "challenge",
+   "complete",
+   "fork",
+   "key",
+   "menu",
+   "monitor",
+   "observe",
+   "order",
+   "prepare",
+   "score",
+   "winner"
+  ],
+  "CP98/core.py": [
+   "<genexpr>",
+   "__init__",
+   "assign",
+   "attempt",
+   "begin",
+   "credit",
+   "draws",
+   "features_of",
+   "finish",
+   "improve",
+   "menu",
+   "monitor",
+   "score",
+   "start"
+  ],
+  "CP90/evolve.py": [
+   "<genexpr>",
+   "<lambda>",
+   "edit",
+   "evaluate",
+   "initial",
+   "rank"
+  ],
+  "CP93/policy.py": [
+   "<genexpr>",
+   "decide",
+   "size"
+  ],
+  "CP88/lab/live_loop.py": [
+   "<genexpr>",
+   "__init__",
+   "laws",
+   "observe"
+  ],
+  "CP88/lab/editor_lab.py": [
+   "<genexpr>",
+   "<lambda>",
+   "__init__",
+   "ask",
+   "compose_editor",
+   "depth",
+   "execute",
+   "laws",
+   "primitives",
+   "sample"
+  ],
+  "CP88/lab/grow.py": [
+   "<genexpr>",
+   "compute",
+   "equality",
+   "packed",
+   "rec",
+   "term",
+   "variables"
+  ],
+  "CP88/lab/self_edit.py": [
+   "<genexpr>",
+   "canonical",
+   "edits",
+   "expand",
+   "key",
+   "orient",
+   "rewrite"
+  ],
+  "CP88/lab/lab.py": [
+   "<genexpr>",
+   "add",
+   "audit",
+   "check",
+   "check_form",
+   "distance",
+   "gaps",
+   "hole",
+   "make",
+   "mass",
+   "match",
+   "put",
+   "raw",
+   "search",
+   "sites",
+   "subst"
+  ],
+  "CP88/lab/request_edit.py": [
+   "<genexpr>",
+   "cost",
+   "split"
+  ],
+  "CP86/integrated/engine.py": [
+   "<genexpr>",
+   "<lambda>",
+   "__init__",
+   "acquire",
+   "apply",
+   "bind",
+   "conflict",
+   "expand",
+   "features",
+   "goal",
+   "lift",
+   "pay",
+   "propose",
+   "put",
+   "receipt",
+   "reflections",
+   "run",
+   "size",
+   "solve",
+   "template",
+   "walk"
+  ],
+  "CP86/integrated/campaign.py": [
+   "<genexpr>",
+   "reflect",
+   "solve"
+  ],
+  "CP96/abstract.py": [
+   "<genexpr>",
+   "<lambda>",
+   "inputs_used",
+   "inspect",
+   "partition",
+   "schedule",
+   "streams"
+  ],
+  "CP95/views.py": [
+   "apply_op",
+   "probe",
+   "visit"
+  ],
+  "CP91/probes.py": [
+   "label"
+  ],
+  "CP85/full_engine/psolve/b_rebuild.py": [
+   "<genexpr>",
+   "<lambda>",
+   "add",
+   "arithmetic",
+   "closed",
+   "contains",
+   "cross",
+   "domain",
+   "evaluate",
+   "fill",
+   "generate",
+   "induction",
+   "leaves",
+   "loops",
+   "objective",
+   "paths",
+   "policies",
+   "proposals",
+   "pure",
+   "reads",
+   "replace",
+   "revise",
+   "run",
+   "save",
+   "selectors",
+   "sources",
+   "step",
+   "trial",
+   "unify",
+   "value",
+   "visit",
+   "wire"
+  ],
+  "CP88/lab/conversion.py": [
+   "<genexpr>",
+   "<lambda>",
+   "check",
+   "derive",
+   "expand",
+   "instantiate",
+   "learn",
+   "name",
+   "rename",
+   "require",
+   "solve",
+   "template",
+   "term",
+   "tokens",
+   "validate"
+  ],
+  "CP88/lab/compare_b.py": [
+   "<genexpr>",
+   "child",
+   "compare",
+   "encode",
+   "inspect"
+  ],
+  "CP88/lab/primitive.py": [
+   "require"
+  ],
+  "CP88/lab/continue_lab.py": [
+   "<genexpr>",
+   "parse",
+   "task_from_json"
+  ],
+  "CP88/lab/learn_concept.py": [
+   "insist"
+  ],
+  "CP88/lab/continuous.py": [
+   "<genexpr>",
+   "add",
+   "attempt",
+   "audit",
+   "check",
+   "convert",
+   "draw",
+   "fit_value",
+   "kind",
+   "ranked",
+   "remember",
+   "retrieve",
+   "run",
+   "step"
+  ],
+  "CP88/lab/reuse_lab.py": [
+   "<lambda>",
+   "compile_law",
+   "expr",
+   "laws",
+   "truth",
+   "val"
+  ],
+  "CP88/lab/distinguish_growth.py": [
+   "interpret",
+   "run",
+   "values"
+  ],
+  "CP92/worlds.py": [
+   "credit"
+  ],
+  "CP94/engine.py": [
+   "<genexpr>",
+   "graft"
+  ],
+  "CP97/refine.py": [
+   "context",
+   "execute"
+  ],
+  "CP101/run.py": [
+   "check_inputs",
+   "external_jobs"
+  ],
+  "CP101/discover.py": [
+   "forecast",
+   "predict"
+  ],
+  "CP85/full_engine/psolve/reasoning.py": [
+   "decode",
+   "encode"
+  ],
+  "CP102/intervene.py": [
+   "<lambda>",
+   "groups",
+   "transplant"
+  ],
+  "CP102/diagnose.py": [
+   "<genexpr>",
+   "contrast",
+   "grades"
+  ]
+ }
+}

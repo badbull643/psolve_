@@ -1,0 +1,98 @@
+{
+ "problem": "A05",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.52,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "answer": 4320,
+  "certificate": {
+   "carrier_assignments": 2024,
+   "carrier_slots": 1,
+   "counts": {
+    "abstract_node": 6000,
+    "clause_program": 4,
+    "closed_scalar": 4,
+    "cofactor": 2024,
+    "demand": 6,
+    "domain_descriptor": 1,
+    "intern": 2031,
+    "lexical_compile": 9,
+    "lower": 13,
+    "order_candidate": 1,
+    "rewrite": 3041,
+    "rewrite_demand": 6,
+    "state": 2015,
+    "substitution": 6072
+   },
+   "elimination_order": [
+    0
+   ],
+   "kind": "v187_lazy_program",
+   "nodes": 2031,
+   "paid": 21227,
+   "program": [],
+   "project": true,
+   "source_assignments": 2024,
+   "source_slots": 1,
+   "stats": {
+    "cofactors": 2024,
+    "interval_splits": 999,
+    "states": 2015
+   },
+   "task_digest": "b72ffdd2170f15b0a3c0ec38eb196af9ed049e01a790f7cf995020f9d67e08cd",
+   "template_calls": [],
+   "templates": {},
+   "used_templates": {},
+   "value": [
+    "int",
+    4320
+   ]
+  },
+  "chosen": "lazy",
+  "counts": {
+   "abstract_node": 6000,
+   "clause_program": 4,
+   "closed_scalar": 4,
+   "cofactor": 2024,
+   "demand": 6,
+   "domain_descriptor": 1,
+   "intern": 2031,
+   "lexical_compile": 9,
+   "lower": 13,
+   "order_candidate": 1,
+   "rewrite": 3041,
+   "rewrite_demand": 6,
+   "state": 2015,
+   "substitution": 6072
+  },
+  "elapsed": 0.21057633899999928,
+  "paid": 21227,
+  "replay_paid": 21227,
+  "status": "certified_exact",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "abstract_node": 1,
+    "clause_program": 2,
+    "closed_scalar": 4,
+    "coefficient_node": 1,
+    "domain_descriptor": 1,
+    "intern": 8,
+    "lexical_compile": 9,
+    "lower": 13,
+    "rewrite": 4
+   },
+   "paid": 43,
+   "patterns": [],
+   "reason": "no economical verified transformation",
+   "stage": "synthesis",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "b72ffdd2170f15b0a3c0ec38eb196af9ed049e01a790f7cf995020f9d67e08cd",
+  "total_paid": 42497,
+  "verified": true
+ }
+}

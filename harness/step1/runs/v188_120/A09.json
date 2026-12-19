@@ -1,0 +1,56 @@
+{
+ "problem": "A09",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.27,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "chosen": "lazy",
+  "continuation_stats": {},
+  "counts": {
+   "closed_scalar": 2,
+   "intern": 2,
+   "lexical_compile": 4,
+   "lower": 6
+  },
+  "elapsed": 0.0007274879999954464,
+  "literal_attempt": {
+   "counts": {
+    "literal_node": 5
+   },
+   "paid": 5,
+   "reason": "nonfinite integer domain",
+   "status": "unresolved"
+  },
+  "obligation": {
+   "kind": "unresolved_denotation",
+   "reason": "unbounded/noninteger range",
+   "stage": "lower"
+  },
+  "paid": 14,
+  "program": [],
+  "reason": "unbounded/noninteger range",
+  "source_assignments": null,
+  "stage": "lower",
+  "status": "unresolved",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "closed_scalar": 2,
+    "intern": 2,
+    "lexical_compile": 4,
+    "lower": 6
+   },
+   "paid": 14,
+   "patterns": [],
+   "reason": "unbounded/noninteger range",
+   "stage": "lower",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "71570f5147424e85ac4b338dc3d64ee9a5de838b33bed3b1df7a8604f86b024b",
+  "total_paid": 33,
+  "verified": false
+ }
+}

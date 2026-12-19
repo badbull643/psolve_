@@ -1,0 +1,9 @@
+EVIDENCE REPORT for A08
+Question kind: min; constants: {'k': 24}
+Direct evaluation at the stated size finished in 0.089 s: 360 (example: 360)
+Time allocation (V111): direct 0.1 s, gain 5.00; small[k|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 116 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (min/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 360   [evidence: exhaustive; evaluated exhaustively at the stated size]

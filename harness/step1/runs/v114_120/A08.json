@@ -1,0 +1,29 @@
+{
+ "problem": "A08",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 0.32,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A08",
+  "kind": "min",
+  "params": {
+   "k": 24
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "360",
+    "witness": "360",
+    "exhausted": "True",
+    "seconds": "0.089"
+   }
+  },
+  "answer": 360,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 0.2
+ }
+}

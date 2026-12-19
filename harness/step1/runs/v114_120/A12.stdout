@@ -1,0 +1,10 @@
+EVIDENCE REPORT for A12
+Question kind: count; constants: {'N': 2026, 'm': 5}
+Direct evaluation at the stated size finished in 0.109 s: 810
+Time allocation (V111): direct 0.1 s, gain 5.00; small[N|others_actual] 0.0 s, gain 0.00; small[N|others_small] 0.0 s, gain 0.00; small[m|others_actual] 0.0 s, gain 0.00; small[m|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 115 s left over, given to discovery
+Ideas named from necessary information:
+  Forgettable constant: the answer does not change with N on small values [1, 2, 3, 4] (others small)
+  Necessary information: no quantities are defined for these objects
+Route record (count/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 810   [evidence: exhaustive; evaluated exhaustively at the stated size]

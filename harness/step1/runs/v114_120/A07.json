@@ -1,0 +1,333 @@
+{
+ "problem": "A07",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 80.75,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A07",
+  "kind": "max",
+  "params": {
+   "n": 30
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "timeout",
+    "value": "6",
+    "witness": "[2, 3, 5, 7, 11, 13]",
+    "checked": "806913",
+    "exhausted": "False",
+    "seconds": "2.002"
+   },
+   "small_cases": {
+    "n | others_actual": {
+     "values": {
+      "0": "0",
+      "1": "1",
+      "2": "1",
+      "3": "2",
+      "4": "2",
+      "5": "3",
+      "6": "3",
+      "7": "4",
+      "8": "4",
+      "9": "5",
+      "10": "5",
+      "11": "6",
+      "12": "6",
+      "13": "7",
+      "14": "7",
+      "15": "8",
+      "16": "8",
+      "17": "9",
+      "18": "9",
+      "19": "10",
+      "20": "10",
+      "21": "11",
+      "22": "11"
+     },
+     "skipped": [],
+     "description": {
+      "family": "relation from verbs",
+      "formula": "(-1)*a(n) + (-1)*a(n-1) + (1)*(n * 1) = 0",
+      "heldout": 16
+     },
+     "prediction": "15"
+    }
+   },
+   "full_size": {
+    "quick_local_search": {
+     "value": "15"
+    },
+    "monotone": "down",
+    "probes": 14277,
+    "forbidden_sets": 81,
+    "explains": true,
+    "cegar": {
+     "status": "unavailable",
+     "named_reused": "{'name': 'A07:forbidden[a,b]', 'kind': 'forbidden family', 'index': ['a', 'b'], 'definition': 'forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))', 'i ..."
+    }
+   }
+  },
+  "named_objects": [
+   {
+    "name": "A07:forbidden[a,b]",
+    "kind": "forbidden family",
+    "definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))",
+    "evidence": {
+     "learned": 60,
+     "predicted": 21,
+     "certified": 21
+    },
+    "procedure": "forbidden family",
+    "status": "named from probing",
+    "template": [
+     "not",
+     [
+      "or",
+      [
+       "eq",
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "ne",
+       [
+        "mod",
+        [
+         "var",
+         [
+          "lit",
+          "b"
+         ]
+        ],
+        [
+         "var",
+         [
+          "lit",
+          "a"
+         ]
+        ]
+       ],
+       [
+        "const",
+        0
+       ]
+      ]
+     ]
+    ],
+    "index": [
+     "a",
+     "b"
+    ],
+    "composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+    "promotion": {
+     "learn_seconds": 4.767,
+     "facts_learned": 81,
+     "generate_seconds": 0.001,
+     "instances": 81,
+     "promoted": true
+    },
+    "type": "Rel(a, b: ground)"
+   },
+   {
+    "name": "A07:forbidden[a,b]",
+    "kind": "forbidden family",
+    "definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))",
+    "evidence": {
+     "learned": 60,
+     "predicted": 21,
+     "certified": 21
+    },
+    "procedure": "forbidden family",
+    "status": "named from probing",
+    "template": [
+     "not",
+     [
+      "or",
+      [
+       "eq",
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "ne",
+       [
+        "mod",
+        [
+         "var",
+         [
+          "lit",
+          "b"
+         ]
+        ],
+        [
+         "var",
+         [
+          "lit",
+          "a"
+         ]
+        ]
+       ],
+       [
+        "const",
+        0
+       ]
+      ]
+     ]
+    ],
+    "index": [
+     "a",
+     "b"
+    ],
+    "composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+    "promotion": {
+     "learn_seconds": 3.235,
+     "facts_learned": 81,
+     "generate_seconds": 0.001,
+     "instances": 81,
+     "promoted": true
+    },
+    "type": "Rel(a, b: ground)"
+   },
+   {
+    "name": "A07:forbidden[a,b]",
+    "kind": "forbidden family",
+    "definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))",
+    "evidence": {
+     "learned": 0,
+     "predicted": 81,
+     "certified": 81
+    },
+    "reused_from": "A07:forbidden[a,b]",
+    "procedure": "forbidden family",
+    "template": null,
+    "index": [
+     "a",
+     "b"
+    ],
+    "composition": null
+   },
+   {
+    "name": "A07:forbidden[a,b]",
+    "kind": "forbidden family",
+    "definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))",
+    "evidence": {
+     "learned": 60,
+     "predicted": 21,
+     "certified": 21
+    },
+    "procedure": "forbidden family",
+    "status": "named from probing",
+    "template": [
+     "not",
+     [
+      "or",
+      [
+       "eq",
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "ne",
+       [
+        "mod",
+        [
+         "var",
+         [
+          "lit",
+          "b"
+         ]
+        ],
+        [
+         "var",
+         [
+          "lit",
+          "a"
+         ]
+        ]
+       ],
+       [
+        "const",
+        0
+       ]
+      ]
+     ]
+    ],
+    "index": [
+     "a",
+     "b"
+    ],
+    "composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+    "promotion": {
+     "learn_seconds": 2.209,
+     "facts_learned": 81,
+     "generate_seconds": 0.001,
+     "instances": 81,
+     "promoted": true
+    },
+    "type": "Rel(a, b: ground)"
+   },
+   {
+    "name": "A07:forbidden[a,b]",
+    "kind": "forbidden family",
+    "definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | ((b % a) != 0))",
+    "evidence": {
+     "learned": 0,
+     "predicted": 81,
+     "certified": 81
+    },
+    "reused_from": "A07:forbidden[a,b]",
+    "procedure": "forbidden family",
+    "template": null,
+    "index": [
+     "a",
+     "b"
+    ],
+    "composition": null
+   }
+  ],
+  "answer": 15,
+  "strength": "pattern",
+  "how": "relation from verbs in n, 16 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * 1) = 0",
+  "seconds": 80.6
+ }
+}

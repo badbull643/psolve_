@@ -1,0 +1,20 @@
+EVIDENCE REPORT for A01
+Question kind: count; constants: {'n': 40, 'gap': 2}
+Small cases, varying n (others actual): 0: 1, 1: 2, 2: 4, 3: 6, 4: 9, 5: 15, 6: 25, 7: 40, 8: 64, 9: 104, 10: 169, 11: 273, 12: 441, 13: 714, 14: 1156, 15: 1870, 16: 3025, 17: 4895, 18: 7921, 19: 12816, 20: 20736, 21: 33552, 22: 54289, 23: 87841
+  Named sequence A01:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-3) + (1)*a(n-4) = 0 (checked on 15 terms it was not fitted to)
+  Prediction at n = 40: 313679521
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.0 s, gain 0.00; small[n|others_actual] 25.5 s, gain 5.40; small[n|others_small] 0.0 s, gain 0.00; small[gap|others_actual] 0.0 s, gain 0.00; small[gap|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 90 s left over, given to discovery
+  obligations: the plain route is estimated to need 0 s of 84 s, so the escalation was weighted down (estimated, V20)
+Witnesses (typed; the engine reasons over these):
+  Witness [insufficient information] from necessary information: param=n
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Subsets): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+ANSWER: 313679521   [evidence: pattern; relation from verbs in n, 15 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-3) + (1)*a(n-4) = 0]

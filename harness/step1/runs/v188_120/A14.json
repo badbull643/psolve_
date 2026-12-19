@@ -1,0 +1,71 @@
+{
+ "problem": "A14",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.26,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "answer": 1026,
+  "certificate": {
+   "kind": "v188_checked_transform",
+   "proof": {
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "task_digest": "99e7f26eef1bf4c10efae08856a70bb60363a63065d5b70c5af0ee98e8ce8379",
+   "transformation": "residual_statistic",
+   "value": [
+    "int",
+    1026
+   ]
+  },
+  "chosen": "synthesized",
+  "counts": {
+   "binder_row": 9,
+   "clause_program": 40,
+   "closed_scalar": 25,
+   "domain_descriptor": 10,
+   "intern": 44,
+   "lexical_compile": 24,
+   "lower": 82,
+   "mask_cells": 30,
+   "order_estimate": 30,
+   "order_proposal": 55,
+   "recurrence_state": 139,
+   "recurrence_transition": 138,
+   "relation_intersection": 129,
+   "rewrite": 32,
+   "scalar_instruction": 270,
+   "statistic_layout": 0,
+   "table_row": 90
+  },
+  "elapsed": 0.003805924000005234,
+  "paid": 1147,
+  "patterns": [],
+  "replay_paid": 1042,
+  "stats": {
+   "counters": 0,
+   "merged": 60,
+   "relations": 10,
+   "requests": 139,
+   "states": 70,
+   "variables": 10
+  },
+  "status": "certified_exact",
+  "task_digest": "99e7f26eef1bf4c10efae08856a70bb60363a63065d5b70c5af0ee98e8ce8379",
+  "template_calls": [],
+  "total_paid": 2189,
+  "verified": true
+ }
+}

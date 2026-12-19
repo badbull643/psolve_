@@ -1,0 +1,80 @@
+{
+ "problem": "A02",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 1.02,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "chosen": "lazy",
+  "continuation_stats": {
+   "cofactors": 7604,
+   "interval_splits": 1917,
+   "memo_hits": 1934,
+   "states": 6397,
+   "true_factors": 10810
+  },
+  "counts": {
+   "abstract_node": 1001,
+   "binder_row": 12,
+   "clause_program": 198,
+   "closed_scalar": 28,
+   "cofactor": 7604,
+   "demand": 115,
+   "domain_descriptor": 12,
+   "intern": 227,
+   "lexical_compile": 13,
+   "lower": 73,
+   "memo_hit": 1934,
+   "order_candidate": 78,
+   "rewrite": 237,
+   "rewrite_demand": 115,
+   "scope_union": 80990,
+   "state": 6397,
+   "substitution": 965
+  },
+  "elapsed": 0.7387208260000193,
+  "obligation": {
+   "kind": "unresolved_denotation",
+   "reason": "paid cap",
+   "stage": "continuation"
+  },
+  "paid": 99999,
+  "program": [],
+  "reason": "paid cap",
+  "source_assignments": 8916100448256,
+  "stage": "continuation",
+  "status": "unresolved",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "binder_row": 12,
+    "clause_program": 182,
+    "closed_scalar": 28,
+    "domain_descriptor": 12,
+    "intern": 120,
+    "lexical_compile": 13,
+    "lower": 73,
+    "mask_cells": 144,
+    "order_estimate": 36,
+    "order_proposal": 78,
+    "recurrence_state": 20199,
+    "recurrence_transition": 20208,
+    "relation_intersection": 20197,
+    "rewrite": 106,
+    "scalar_instruction": 28944,
+    "statistic_layout": 0,
+    "table_row": 9648
+   },
+   "paid": 100000,
+   "patterns": [],
+   "reason": "paid cap",
+   "stage": "synthesis",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "b8e2285183ce312f05bf375c72d0a1f00c97597b32807db3bf063ca3808bec0b",
+  "total_paid": 199999,
+  "verified": false
+ }
+}

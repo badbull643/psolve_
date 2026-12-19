@@ -1,0 +1,162 @@
+{
+ "problem": "A06",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.32,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "answer": 266,
+  "certificate": {
+   "carrier_assignments": 30,
+   "carrier_slots": 3,
+   "counts": {
+    "abstract_node": 19,
+    "clause_program": 6,
+    "closed_scalar": 8,
+    "cofactor": 15,
+    "demand": 11,
+    "domain_descriptor": 4,
+    "intern": 87,
+    "lexical_compile": 20,
+    "lower": 29,
+    "order_candidate": 6,
+    "quotient_construction": 3,
+    "quotient_group": 3,
+    "rewrite": 95,
+    "rewrite_demand": 11,
+    "ring_rule": 1,
+    "state": 16,
+    "substitution": 97,
+    "template_instruction": 3,
+    "template_node": 1
+   },
+   "elimination_order": [
+    1,
+    2,
+    3
+   ],
+   "kind": "v187_lazy_program",
+   "nodes": 85,
+   "paid": 435,
+   "program": [
+    {
+     "coordinates": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "demands": [
+      2,
+      3,
+      5
+     ],
+     "full_cycles": 33,
+     "modulus": 30,
+     "objective_endpoint": false,
+     "op": "congruence_carrier",
+     "range": [
+      1,
+      1001
+     ],
+     "remainder": 10,
+     "source": 0
+    }
+   ],
+   "project": true,
+   "source_assignments": 1000,
+   "source_slots": 1,
+   "stats": {
+    "cofactors": 15,
+    "interval_splits": 2,
+    "states": 16,
+    "true_factors": 2
+   },
+   "task_digest": "bd0e1fdb35d56e8b9d2d13d289563a2086943ed1472a9148dd08fef8dfb29409",
+   "template_calls": [
+    {
+     "modulus": 2,
+     "name": "e87efd6f682663ff0d057714bdc7ad1adbefc7849ef4b71960628f38ae1db877"
+    },
+    {
+     "modulus": 3,
+     "name": "e87efd6f682663ff0d057714bdc7ad1adbefc7849ef4b71960628f38ae1db877"
+    },
+    {
+     "modulus": 5,
+     "name": "e87efd6f682663ff0d057714bdc7ad1adbefc7849ef4b71960628f38ae1db877"
+    }
+   ],
+   "templates": {
+    "e87efd6f682663ff0d057714bdc7ad1adbefc7849ef4b71960628f38ae1db877": [
+     "slot"
+    ]
+   },
+   "used_templates": {
+    "e87efd6f682663ff0d057714bdc7ad1adbefc7849ef4b71960628f38ae1db877": [
+     "slot"
+    ]
+   },
+   "value": [
+    "int",
+    266
+   ]
+  },
+  "chosen": "lazy",
+  "counts": {
+   "abstract_node": 19,
+   "clause_program": 6,
+   "closed_scalar": 8,
+   "cofactor": 15,
+   "demand": 11,
+   "domain_descriptor": 4,
+   "intern": 87,
+   "lexical_compile": 20,
+   "lower": 29,
+   "order_candidate": 6,
+   "quotient_construction": 3,
+   "quotient_group": 3,
+   "rewrite": 95,
+   "rewrite_demand": 11,
+   "ring_rule": 1,
+   "state": 16,
+   "substitution": 97,
+   "template_instruction": 3,
+   "template_node": 1
+  },
+  "elapsed": 0.004496280000012121,
+  "paid": 435,
+  "replay_paid": 435,
+  "status": "certified_exact",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "clause_program": 4,
+    "closed_scalar": 8,
+    "domain_descriptor": 1,
+    "intern": 17,
+    "lexical_compile": 20,
+    "lower": 29,
+    "rewrite": 9
+   },
+   "paid": 88,
+   "patterns": [],
+   "reason": "no economical verified transformation",
+   "stage": "synthesis",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "bd0e1fdb35d56e8b9d2d13d289563a2086943ed1472a9148dd08fef8dfb29409",
+  "total_paid": 958,
+  "verified": true
+ }
+}

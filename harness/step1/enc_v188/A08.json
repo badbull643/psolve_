@@ -1,0 +1,8 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "k": 24
+ },
+ "term": "minimum(n, integers(1, None), n, count(d, integers(1, n), n % d == 0) == k)"
+}

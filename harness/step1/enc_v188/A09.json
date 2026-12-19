@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "s": 20,
+  "m": 9
+ },
+ "term": "count(t, tuples(integers(1, None), integers(1, None), integers(1, None)), (t[0] + t[1] + t[2] == s) and (t[0] <= m) and (t[1] <= m) and (t[2] <= m))"
+}

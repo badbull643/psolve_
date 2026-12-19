@@ -1,0 +1,13 @@
+EVIDENCE REPORT for A06
+Question kind: count; constants: {'N': 1000, 'p': 2, 'q': 3, 'r': 5}
+Direct evaluation at the stated size finished in 0.141 s: 266
+Time allocation (V111): direct 0.1 s, gain 5.00; small[N|others_actual] 0.0 s, gain 0.00; small[N|others_small] 0.0 s, gain 0.00; small[p|others_actual] 0.0 s, gain 0.00; small[p|others_small] 0.0 s, gain 0.00; small[q|others_actual] 0.0 s, gain 0.00; small[q|others_small] 0.0 s, gain 0.00; small[r|others_actual] 0.0 s, gain 0.00; small[r|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 115 s left over, given to discovery
+Ideas named from necessary information:
+  Forgettable constant: the answer does not change with N on small values [1, 2, 3, 4] (others small)
+  Necessary information: no quantities are defined for these objects
+  Necessary information: 2 of 3 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]; redundant there: ((k % r) != 0)
+  Curriculum: 3 variants (one condition dropped each) analysed; 0 summaries named on them
+Route record (count/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 266   [evidence: exhaustive; evaluated exhaustively at the stated size]
+Named in this run (ranked by compression): condition ((k % p) != 0) [indispensable condition, score -2]; condition ((k % q) != 0) [indispensable condition, score -2]; condition ((k % r) != 0) [redundant condition, score -3]

@@ -1,0 +1,66 @@
+{
+ "problem": "A16",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 33.46,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A16",
+  "kind": "count",
+  "params": {
+   "n": 30,
+   "m": 3
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "timeout",
+    "count_so_far": "383010",
+    "checked": "1148929",
+    "seconds": "2.002"
+   },
+   "small_cases": {
+    "n | others_actual": {
+     "values": {
+      "0": "1",
+      "1": "1",
+      "2": "2",
+      "3": "4",
+      "4": "6",
+      "5": "12",
+      "6": "24",
+      "7": "44",
+      "8": "88",
+      "9": "176",
+      "10": "344",
+      "11": "688",
+      "12": "1376",
+      "13": "2736",
+      "14": "5472",
+      "15": "10944",
+      "16": "21856",
+      "17": "43712",
+      "18": "87424",
+      "19": "174784",
+      "20": "349568",
+      "21": "699136",
+      "22": "1398144",
+      "23": "2796288"
+     },
+     "skipped": [],
+     "description": {
+      "family": "relation from verbs",
+      "formula": "(1/4)*a(n) + (-1/2)*a(n-1) + (-1/2)*a(n-3) + (1)*a(n-4) = 0",
+      "heldout": 15
+     },
+     "prediction": "357914624"
+    }
+   }
+  },
+  "answer": 357914624,
+  "strength": "pattern",
+  "how": "relation from verbs in n, 15 held-out checks: (1/4)*a(n) + (-1/2)*a(n-1) + (-1/2)*a(n-3) + (1)*a(n-4) = 0",
+  "seconds": 33.3
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "problem": "A12",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.27,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "answer": 810,
+  "certificate": {
+   "carrier_assignments": 5,
+   "carrier_slots": 1,
+   "counts": {
+    "abstract_node": 19,
+    "clause_program": 4,
+    "closed_scalar": 6,
+    "cofactor": 3,
+    "demand": 8,
+    "domain_descriptor": 2,
+    "intern": 32,
+    "lexical_compile": 12,
+    "lower": 17,
+    "order_candidate": 1,
+    "quotient_construction": 1,
+    "quotient_group": 1,
+    "rewrite": 41,
+    "rewrite_demand": 8,
+    "ring_rule": 4,
+    "state": 5,
+    "substitution": 27,
+    "template_node": 4
+   },
+   "elimination_order": [
+    1
+   ],
+   "kind": "v187_lazy_program",
+   "nodes": 32,
+   "paid": 195,
+   "program": [
+    {
+     "coordinates": [
+      [
+       5,
+       1
+      ]
+     ],
+     "demands": [
+      5
+     ],
+     "full_cycles": 405,
+     "modulus": 5,
+     "objective_endpoint": false,
+     "op": "congruence_carrier",
+     "range": [
+      1,
+      2027
+     ],
+     "remainder": 1,
+     "source": 0
+    }
+   ],
+   "project": true,
+   "source_assignments": 2026,
+   "source_slots": 1,
+   "stats": {
+    "cofactors": 3,
+    "false_regions": 1,
+    "interval_splits": 1,
+    "states": 5
+   },
+   "task_digest": "6331491357f43e11fd55c785f44b01c8d1a4a2dbd4e1905fe8cedc8209a5b530",
+   "template_calls": [],
+   "templates": {
+    "d23ce440bca85433c8aca8bdfbeac2440c50f975e6125fe4d55971996c67f936": [
+     "add",
+     [
+      "lit"
+     ],
+     [
+      "pow",
+      [
+       "slot"
+      ],
+      [
+       "exponent"
+      ]
+     ]
+    ]
+   },
+   "used_templates": {},
+   "value": [
+    "int",
+    810
+   ]
+  },
+  "chosen": "lazy",
+  "counts": {
+   "abstract_node": 19,
+   "clause_program": 4,
+   "closed_scalar": 6,
+   "cofactor": 3,
+   "demand": 8,
+   "domain_descriptor": 2,
+   "intern": 32,
+   "lexical_compile": 12,
+   "lower": 17,
+   "order_candidate": 1,
+   "quotient_construction": 1,
+   "quotient_group": 1,
+   "rewrite": 41,
+   "rewrite_demand": 8,
+   "ring_rule": 4,
+   "state": 5,
+   "substitution": 27,
+   "template_node": 4
+  },
+  "elapsed": 0.0026464279999913742,
+  "paid": 195,
+  "replay_paid": 195,
+  "status": "certified_exact",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "clause_program": 2,
+    "closed_scalar": 6,
+    "coefficient_node": 4,
+    "coefficient_product": 7,
+    "domain_descriptor": 1,
+    "intern": 12,
+    "lexical_compile": 12,
+    "lower": 17,
+    "rewrite": 13
+   },
+   "paid": 74,
+   "patterns": [],
+   "reason": "no economical verified transformation",
+   "stage": "synthesis",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "6331491357f43e11fd55c785f44b01c8d1a4a2dbd4e1905fe8cedc8209a5b530",
+  "total_paid": 464,
+  "verified": true
+ }
+}

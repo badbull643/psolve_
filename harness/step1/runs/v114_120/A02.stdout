@@ -1,0 +1,22 @@
+EVIDENCE REPORT for A02
+Question kind: count; constants: {'n': 12}
+Direct evaluation did not finish in 2.001 s
+Small cases, varying n (others actual): 0: 1, 1: 0, 2: 1, 3: 2, 4: 9, 5: 44, 6: 265, 7: 1854, 8: 14833, 9: 133496, 10: 1334961
+  Named sequence A02:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0 (checked on 3 terms it was not fitted to)
+  Prediction at n = 12: 176214841
+Direct evaluation did not finish in 8.343 s
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 10.3 s, gain 0.00; small[n|others_actual] 7.1 s, gain 4.10; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 2, by the V94 rule 1; planner CPU 0.05 s; 99 s left over, given to discovery
+  obligations: the plain route is estimated to need 0 s of 100 s, so the escalation was weighted down (estimated, V20)
+  Planner against the V94 rule (planner CPU charged): 0.265 against 0.000 evidence per second; record 1 of 1
+Ideas named from necessary information:
+  Necessary information: "q14" (the number of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 15 fibres over 864 objects
+  Necessary information: "q25" (the coordinate sum of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 43 fibres over 864 objects
+  Necessary information: "q78" (the smallest coordinate among the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 18 fibres over 864 objects
+  Representation: the summary "the number of the entries as (place, value) where the two co" is unchanged by none of the problem's symmetries
+  Two constants: table of (size, summary value) for sizes [1, 2, 3, 4, 5, 6, 7, 8]; 0 of 1 columns described and named
+Route record (count/Permutations): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+ANSWER: 176214841   [evidence: pattern; relation from verbs in n, 3 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0]
+Named in this run (ranked by compression): summary q14 [sufficient summary, score 51]

@@ -1,0 +1,31 @@
+{
+ "problem": "A06",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 1.33,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A06",
+  "kind": "count",
+  "params": {
+   "N": 1000,
+   "p": 2,
+   "q": 3,
+   "r": 5
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "266",
+    "exhausted": "True",
+    "seconds": "0.141"
+   }
+  },
+  "answer": 266,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 1.2
+ }
+}

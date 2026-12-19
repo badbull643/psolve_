@@ -1,0 +1,29 @@
+{
+ "problem": "A10",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 2.58,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A10",
+  "kind": "count",
+  "params": {
+   "n": 20,
+   "k": 5
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "4368",
+    "exhausted": "True",
+    "seconds": "0.133"
+   }
+  },
+  "answer": 4368,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 2.4
+ }
+}

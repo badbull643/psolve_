@@ -1,0 +1,21 @@
+EVIDENCE REPORT for A16
+Question kind: count; constants: {'n': 30, 'm': 3}
+Direct evaluation did not finish in 2.002 s
+Small cases, varying n (others actual): 0: 1, 1: 1, 2: 2, 3: 4, 4: 6, 5: 12, 6: 24, 7: 44, 8: 88, 9: 176, 10: 344, 11: 688, 12: 1376, 13: 2736, 14: 5472, 15: 10944, 16: 21856, 17: 43712, 18: 87424, 19: 174784, 20: 349568, 21: 699136, 22: 1398144, 23: 2796288
+  Named sequence A16:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (1/4)*a(n) + (-1/2)*a(n-1) + (-1/2)*a(n-3) + (1)*a(n-4) = 0 (checked on 15 terms it was not fitted to)
+  Prediction at n = 30: 357914624
+  count by parts[n]: stopped by an error ValueError('min() iterable argument is empty')
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 2.0 s, gain 0.00; small[n|others_actual] 30.0 s, gain 5.40; small[n|others_small] 0.0 s, gain 0.00; small[m|others_actual] 0.0 s, gain 0.00; small[m|others_small] 0.0 s, gain 0.00; count by parts[n] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 3; planner CPU 0.00 s; 83 s left over, given to discovery
+  obligations: the plain route is estimated to need 0 s of 77 s, so the escalation was weighted down (estimated, V20)
+Ideas named from necessary information:
+  Structural profile: elements 30, constraints 1, max_degree 30, mean_degree 30.0, components 1, bipartite True, spectral_gap None, free_elements 0
+    Interaction graph suggests: bipartite interaction: try a two-class summary (the two sides)
+  Necessary information: "q21" (the coordinate sum of the set, mod 3) is a sufficient summary on every small case (sizes [3, 4, 5]): the answer is constant on each of its 9 fibres over 56 objects
+  Representation: the summary "the coordinate sum of the set, mod 3" is unchanged by none of the problem's symmetries
+  Two constants: table of (size, summary value) for sizes [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 1 of 1 columns described and named
+Route record (count/Subsets): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+ANSWER: 357914624   [evidence: pattern; relation from verbs in n, 15 held-out checks: (1/4)*a(n) + (-1/2)*a(n-1) + (-1/2)*a(n-3) + (1)*a(n-4) = 0]
+Named in this run (ranked by compression): column summary=0 [two-constant column, score 8]; summary q21 [sufficient summary, score -1]

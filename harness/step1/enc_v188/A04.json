@@ -1,0 +1,8 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "c": 41
+ },
+ "term": "minimum(n, integers(1, None), n, exists(d, integers(2, n * n + n + c - 1), (n * n + n + c) % d == 0))"
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": 1
+ },
+ "term": "minimum(n, integers(lo + 1, None), n, exists(r, integers(0, None), total(i, integers(1, n), i ** 2) == r * r))"
+}

@@ -1,0 +1,78 @@
+{
+ "problem": "A13",
+ "engine": "v188",
+ "budget": 120.0,
+ "wall": 0.32,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "answer": 26,
+  "certificate": {
+   "counts": {
+    "literal_node": 46892,
+    "literal_row": 8047
+   },
+   "kind": "v186_literal_program",
+   "paid": 54939,
+   "task_digest": "c95831e05c235343f889f003eca8bfae64ae9b579781fc1fee5d0481af202cff",
+   "value": [
+    "int",
+    26
+   ]
+  },
+  "chosen": "literal",
+  "counts": {
+   "literal_node": 46892,
+   "literal_row": 8047
+  },
+  "elapsed": 0.06683966800000007,
+  "failed_representation": {
+   "chosen": "lazy",
+   "continuation_stats": {},
+   "counts": {
+    "binder_row": 1,
+    "closed_scalar": 7,
+    "domain_descriptor": 5,
+    "intern": 8,
+    "lexical_compile": 17,
+    "lower": 24
+   },
+   "obligation": {
+    "kind": "unresolved_denotation",
+    "reason": "expected static value",
+    "stage": "lower"
+   },
+   "paid": 62,
+   "program": [],
+   "reason": "expected static value",
+   "source_assignments": null,
+   "stage": "lower",
+   "status": "unresolved",
+   "task_digest": "c95831e05c235343f889f003eca8bfae64ae9b579781fc1fee5d0481af202cff",
+   "total_paid": 62,
+   "verified": false
+  },
+  "paid": 54939,
+  "status": "certified_exact",
+  "synthesis_attempt": {
+   "attempts": [],
+   "counts": {
+    "binder_row": 1,
+    "closed_scalar": 7,
+    "domain_descriptor": 5,
+    "intern": 8,
+    "lexical_compile": 17,
+    "lower": 24
+   },
+   "paid": 62,
+   "patterns": [],
+   "reason": "expected static value",
+   "stage": "lower",
+   "status": "unresolved",
+   "template_calls": []
+  },
+  "task_digest": "c95831e05c235343f889f003eca8bfae64ae9b579781fc1fee5d0481af202cff",
+  "total_paid": 110002,
+  "verified": true
+ }
+}

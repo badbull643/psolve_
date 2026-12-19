@@ -1,0 +1,8 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "N": 2024
+ },
+ "term": "total(d, integers(1, N), d, N % d == 0)"
+}

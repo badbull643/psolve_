@@ -1,0 +1,29 @@
+{
+ "problem": "A05",
+ "engine": "v114",
+ "budget": 120.0,
+ "wall": 0.27,
+ "exit": 0,
+ "killed": false,
+ "result": {
+  "problem": "A05",
+  "kind": "sum",
+  "params": {
+   "N": 2024
+  },
+  "budget": 120.0,
+  "stages": {
+   "direct": {
+    "status": "done",
+    "value": "4320",
+    "found": "[1, 2, 4, 8, 11, 22, 23, 44, 46, 88, 92, 184, 253, 506, 1012, 2024]",
+    "exhausted": "True",
+    "seconds": "0.115"
+   }
+  },
+  "answer": 4320,
+  "strength": "exhaustive",
+  "how": "evaluated exhaustively at the stated size",
+  "seconds": 0.2
+ }
+}

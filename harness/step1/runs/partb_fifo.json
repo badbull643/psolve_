@@ -1,0 +1,398 @@
+{
+ "arm": "fifo",
+ "seconds": 0.85,
+ "rows": [
+  {
+   "i": 0,
+   "family": "arithmetic",
+   "name": "xy+y^2",
+   "status": "verified",
+   "grade": "ok",
+   "work": 53
+  },
+  {
+   "i": 1,
+   "family": "arithmetic",
+   "name": "x^2+x+y",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 2,
+   "family": "arithmetic",
+   "name": "xy^2",
+   "status": "verified",
+   "grade": "ok",
+   "work": 65
+  },
+  {
+   "i": 3,
+   "family": "arithmetic",
+   "name": "2xy-x",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 4,
+   "family": "arithmetic",
+   "name": "(x+y+1)^2",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 5,
+   "family": "arithmetic",
+   "name": "x^3-y",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 6,
+   "family": "arithmetic",
+   "name": "(x-2)(y+2)",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 7,
+   "family": "arithmetic",
+   "name": "x^2y-y",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 8,
+   "family": "logic",
+   "name": "a==c",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 9,
+   "family": "logic",
+   "name": "exactly one",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 10,
+   "family": "logic",
+   "name": "ad or bc",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 11,
+   "family": "logic",
+   "name": "at least three",
+   "status": "verified",
+   "grade": "wrong",
+   "work": 13
+  },
+  {
+   "i": 12,
+   "family": "logic",
+   "name": "neither a nor d",
+   "status": "verified",
+   "grade": "ok",
+   "work": 1136
+  },
+  {
+   "i": 13,
+   "family": "logic",
+   "name": "odd parity",
+   "status": "verified",
+   "grade": "wrong",
+   "work": 780
+  },
+  {
+   "i": 14,
+   "family": "graph",
+   "name": "degree2",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 15,
+   "family": "graph",
+   "name": "triangle013",
+   "status": "verified",
+   "grade": "ok",
+   "work": 459
+  },
+  {
+   "i": 16,
+   "family": "graph",
+   "name": "triangle count",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 17,
+   "family": "graph",
+   "name": "vertex0 isolated",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 18,
+   "family": "graph",
+   "name": "has perfect matching",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 19,
+   "family": "constraint",
+   "name": "x<y",
+   "status": "verified",
+   "grade": "ok",
+   "work": 8
+  },
+  {
+   "i": 20,
+   "family": "constraint",
+   "name": "x^2+y<2",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 21,
+   "family": "constraint",
+   "name": "xy>=2",
+   "status": "verified",
+   "grade": "ok",
+   "work": 764
+  },
+  {
+   "i": 22,
+   "family": "constraint",
+   "name": "y<x^2-1",
+   "status": "verified",
+   "grade": "ok",
+   "work": 956
+  },
+  {
+   "i": 23,
+   "family": "constraint",
+   "name": "x+2y<1",
+   "status": "verified",
+   "grade": "ok",
+   "work": 970
+  },
+  {
+   "i": 24,
+   "family": "constraint",
+   "name": "x^2+y^2>4",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 25,
+   "family": "recurrence",
+   "name": "lazy caterer",
+   "status": "verified",
+   "grade": "ok",
+   "work": 5
+  },
+  {
+   "i": 26,
+   "family": "recurrence",
+   "name": "Jacobsthal",
+   "status": "verified",
+   "grade": "ok",
+   "work": 385
+  },
+  {
+   "i": 27,
+   "family": "recurrence",
+   "name": "Padovan",
+   "status": "verified",
+   "grade": "ok",
+   "work": 187
+  },
+  {
+   "i": 28,
+   "family": "recurrence",
+   "name": "pentagonal",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 29,
+   "family": "recurrence",
+   "name": "3^n-2^n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 30,
+   "family": "recurrence",
+   "name": "n*2^n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 31,
+   "family": "recurrence",
+   "name": "2a+n",
+   "status": "verified",
+   "grade": "ok",
+   "work": 75
+  },
+  {
+   "i": 32,
+   "family": "recurrence",
+   "name": "signed squares",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 33,
+   "family": "recurrence",
+   "name": "Motzkin",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 34,
+   "family": "recurrence",
+   "name": "primes",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 35,
+   "family": "recurrence",
+   "name": "Perrin",
+   "status": "verified",
+   "grade": "ok",
+   "work": 205
+  },
+  {
+   "i": 36,
+   "family": "recurrence",
+   "name": "n^3-n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 1600
+  },
+  {
+   "i": 37,
+   "family": "sequence",
+   "name": "lazy caterer",
+   "status": "conjecture",
+   "grade": "ok",
+   "work": 109
+  },
+  {
+   "i": 38,
+   "family": "sequence",
+   "name": "Jacobsthal",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 39,
+   "family": "sequence",
+   "name": "Padovan",
+   "status": "conjecture",
+   "grade": "ok",
+   "work": 1626
+  },
+  {
+   "i": 40,
+   "family": "sequence",
+   "name": "pentagonal",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 41,
+   "family": "sequence",
+   "name": "3^n-2^n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 42,
+   "family": "sequence",
+   "name": "n*2^n",
+   "status": "conjecture",
+   "grade": "ok",
+   "work": 5465
+  },
+  {
+   "i": 43,
+   "family": "sequence",
+   "name": "2a+n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 44,
+   "family": "sequence",
+   "name": "signed squares",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 45,
+   "family": "sequence",
+   "name": "Motzkin",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 46,
+   "family": "sequence",
+   "name": "primes",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  },
+  {
+   "i": 47,
+   "family": "sequence",
+   "name": "Perrin",
+   "status": "conjecture",
+   "grade": "ok",
+   "work": 3013
+  },
+  {
+   "i": 48,
+   "family": "sequence",
+   "name": "n^3-n",
+   "status": "miss",
+   "grade": "miss",
+   "work": 3000
+  }
+ ]
+}

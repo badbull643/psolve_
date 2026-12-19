@@ -1,0 +1,9 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "n": 10,
+  "k": 3
+ },
+ "term": "count(c, colourings(integers(1, n), k), forall(i, integers(1, n - 1), c[i] != c[i + 1]) and (c[n] != c[1]))"
+}
