@@ -81,7 +81,15 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | 2 | 5/40 | **1** | 14.4M | — |
 
     The generation 2 wrong answer was Σ (x mod 47) up to 32,351. Its small cases (N ≤ 12) are just triangular numbers, which never reach the period 47. Both arms gave the same wrong answer. It's the all-zero failure in a more general form.
+  - **Coverage guard** (`sc_coverage`, `sc_covers`). A sequence is extrapolated only if its small cases reach past the problem's other constants. On the exposed batch with the wrong answer, it removed the wrong answer, kept all 5 correct solves and cut work by 18%. Series `b9s4`, strict arm:
+
+    | Generation | Solved | Wrong | Work | Adopted for the next generation |
+    |---|---:|---:|---:|---|
+    | 0 | 6/40 | 0 | 11.7M | hold back 1 point instead of 2 (7 vs 6 solved on replay). Knowledge rejected: 3 wrong |
+    | 1 | **8/40** | 0 | 11.6M | evaluate the right side of `and` first (same solved, 2.7% less work). `grow` tried: lost a solve, rejected |
+    | 2 | **8/40** | 0 | 11.9M | — |
+
+    No wrong answers in any generation, and the first arithmetic solve. 8/40 is the best so far. The two generation-0 batches split 4 + 2 and the later ones 3 + 5 and 4 + 4, so the rise from 6 to 8 is still within the noise. The engine's own changes in this series traded a weaker hold-out check (1 point) for more solves, with the guard keeping answers right.
 - **Next (B9):**
-  1. A coverage guard: don't extrapolate unless the small cases reach past the problem's other constants. Generalises the non-zero rule; as a state entry the engine can tune.
-  2. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
-  3. Run generations 1–5 on the strict arm, then the ablation.
+  1. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
+  2. Longer series (3–5 generations) on your machine, then the ablation: rerun the final state's tasks with the seed state.
