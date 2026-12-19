@@ -4,6 +4,16 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Failure-driven operation synthesis
+
+[The twelve-problem replay](harness/invention/README.md) records nine correct answers, three abstentions and no wrong answers on previously seen development tasks. Use `--invent` to enable the experimental route. The default remains the combined engine. A saved report can guide a later search with `--operations`.
+
+```sh
+python3 solve.py harness/invention/missions/12.json --budget 1000000 --invent --reference 2459156240366372096089 --out first.json
+python3 solve.py harness/invention/results/quadratic.json --budget 1000000 --operations first.json --reference 18624279815405
+python3 harness/invention/audit.py
+```
+
 ## Integrated engine
 
 The [integrated experiment](docs/INTEGRATED.md) brings the older research into the single entry point. The combined state tries learned procedures first and keeps supplied fallbacks available. It uses additional mathematical machinery, so its results are reported separately from the original Stage 1 claim. Python 3.12 and the standard library suffice for solver-only runs.
