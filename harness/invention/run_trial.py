@@ -28,13 +28,20 @@ def check(ok, message):
         raise RuntimeError(str(message))
 
 
+ORIGINAL = '7b41a1bfd9f37c44db999277229a708f2e0d74474e7fc22a59ea6055eac2e10a'
+OBSERVATIONS = '4899294d14b6c4ec0e158218802f44790cc98b4a4beccf7d6c178384a21df99f'
+PARTITIONS = 'e42b60d9e96a8a96618afc70ad66028459d27eaf04708b775d5f94afd44a01cc'
+SCREENED = '185ed2092221f6d5bb903455c6daf049e60901e87a0830171fc8e0ef3fd7b117'
+MASKS = '04e637280eabe937a2b79130f47fdc361744447c09472a72a00e93b34f3bad5a'
+
+
 def validate():
     for line in (HERE/'inputs.sha256').read_text().splitlines():
         h, path = line.split()
         check(sha256((HERE/path).read_bytes()).hexdigest() == h, path)
     check(state.load(STATE).digest == '70bd24e0e31b138d2eae40ab7f253ebcfbef9919b2e5829dfa4eb780750d86c4',
           'wrong prior state')
-    check(fingerprint() == '7b41a1bfd9f37c44db999277229a708f2e0d74474e7fc22a59ea6055eac2e10a', 'runtime')
+    check(fingerprint() in (ORIGINAL, MASKS, SCREENED, PARTITIONS, OBSERVATIONS), 'runtime')
 
 
 def dump(path, data):

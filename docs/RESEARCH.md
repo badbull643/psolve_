@@ -1,0 +1,40 @@
+# Research direction
+
+**Give PSolver useful starting knowledge. Measure whether it can go beyond what we supplied.** The long-term goal is an engine that can inspect its methods, construct alternatives, verify them and improve the process that produced them.
+
+A rich starting library is compatible with recursive self-improvement. An engine could begin with substantial mathematics and later invent a more effective way to learn. An engine that derives arithmetic from elementary instructions might still use the same fixed learning procedure forever. These are different research questions.
+
+## Three questions to keep separate
+
+| Question | What would count as progress? |
+|---|---|
+| How capable is the full solver? | More independently checked answers at comparable cost and error rate. Keep useful methods available. |
+| Can the engine extend its starting knowledge? | An engine-constructed method survives independent checks and transfers. Stronger evidence comes when it helps construct a different method. |
+| Can the engine improve how it learns? | An engine-authored change to the improvement process makes subsequent learning better than a frozen version on fresh, paired problems. Account for training costs and errors. |
+
+The original **minimal-foundation experiment** asks how much can arise from elementary operations. Preserve its [starting restrictions and pass criteria](BASELINE.md) as a separate control. Its restrictions apply when making that claim. Giving the full solver a mathematical library does not invalidate the control. Calling a run `strict` only describes access to the experiment service.
+
+## What belongs where
+
+1. **Fixed foundations for a comparison.** Keep problem meanings, external grading, hidden answers, submission limits, resource accounting and evaluation procedures outside the engine's control. The engine can propose proofs and new internal checks. Independent acceptance remains external.
+2. **Supplied starting knowledge.** Declare algorithms, representations, features, grammars, search priorities, routing logic, verifiers and any inherited libraries. An earlier engine's discovery is inherited knowledge for a new run. Gradually make these components available for inspection, composition, modification and replacement. Keep working implementations available for comparison and rollback.
+3. **Acquired knowledge.** Identify the actual expression, procedure, proof or policy the engine constructed during the run. Record its origin, dependencies, validation, uses and cost. A developer improvement inspired by a failed run becomes supplied knowledge for the next run.
+
+A B object is a representation. To claim self-modification, show how a running proposer can read that object, express an alternative, test it, adopt it and use it later. There can be a large gap between serialising a program and being able to improve it.
+
+## How to investigate a supplied component
+
+Ask four questions before deciding whether to remove it.
+
+- **Necessity.** What breaks when it is withheld? Can simpler operations reconstruct its effect under the same budget? Separate missing information, a limited language, search cost and failed verification.
+- **Access.** Which inputs, definition, dependencies and counterexamples are actually visible to the engine? Look for useful mathematics already embedded in the features or expected outputs of a verifier.
+- **Replacement.** Which alternative programs can the current engine propose and install? Compare the incumbent, a direct supplied alternative and the engine's version. Include unsuccessful searches and keep a parent state for rollback.
+- **Generality.** Freeze the acquired method. Change structure, domain or representation, then check whether it helps without refitting. Compare against an equally informed control and charge for practice.
+
+A failure in one grammar establishes a limit of that grammar on the tested inputs. Stronger claims need a reason, such as two situations that look identical to the available inputs but require different decisions.
+
+## Keep the project cumulative
+
+Use the common solver entry point for deployed capabilities. Keep experimental interventions in the harness until their value is established. A comparison with a feature switched off is a control. Preserve the working route. Prefer a reproducible experiment and a short explanation of what changed over another numbered checkpoint. Record negative results and leave the next discriminating question visible.
+
+Start with the [current framework audit](FRAMEWORK_AUDIT.md). The [archive audit](AUDIT.md) explains how earlier experiments lost useful capabilities. The [baseline](BASELINE.md) remains the reference for the original Stage 1 claim.

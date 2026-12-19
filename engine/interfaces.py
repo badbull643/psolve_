@@ -236,7 +236,7 @@ class Projection:
                 return lambda k, pos, i: evaluate(rule, k, pos, i)
         raise C.Unsupported('no verified representation')
 
-    def count(self, order, forget, library):
+    def count(self, order, forget, library, observation=None):
         self.task = self.arena.unpack(Arena(self.m).pack(self.task))
         condition = self.domain()
         self.split(condition, {})
@@ -251,7 +251,7 @@ class Projection:
             require(order == 'forward', 'order')
         pos = {i: k for k, i in enumerate(indices)}
         ends = [[] for _ in indices]
-        last = dict(pos)
+        last = None if forget and observation is not None else dict(pos)
         for clause in self.checks:
             if not clause[0]:
                 if not self.valid(clause, {}):
@@ -260,17 +260,26 @@ class Projection:
                 continue
             end = max(pos[i] for i in clause[0])
             ends[end].append(clause)
-            for i in clause[0]:
-                last[i] = max(last[i], end)
-        self.stats.update(clauses=len(self.checks), fields=len(self.fields),
-                          coordinates=n, last_read=[last[i] for i in indices], order=indices)
-        keep = self.synthesize(indices, last, freq, library) if forget else lambda k, pos, i: True
+            if last is not None:
+                for i in clause[0]:
+                    last[i] = max(last[i], end)
+        self.stats.update(clauses=len(self.checks), fields=len(self.fields), coordinates=n, order=indices)
+        if last is None:
+            from observations import plan
+            scopes = (tuple(pos[i] for i in c[0]) for c in self.checks)
+            schedule = plan(self.m, n, scopes, observation, self.stats)
+        else:
+            self.stats['last_read'] = [last[i] for i in indices]
+            keep = self.synthesize(indices, last, freq, library) if forget else lambda k, pos, i: True
         # Counter values are multiplicities. Only retained coordinates, the
         # unused-choice constraint and additive fields can affect a suffix.
         layer = {((), 0, (0,) * len(self.fields)): 1}
         kept = ()
         for k, i in enumerate(indices):
-            live = tuple(j for j in kept + (i,) if keep(k, pos[j], j))
+            if last is None:
+                live = tuple(indices[p] for p in schedule[k])
+            else:
+                live = tuple(j for j in kept + (i,) if keep(k, pos[j], j))
             self.m.pay('projection', 1 + len(kept))
             self.stats['discarded'] += len(kept) + 1 - len(live)
             new = Counter()
@@ -313,10 +322,10 @@ class Projection:
         return result
 
 
-def evaluate(task, cap, order, forget=True, library=()):
+def evaluate(task, cap, order, forget=True, library=(), observation=None):
     p = Projection(task, cap)
     try:
-        answer = p.count(order, forget, library)
+        answer = p.count(order, forget, library, observation)
         return dict(status='done', value=answer, work=p.m.paid, trace=p.stats)
     except Exhausted:
         return dict(status='too_costly', work=cap, trace=p.stats)

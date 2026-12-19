@@ -4,6 +4,16 @@ The minimum the engine needs for stage 1 (solving with no supplied mathematics, 
 
 **Paths in this repository.** Every `V212/…` module is now in `engine/psolve/` (byte-identical, via CP70). CP84's `b_*` modules are in `engine/psolve/` too. Any other path refers to the old repository `badbull643/Psolverproj`; see `PROVENANCE.md`.
 
+## How to use this baseline
+
+Read the [research direction](RESEARCH.md) for the project's broader goals and the [framework audit](FRAMEWORK_AUDIT.md) for what the current engine can change. The amount of knowledge supplied at the start and the ability to improve the learning process are separate questions. The section 7 criteria below remain unchanged.
+
+This document preserves the original minimal-foundation experiment and its pass criteria. Apply B2 and B6 to that experiment. The discovery track may use declared mathematical interpreters, structural features and search priorities. The full solver can keep all useful routes. The three tracks share the problem format and external checks. Keep the supplied features visible and measure their contribution separately. The command-line arm `strict` disables the experiment service. On its own that flag says nothing about which mathematical methods the engine starts with.
+
+For current code, read [the integrated experiments](INTEGRATED.md), [set operation discovery](DISCOVERY.md) and [counting representations](REPRESENTATIONS.md). B9 below records the original implementation stage. The integrated engine now tests edits to ranking and admission expressions. The proposer, allowed edits, external resource limits and final checks still have supplied parts.
+
+Record three milestones separately before attempting the stronger section 7 claim. First construct an operation and independently verify it. Then show it transfers to another problem. Finally show that it helps construct a different operation, with a paired comparison against direct execution. Track changes to the learning algorithm separately. These milestones can occur in ordinary development commits.
+
 ## 1. Definitions as the archive uses them
 
 | Term | Meaning in the archive | Source |

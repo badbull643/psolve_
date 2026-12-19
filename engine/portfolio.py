@@ -77,13 +77,13 @@ def validate(row):
         raise S.InvalidState('unknown instruction')
 
 
-def execute(mission, task, state, program, cap):
+def execute(mission, task, state, program, cap, observation=None):
     if program[0] == 'evaluate':
         return own_cases.evaluate(mission, mission['parameters'], cap, state)
     if program[0] == 'shift':
         return translations.evaluate(task, cap, program[1])
     return interfaces.evaluate(task, cap, program[1], program[2] == 'project',
-                               state.value('projection_book'))
+                               state.value('projection_book'), observation)
 
 
 def route(ctx, cap):
@@ -104,7 +104,7 @@ def route(ctx, cap):
             continue
         _, quote, program = row[3]
         allowance = min(cap - paid, quote)
-        result = execute(ctx['mission'], task, st, program, allowance)
+        result = execute(ctx['mission'], task, st, program, allowance, ctx.get('observation'))
         if not 0 <= result['work'] <= allowance:
             raise S.InvalidState('invalid procedure cost')
         paid += result['work']

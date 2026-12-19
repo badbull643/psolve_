@@ -4,6 +4,51 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Start here for research
+
+**Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.
+
+Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
+
+## Learning when to challenge a rule
+
+The [probing experiment](docs/PROBING.md) lets PSolver choose whether to test a newly learned rule, which edits to try and how many checks to run. A saved controller can train a new observation on another problem. The [paired comparison](harness/probing/README.md) includes the original fixed policy, separate adoption checks and the cost of training.
+
+The [storage experiment](harness/efficiency/README.md) checks whether repairing safe but wasteful rules pays for itself in both counters. The [research decision](docs/PROBING.md#decision-on-excess-storage) explains why the supplied methods remain in use.
+
+## Learning what to observe
+
+The [observation experiment](docs/OBSERVATIONS.md) asks whether PSolver can identify missing information and construct a feature from raw constraints. It can save the resulting program and recheck it in both the finite fold and the quotient counter. The [protocol](harness/observations/README.md) includes an experiment on repairing rules that fail on new read patterns.
+
+```sh
+python3 harness/observations/trial.py --out scratch/observations
+python3 harness/observations/trial.py --out scratch/observations --verify
+python3 solve.py harness/invention/missions/16.json --budget 1000000 --discover --observation scratch/observations/observation.json --max-submissions 0
+```
+
+## Counting with equality constraints
+
+With `--discover`, PSolver can [construct a counting representation](docs/REPRESENTATIONS.md) by grouping positions that must agree. It checks which combinations of groups are needed and builds an expression for the original count. The [comparison](harness/representations/PROTOCOL.md) tests this against fixed averaging and a search restricted to the original comparisons.
+
+```sh
+python3 solve.py harness/invention/missions/16.json --budget 1000000 --discover --max-submissions 0
+python3 harness/representations/run_trial_partitions.py --out scratch/partitions
+python3 harness/representations/run_trial_partitions.py --out scratch/partitions --verify
+```
+
+## Reusable set operations
+
+The optional [discovery experiment](docs/DISCOVERY.md) compiles quantified relations into programs that operate on whole sets of assignments. It can carry a checked Boolean program from a permutation problem into a later search on integer pairs. The [paired protocol](harness/discovery/PROTOCOL.md) includes direct execution to measure the contribution of synthesis separately from the supplied counting algorithms.
+
+```sh
+python3 solve.py harness/invention/missions/05.json --budget 1000000 --discover
+python3 harness/discovery/campaign.py --out scratch/campaign
+python3 harness/discovery/verify.py scratch/campaign
+python3 harness/discovery/return_trial.py --out scratch/return
+```
+
+The default solver, `--invent` and original foundation comparisons remain available. Use `--memory FILE` to enable discovery with persistent set operations and counting expressions. A single writer updates that file automatically after a successful construction. Unknown answers can still be undecided at the external checker.
+
 ## Failure-driven operation synthesis
 
 [The twelve-problem replay](harness/invention/README.md) records nine correct answers, three abstentions and no wrong answers on previously seen development tasks. Use `--invent` to enable the experimental route. The default remains the combined engine. A saved report can guide a later search with `--operations`.
@@ -32,12 +77,12 @@ On five new draws the combined and supplied policies each solved 224/225 with no
 
 | Path | Contents |
 |---|---|
-| `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. 102 modules, standard library only |
+| `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. standard library only |
 | `boundary/` | Fixed parts the engine can't change: experiment service, checker, no-oracle rule, meter, hash-chained log. Runs in its own process |
 | `tasks/` | Stage 1 task generator (frozen) and its protocol |
 | `harness/step1/` | The step 1 comparison of old engines (problems, reference answers, encodings, runners, raw results) |
 | `tests/` | Regression gate |
-| `docs/` | Read in this order: `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
+| `docs/` | Start with `RESEARCH.md` and `FRAMEWORK_AUDIT.md`, then `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
 
 ## Run
 
