@@ -10,6 +10,11 @@
    extrapolated (recovered from V114's HARDCODED.md, V104 audit fixes): its small cases haven't reached the
    range where the problem's structure shows.
 
+Coverage guard (engine state sc_coverage, sc_covers): when on, a sequence is extrapolated only if its small
+cases reach past the problem's other constants (seed: last >= largest other + 1). It generalises the
+non-zero rule: small cases below a period or threshold set by another constant can't show the structure (series
+b9s3, generation 2: sum of x mod 47 looked like triangular numbers for N <= 12). States without it don't check.
+
 Answers from this route are labelled 'conjecture': extrapolations checked only by the boundary, not proved.
 
 Policy (engine state, entries sc_*): seed values try constants largest stated value first; each gets half of
@@ -99,6 +104,12 @@ def attempt(source, spent, params, p, share, state, st):
                     **info)
     if sum(1 for x in seq if x != 0) < min_nonzero:
         return dict(status='no_candidate', reason=f'small cases nearly all zero ({len(seq)} points)', **info)
+    others = [v for k, v in params.items() if k != p and type(v) is int]
+    if others and 'sc_coverage' in st.entries and st.value('sc_coverage') == 'on':
+        last = v0 + len(seq) - 1
+        if st.value('sc_covers', last=last, other=max(others)) is not True:
+            return dict(status='no_candidate', reason=f'small cases stop at {p}={last}, short of the other constants '
+                                                      f'(largest {max(others)})', **info)
 
     desc_budget = share - (spent() - exp_start)
     s = K.campaign([seq[:-holdout] if holdout else seq], st.knowledge())   # starts from what the engine knows
