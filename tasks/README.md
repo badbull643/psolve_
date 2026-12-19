@@ -1,11 +1,7 @@
-# Stage 1 task generator (not built yet)
+# Stage 1 tasks
 
-Written and frozen before any stage 1 run (`../docs/TESTING.md`). Families:
+- `generator.py`: the frozen task generator. Five families, each task a literal mission with a hidden reference answer computed by independent code.
+- `PROTOCOL.md`: the rules. Families and sizes, seeds drawn at run time, budget, batches, the held-out family, and what a generation is.
+- `FROZEN.sha256`: the generator's hash. The generation runner refuses to run if it doesn't match.
 
-1. Count subsets of {1..n} with a property P (random n, random P built from the instruction set).
-2. Smallest n such that a random condition holds.
-3. Continue a sequence from a random recurrence.
-4. Rebuild an operation (for example `%` or `//`) from the instruction set.
-5. Held back: one family, chosen and frozen at the same time, used only in the final test.
-
-Each generation draws a new random seed. Same per-problem budget in every generation.
+Run a generation with `python3 harness/stage1/run_generation.py --generation G`. Results go to `harness/stage1/runs/`.
