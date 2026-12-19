@@ -47,7 +47,11 @@ def repair_pairs(lab):
         slots = [lab.var('u'+str(k)) for k in range(len(features))]
         yield from slots
         factors = sorted({1, *literals(guard, lab.m)})
-        for c in factors:
+        # If literal multipliers fail, try observed coordinate cardinalities.
+        # This works even when the task never states the shorter dimension.
+        lab.m.pay('feature_sizes', n * len(features))
+        cardinalities = {len({coordinates[x]['u'+str(k)] for x in items}) for k in range(len(features))}
+        for c in factors + sorted(cardinalities.difference(factors)):
             for a,b in permutations(slots, 2):
                 z = lab.t('mul', b, lab.const(c))
                 for op in ('add', 'sub'):

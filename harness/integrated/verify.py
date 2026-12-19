@@ -12,7 +12,7 @@ HERE = Path(__file__).parent / 'results'
 FROZEN = 'f61dee9a63ff55dd059269c0c0d8154dfa297c6545007e921fcf4345180db4f5'
 COMBINED_DEFAULT = '0dd9555395b0eef2740b5cde1a384ff9e83c1f260b94e97e6cec5e8608ce6e76'
 
-INVENTION = '6dd0fb796543042ac641aa0fbdc48c345a2d77c85fa49dea84eb3cd0ef2ebe27'
+INVENTION = '7b41a1bfd9f37c44db999277229a708f2e0d74474e7fc22a59ea6055eac2e10a'
 
 def load(path):
     return json.loads(path.read_text())

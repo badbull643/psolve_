@@ -34,7 +34,7 @@ def validate():
         check(sha256((HERE/path).read_bytes()).hexdigest() == h, path)
     check(state.load(STATE).digest == '70bd24e0e31b138d2eae40ab7f253ebcfbef9919b2e5829dfa4eb780750d86c4',
           'wrong prior state')
-    check(fingerprint() == '6dd0fb796543042ac641aa0fbdc48c345a2d77c85fa49dea84eb3cd0ef2ebe27', 'runtime')
+    check(fingerprint() == '7b41a1bfd9f37c44db999277229a708f2e0d74474e7fc22a59ea6055eac2e10a', 'runtime')
 
 
 def dump(path, data):
