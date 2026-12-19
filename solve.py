@@ -1,6 +1,7 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
+                     [--state FILE | --integrated | --legacy]
                      [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
 """
 import argparse
@@ -21,14 +22,15 @@ ARMS = ('strict', 'experiments')
 
 
 def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None):
-    """arm='strict': no experiment service, the engine computes small cases itself (the stage 1 headline).
+    """Use the combined policy unless the caller passes an explicit state.
+    arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
     if arm not in ARMS:
         raise ValueError('arm must be one of ' + ', '.join(ARMS))
     with Boundary(mission, budget=budget, max_submissions=max_submissions, log=log, reference=reference,
                   experiments=arm == 'experiments') as b:
         return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
-                           state=state if state is not None else STATE.load())
+                           state=state)
 
 
 def main():
@@ -38,7 +40,10 @@ def main():
     ap.add_argument('--reference', help='hidden answer as JSON; passed straight to the boundary process')
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--arm', choices=ARMS, default='strict')
-    ap.add_argument('--state', type=Path, help='engine state file (default engine/state/seed.json)')
+    policy = ap.add_mutually_exclusive_group()
+    policy.add_argument('--integrated', action='store_true', help='enable the supplied full portfolio')
+    policy.add_argument('--legacy', action='store_true', help='use the original Stage 1 seed')
+    policy.add_argument('--state', type=Path, help='override the default combined engine state')
     ap.add_argument('--book', type=Path, help='learned book to start from (default engine/learned_book.json)')
     ap.add_argument('--save-book', type=Path, help='write the book after solving')
     ap.add_argument('--log', type=Path)
@@ -47,8 +52,16 @@ def main():
     book = H.import_book(json.loads(a.book.read_text())) if a.book else None
     if a.save_book and book is None:
         book = H.import_book(json.loads(entry.DEFAULT_BOOK.read_text()))
+    state = None
+    if a.integrated:
+        import portfolio
+        state = portfolio.seed(full=True)
+    elif a.legacy:
+        state = STATE.load()
+    elif a.state:
+        state = STATE.load(a.state)
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
-                 arm=a.arm, state=STATE.load(a.state) if a.state else None)
+                 arm=a.arm, state=state)
     if a.save_book:
         a.save_book.write_text(json.dumps(book.snapshot(), indent=2) + '\n')
     text = json.dumps(report, indent=2)

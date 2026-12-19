@@ -26,6 +26,7 @@ import state as STATE
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_BOOK = HERE / 'learned_book.json'
+DEFAULT_STATE = HERE.parent / 'harness' / 'integrated' / 'results' / 'combined.json'
 FAR = 10 ** 9      # wall deadline far away: budgets are in work units, so results don't depend on machine speed
 
 
@@ -68,7 +69,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
     mission = boundary.statement()
     if book is None:
         book = H.import_book(json.loads(DEFAULT_BOOK.read_text()))
-    state = state if state is not None else STATE.load()
+    state = state if state is not None else STATE.load(DEFAULT_STATE)
     report = dict(record=record, arm=arm, state=state.summary(), budget=budget, budget_rule=BUDGET_RULE, routes=[],
                   status='unsolved')
 
@@ -87,11 +88,17 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
     named = state.value('route_order')
     ordered = [r for n in named for r in ROUTES if r['name'] == n] + [r for r in ROUTES if r['name'] not in named]
     applicable = [r for r in ordered if task.op in r['accepts']]       # routes the state doesn't name still run, last
+    if 'agenda' in state.entries:
+        import portfolio
+        if task.op in portfolio.SHAPES:
+            slot = 1 if task.op == 'term/exists' else 0
+            applicable.insert(slot, dict(name='portfolio', run=portfolio.route))
     if not applicable:
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
 
     ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state)
+    rejected = set()
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
         if left <= 0:
@@ -100,13 +107,20 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None):
         try:
             out = r['run'](ctx, left)
         except Exception as e:  # a route failure is recorded, never fatal
-            out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=0)
+            out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=left)
         meter.pay('route/' + r['name'], min(out.get('paid', 0), max(0, meter.cap - meter.paid)))
         rec = dict(name=r['name'], **{k: v for k, v in out.items() if k != 'answer'})
         if out['status'] == 'candidate':
             rec['answer'] = out['answer']
-            check = boundary.submit(out['answer'])
-            rec['check'] = check.get('status')
+            # Two routes can reach the same answer. A rejected value should
+            # never consume another submission from the limited checker.
+            key = json.dumps(out['answer'], sort_keys=True)
+            if key in rejected:
+                rec.update(check='fail', reused_check=True)
+            else:
+                rec['check'] = boundary.submit(out['answer']).get('status')
+                if rec['check'] == 'fail':
+                    rejected.add(key)
             report['routes'].append(rec)
             if rec['check'] == 'pass':
                 report.update(status='solved', answer=out['answer'], solved_by=r['name'],

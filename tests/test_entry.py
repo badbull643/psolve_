@@ -1,6 +1,7 @@
 """Tests for the single entry point: whole missions go in, routes are chosen by root, answers are checked."""
 import json
 import sys
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -8,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import solve                                    # noqa: E402
 import entry                                    # noqa: E402  (solve put engine/ on the path)
+import state as S
 
 ENTRY = ROOT / 'harness' / 'entry'
 STEP1 = ROOT / 'harness' / 'step1'
@@ -15,6 +17,23 @@ ANSWERS = json.loads((STEP1 / 'answers.json').read_text())
 
 
 class Solving(unittest.TestCase):
+    def test_default_combined_and_explicit_policies(self):
+        path = STEP1 / 'enc_v188' / 'A01.json'
+        expected = S.load(ROOT / 'harness/integrated/results/combined.json')
+        report = solve.run(path, 1_000_000, reference=ANSWERS['A01'])
+        self.assertEqual(report['state']['digest'], expected.digest)
+        self.assertEqual((report['status'], report['solved_by']), ('solved', 'portfolio'))
+        args = [sys.executable, str(ROOT / 'solve.py'), str(path), '--budget', '1000000',
+                '--reference', str(ANSWERS['A01'])]
+        for flags, name in [([], 'combined'), (['--legacy'], 'seed'), (['--integrated'], 'integrated'),
+                            (['--state', str(S.SEED_PATH)], 'seed')]:
+            with self.subTest(flags=flags):
+                row = json.loads(subprocess.check_output(args + flags, cwd=ROOT / 'tests'))
+                self.assertEqual(row['state']['name'], name)
+                if not flags:
+                    self.assertEqual(row['state']['digest'], expected.digest)
+                    self.assertEqual(row['answer'], ANSWERS['A01'])
+
     def test_existential_problems_are_solved_checked_and_replayed(self):
         for pid in ('E1', 'E2'):
             r = solve.run(ENTRY / f'{pid}.json', 300_000, record=pid)
@@ -47,7 +66,8 @@ class SmallCases(unittest.TestCase):
     """Regression items: problems the small-cases route has solved must stay solved."""
     def test_solved_items_stay_solved(self):
         for arm, pid in (('experiments', 'A07'), ('experiments', 'A14'), ('strict', 'A07')):
-            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 1_000_000, reference=ANSWERS[pid], record=pid, arm=arm)
+            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 1_000_000, reference=ANSWERS[pid], record=pid, arm=arm,
+                          state=S.load())
             self.assertEqual(r['status'], 'solved', (arm, pid))
             self.assertEqual(r['evidence_kind'], 'conjecture')
             self.assertEqual(r['routes'][-1]['evidence']['source'],
@@ -64,7 +84,7 @@ class SmallCases(unittest.TestCase):
         self.assertEqual(r['arm'], 'strict')
 
     def test_no_answer_without_enough_small_cases(self):
-        r = solve.run(STEP1 / 'enc_v188' / 'A13.json', 1_000_000, reference=ANSWERS['A13'], record='A13')
+        r = solve.run(STEP1 / 'enc_v188' / 'A13.json', 1_000_000, reference=ANSWERS['A13'], record='A13', state=S.load())
         self.assertEqual(r['status'], 'unsolved')
         self.assertEqual(r['boundary']['submissions'], 0)
         self.assertIn('small cases', r['reason'])
@@ -72,7 +92,6 @@ class SmallCases(unittest.TestCase):
     def test_coverage_guard_blocks_small_cases_short_of_other_constants(self):
         # sum of x mod 47 looks like triangular numbers for N <= 12: with the guard it must not be extrapolated
         import tempfile
-        import state as S
         guarded = S.load(ROOT / 'engine' / 'state' / 'b9s4_gen0.json')
         m = dict(schema='psolver-v185', kind='evaluate', parameters=dict(N=5000, m=47), term='total(x, integers(1, N), x % m)')
         with tempfile.TemporaryDirectory() as td:
@@ -94,7 +113,7 @@ class SmallCases(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'floor.json'
             path.write_text(json.dumps(m))
-            r = solve.run(path, 1_000_000, reference=sum(x // 20 for x in range(1, 5001)), record='floor')
+            r = solve.run(path, 1_000_000, reference=sum(x // 20 for x in range(1, 5001)), record='floor', state=S.load())
         self.assertEqual(r['status'], 'unsolved')
         self.assertEqual(r['boundary']['submissions'], 0)
         self.assertIn('nearly all zero', r['reason'])
