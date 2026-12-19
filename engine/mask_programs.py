@@ -27,7 +27,10 @@ def memory(path=None):
         return {'format': FORMAT, 'operations': []}
     if path.stat().st_size > 1_000_000:
         raise ValueError('mask memory too large')
-    data = json.loads(path.read_text())
+    return validate_memory(json.loads(path.read_text()))
+
+
+def validate_memory(data):
     if not isinstance(data, dict) or data.get('format') != FORMAT or not isinstance(data.get('operations'), list):
         raise ValueError('expected a mask memory')
     if 'mode' in data or len(data['operations']) > 64:

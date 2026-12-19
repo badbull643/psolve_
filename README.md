@@ -4,6 +4,17 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## PSolver V1
+
+Use the persistent CPU engine to solve a queue, reuse checked methods and investigate changes to the learner. The same database carries knowledge between runs. Python 3.12 and the standard library are sufficient.
+
+```sh
+python3 harness/v1/demo.py | python3 solve.py v1 --db scratch/demo.db --stream --budget 5000000
+python3 solve.py v1 --db scratch/demo.db --status --history 4
+```
+
+The [V1 guide](docs/V1.md) covers mission files, streaming, budgets, rollback and the end-to-end comparison. Use `--mode memory` for checked reuse without research. The original one-problem interface remains available.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

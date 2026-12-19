@@ -4,6 +4,10 @@
 
 A rich starting library is compatible with recursive self-improvement. An engine could begin with substantial mathematics and later invent a more effective way to learn. An engine that derives arithmetic from elementary instructions might still use the same fixed learning procedure forever. These are different research questions.
 
+## Integrated engine
+
+[PSolver V1](V1.md) puts discovery, persistent memory, policy search and rollback in the same operating loop. Treat its checked jobs as the starting point for further investigation. The cost of unsuccessful searches and sensitivity to problem order are currently visible limits. The earlier experiments below explain how the components were chosen.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

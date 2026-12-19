@@ -21,3 +21,4 @@ python3 -m unittest -v tests.test_probe_policy
 python3 -m unittest -v tests.test_efficiency
 python3 -m unittest -v tests.test_feedback
 python3 -m unittest -v tests.test_targets
+python3 -m unittest -v tests.test_v1

@@ -150,7 +150,11 @@ def route(ctx, cap):
     ev = dict(failure=probe['evidence'], probe_work=probe['paid'], operations=[], details={})
     outcome = dict(status='no_candidate', evidence=ev)
     try:
-        lab = Lab(ctx['task'], m, ctx['prior'], ctx['ablate'])
+        if ctx.get('policies') is None:
+            lab = Lab(ctx['task'], m, ctx['prior'], ctx['ablate'])
+        else:
+            from adaptive import Adaptive
+            lab = Adaptive(ctx['task'], m, ctx['policies'], ctx['prior'], ctx['ablate'])
         ev.update(operations=lab.events, details=lab.detail)
         failures = probe['evidence']['attempts']
         need(any(r['status'] in ('unsupported', 'too_costly') for r in failures), 'no witnessed failure')

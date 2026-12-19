@@ -7,29 +7,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from harness.feedback import learner as L
-from invent_sum import extend_fit
+from adaptive import Adaptive, proposals, SITES
 
 FORMAT = 'psolve/target-1'
-SITES = ('equations', 'feedback')
 SLOTS = 2
-
-
-def proposals(site):
-    """B programs over local counts only. No operation names or references."""
-    if site == 'feedback':
-        yield 2
-        yield 'cases'
-        yield 'attempt'
-        for x in ('attempt', 'known'):
-            for op in ('add', 'sub'):
-                yield [op, x, 1]
-    elif site == 'equations':
-        yield 1
-        for x in ('width', 'rows', 'attempt'):
-            for a, b in ((x, 2), (2, x)):
-                yield ['lt', a, b]
-    else:
-        raise ValueError('unknown site')
 
 
 def state(edit=None):
@@ -57,63 +38,11 @@ def load(path):
     raise ValueError('invalid program, parent or digest')
 
 
-class Targeted(L.Learner):
-    """Only the experimental harness instantiates this lab. One fit per mission."""
+class Targeted(Adaptive):
+    """Harness adapter for the same learner used in the live route."""
     def __init__(self, problem, meter, edit, profile):
-        super().__init__(problem, meter, L.PARENT)
-        self.edit = edit
+        super().__init__(problem, meter, {edit['goal']: edit} if edit else {})
         self.profile = profile
-        self.reuse = None
-        self.saved = None
-
-    def discover(self, goal, witness, candidates, verify, proof, **kwargs):
-        if self.edit:
-            if self.edit['goal'] != '*':
-                self.m.pay('target_match')
-            if self.edit['goal'] in (goal, '*'):
-                if self.edit['site'] == 'feedback':
-                    self.code = self.edit['code']
-                else:
-                    self.reuse = L.portfolio.formula(self.a, self.edit['code'])
-
-        def timed(tree):
-            before = self.m.paid
-            error = verify(tree)
-            if error is not None:
-                self.profile['feedback'] += self.m.paid-before
-            return error
-
-        return super().discover(goal, witness, candidates, timed, proof, **kwargs)
-
-    def fit(self, rows, width):
-        start = self.m.paid
-        if self.reuse is None:
-            result = super().fit(rows, width)
-        else:
-            result = self.incremental(rows, width)
-        self.profile['equations'] += self.m.paid-start
-        return result
-
-    def incremental(self, rows, width):
-        self.m.pay('cache_decision', 3)
-        active = self.apply(self.reuse, width=width, rows=len(rows), attempt=self.events[-1]['tested'])
-        if not active:
-            self.saved = None
-            return super().fit(rows, width)
-        # Retain a basis only within one fit. A changed prefix, changed width
-        # or inconsistent system invalidates it. Never reuse a fitted answer.
-        self.m.pay('snapshot', 1+len(rows)*(width+1))
-        snapshot = tuple((tuple(row), rhs) for row, rhs in rows)
-        offset, basis = 0, {}
-        if self.saved is not None:
-            old_width, previous, old_basis = self.saved
-            self.m.pay('compare_prefix', 1+len(previous)*(width+1))
-            if width == old_width and snapshot[:len(previous)] == previous:
-                offset, basis = len(previous), old_basis
-                self.profile['reused_rows'] += offset
-        result = extend_fit(self.m, rows[offset:], width, basis)
-        self.saved = None if result is None else (width, snapshot, basis)
-        return result
 
 
 def run(mission, edit=None, cap=L.CAP):
