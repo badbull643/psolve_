@@ -1,0 +1,740 @@
+{
+ "generation": 0,
+ "salt": "6346ccfecdfb2345",
+ "protocol": "d614b00e523b78bf6c611276648583e71c7fb8e02b4d5cd132d76f9aa5bf9cc6",
+ "engine_commit": "e72642659f5956a9428b9abd3787c95368d0ff8f",
+ "engine_dirty": false,
+ "budget": 1000000,
+ "book": "engine/learned_book.json",
+ "started": "2026-12-19T02:38:05Z",
+ "summary": {
+  "train0/subsets": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train0/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train0/strings": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train0/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train1/subsets": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train1/smallest": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train1/strings": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "train1/arithmetic": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  },
+  "held0/permutations": {
+   "tasks": 5,
+   "solved": 0,
+   "wrong": 0
+  }
+ },
+ "rows": [
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 250,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "gap"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 150,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.08
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 214,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 302,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "card"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 201,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "triangular"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 157,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 372,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.08
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 372,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 163,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 97,
+   "reason": "no route accepts term/total",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 163,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "squares"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 133,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 163,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-00",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 250,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-01",
+   "family": "subsets",
+   "kinds": [
+    "balanced"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 214,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-02",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "card"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 201,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-03",
+   "family": "subsets",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 162,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-04",
+   "family": "subsets",
+   "kinds": [
+    "gap",
+    "summod"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 250,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.08
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-00",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-01",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 127,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-02",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 127,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-03",
+   "family": "smallest",
+   "kinds": [
+    "poly"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 185,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-04",
+   "family": "smallest",
+   "kinds": [
+    "order"
+   ],
+   "root": "term/minimum",
+   "status": "unsolved",
+   "paid": 127,
+   "reason": "no route accepts term/minimum",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-00",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-01",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-02",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 299,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-03",
+   "family": "strings",
+   "kinds": [
+    "runs"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 292,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-04",
+   "family": "strings",
+   "kinds": [
+    "pattern"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 372,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 97,
+   "reason": "no route accepts term/total",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "kinds": [
+    "summod"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 97,
+   "reason": "no route accepts term/total",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "kinds": [
+    "floor"
+   ],
+   "root": "term/total",
+   "status": "unsolved",
+   "paid": 97,
+   "reason": "no route accepts term/total",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 163,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "kinds": [
+    "either"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 163,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-00",
+   "family": "permutations",
+   "kinds": [
+    "adjacent"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 210,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-01",
+   "family": "permutations",
+   "kinds": [
+    "adjacent"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 210,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.07
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-02",
+   "family": "permutations",
+   "kinds": [
+    "displacement"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 245,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-03",
+   "family": "permutations",
+   "kinds": [
+    "adjacent"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 210,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-04",
+   "family": "permutations",
+   "kinds": [
+    "adjacent"
+   ],
+   "root": "term/count",
+   "status": "unsolved",
+   "paid": 210,
+   "reason": "no route accepts term/count",
+   "solved_by": null,
+   "seconds": 0.06
+  }
+ ]
+}

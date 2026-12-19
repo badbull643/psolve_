@@ -10,7 +10,7 @@ This repository starts fresh from the useful parts of [the old project](https://
 |---|---|
 | `engine/` | The engine: CP70 (the most complete B-based engine in the old archive) merged with CP84's discovery modules. 102 modules, standard library only |
 | `boundary/` | Fixed parts the engine can't change: experiment service, checker, no-oracle rule, meter, hash-chained log. Runs in its own process |
-| `tasks/` | Stage 1 problem generator. Spec only so far; frozen before any stage 1 run |
+| `tasks/` | Stage 1 task generator (frozen) and its protocol |
 | `harness/step1/` | The step 1 comparison of old engines (problems, reference answers, encodings, runners, raw results) |
 | `tests/` | Regression gate |
 | `docs/` | Read in this order: `BASELINE.md`, `ENGINES.md`, `TESTING.md`, `STEP1_RESULTS.md`, `AUDIT.md`, `PROVENANCE.md` |
@@ -20,17 +20,37 @@ This repository starts fresh from the useful parts of [the old project](https://
 Python 3.12 or later.
 
 ```sh
-./tests/run_all.sh                       # regression gate (about 50 s)
-cd engine && PYTHONPATH=. python3 run_cp70.py   # CP70 demo: certified answer with a replayed proof
+./tests/run_all.sh                                          # regression gate (about 55 s)
+python3 solve.py harness/entry/E1.json --budget 300000      # solve one problem (strict arm by default)
+python3 harness/entry/run_entry.py                          # sanity problems + the 16 step 1 problems
 ```
+
+`solve.py` is the single entry point. It starts the problem's boundary process, hands the engine a handle to it (`engine/entry.py`), and prints a report: the task's root, every route tried with its cost and evidence, the answer, the checker's verdict and the boundary log digest.
 
 ## Where things stand
 
 - **Done:**
   - The engine is assembled and passes the gate. CP84's learner gets 9/12 on fresh sequences, where CP103 got 4/12.
   - The boundary is built (`boundary/README.md`).
-- **Next (`docs/ENGINES.md`, build plan steps 3–7):**
-  1. Widen the entry point to whole problems (it currently takes only nested integer "there exists" claims).
-  2. Write and freeze the task generator.
-  3. Port V114's small-case and time-sharing strategies as B programs.
-  4. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.
+  - Whole problems go in through one entry point. Starting point (`harness/entry/runs/entry_v1.json`):
+    - 2 of 3 existential sanity problems solved, checked and with replayed proofs. The third is a false claim, left unsolved rather than answered.
+    - The 16 step 1 problems all enter as B tasks and come back "unsolved: no route accepts term/count" (or total, minimum, maximum). That's expected: the only route so far is CP70's, for "there exists" claims.
+  - The stage 1 task generator is frozen (`tasks/PROTOCOL.md`). **Generation 0** (`harness/stage1/runs/gen0_6346ccfecdfb2345.json`): 0/40 training and 0/5 held-out. Every task reached the engine and came back "no route accepts" count, minimum or total. This is the baseline later generations are measured against.
+  - **Small-cases route** (`engine/small_cases.py`). It varies a constant downward through the experiment service, describes the sequence with CP84's learner, checks the description against 2 held-back points and extrapolates. Baselines on fresh batches (`harness/stage1/runs/`):
+
+    | Label | Training solved | Wrong | Held-out |
+    |---|---:|---:|---:|
+    | `seed-small-cases` | 7/40 | **4** | 0/5 |
+    | `seed-small-cases-v2` (V114's ≥4 non-zero terms rule recovered) | 6/40 | 0 | 0/5 |
+
+    Remaining misses: the description search runs out of budget (subsets, smallest), small cases get too costly (permutations, smallest), and arithmetic small cases are all zero. These are the obvious targets for the engine's own improvement.
+  - **Two arms.** The experiment service only gave the engine a supplied evaluator to extrapolate from, so it's now a labelled control. The stage 1 headline is the **strict arm**: no experiment service, with small cases computed by the engine's own metered B programs (`engine/own_cases.py`). Every answer is labelled `proved` or `conjecture`. First paired measurement (`seed-two-arms`, salt `53f0609917bc0149`, the same 45 tasks in both arms):
+
+    | Arm | Training solved | Wrong | Held-out |
+    |---|---:|---:|---:|
+    | **strict** (headline) | **4/40** | 0 | 0/5 |
+    | experiments (control) | 6/40 | 0 | 0/5 |
+
+    The gap is all in `strings`: 2 tasks where the engine's own counting couldn't afford enough small cases. This is the stage 1 starting line.
+- **Next:**
+  1. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.

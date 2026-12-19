@@ -1,0 +1,127 @@
+"""The engine's single entry point (BASELINE C1).
+
+solve(boundary, budget) takes any psolver-v185 mission from the boundary, turns it into a B task, tries every
+route in the registry that accepts the task's root, submits a candidate answer to the boundary's checker, and
+returns a report. A problem no route can handle comes back "unsolved" with the reason, never "outside".
+
+`boundary` is any object with statement(), experiment(constants, max_work=None), submit(answer) and status().
+The engine does not import the boundary package: the caller (../solve.py) supplies the handle.
+
+New capabilities are added as routes in ROUTES. Routes are never removed to make room for others.
+"""
+import hashlib
+import json
+import time
+from pathlib import Path
+
+from psolve import base_engine as B
+from psolve import base_objects as O
+from psolve import hypersection_discovery as H
+from psolve import scoped_proof as C
+from psolve import universal_discovery as U
+from psolve.residual_unified import Meter
+
+import small_cases
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_BOOK = HERE / 'learned_book.json'
+FAR = 10 ** 9      # wall deadline far away: budgets are in work units, so results don't depend on machine speed
+
+
+# ---------------------------------------------------------------------------------------------- routes
+
+def route_cp70(ctx, cap):
+    """CP70: hypergraph sections and joint projectors for nested integer existential claims."""
+    r = H.run(ctx['mission'], ctx['book'], cap, ctx['record'])
+    paid = r['paid']
+    if r['status'] == 'certified':
+        a = O.Arena(U.Meter(2_000_000))
+        replayed = bool(C.replay(a, a.m, a.unpack(r['task']), a.unpack(r['proof'])))
+        paid += a.m.paid
+        if not replayed:
+            return dict(status='no_candidate', reason='certificate failed replay', paid=paid)
+        return dict(status='candidate', answer=True, paid=paid, kind='proved',
+                    evidence=dict(witness=r['winner']['values'], proof_replayed=True,
+                                  inherited_sections=r['winner']['inherited_sections']))
+    if r['status'] == 'outside':
+        return dict(status='not_applicable', reason=r.get('reason', ''), paid=paid)
+    return dict(status='no_candidate', reason=r['status'], paid=paid)
+
+
+# The registry is data: name, the root term operations it accepts, where it came from, and its function.
+# Order and the budget rule below are a declared seed policy (BASELINE B9), to become engine-rewritable.
+ROUTES = [
+    dict(name='cp70-hypersection', accepts=('term/exists',), run=route_cp70,
+         origin='old repo 569d923 full_engine/psolve/hypersection_discovery.py (CP70)'),
+    dict(name='small-cases', accepts=('term/count', 'term/total', 'term/minimum', 'term/maximum'),
+         run=small_cases.route,
+         origin='strategy from V105-V114 run.py sweep (F8); describer CP84 b_streams (old repo 80cc62b)'),
+]
+BUDGET_RULE = 'each applicable route in registry order may use everything left; stop at the first passing answer'
+
+
+# ---------------------------------------------------------------------------------------------- entry
+
+def solve(boundary, budget, book=None, record='task', arm='strict'):
+    meter = Meter(budget, time.monotonic() + FAR)
+    mission = boundary.statement()
+    if book is None:
+        book = H.import_book(json.loads(DEFAULT_BOOK.read_text()))
+    report = dict(record=record, arm=arm, budget=budget, budget_rule=BUDGET_RULE, routes=[], status='unsolved')
+
+    # Turn the whole stated problem into a B task. Any well-formed mission gets this far.
+    a = O.Arena(U.Meter(budget))
+    try:
+        q = B.mission_task(a, mission)
+        task = B.freeze_params(a, q.args[0], a.value(q.args[1]))
+    except Exception as e:
+        report.update(status='unsolved', reason='mission could not be read as a B task: ' + type(e).__name__)
+        return _finish(report, meter, boundary)
+    meter.pay('entry/read', a.m.paid)
+    report['root'] = task.op
+    report['task_digest'] = hashlib.sha256(json.dumps(a.pack(task), sort_keys=True).encode()).hexdigest()
+
+    applicable = [r for r in ROUTES if task.op in r['accepts']]
+    if not applicable:
+        report['reason'] = 'no route accepts ' + task.op
+        return _finish(report, meter, boundary)
+
+    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm)
+    for r in applicable:
+        left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
+        if left <= 0:
+            report['routes'].append(dict(name=r['name'], status='skipped', reason='budget spent'))
+            continue
+        try:
+            out = r['run'](ctx, left)
+        except Exception as e:  # a route failure is recorded, never fatal
+            out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=0)
+        meter.pay('route/' + r['name'], min(out.get('paid', 0), max(0, meter.cap - meter.paid)))
+        rec = dict(name=r['name'], **{k: v for k, v in out.items() if k != 'answer'})
+        if out['status'] == 'candidate':
+            rec['answer'] = out['answer']
+            check = boundary.submit(out['answer'])
+            rec['check'] = check.get('status')
+            report['routes'].append(rec)
+            if rec['check'] == 'pass':
+                report.update(status='solved', answer=out['answer'], solved_by=r['name'],
+                              evidence_kind=out.get('kind', 'unlabelled'))
+                break
+            if rec['check'] == 'fail':
+                report.update(status='wrong', answer=out['answer'])
+            elif rec['check'] == 'undecided':
+                report.update(status='undecided', answer=out['answer'])
+            continue
+        report['routes'].append(rec)
+    if report['status'] == 'unsolved':
+        reasons = [f"{x['name']}: {x.get('reason', x['status'])}" for x in report['routes']]
+        report['reason'] = '; '.join(reasons) or 'no route produced an answer'
+    return _finish(report, meter, boundary)
+
+
+def _finish(report, meter, boundary):
+    st = boundary.status()
+    report['boundary'] = {k: st[k] for k in ('paid', 'submissions', 'log_digest') if k in st}
+    report['paid'] = meter.paid + st.get('paid', 0)          # engine work plus experiments
+    report['ledger'] = dict(sorted(meter.count.items()))
+    return report

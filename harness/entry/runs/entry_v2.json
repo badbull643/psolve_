@@ -1,0 +1,176 @@
+{
+ "budget": 1000000,
+ "rows": [
+  {
+   "problem": "E1",
+   "root": "term/exists",
+   "status": "solved",
+   "answer": true,
+   "reason": null,
+   "paid": 9090,
+   "seconds": 0.18
+  },
+  {
+   "problem": "E2",
+   "root": "term/exists",
+   "status": "solved",
+   "answer": true,
+   "reason": null,
+   "paid": 3286,
+   "seconds": 0.16
+  },
+  {
+   "problem": "E3",
+   "root": "term/exists",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "cp70-hypersection: bounded",
+   "paid": 1000000,
+   "seconds": 0.62
+  },
+  {
+   "problem": "A01",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: no description found",
+   "paid": 1000000,
+   "seconds": 1.77
+  },
+  {
+   "problem": "A02",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: 7 small cases (last experiment: too_costly)",
+   "paid": 145024,
+   "seconds": 0.72
+  },
+  {
+   "problem": "A03",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: 6 small cases (last experiment: too_costly)",
+   "paid": 189130,
+   "seconds": 0.62
+  },
+  {
+   "problem": "A04",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: c: no description found",
+   "paid": 1000000,
+   "seconds": 1.66
+  },
+  {
+   "problem": "A05",
+   "root": "term/total",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: N: prediction failed: Exhausted",
+   "paid": 1000000,
+   "seconds": 2.02
+  },
+  {
+   "problem": "A06",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: N: description failed the withheld points; r: 4 small cases (last experiment: done); q: 2 small cases (last experiment: done)",
+   "paid": 251609,
+   "seconds": 1.54
+  },
+  {
+   "problem": "A07",
+   "root": "term/maximum",
+   "status": "solved",
+   "answer": 15,
+   "reason": null,
+   "paid": 69084,
+   "seconds": 0.96
+  },
+  {
+   "problem": "A08",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: k: no description found",
+   "paid": 1000000,
+   "seconds": 1.67
+  },
+  {
+   "problem": "A09",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: s: description failed the withheld points; m: description failed the withheld points",
+   "paid": 11491,
+   "seconds": 1.55
+  },
+  {
+   "problem": "A10",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: no description found; k: 4 small cases (last experiment: done)",
+   "paid": 531042,
+   "seconds": 1.48
+  },
+  {
+   "problem": "A11",
+   "root": "term/maximum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: c: 0 small cases (last experiment: too_costly); e: 0 small cases (last experiment: too_costly)",
+   "paid": 343682,
+   "seconds": 1.89
+  },
+  {
+   "problem": "A12",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: N: no description found; m: 4 small cases (last experiment: done)",
+   "paid": 516675,
+   "seconds": 1.69
+  },
+  {
+   "problem": "A13",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: 4 small cases (last experiment: done)",
+   "paid": 1658,
+   "seconds": 0.41
+  },
+  {
+   "problem": "A14",
+   "root": "term/count",
+   "status": "solved",
+   "answer": 1026,
+   "reason": null,
+   "paid": 118123,
+   "seconds": 0.86
+  },
+  {
+   "problem": "A15",
+   "root": "term/minimum",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: no integer constant to vary",
+   "paid": 210,
+   "seconds": 0.08
+  },
+  {
+   "problem": "A16",
+   "root": "term/count",
+   "status": "unsolved",
+   "answer": null,
+   "reason": "small-cases: n: no description found; m: 0 small cases (last experiment: too_costly)",
+   "paid": 593959,
+   "seconds": 1.52
+  }
+ ]
+}
