@@ -19,10 +19,12 @@ def main():
     ap.add_argument('--budget', type=int, required=True)
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--log')
+    ap.add_argument('--no-experiments', action='store_true', help='strict arm: refuse every experiment')
     ap.add_argument('--reference', help='hidden answer as JSON (kept inside the boundary process)')
     a = ap.parse_args()
     s = Session(load(a.mission), budget=a.budget, max_submissions=a.max_submissions,
-                reference=json.loads(a.reference) if a.reference is not None else None)
+                reference=json.loads(a.reference) if a.reference is not None else None,
+                experiments=not a.no_experiments)
     for line in sys.stdin:
         req = json.loads(line)
         op = req.get('op')

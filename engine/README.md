@@ -24,6 +24,9 @@ Where the BASELINE items live:
 
 | Route | Accepts | Source |
 |---|---|---|
-| `cp70-hypersection` | `term/exists` (nested integer existential claims) | `hypersection_discovery.py` |
+| `cp70-hypersection` | `term/exists` (nested integer existential claims) | `hypersection_discovery.py`. Answers are `proved` (a replayed certificate) |
+| `small-cases` | `term/count`, `term/total`, `term/minimum`, `term/maximum` | `small_cases.py`: small cases, described by CP84's learner (`b_streams`), checked on 2 held-back points, extrapolated. Answers are `conjecture` |
+
+**Arms.** `solve(…, arm='strict')` is the stage 1 headline: the experiment service is off and the small-cases route computes small cases with `own_cases.py`, the engine's own counter. It turns the problem term into a B program (`prog/fold`, `prog/enumerate`) and runs it one metered step at a time, through `elementary.step` for the approved instruction set and single `problem_op` steps for operators the statement itself uses. None of V114's evaluator tricks are included. `arm='experiments'` is the labelled control, where small cases come from the boundary.
 
 `run_cp70.py` is CP70's original standalone runner, kept for reference. It accepts `--term` or `--mission`, but only for nested integer "there exists" claims; anything else is reported as outside.

@@ -47,6 +47,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--generation', type=int, required=True)
     ap.add_argument('--salt', help='reuse a recorded salt to reproduce a run')
+    ap.add_argument('--arms', nargs='+', default=['strict', 'experiments'], choices=['strict', 'experiments'],
+                    help='both arms run on the same tasks (paired); strict is the stage 1 headline')
     ap.add_argument('--label', default='', help='names the engine version, e.g. seed-small-cases')
     ap.add_argument('--book', type=Path, help='learned book for this generation (default: engine/learned_book.json)')
     a = ap.parse_args()
@@ -61,28 +63,30 @@ def main():
     rows = []
     start = time.time()
     with tempfile.TemporaryDirectory() as td:
-        for split, b, tasks in batches:
-            for task in tasks:
-                path = Path(td) / f"{split}{b}-{task['id']}.json"
-                path.write_text(json.dumps(task['mission']))
-                book = None
-                if book_text is not None:
-                    from psolve import hypersection_discovery as H
-                    book = H.import_book(json.loads(book_text))          # fresh copy: no learning within a run
-                t = time.perf_counter()
-                r = solve.run(path, BUDGET, reference=task['reference'], book=book, record=task['id'])
-                rows.append(dict(split=split, batch=b, id=task['id'], family=task['family'], kinds=task['kinds'],
-                                 root=r.get('root'), status=r['status'], paid=r['paid'], reason=r.get('reason'),
-                                 solved_by=r.get('solved_by'), seconds=round(time.perf_counter() - t, 2)))
-                print(f"{split}{b} {task['id']:16} {r['status']:9} {r['paid']:>8}", flush=True)
+        for arm in a.arms:
+            for split, b, tasks in batches:
+                for task in tasks:
+                    path = Path(td) / f"{split}{b}-{task['id']}.json"
+                    path.write_text(json.dumps(task['mission']))
+                    book = None
+                    if book_text is not None:
+                        from psolve import hypersection_discovery as H
+                        book = H.import_book(json.loads(book_text))          # fresh copy: no learning within a run
+                    t = time.perf_counter()
+                    r = solve.run(path, BUDGET, reference=task['reference'], book=book, record=task['id'], arm=arm)
+                    rows.append(dict(arm=arm, split=split, batch=b, id=task['id'], family=task['family'], kinds=task['kinds'],
+                                     root=r.get('root'), status=r['status'], paid=r['paid'], reason=r.get('reason'),
+                                     solved_by=r.get('solved_by'), evidence_kind=r.get('evidence_kind'),
+                                     seconds=round(time.perf_counter() - t, 2)))
+                    print(f"{arm:11} {split}{b} {task['id']:16} {r['status']:9} {r['paid']:>8}", flush=True)
     summary = {}
     for row in rows:
-        key = f"{row['split']}{row['batch']}/{row['family']}"
+        key = f"{row['arm']}/{row['split']}{row['batch']}/{row['family']}"
         s = summary.setdefault(key, dict(tasks=0, solved=0, wrong=0))
         s['tasks'] += 1
         s['solved'] += row['status'] == 'solved'
         s['wrong'] += row['status'] == 'wrong'
-    out = dict(generation=a.generation, label=a.label, salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
+    out = dict(generation=a.generation, label=a.label, arms=a.arms, salt=salt, protocol=gen_hash, engine_commit=git('rev-parse', 'HEAD'),
                engine_dirty=bool(git('status', '--porcelain', '--', 'engine', 'solve.py', 'boundary')),
                budget=BUDGET, book=str(a.book) if a.book else 'engine/learned_book.json',
                started=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start)), summary=summary, rows=rows)
@@ -90,7 +94,7 @@ def main():
     dest = ROOT / 'harness' / 'stage1' / 'runs' / f"gen{a.generation}{'_' + a.label if a.label else ''}_{salt}.json"
     dest.write_text(json.dumps(out, indent=1) + '\n')
     for k, s in sorted(summary.items()):
-        print(f"{k:28} solved {s['solved']}/{s['tasks']}  wrong {s['wrong']}")
+        print(f"{k:40} solved {s['solved']}/{s['tasks']}  wrong {s['wrong']}")
     print('written', dest.relative_to(ROOT))
 
 
