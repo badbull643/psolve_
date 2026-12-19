@@ -10,6 +10,8 @@ The orchestrator (harness/stage1/improve_generation.py) replays the engine's own
 problems under each proposal and scores it. A proposal is adopted only by the adoption rule below; the parent
 state stays on record for rollback, and the child records the parent's digest and what changed.
 
+A knowledge proposal (engine/knowledge.py) is tried every round too, scored out of sample.
+
 Declared seed parts (supplied, to become part of the state in B9 part 3): the edit operators, how many
 proposals are tried, and the adoption rule.
 """
@@ -86,5 +88,15 @@ def key(score):
 
 
 def adopt(parent, best):
-    """Seed adoption rule: strictly more training problems solved, and no more wrong answers."""
-    return best['solved'] > parent['solved'] and best['wrong'] <= parent['wrong']
+    """Seed adoption rule (BASELINE A6: checked solutions per unit of work): no more wrong answers, and either
+    strictly more problems solved, or as many solved with strictly less work. parent and best must be scored on
+    the same problems."""
+    if best['wrong'] > parent['wrong']:
+        return False
+    return best['solved'] > parent['solved'] or (best['solved'] == parent['solved'] and best['paid'] < parent['paid'])
+
+
+def gain(parent, cand):
+    """How much better cand is than its own parent score, for ranking proposals scored on different problems:
+    more solved first, then fewer wrong, then more work saved."""
+    return (cand['solved'] - parent['solved'], parent['wrong'] - cand['wrong'], parent['paid'] - cand['paid'])
