@@ -19,6 +19,8 @@ V1 can also [rewrite its own proposal generator](docs/RECURSIVE.md) with `--mode
 
 Use [selective search](docs/RECURSIVE.md#choosing-how-much-to-investigate) to let V1 estimate the cost and benefit of investigating a checked pair. It can skip, try a few rule edits, search more broadly or let the generator propose its own replacement.
 
+With [revisit mode](docs/RECURSIVE.md#reconsidering-a-skipped-search), V1 can give an earlier failure another chance on a fresh pair. The schedule adapts to the estimated return on earlier retries.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

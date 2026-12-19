@@ -22,6 +22,9 @@ def initial():
 def validate(data):
     R.validate(data['program'])
     search_budget.validate(data.get('returns', {}))
+    search_budget.validate_promising(data.get('promising', {}))
+    for mode in search_budget.REVISIT:
+        search_budget.validate_schedule(data.get(mode, {}))
     if (data['format'] != FORMAT or data['id'] != invention.digest(data['program'])
             or type(data['generation']) is not int or data['generation'] < 0):
         raise ValueError('invalid improver state')
@@ -173,6 +176,10 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive, dep
         machine.update(generation=machine['generation']+1, parent=log['source'],
                        program=finalist, id=invention.digest(finalist))
         log['adopted_program'] = describe(machine)
+        # The new generator may produce different edits for every method.
+        machine.pop('promising', None)
+        for schedule in machine.get('revisit', {}).values():
+            schedule.pop('promising', None)
     if deploy:
         state['policies'][goal] = winner
         log['adopted_policy'] = winner
@@ -180,7 +187,8 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive, dep
         log['decision'] = 'adopt'
 
 
-def select_depth(machine, state, goal, pair, meter, log, remaining, learn):
+def select_depth(machine, state, goal, pair, meter, log, remaining, mode):
+    learn = mode != 'selective-static'
     history = machine.get('returns', {}).get(goal, []) if learn else []
     # Prepay the planning and update operations even if an experiment times out.
     meter.pay('price_search', len(search_budget.PRIOR)*(6+len(history)))
@@ -189,18 +197,55 @@ def select_depth(machine, state, goal, pair, meter, log, remaining, learn):
     # Before this pair, at most one investigation per two new inventions.
     # Smooth the observed frequency with one opportunity in four inventions.
     pairs = remaining*(len(machine['used'])//2)//(4+state['seen'])
+    promising = False
+    if mode == 'revisit':
+        meter.pay('retry_context', search_budget.CONTEXT_COST)
+        bucket = search_budget.work_class(pair[0]['profile'])
+        promising = machine.get('promising', {}).get(goal) == bucket
+        log.update(work_class=bucket, promising=promising)
     available = max(0, meter.cap-meter.paid-5)
     choice = search_budget.plan(history, work, uses, pairs, available)
     log.update(plan=choice, tasks=[s['task'] for s in pair], goal=goal)
-    if choice['action'] == 'skip':
-        log.update(decision='skip', reason='no affordable positive return')
+    action = choice['action']
+    retry = None
+    if mode in search_budget.REVISIT:
+        schedule = machine.get(mode, {}).get(goal, {})
+        if action == 'skip' and history and available > search_budget.REVIEW_COST:
+            meter.pay('review_skip', search_budget.REVIEW_COST)
+            retry = search_budget.review(choice, schedule, meter.cap, promising)
+            if retry:
+                log['retry'] = retry
+                schedule = machine.setdefault(mode, {}).setdefault(goal, {})
+                if retry['due']:
+                    # This meter belongs only to this pair. Include planning in the limit.
+                    meter.cap = retry['limit']
+                    action = retry['action']
+                else:
+                    schedule[retry['key']] = search_budget.next_interval(retry, False, False)
+        elif action != 'skip':
+            key = 'promising' if promising and action == 'full' else action
+            if key in schedule:
+                schedule[key]['waited'] = 0
+    if action == 'skip':
+        reason = 'waiting for fresh evidence' if retry else 'no affordable positive return'
+        log.update(decision='skip', reason=reason)
         return
     meter.pay('record_return', 5)
     try:
         round_trip(machine, state, goal, pair, meter, log, remaining,
-                   choice['action'] == 'full', depth=choice['action'])
+                   action == 'full', depth=action)
     except Exhausted:
         log.update(decision='budget', reason='research limit reached')
+    if retry:
+        credit = log['retry_credit'] = search_budget.retry_credit(log)
+        entry = search_budget.next_interval(retry, credit > meter.paid, mode == 'revisit')
+        log['next_interval'] = entry['interval']
+        if retry['key'] != 'promising' or 'adopted_program' not in log:
+            schedule[retry['key']] = entry
+    if (mode == 'revisit' and 'challenge' in log and 'adopted_program' not in log
+            and log['decision'] != 'budget' and not promising):
+        machine.setdefault('promising', {})[goal] = bucket
+        machine.get(mode, {}).get(goal, {}).pop('promising', None)
     observation = search_budget.observe(log, meter.paid)
     log['return_observation'] = observation
     if learn:
@@ -209,7 +254,7 @@ def select_depth(machine, state, goal, pair, meter, log, remaining, learn):
 
 def investigate(state, mission, report, cap, remaining, recursive=True, selective=None):
     """Use two distinct checked fits per goal. Do not train on a recalled answer."""
-    if selective not in (None, 'selective', 'selective-static') or (selective and not recursive):
+    if selective not in (None, *search_budget.SELECTIVE) or (selective and not recursive):
         raise ValueError('invalid selective mode')
     if (not cap and selective is None) or not remaining:
         return dict(decision='skip', reason='no allowance or future work', work=0)
@@ -240,8 +285,7 @@ def investigate(state, mission, report, cap, remaining, recursive=True, selectiv
             else:
                 if 'work' not in previous:
                     previous['work'] = max(1, sum(previous['profile'].values()))
-                select_depth(machine, state, goal, (previous, sample), meter, log, remaining,
-                             learn=selective == 'selective')
+                select_depth(machine, state, goal, (previous, sample), meter, log, remaining, selective)
         except Exhausted:
             log.update(decision='budget', reason='research limit reached')
         return dict(log, work=meter.paid, ledger=dict(meter.count))

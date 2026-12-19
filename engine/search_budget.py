@@ -57,5 +57,80 @@ def observe(log, bill):
     plan = log['plan']
     scale = max(1, plan['work'])
     rule = log.get('projected_saving', 0)//max(1, plan['uses']) if 'adopted_policy' in log else 0
-    return dict(action=plan['action'], cost=(1000*bill+scale-1)//scale,
+    action = log.get('retry', plan)['action']
+    return dict(action=action, cost=(1000*bill+scale-1)//scale,
                 rule=1000*rule//scale, search=1000*max(0, saving)//scale)
+
+
+# Count only fresh pairs where the learned prices say skip but the original
+# estimates would still justify this particular action.
+REVISIT = ('revisit', 'revisit-fixed')
+SELECTIVE = ('selective', 'selective-static', *REVISIT)
+CONTEXT_COST = 5
+INITIAL_INTERVAL = 2
+MAX_INTERVAL = 16
+REVIEW_COST = 26  # reprice the three actions and maintain one schedule
+
+
+def validate_schedule(schedule):
+    if type(schedule) is not dict:
+        raise ValueError('invalid retry schedule')
+    for goal, actions in schedule.items():
+        if goal not in GOALS or type(actions) is not dict:
+            raise ValueError('invalid retry goal')
+        for action, entry in actions.items():
+            if (action not in (*PRIOR, 'promising') or type(entry) is not dict or set(entry) != {'interval', 'waited'}
+                    or type(entry['interval']) is not int or type(entry['waited']) is not int
+                    or entry['interval'] not in (1, 2, 4, 8, MAX_INTERVAL)
+                    or not 0 <= entry['waited'] < entry['interval']):
+                raise ValueError('invalid retry interval')
+
+
+def validate_promising(data):
+    if type(data) is not dict or any(goal not in GOALS or type(value) is not int or value < 0
+                                     for goal, value in data.items()):
+        raise ValueError('invalid practice context')
+
+
+def work_class(profile):
+    # Equation reduction measures fit size without the cost of trying old recipes.
+    return (profile.get('equations') or profile.get('feedback', 0)).bit_length()
+
+
+def review(choice, schedule, cap, promising=False):
+    """A fresh pair can challenge a learned skip within the original benefit estimate."""
+    if choice['action'] != 'skip':
+        return None
+    available = max(0, choice['available']-REVIEW_COST)
+    prior = plan([], choice['work'], choice['uses'], choice['pairs'], available)
+    action = prior['action']
+    if action == 'skip' or not choice['options'][action]['observations']:
+        return None
+    option = prior['options'][action]
+    limit = min(cap, option['benefit'])
+    if limit <= cap-available:
+        return None
+    key = 'promising' if promising and action == 'full' else action
+    entry = schedule.get(key, dict(interval=INITIAL_INTERVAL, waited=0))
+    return dict(action=action, key=key, limit=limit,
+                due=entry['waited']+1 >= entry['interval'], **entry)
+
+
+def retry_credit(log):
+    """Conservative estimated value of changes that survived both checks."""
+    credit = log['projected_saving'] if 'adopted_policy' in log else 0
+    if 'adopted_program' in log:
+        # Score includes fit cost. Take the larger estimate to avoid double counting.
+        saved = min(log[a]['score']-log[b]['score']
+                    for a, b in [('practice', 'proposed'), ('validation', 'challenge')])
+        credit = max(credit, saved*log['plan']['pairs'])
+    return credit
+
+
+def next_interval(review, profitable, adaptive):
+    interval = review['interval']
+    if not review['due']:
+        return dict(interval=interval, waited=review['waited']+1)
+    if adaptive:
+        interval = max(1, interval//2) if profitable else min(MAX_INTERVAL, interval*2)
+    return dict(interval=interval, waited=0)

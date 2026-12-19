@@ -50,7 +50,7 @@ def audit(data):
             if name in s:
                 edits = R.proposals(code, E.Meter(RESEARCH), s['goal'], op['profile'], s['incumbent'])
                 edits = list(edits)
-                if s.get('plan', {}).get('action') == 'focus':
+                if s.get('retry', s.get('plan', {})).get('action') == 'focus':
                     edits = [e for i, e in enumerate(edits)
                              if all(prior['site'] != e['site'] for prior in edits[:i])]
                 check(edits == s[name]['proposals'], 'rule proposals differ')
@@ -74,16 +74,17 @@ def audit(data):
     return dict(forms=forms, sources=sources)
 
 
-def audit_prices(data, learn, horizon):
-    """Reconstruct the pre-decision history, including skipped pairs and restarts."""
+def audit_prices(data, learn, horizon, mode=None):
+    """Reconstruct decisions from earlier checked pairs, including across restarts."""
     records, checked, spent, decisions = {}, {}, set(), []
+    schedules, promising = {}, {}
     seen = 0
     for i, row in enumerate(data['rows']):
         if row['status'] == 'solved' and not row['rejected'] and row['operations']:
             seen += 1
             for op in row['operations']:
                 if not op.get('reused'):
-                    checked[row['task'], op['goal']] = op['work']
+                    checked[row['task'], op['goal']] = op
         s = row['research']
         if 'plan' not in s:
             check(not s['work'], 'unexplained charge')
@@ -96,16 +97,57 @@ def audit_prices(data, learn, horizon):
         uses = remaining*2//max(2, seen)
         pairs = remaining*(1+len(spent)//2)//(4+seen)
         spent.update(s['tasks'])
-        args = checked[first, goal], uses, pairs, s['plan']['available']
+        op = checked[first, goal]
+        args = op['work'], uses, pairs, s['plan']['available']
         choice = B.plan(history, *args)
         check(s['plan'] == choice, 'wrong price or history')
         check(s['work'] == sum(s['ledger'].values()), 'wrong planning bill')
         action = choice['action']
-        decisions.append(dict(index=i, action=action, prior=B.plan([], *args)['action']))
+        event = dict(index=i, action=action, prior=B.plan([], *args)['action'])
+        decisions.append(event)
+        retry = None
+        if mode in B.REVISIT:
+            schedule = schedules.get(goal, {})
+            match = False
+            fee = len(B.PRIOR)*(6+len(history))
+            if mode == 'revisit':
+                bucket = B.work_class(op['profile'])
+                match = promising.get(goal) == bucket
+                check(s['work_class'] == bucket and s['promising'] == match, 'wrong context')
+                fee += B.CONTEXT_COST
+            if action == 'skip' and history and choice['available'] > B.REVIEW_COST:
+                check(s['ledger']['review_skip'] == B.REVIEW_COST, 'missing review charge')
+                retry = B.review(choice, schedule, choice['available']+fee+5, match)
+            check(s.get('retry') == retry, 'wrong retry schedule')
+            if retry:
+                schedule = schedules.setdefault(goal, {})
+                key = retry['key']
+                if retry['due']:
+                    action = event['retry'] = retry['action']
+                    check(s['work'] <= retry['limit'], 'retry overrun')
+                    credit = B.retry_credit(s)
+                    check(credit == s['retry_credit'], 'wrong retry credit')
+                    entry = B.next_interval(retry, credit > s['work'], mode == 'revisit')
+                    check(entry['interval'] == s['next_interval'], 'wrong backoff')
+                    schedule[key] = entry
+                else:
+                    schedule[key] = B.next_interval(retry, False, False)
+            elif action != 'skip':
+                key = 'promising' if match and action == 'full' else action
+                if key in schedule:
+                    schedule[key]['waited'] = 0
+            if 'adopted_program' in s:
+                promising.clear()
+                for prior in schedules.values():
+                    prior.pop('promising', None)
+            elif mode == 'revisit' and 'challenge' in s and s['decision'] != 'budget' and not match:
+                promising[goal] = bucket
+                schedule.pop('promising', None)
         if action == 'skip':
-            check(s['decision'] == 'skip' and set(s['ledger']) == {'price_search'}
-                  and 'return_observation' not in s, 'skip performed research')
+            check(s['decision'] == 'skip' and set(s['ledger']) <= {'price_search', 'retry_context', 'review_skip'}
+                  and 'return_observation' not in s and 'source' not in s, 'skip performed research')
             continue
+        check('source' in s, 'missing paid investigation')
         if action != 'full':
             check('successors' not in s and 'adopted_program' not in s, 'unauthorized self edit')
         if 'adopted_policy' in s:
@@ -118,8 +160,24 @@ def audit_prices(data, learn, horizon):
         check(observation == s['return_observation'], 'wrong return')
         if learn:
             records[goal] = (history+[observation])[-B.WINDOW:]
-    check(records == data['status']['inventory']['search_returns'], 'history failed to persist')
+    inventory = data['status']['inventory']
+    check(records == inventory['search_returns'], 'history failed to persist')
+    if mode in B.REVISIT:
+        check(schedules == inventory['retry_schedules'].get(mode, {})
+              and promising == inventory['promising'], 'lost retry history')
     return decisions
+
+
+def recurring(seed):
+    """Vary coefficients to require repeated fresh inverse fits in one family."""
+    rng = random.Random(str(('recurring', seed)))
+    coefficients = list(range(1, 2*V.BLOCK+1))
+    rng.shuffle(coefficients)
+    for a in coefficients:
+        degree = rng.randint(2, 6)
+        mission = V.G.inverse(rng, degree)
+        mission['parameters'].update(a=a, b=a+rng.randint(1, 4))
+        yield 'inverse', mission, V.G.grade('inverse', degree, mission)
 
 
 def held_out(seed, exclude):
@@ -193,7 +251,9 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--verify', action='store_true')
     p.add_argument('--seed', type=int)
-    p.add_argument('--selective', action='store_true', help='also compare learned and fixed prices')
+    modes_group = p.add_mutually_exclusive_group()
+    modes_group.add_argument('--revisit', action='store_true', help='compare adaptive, fixed and no retries')
+    modes_group.add_argument('--selective', action='store_true', help='also compare learned and fixed prices')
     args = p.parse_args()
     out = args.out
     if args.verify:
@@ -207,39 +267,49 @@ def main():
              ROOT/'harness/representations/reference.py', ROOT/'harness/representations/draw.py',
              ROOT/'harness/integrated/results/combined.json']
     store(out/'run.json', dict(seed=seed, engine=V.fingerprint(), cap=V.CAP, research=RESEARCH,
-          selective=args.selective,
+          selective=args.selective, revisit=args.revisit,
           files={str(p.resolve().relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in paths}),
           args.verify)
     cases = V.workload(seed)
     programs = {}
     modes = (*MODES, 'selective-static', 'selective') if args.selective else MODES
-    if args.selective:
+    if args.revisit:
+        modes = (*V.MODES, 'selective', *B.REVISIT)
+    if args.selective or args.revisit:
         # Frozen first replacement from the preceding experiment. Test only.
         earlier = ['then', R.SEED, ['merge', ['prune'], ['swap']]]
         programs[invention.digest(earlier)] = earlier
+    exclude = set()
+    orders = ('increasing', 'shuffled', 'recurring') if args.revisit else ('increasing', 'shuffled')
     with ProcessPoolExecutor(4) as pool:
-        for order in ('increasing', 'shuffled'):
+        for order in orders:
             if order == 'shuffled':
                 random.Random('order'+str(seed)).shuffle(cases)
-            for horizon in ((None, 64) if args.selective else (None,)):
+            if order == 'recurring':
+                cases = list(recurring(seed))
+            horizons = (None, 64) if args.selective else (None,)
+            if args.revisit:
+                horizons = (64,) if order == 'recurring' else (None, 64)
+            for horizon in horizons:
                 label = order if horizon is None else order+'-rolling'
                 jobs = [(k, cases) for k in modes]
                 run = partial(V.run, research_cap=RESEARCH, horizon=horizon)
                 data = dict(zip(modes, pool.map(run, jobs), strict=True))
                 store(out/(label+'-rows.json'), data, args.verify)
                 scores = V.grade(cases, data)
+                exclude.update(r['task'] for r in data['frozen']['rows'])
                 traces = {}
                 for k in modes:
-                    if k == 'recursive' or k.startswith('selective'):
+                    if k == 'recursive' or k in B.SELECTIVE:
                         trace = traces[k] = audit(data[k])
-                        if k.startswith('selective'):
-                            trace['decisions'] = audit_prices(data[k], k == 'selective', horizon)
+                        if k in B.SELECTIVE:
+                            trace['decisions'] = audit_prices(data[k], k != 'selective-static', horizon, k)
                         for code in trace['forms']:
                             programs[invention.digest(code)] = code
                     print(label, k, dict(scores[k]['total']), flush=True)
                 store(out/(label+'-scores.json'), dict(scores=scores, traces=traces), args.verify)
                 print(label, traces, flush=True)
-    examples = held_out(seed, {r['task'] for r in data['frozen']['rows']})
+    examples = held_out(seed, exclude)
     results = {}
     for key, code in programs.items():
         result = test_generator(code, examples)

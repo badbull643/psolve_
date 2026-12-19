@@ -13,11 +13,12 @@ from boundary.client import Boundary
 import continual
 import entry
 import evolution
+import search_budget
 import invention
 from psolve import hypersection_discovery as H
 
 FORMAT = 'psolve/session-1'
-MODES = ('live', 'memory', 'frozen', 'recursive', 'fixed-search', 'selective', 'selective-static')
+MODES = ('live', 'memory', 'frozen', 'recursive', 'fixed-search', *search_budget.SELECTIVE)
 
 
 def encode(state):
@@ -35,7 +36,9 @@ def decode(blob, digest):
 
 def inventory(state):
     memory = state['memory']
-    return dict(search_returns=state.get('improver', {}).get('returns', {}),
+    machine = state.get('improver', {})
+    return dict(retry_schedules={k: machine[k] for k in search_budget.REVISIT if k in machine},
+                promising=machine.get('promising', {}), search_returns=machine.get('returns', {}),
                 improver=evolution.describe(state['improver']) if 'improver' in state else None,
                 recipes=len(state['prior']), masks=len(memory['operations']),
                 partitions=len(memory.get('partitions', [])), book=bool(state['book']),
@@ -134,10 +137,10 @@ class Session:
                 continual.remember(state, mission, report, book)
                 if mode == 'live' and ops:
                     study = continual.investigate(state, research, remaining)
-                elif mode in ('recursive', 'fixed-search', 'selective', 'selective-static') and ops:
+                elif mode in ('recursive', 'fixed-search', *search_budget.SELECTIVE) and ops:
                     study = evolution.investigate(state, mission, report, research, remaining,
                                                  recursive=mode != 'fixed-search',
-                                                 selective=mode if mode.startswith('selective') else None)
+                                                 selective=mode if mode in search_budget.SELECTIVE else None)
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:

@@ -12,6 +12,8 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 [Selective search](RECURSIVE.md#choosing-how-much-to-investigate) adds a second control. Keep the same generator, cheap search options and horizon forecast, then freeze only the estimates of their returns. The first comparison attributed most of the savings over recursive mode to those supplied options. Updating estimates avoided additional rejected searches under a long horizon. Short queues could miss a useful change. Evaluate the final learner on fresh fits as well as counting work spent today.
 
+[Revisit mode](RECURSIVE.md#reconsidering-a-skipped-search) can reopen a method on new evidence after its estimated returns have fallen. Compare adaptive waits with both a fixed retry interval and leaving retries disabled. Separate an additional adoption from a net benefit. A replacement can pass two learning tests and still never recover the cost of finding it.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

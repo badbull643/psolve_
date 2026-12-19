@@ -24,3 +24,4 @@ python3 -m unittest -v tests.test_targets
 python3 -m unittest -v tests.test_v1
 python3 -m unittest -v tests.test_recursive
 python3 -m unittest -v tests.test_selective
+python3 -m unittest -v tests.test_revisit

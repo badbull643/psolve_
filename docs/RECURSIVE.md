@@ -104,4 +104,71 @@ The [comparison](../harness/v1/recursive.py) adds both selective modes to the fi
 
 On this draw, all seven workers solved the workload in every condition. Both selective workers reached the same program within each condition. In the rolling runs, learned estimates avoided investigations that the static worker ran and rejected. In the finite queues the choices were identical. Compare against ordinary recursive mode to measure the whole change, and against selective-static to isolate the effect of updating estimates.
 
-The finite queues kept the seed. On fresh learning tasks the seed exhausted its allowance on one fit that the rolling runs' replacement completed. The harness also tests the first replacement from the preceding experiment as a frozen benchmark. It never supplies that program to a running worker. Reuse alone remained cheapest overall on this draw. Keep selective search opt-in. A useful next comparison would measure whether an occasional retry on a method that V1 stopped investigating earns back the extra work.
+The finite queues kept the seed. On fresh learning tasks the seed exhausted its allowance on one fit that the rolling runs' replacement completed. The harness also tests the first replacement from the preceding experiment as a frozen benchmark. It never supplies that program to a running worker. Reuse alone remained cheapest overall on this draw. Keep selective search opt-in. The next comparison tests whether an occasional retry earns back the extra work.
+
+## Reconsidering a skipped search
+
+Use `--mode revisit` to let the worker try a search again on a **new pair of checked problems**. It never resubmits the previous pair. The regular selective planner gets the first decision. If it chooses a paid search, that choice stands. A skip can qualify for review only when the supplied starting estimates would still fund a search at a depth that has paid history for this method.
+
+The [schedule](../engine/search_budget.py) counts qualifying pairs separately by method and depth. Initially the worker waits for the second opportunity. If a retry fails to cover its cost in projected savings, the interval doubles up to 16. If savings exceed the bill, the interval halves down to one. The fixed control keeps the interval at two. A regular paid search at the same depth resets the wait counter for its context.
+
+A candidate can improve the practice fit and fail the independent validation fit. In that case the adaptive worker remembers the approximate size of the practice problem for that method. It groups equation reduction costs by powers of two, falling back to feedback cost when necessary. Full searches of that size get a separate counter so that misses on other sizes cannot postpone them. The worker retains one such class per method and clears the classes when it installs a different generator. The fixed control uses a single counter per method and depth.
+
+Each retry has a hard ceiling equal to the smaller of available research credit and the starting estimate of gross benefit, including the planning charge in the bill. Exhaustion retains the incumbent and charges the attempt. The admission rules, independent checker and one-step rollback still apply. The engine learns intervals and promising problem sizes. The developer supplies the grouping, interval update rule, initial prices and ceiling.
+
+### Inspect an actual retry
+
+Use the development stream to see how a learned skip can lead to a later replacement. Run this from the repository root with a fresh database.
+
+```sh
+mkdir -p scratch
+python3 - <<'PY' > scratch/retry-demo.jsonl
+import json
+from harness.v1.recursive import recurring
+for i, (_, mission, reference) in enumerate(recurring(71), 1):
+    print(json.dumps(dict(id=i, mission=mission, reference=reference)))
+PY
+python3 solve.py v1 --db scratch/retry-demo.db --queue scratch/retry-demo.jsonl --mode revisit --budget 64000000 --research-budget 8000000 --horizon 64
+python3 solve.py v1 --db scratch/retry-demo.db --status --history 24
+```
+
+On job 44 inspect `research.plan.action`, `research.retry.due` and `research.adopted_program`. The plan records what selective search would do at this point. The retry record shows why the worker proceeded. The current counters live in `inventory.retry_schedules`. A restart retains both the counters and the learned prices.
+
+The schedule uses `research.retry_credit` as a forecast. An installed rule earns its projected saving. A replacement generator earns the smaller improvement in eight-use score across the two fits times the estimated number of future searches. If both change, use the larger estimate to avoid counting a common benefit twice. A failed retry gets zero. The worker never deducts projected savings from the actual bill.
+
+### Compare three retry policies
+
+```sh
+python3 harness/v1/recursive.py --revisit --seed 1273588196 --out scratch/revisit
+python3 harness/v1/recursive.py --revisit --out scratch/revisit --verify
+sh tests/run_all.sh
+```
+
+The harness compares `selective`, `revisit-fixed` and `revisit` alongside live, memory and frozen V1. It repeats the four order and horizon combinations above, then runs a fifth queue of 64 inverse problems with varying coefficients. This gives the same method repeated chances to learn. Each worker starts empty, restarts halfway through and pays for reviews, failed searches and retries. The audit reconstructs the prices, schedules and generator lineage. The final learning test excludes task digests from all five runs.
+
+The development stream demonstrated that a retry could install a successor. In the fresh comparison, the adaptive worker spent less than fixed retries but more than ordinary selective search. Both retry policies ended each condition with the same generator as selective search. Keeping retries off remains a useful control and the default V1 mode stays unchanged.
+
+### Check sensitivity to the problem draw
+
+I repeated just the recurring stream on the next four seeds. Both retry policies found a replacement that selective search missed on one draw. The adaptive schedule spent less work across the four streams than fixed retries, but neither beat leaving retries off. The forecasts are useful for choosing experiments. They overstate the realised benefit when the new generator gets few opportunities to run. The separate practice-size counter did not trigger a paid retry on these four streams, so its added value remains open.
+
+To rerun those additional comparisons without the mixed queues, use the same worker and audits.
+
+```sh
+python3 - <<'PY'
+from harness.v1 import recursive as trial
+for seed in range(1273588197, 1273588201):
+    cases = list(trial.recurring(seed))
+    for mode in ('selective', 'revisit-fixed', 'revisit'):
+        data = trial.V.run((mode, cases), trial.RESEARCH, 64)
+        trial.audit(data)
+        trial.audit_prices(data, True, 64, mode)
+        rows = data['rows']
+        for (_, _, answer), row in zip(cases, rows, strict=True):
+            assert row['status'] == 'solved' and not row['rejected']
+            assert type(answer) is type(row['answer']) and answer == row['answer']
+        retries = [r['research'] for r in rows if r['research'].get('retry', {}).get('due')]
+        print(seed, mode, data['status']['paid'], len(retries),
+              sum(r['decision'] == 'adopt' for r in retries))
+PY
+```
