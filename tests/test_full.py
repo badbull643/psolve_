@@ -104,9 +104,20 @@ class Release(unittest.TestCase):
         self.assertEqual(r['status'], 'unsolved')
         self.assertEqual(self.status()['digest'], old)
 
-    def test_disjunction_is_not_a_bound(self):
+    def test_union_support_is_complete_and_counts_overlaps_once(self):
         p = mission('count(t,tuples(integers(1,None),integers(1,None)),'
                     't[0]<=5 and (t[1]<=2 or t[1]==9))')
+        r = self.job(p, 15)
+        self.assertEqual(r['status'], 'solved')
+        self.assertEqual(r['extension']['branches'], 2)
+        term = ('count(t,tuples(integers(1,None),integers(1,None)),'
+                '(t[0]<=3 or t[0]<=5) and (t[1]<=2 or (t[1]==9 or t[1]==1)))')
+        self.assertEqual(self.resolve(term)['answer'], 15)
+        self.assertEqual(self.resolve('count(x,integers(1,None),x<1 or x==7)')['answer'], 1)
+
+    def test_unbounded_disjunct_cannot_be_dropped(self):
+        p = mission('count(t,tuples(integers(1,None),integers(1,None)),'
+                    't[0]<=5 and (t[1]<=2 or t[1]*t[1]==81))')
         r = self.job(p, 15)
         self.assertEqual(r['status'], 'unsolved')
         self.assertEqual(r['boundary']['submissions'], 0)

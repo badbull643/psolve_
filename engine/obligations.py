@@ -1,7 +1,7 @@
 """Recover finite subproblems from failed jobs without access to the grader.
 
 Adapted from the V114 interval idea and V194 necessary-support obligations.
-Only top-level conjuncts justify restrictions. A disjunction is opaque.
+Only necessary conditions justify restrictions. A union must cover every arm.
 """
 from collections import Counter
 from fractions import Fraction
@@ -135,6 +135,43 @@ def propagate(lab, rows, box, evidence):
             break
     evidence.update(order=order, open_axes=[i for i, b in enumerate(box) if None in b])
     return True
+
+
+def union_support(lab, axes, box, opaque, rows, evidence):
+    """Split an outstanding disjunction with the other guards in scope.
+
+    Take a hull only if every possible arm is bounded. The caller enumerates
+    that hull once with the entire original predicate, even for overlapping arms.
+    """
+    a = lab.a
+    pending = [(box, opaque, rows)]
+    hull = None
+    branches = 0
+    while pending:
+        current, constraints, inherited = pending.pop()
+        a.m.pay('split_obligation', 1+len(current)+len(constraints)+len(inherited))
+        if all(None not in pair for pair in current):
+            if hull is None:
+                hull = [pair[:] for pair in current]
+            else:
+                for target, (lo, hi) in zip(hull, current):
+                    target[0] = min(target[0], lo)
+                    target[1] = max(target[1], hi)
+            continue
+        choice = next((part for part in constraints if part.op == 'term/or'), None)
+        if choice is None:
+            return
+        for arm in choice.args:
+            branches += 1
+            a.m.pay('branch', 1+len(current)+len(constraints)+len(inherited))
+            child = [pair[:] for pair in current]
+            remaining = [c for c in constraints if c is not choice]
+            guards = inherited+list(inequalities(a, arm, axes, remaining))
+            if propagate(lab, guards, child, {}):
+                pending.append((child, remaining, guards))
+    evidence['branches'] = branches
+    evidence['open_axes'] = []
+    return hull if hull is not None else [[1, 0] for _ in box]
 
 
 def count_scoped(lab, rows, box, evidence):
@@ -311,6 +348,10 @@ class Exact(C.Run):
                 if not propagate(self.lab, rows, box, self.evidence):
                     # Empty product. No coordinate has to be enumerated.
                     box = [[1, 0] for _ in box]
+            if any(None in pair for pair in box) and any(t.op == 'term/or' for t in opaque):
+                support = union_support(self.lab, axes, box, opaque, rows, self.evidence)
+                if support is not None:
+                    box = support
             if any(None in pair for pair in box):
                 if (not tupled and box[0][0] is not None and
                         (kind.atom == 'exists' or (kind.atom == 'minimum' and body is x))):

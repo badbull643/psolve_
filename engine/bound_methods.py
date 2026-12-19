@@ -41,12 +41,21 @@ def validate(data):
                 len(body) == 3 and body[0] in OPS and body[2] in FIELDS and
                 (body[1] in FIELDS or body[1] in methods)):
             raise ValueError('bad cut program')
+    for plan in data['plans'].values():
+        if (len(plan['order']) > 64 or type(plan['hits']) is not int or plan['hits'] < 0
+                or any(len(step) != 2 or any(type(i) is not int or i < 0 for i in step)
+                       for step in plan['order'])):
+            raise ValueError('bad constraint schedule')
+    if len(data['slots']) > 4:
+        raise ValueError('unknown cut scope')
     for slot in data['slots'].values():
         if 'name' in slot and slot['name'] not in methods:
             raise ValueError('unknown cut name')
         if len(slot['examples']) > 6 or len(slot['sources']) != len(set(slot['sources'])):
             raise ValueError('bad cut samples')
-        if slot.get('active') and len(slot['sources']) < 3:
+        if 'name' in slot and len(slot['sources']) < 2:
+            raise ValueError('missing nomination evidence')
+        if slot.get('active') and ('name' not in slot or len(slot['sources']) < 3):
             raise ValueError('unconfirmed method')
 
 
@@ -54,6 +63,8 @@ def call(a, methods, body, values, calls):
     """Expand the selected reads and named dependencies in the current B arena."""
     def field(key):
         if key in FIELDS:
+            if values is None:
+                return a.call('term/var', a.atom(key))
             return a.call('term/const', a.atom(values[FIELDS.index(key)]))
         if key in calls or len(calls) >= MAX_METHODS:
             raise Invalid('recursive definition')
@@ -120,6 +131,8 @@ class Lab:
         self.a, self.data, self.mode, self.task = arena, data, mode, task
         self.samples = {}
         self.trace = []
+        self.compiled = {}
+        self.run = C.Run(arena.m)
 
     def cut(self, fields, coupled):
         meter = self.a.m
@@ -131,9 +144,16 @@ class Lab:
                 (slot.get('active') or self.task not in slot['sources'])):
             name = slot['name']
             try:
-                calls.append(name)
-                proposed = execute(self.a, self.data['methods'], self.data['methods'][name],
-                                   [x.atom for x in request.args], calls)
+                # Bind fields at invocation. Expanding a method once per job
+                # suffices even when thousands of residuals instantiate it.
+                meter.pay('dispatch_cut')
+                if name not in self.compiled:
+                    calls.append(name)
+                    tree = call(self.a, self.data['methods'], self.data['methods'][name], None, calls)
+                    self.compiled[name] = tree, calls
+                tree, calls = self.compiled[name]
+                env = {key: x.atom for key, x in zip(FIELDS, request.args, strict=True)}
+                proposed = self.run.value(tree, env)
             except (Invalid, C.Unsupported, ZeroDivisionError):
                 proposed = None
         matched = proposed is not None and certified(meter, fields, proposed)
