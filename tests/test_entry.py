@@ -35,7 +35,7 @@ class Solving(unittest.TestCase):
 class WholeProblems(unittest.TestCase):
     def test_every_step1_problem_enters_and_is_never_outside(self):
         for pid, ans in ANSWERS.items():
-            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 2_000, reference=ans, record=pid)
+            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 2_000, reference=ans, record=pid, arm='experiments')
             self.assertIn(r['root'], ('term/count', 'term/total', 'term/minimum', 'term/maximum'), pid)
             self.assertIn(r['status'], ('solved', 'unsolved'), pid)
             self.assertNotIn('outside', json.dumps(r), pid)
@@ -46,14 +46,22 @@ class WholeProblems(unittest.TestCase):
 class SmallCases(unittest.TestCase):
     """Regression items: problems the small-cases route has solved must stay solved."""
     def test_solved_items_stay_solved(self):
-        for pid in ('A07', 'A14'):
-            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 1_000_000, reference=ANSWERS[pid], record=pid)
-            self.assertEqual(r['status'], 'solved', pid)
+        for arm, pid in (('experiments', 'A07'), ('experiments', 'A14'), ('strict', 'A07')):
+            r = solve.run(STEP1 / 'enc_v188' / f'{pid}.json', 1_000_000, reference=ANSWERS[pid], record=pid, arm=arm)
+            self.assertEqual(r['status'], 'solved', (arm, pid))
+            self.assertEqual(r['evidence_kind'], 'conjecture')
+            self.assertEqual(r['routes'][-1]['evidence']['source'],
+                             'experiment service' if arm == 'experiments' else 'own counter')
             self.assertEqual(r['solved_by'], 'small-cases')
             route = r['routes'][-1]
             self.assertEqual(route['check'], 'pass')
             self.assertEqual(route['evidence']['holdout'], 2)
             self.assertLessEqual(r['paid'], 1_000_000)
+
+    def test_strict_arm_never_uses_the_experiment_service(self):
+        r = solve.run(STEP1 / 'enc_v188' / 'A16.json', 300_000, reference=ANSWERS['A16'], record='A16', arm='strict')
+        self.assertEqual(r['boundary']['paid'], 0)
+        self.assertEqual(r['arm'], 'strict')
 
     def test_no_answer_without_enough_small_cases(self):
         r = solve.run(STEP1 / 'enc_v188' / 'A13.json', 1_000_000, reference=ANSWERS['A13'], record='A13')

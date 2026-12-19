@@ -10,11 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Boundary:
-    def __init__(self, mission_path, budget, max_submissions=3, log=None, meter=None, reference=None):
+    def __init__(self, mission_path, budget, max_submissions=3, log=None, meter=None, reference=None,
+                 experiments=True):
         # reference is passed straight to the server process; the client never stores it
         cmd = [sys.executable, '-m', 'boundary.server', str(mission_path), '--budget', str(budget),
                '--max-submissions', str(max_submissions)] + (['--log', str(log)] if log else []) \
-            + (['--reference', json.dumps(reference)] if reference is not None else [])
+            + (['--reference', json.dumps(reference)] if reference is not None else []) \
+            + ([] if experiments else ['--no-experiments'])
         env = dict(os.environ, PYTHONPATH=str(ROOT))
         self._p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self._meter = meter

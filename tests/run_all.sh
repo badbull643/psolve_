@@ -5,5 +5,6 @@ cd "$(dirname "$0")/.."
 python3 -m unittest -v tests.test_engine
 python3 -m unittest -v tests.test_boundary
 python3 -m unittest -v tests.test_entry
+python3 -m unittest -v tests.test_own_cases
 python3 -m unittest -v tests.test_tasks
 (cd tests/cp84 && PYTHONPATH=../../engine:. python3 -m unittest -v test_cp84)

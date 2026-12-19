@@ -53,6 +53,14 @@ class Experiments(unittest.TestCase):
         self.assertEqual(r['status'], 'too_costly')
         self.assertEqual(s.meter.paid, EXPERIMENT_OVERHEAD + 5000)
 
+    def test_experiments_switched_off_are_refused_at_no_cost(self):
+        s = Session(mission('A01'), budget=10**6, experiments=False)
+        r = s.experiment({'n': 5})
+        self.assertEqual(r['status'], 'refused')
+        self.assertIn('off', r['reason'])
+        self.assertEqual(s.meter.paid, 0)
+        self.assertFalse(s.status()['experiments'])
+
     def test_budget_is_never_exceeded(self):
         s = Session(mission('A01'), budget=3000)
         s.experiment({'n': 10})                                # needs about 4,000 units

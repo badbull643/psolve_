@@ -21,7 +21,7 @@ Python 3.12 or later.
 
 ```sh
 ./tests/run_all.sh                                          # regression gate (about 55 s)
-python3 solve.py harness/entry/E1.json --budget 300000      # solve one problem through the boundary
+python3 solve.py harness/entry/E1.json --budget 300000      # solve one problem (strict arm by default)
 python3 harness/entry/run_entry.py                          # sanity problems + the 16 step 1 problems
 ```
 
@@ -44,5 +44,6 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | `seed-small-cases-v2` (V114's ≥4 non-zero terms rule recovered) | 6/40 | 0 | 0/5 |
 
     Remaining misses: the description search runs out of budget (subsets, smallest), small cases get too costly (permutations, smallest), and arithmetic small cases are all zero. These are the obvious targets for the engine's own improvement.
+  - **Two arms.** The experiment service only gave the engine a supplied evaluator to extrapolate from, so it's now a labelled control. The stage 1 headline is the **strict arm**: no experiment service, with small cases computed by the engine's own metered B programs (`engine/own_cases.py`). Every answer is labelled `proved` or `conjecture`.
 - **Next:**
   1. Make the scheduler, scoring and adoption rule rewritable B programs (B9). This is the main research step.

@@ -58,7 +58,8 @@ def evaluate(encoding, params, work_cap):
 
 
 class Session:
-    def __init__(self, mission, budget=None, meter=None, max_submissions=DEFAULT_SUBMISSIONS, reference=None):
+    def __init__(self, mission, budget=None, meter=None, max_submissions=DEFAULT_SUBMISSIONS, reference=None,
+                 experiments=True):
         """reference: the hidden answer, computed independently (task generator or harness). Without one the
         checker falls back to evaluating the stated problem, which only works when that is feasible."""
         validate(mission)
@@ -72,6 +73,7 @@ class Session:
         self.submissions = 0
         self.log = []
         self._reference = ('ok', reference) if reference is not None else None
+        self.experiments = experiments          # False in the strict arm: the service refuses every request
         self._cache = {}
 
     # ------------------------------------------------------------------ what the engine may see
@@ -80,13 +82,13 @@ class Session:
         return json.loads(json.dumps(self._mission))
 
     def status(self):
-        return dict(paid=self.meter.paid, cap=self.meter.cap, submissions=self.submissions,
+        return dict(paid=self.meter.paid, cap=self.meter.cap, submissions=self.submissions, experiments=self.experiments,
                     submissions_left=self.max_submissions - self.submissions, log_digest=self.digest())
 
     # ------------------------------------------------------------------ A8 experiment service
     def experiment(self, constants, max_work=None):
         """max_work: the most the engine is willing to spend on this experiment (default: all that is left)."""
-        problem = self._check_smaller(constants)
+        problem = self._check_smaller(constants) if self.experiments else 'experiments are off in this arm'
         if problem is None and max_work is not None and (type(max_work) is not int or max_work < 1):
             problem = 'max_work must be a positive integer'
         if problem is not None:

@@ -40,7 +40,7 @@ def route_cp70(ctx, cap):
         paid += a.m.paid
         if not replayed:
             return dict(status='no_candidate', reason='certificate failed replay', paid=paid)
-        return dict(status='candidate', answer=True, paid=paid,
+        return dict(status='candidate', answer=True, paid=paid, kind='proved',
                     evidence=dict(witness=r['winner']['values'], proof_replayed=True,
                                   inherited_sections=r['winner']['inherited_sections']))
     if r['status'] == 'outside':
@@ -62,12 +62,12 @@ BUDGET_RULE = 'each applicable route in registry order may use everything left; 
 
 # ---------------------------------------------------------------------------------------------- entry
 
-def solve(boundary, budget, book=None, record='task'):
+def solve(boundary, budget, book=None, record='task', arm='strict'):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
         book = H.import_book(json.loads(DEFAULT_BOOK.read_text()))
-    report = dict(record=record, budget=budget, budget_rule=BUDGET_RULE, routes=[], status='unsolved')
+    report = dict(record=record, arm=arm, budget=budget, budget_rule=BUDGET_RULE, routes=[], status='unsolved')
 
     # Turn the whole stated problem into a B task. Any well-formed mission gets this far.
     a = O.Arena(U.Meter(budget))
@@ -86,7 +86,7 @@ def solve(boundary, budget, book=None, record='task'):
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
 
-    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary)
+    ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm)
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
         if left <= 0:
@@ -104,7 +104,8 @@ def solve(boundary, budget, book=None, record='task'):
             rec['check'] = check.get('status')
             report['routes'].append(rec)
             if rec['check'] == 'pass':
-                report.update(status='solved', answer=out['answer'], solved_by=r['name'])
+                report.update(status='solved', answer=out['answer'], solved_by=r['name'],
+                              evidence_kind=out.get('kind', 'unlabelled'))
                 break
             if rec['check'] == 'fail':
                 report.update(status='wrong', answer=out['answer'])

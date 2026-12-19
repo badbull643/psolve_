@@ -30,6 +30,15 @@ Seeds are never fixed in advance. Each run picks a random salt at run time and r
 - **Fixed engine state:** the engine state (learned book, policies) is frozen for the whole of a generation's measurement. Between generations the engine may learn only from its own records of training problems.
 - **Recorded with every run:** the engine commit, the protocol hash, the salt and every result, including misses.
 
+## Arms (added 19 Dec 2026, before any run under this addendum; generator unchanged)
+
+Each run measures both arms on the same tasks, so the comparison is paired:
+
+- **strict** (the stage 1 headline): the experiment service is switched off. The engine computes any small cases itself with its own metered programs (`engine/own_cases.py`).
+- **experiments** (a labelled control): the boundary's experiment service is available.
+
+Results report which kind of evidence each answer has: `proved` (a certificate replayed by the kernel) or `conjecture` (an extrapolation checked only by the boundary).
+
 ## Pass criterion
 
-See `docs/BASELINE.md` section 7: more training problems solved at the same budget over 3–5 generations, larger than the spread between batches, caused by the engine's own changes, with the held-out family improving too.
+Measured on the strict arm. See `docs/BASELINE.md` section 7: more training problems solved at the same budget over 3–5 generations, larger than the spread between batches, caused by the engine's own changes, with the held-out family improving too.
