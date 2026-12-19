@@ -1,0 +1,1023 @@
+{
+ "run": "harness/stage1/runs/gen1_b9s2_b2fc817c3e6167ec.json",
+ "salt": "b2fc817c3e6167ec",
+ "generation": 1,
+ "parent": {
+  "name": "gen1",
+  "digest": "9cc53fdd42769d1904f028d3b8fc9c14a754551d42977ba844f246ca0666fec6",
+  "parent": "e33c02afced1e4a54b56a668339fe1a561a81bf0125740314cc82016b5e2ba73",
+  "origin": "engine: knowledge from both training batches"
+ },
+ "parent_score": {
+  "solved": 5,
+  "wrong": 0,
+  "paid": 19413992,
+  "tasks": 40
+ },
+ "neighbourhood": 43,
+ "parent_rows": [
+  {
+   "batch": 0,
+   "id": "subsets-00",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 0,
+   "id": "subsets-01",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 0,
+   "id": "subsets-02",
+   "family": "subsets",
+   "status": "solved",
+   "paid": 199561
+  },
+  {
+   "batch": 0,
+   "id": "subsets-03",
+   "family": "subsets",
+   "status": "solved",
+   "paid": 199561
+  },
+  {
+   "batch": 0,
+   "id": "subsets-04",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 609453
+  },
+  {
+   "batch": 0,
+   "id": "smallest-00",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 0,
+   "id": "smallest-01",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 207705
+  },
+  {
+   "batch": 0,
+   "id": "smallest-02",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 367519
+  },
+  {
+   "batch": 0,
+   "id": "smallest-03",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 0,
+   "id": "smallest-04",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 113195
+  },
+  {
+   "batch": 0,
+   "id": "strings-00",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 299903
+  },
+  {
+   "batch": 0,
+   "id": "strings-01",
+   "family": "strings",
+   "status": "solved",
+   "paid": 91724
+  },
+  {
+   "batch": 0,
+   "id": "strings-02",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 192766
+  },
+  {
+   "batch": 0,
+   "id": "strings-03",
+   "family": "strings",
+   "status": "solved",
+   "paid": 206471
+  },
+  {
+   "batch": 0,
+   "id": "strings-04",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 191708
+  },
+  {
+   "batch": 0,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 624547
+  },
+  {
+   "batch": 0,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 473827
+  },
+  {
+   "batch": 0,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 623083
+  },
+  {
+   "batch": 0,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 625036
+  },
+  {
+   "batch": 0,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 671443
+  },
+  {
+   "batch": 1,
+   "id": "subsets-00",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 609472
+  },
+  {
+   "batch": 1,
+   "id": "subsets-01",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 351532
+  },
+  {
+   "batch": 1,
+   "id": "subsets-02",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 1,
+   "id": "subsets-03",
+   "family": "subsets",
+   "status": "unsolved",
+   "paid": 593810
+  },
+  {
+   "batch": 1,
+   "id": "subsets-04",
+   "family": "subsets",
+   "status": "solved",
+   "paid": 129881
+  },
+  {
+   "batch": 1,
+   "id": "smallest-00",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 287309
+  },
+  {
+   "batch": 1,
+   "id": "smallest-01",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 183092
+  },
+  {
+   "batch": 1,
+   "id": "smallest-02",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 1,
+   "id": "smallest-03",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 1,
+   "id": "smallest-04",
+   "family": "smallest",
+   "status": "unsolved",
+   "paid": 1000000
+  },
+  {
+   "batch": 1,
+   "id": "strings-00",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 299904
+  },
+  {
+   "batch": 1,
+   "id": "strings-01",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 193769
+  },
+  {
+   "batch": 1,
+   "id": "strings-02",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 192698
+  },
+  {
+   "batch": 1,
+   "id": "strings-03",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 192690
+  },
+  {
+   "batch": 1,
+   "id": "strings-04",
+   "family": "strings",
+   "status": "unsolved",
+   "paid": 193768
+  },
+  {
+   "batch": 1,
+   "id": "arithmetic-00",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 251836
+  },
+  {
+   "batch": 1,
+   "id": "arithmetic-01",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 593789
+  },
+  {
+   "batch": 1,
+   "id": "arithmetic-02",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 346014
+  },
+  {
+   "batch": 1,
+   "id": "arithmetic-03",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 625036
+  },
+  {
+   "batch": 1,
+   "id": "arithmetic-04",
+   "family": "arithmetic",
+   "status": "unsolved",
+   "paid": 671890
+  }
+ ],
+ "sequences": {
+  "0": [
+   [
+    1,
+    1,
+    1,
+    2,
+    3,
+    5,
+    7,
+    11,
+    16,
+    26,
+    39
+   ],
+   [
+    1,
+    2,
+    3,
+    6,
+    10,
+    20,
+    35,
+    70,
+    126
+   ],
+   [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    9,
+    22,
+    46
+   ],
+   [
+    1,
+    2,
+    4,
+    6,
+    16,
+    12,
+    64,
+    24,
+    36,
+    48
+   ],
+   [
+    1,
+    3,
+    2,
+    7,
+    4,
+    3,
+    6,
+    15,
+    8,
+    4,
+    10,
+    8
+   ],
+   [
+    2,
+    4,
+    7,
+    12,
+    20,
+    33,
+    54,
+    88
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    28,
+    36,
+    36,
+    37,
+    39,
+    42
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    21,
+    22,
+    24,
+    27,
+    31,
+    36
+   ],
+   [
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    28,
+    36,
+    45,
+    55,
+    66,
+    78
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "1": [
+   [
+    0,
+    1,
+    1,
+    2,
+    3,
+    6,
+    8,
+    14,
+    22,
+    38
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    9,
+    22
+   ],
+   [
+    1,
+    2,
+    3,
+    6,
+    10,
+    20,
+    35,
+    70,
+    126
+   ],
+   [
+    2,
+    4,
+    8,
+    12,
+    18,
+    27,
+    45,
+    75,
+    125,
+    200
+   ],
+   [
+    1,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   [
+    1,
+    2,
+    2,
+    1,
+    2,
+    3,
+    2,
+    6,
+    1
+   ],
+   [
+    1,
+    106,
+    53,
+    53,
+    106,
+    106,
+    106,
+    106,
+    53,
+    53
+   ],
+   [
+    1,
+    2,
+    4,
+    6,
+    16,
+    12,
+    64,
+    24
+   ],
+   [
+    1,
+    3,
+    2,
+    7,
+    4,
+    3,
+    6,
+    15,
+    8,
+    4,
+    10,
+    8
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    9,
+    12,
+    15,
+    18,
+    22
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    28,
+    36,
+    45,
+    55,
+    66,
+    78
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  ]
+ },
+ "proposals": [
+  {
+   "edit": "knowledge",
+   "kind": "knowledge",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19361271,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "learning_work": 83193961,
+   "solved": [
+    "subsets-04",
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03"
+   ]
+  },
+  {
+   "edit": "sc_experiment_share[1]: 4 -> 8",
+   "kind": "edit",
+   "state": "3263c0113391e272b3d4bd9c0f0e83d6f43cefd4bc2364892ac38e3f1ee3a5ca",
+   "score": {
+    "solved": 4,
+    "wrong": 0,
+    "paid": 16098961,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 13.1,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_holdout: 2 -> 3",
+   "kind": "edit",
+   "state": "50ac6670052777dfed3fff02a02884dc6171f170fb79eafd7715ab065a6e2308",
+   "score": {
+    "solved": 4,
+    "wrong": 0,
+    "paid": 17707302,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 14.0,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_learner_step_cap: 4000000 -> 2000000",
+   "kind": "edit",
+   "state": "d15b8e66560ab026cb249059733db9b54fa722253871299ade7b9a9ab869f530",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 15.1,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_learner_step_cap: 4000000 -> 3999999",
+   "kind": "edit",
+   "state": "43b161c6cf3e796071116901a1b6cefcc5bf55b197ab8ae9b9f08046353c153f",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 15.0,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_eligible[0]: 3 -> 4",
+   "kind": "edit",
+   "state": "b33b9d8c2f0ba3d81cef41b7aea84877ce7d9f10cd31237f372591071f485959",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19932872,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 16.1,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "oc_and_order: as-written -> right-first",
+   "kind": "edit",
+   "state": "e0f4b74dc10228db81206dabc250255aa42cdc81792aa415227bdbea39b13e95",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 18656988,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 14.7,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_min_share: 5000 -> 5001",
+   "kind": "edit",
+   "state": "9393dee43b3b35e5410181a01d040d7e435edb09fa82a01f2d8396267d341a31",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 15.7,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_max_points: 12 -> 24",
+   "kind": "edit",
+   "state": "6cdaa97ee83ff910b1ca914c4f2d09a0d0227a68940dbebbfc8a57d1322401e7",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19617271,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 15.4,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_eligible[0]: 3 -> 2",
+   "kind": "edit",
+   "state": "4205beb2b1f3ee7785b3760eefcfe296b1a29d463f7d1396e8b24577903b2464",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 17151020,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 14.1,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_constant_key[0]: 0 -> 1",
+   "kind": "edit",
+   "state": "82d5ff8c831160118e61c6ca74d14a01c2ec1427d631f62d8a0e0660501ee42f",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 16.5,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_min_points: 8 -> 9",
+   "kind": "edit",
+   "state": "17228bb9b9ce6e29cf5fca33460c299c680005ede748e61228ff9368df520a3a",
+   "score": {
+    "solved": 4,
+    "wrong": 0,
+    "paid": 18444699,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 14.4,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  {
+   "edit": "sc_experiment_share[1]: 4 -> 3",
+   "kind": "edit",
+   "state": "63e853d3fe4de960d523d6624aff8845d277359ca8792ab7fa149bebfacc2179",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 21341911,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 16.0,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  }
+ ],
+ "training_work": 348576216,
+ "started": "2026-12-19T04:02:08Z",
+ "decision": {
+  "adopted": true,
+  "edit": "sc_eligible[0]: 3 -> 2",
+  "best": {
+   "edit": "sc_eligible[0]: 3 -> 2",
+   "kind": "edit",
+   "state": "4205beb2b1f3ee7785b3760eefcfe296b1a29d463f7d1396e8b24577903b2464",
+   "score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 17151020,
+    "tasks": 40
+   },
+   "parent_score": {
+    "solved": 5,
+    "wrong": 0,
+    "paid": 19413992,
+    "tasks": 40
+   },
+   "seconds": 14.1,
+   "solved": [
+    "subsets-02",
+    "subsets-03",
+    "strings-01",
+    "strings-03",
+    "subsets-04"
+   ]
+  },
+  "state": {
+   "name": "gen2",
+   "digest": "ae2b168fc0a6bced6e3f1cdf7ad27e93eb8ee3d5256d24843ac41cab6077e7dc",
+   "parent": "9cc53fdd42769d1904f028d3b8fc9c14a754551d42977ba844f246ca0666fec6",
+   "origin": "engine: sc_eligible[0]: 3 -> 2"
+  },
+  "out_state": "engine/state/b9s2_gen2.json"
+ }
+}
