@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 23, "d": 3}, "term": "count(p,permutations(integers(1,n)),forall(i,integers(1,n-1),(i%d==0 and p[i-1]>p[i]) or (i%d!=0 and p[i-1]<p[i])))"}

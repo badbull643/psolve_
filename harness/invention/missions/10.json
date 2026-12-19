@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 15341, "a": 7, "b": 11}, "term": "count(t,tuples(integers(1,n),integers(1,n)),a*t[0]+b*t[1]<=n and forall(d,integers(2,n),t[0]%d!=0 or t[1]%d!=0))"}

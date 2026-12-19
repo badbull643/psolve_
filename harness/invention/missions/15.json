@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"k": 8}, "term": "minimum(n,integers(1,None),n,count(t,tuples(integers(1,n),integers(1,n)),t[0]<t[1] and t[0]*t[0]+t[1]*t[1]==n)==k)"}

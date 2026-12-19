@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 123456789, "a": 7, "b": 3, "c": 5, "d": 11, "m": 113, "k": 79}, "term": "total(x,integers(1,n),((a*x+b)//m)*((c*x+d)//k))"}

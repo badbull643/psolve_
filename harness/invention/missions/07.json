@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 35, "a": 4, "b": 17}, "term": "maximum(S,subsets(integers(1,n)),card(S),member(a,S) and member(b,S) and forall(i,S,forall(j,S,i>=j or not member(2*j-i,S))))"}

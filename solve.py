@@ -2,7 +2,7 @@
 
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
                      [--state FILE | --integrated | --legacy]
-                     [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
+                     [--invent] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
 """
 import argparse
 import json
@@ -21,7 +21,8 @@ from psolve import hypersection_discovery as H  # noqa: E402
 ARMS = ('strict', 'experiments')
 
 
-def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None):
+def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None,
+        *, invent=False, prior=(), ablate=False):
     """Use the combined policy unless the caller passes an explicit state.
     arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
@@ -30,7 +31,7 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
     with Boundary(mission, budget=budget, max_submissions=max_submissions, log=log, reference=reference,
                   experiments=arm == 'experiments') as b:
         return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
-                           state=state)
+                           state=state, invent=invent, prior=prior, ablate=ablate)
 
 
 def main():
@@ -40,6 +41,8 @@ def main():
     ap.add_argument('--reference', help='hidden answer as JSON; passed straight to the boundary process')
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--arm', choices=ARMS, default='strict')
+    ap.add_argument('--invent', action='store_true', help='try verified B synthesis on a failed probe')
+    ap.add_argument('--operations', type=Path, help='prioritise verified B programs from a previous --out')
     policy = ap.add_mutually_exclusive_group()
     policy.add_argument('--integrated', action='store_true', help='enable the supplied full portfolio')
     policy.add_argument('--legacy', action='store_true', help='use the original Stage 1 seed')
@@ -60,8 +63,14 @@ def main():
         state = STATE.load()
     elif a.state:
         state = STATE.load(a.state)
+    prior = ()
+    if a.operations:
+        import invention
+        prior = invention.prior_from(json.loads(a.operations.read_text()))
+    if a.legacy and (a.operations or a.invent):
+        ap.error('invention needs a portfolio state')
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
-                 arm=a.arm, state=state)
+                 arm=a.arm, state=state, invent=a.invent or bool(a.operations), prior=prior)
     if a.save_book:
         a.save_book.write_text(json.dumps(book.snapshot(), indent=2) + '\n')
     text = json.dumps(report, indent=2)

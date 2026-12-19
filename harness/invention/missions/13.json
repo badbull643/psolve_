@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"h": 4, "w": 14}, "term": "count(f,functions(integers(0,h*w-1),integers(0,h*w-1)),forall(i,integers(0,h*w-1),f[f[i]]==i and (((i==0 or i==(h-1)*w) and f[i]==i) or (i!=0 and i!=(h-1)*w and abs(i//w-f[i]//w)+abs(i%w-f[i]%w)==1))))"}

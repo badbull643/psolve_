@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"t": 171, "n": 9, "d": 2}, "term": "count(s,sequences(integers(1,t),n),total(i,integers(0,n-1),s[i])==t and forall(j,integers(1,n-1),s[j]-s[j-1]>=d))"}

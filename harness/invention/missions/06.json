@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 12}, "term": "count(p,permutations(integers(0,n-1)),forall(i,integers(0,n-1),p[i]!=i and p[i]+i!=n-1 and forall(j,integers(i+1,n-1),abs(p[i]-p[j])!=j-i)))"}

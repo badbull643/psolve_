@@ -1,0 +1,1 @@
+{"schema": "psolver-v185", "kind": "evaluate", "parameters": {"n": 64, "b": 3, "m": 17, "d": 5}, "term": "maximum(S,subsets(integers(1,n)),total(i,S,(i*i+b*i+1)%m),forall(j,S,not member(j+d,S) and (not member(j+1,S) or not member(j+2,S))))"}
