@@ -28,3 +28,4 @@ python3 -m unittest -v tests.test_revisit
 python3 -m unittest -v tests.test_controller
 python3 -m unittest -v tests.test_value
 python3 -m unittest -v tests.test_sustain
+python3 -m unittest -v tests.test_v2

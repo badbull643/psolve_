@@ -39,7 +39,11 @@ def decode(blob, digest):
 def inventory(state):
     memory = state['memory']
     machine = state.get('improver', {})
-    return dict(value={k: opportunity.describe(machine[k]) for k in opportunity.TRIALS if k in machine},
+    extra = {}
+    if 'vocabulary' in state:
+        import vocabulary
+        extra['vocabulary'] = vocabulary.describe(state['vocabulary'])
+    return dict(**extra, value={k: opportunity.describe(machine[k]) for k in opportunity.TRIALS if k in machine},
                 controller=controller.describe(machine['controller_state']) if 'controller_state' in machine else None,
                 retry_schedules={k: machine[k] for k in (*search_budget.REVISIT, *controller.MODES) if k in machine},
                 promising=machine.get('promising', {}), search_returns=machine.get('returns', {}),
@@ -51,6 +55,13 @@ def inventory(state):
 
 class Session:
     """Commit the report summary and state together. Keep one undo slot."""
+    modes = MODES
+    command = 'v1'
+    default_mode = 'live'
+
+    def configure(self, state, mode):
+        return mode, None
+
     def __init__(self, path):
         self.db = sqlite3.connect(path, timeout=60)
         with self.db:
@@ -98,9 +109,10 @@ class Session:
         return self.status()
 
     def process(self, path, budget, *, reference=None, record=None, research=0, remaining=0,
-                mode='live', details=False, submissions=1):
+                mode=None, details=False, submissions=1):
+        mode = self.default_mode if mode is None else mode
         if (budget < 1 or research < 0 or remaining < 0 or submissions < 1
-                or mode not in MODES):
+                or mode not in self.modes):
             raise ValueError('invalid job settings')
         path = Path(path).resolve()
         mission = json.loads(path.read_text())
@@ -111,6 +123,8 @@ class Session:
             self.db.execute('BEGIN IMMEDIATE')
             revision, state, digest = self.read()
             book = H.import_book(state['book'] or json.loads(entry.DEFAULT_BOOK.read_text()))
+            requested = mode
+            mode, library = self.configure(state, mode)
             policies = state['policies'] if mode != 'memory' else {}
             # The caller passes any reference directly to the independent
             # checker. The engine and its research procedure receive no key.
@@ -120,13 +134,14 @@ class Session:
                     raise ValueError('mission changed while opening')
                 report = entry.solve(boundary, budget, book=book, record=record or path.stem,
                                      invent=True, memory=state['memory'], prior=state['prior'],
-                                     policies=policies)
+                                     policies=policies, library=library)
             if not 0 <= report['paid'] <= budget:
                 raise RuntimeError('invalid solver charge')
             ops = list(continual.operations(report))
             bad = any(r.get('check') == 'fail' or r['status'] == 'error' for r in report['routes'])
             study = dict(work=0, decision='skip', reason='no eligible pass')
             action = 'unchanged'
+            naming = None
             if mode == 'frozen':
                 study['reason'] = 'frozen'
             elif bad:
@@ -139,10 +154,14 @@ class Session:
                                 action = 'quarantine'
             elif report['status'] == 'solved':
                 continual.remember(state, mission, report, book)
+                allowance = research
+                if library is not None and ops and research:
+                    state['vocabulary'], naming = library.learn(ops, report['task_digest'], research)
+                    allowance -= naming['work']
                 if mode == 'live' and ops:
-                    study = continual.investigate(state, research, remaining)
+                    study = continual.investigate(state, allowance, remaining)
                 elif mode in ('recursive', 'fixed-search', *search_budget.SELECTIVE) and ops:
-                    study = evolution.investigate(state, mission, report, research, remaining,
+                    study = evolution.investigate(state, mission, report, allowance, remaining,
                                                  recursive=mode != 'fixed-search',
                                                  selective=mode if mode in search_budget.SELECTIVE else None)
             # The two paths must see a contiguous stream under one mode.
@@ -153,6 +172,11 @@ class Session:
                     if trial and trial['pending'] and (mode != key or action == 'quarantine'):
                         study['abandoned'] = trial['pending']['tasks'][:2]
                         trial['pending'] = None
+            if naming is not None:
+                study['naming'] = naming
+                study['work'] += naming['work']
+                if naming['work']:
+                    study.setdefault('ledger', {})['naming'] = naming['work']
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:
@@ -165,12 +189,12 @@ class Session:
                 if action == 'unchanged':
                     action = 'commit'
             summary = dict(event='job', record=report['record'], task=report.get('task_digest'),
-                           mode=mode, status=report['status'], route=report.get('solved_by'),
+                           mode=requested, status=report['status'], route=report.get('solved_by'),
                            evidence=report.get('evidence_kind'), rejected=bad,
                            revision=revision, action=action, solve=report['paid'], research=study,
                            paid=report['paid']+study['work'], boundary=report['boundary'],
                            operations=[{k: o[k] for k in ('goal','id','reused','policy','tested',
-                                       'parents','profile','work') if k in o} for o in ops],
+                                       'parents','profile','work','library') if k in o} for o in ops],
                            failures=[dict(route=r['name'], reason=r.get('reason', r['status']))
                                      for r in report['routes'] if r['status'] != 'candidate'])
             for route in report['routes']:
@@ -235,8 +259,8 @@ def jobs(args):
             yield dict(mission=path, reference=json.loads(args.reference) if args.reference else None), len(args.missions)-i-1
 
 
-def main(argv):
-    p = argparse.ArgumentParser(prog='solve.py v1', description=__doc__)
+def main(argv, session_type=Session):
+    p = argparse.ArgumentParser(prog='solve.py '+session_type.command, description=sys.modules[session_type.__module__].__doc__)
     p.add_argument('--db', type=Path, required=True)
     p.add_argument('missions', nargs='*', type=Path)
     group = p.add_mutually_exclusive_group()
@@ -249,7 +273,7 @@ def main(argv):
     p.add_argument('--per-task', type=int, default=1_000_000)
     p.add_argument('--research-budget', type=int, help='ceiling within the total, default 10 percent')
     p.add_argument('--horizon', type=int, help='planning estimate, defaults to queue length or 32 in streaming mode')
-    p.add_argument('--mode', choices=MODES, default='live')
+    p.add_argument('--mode', choices=session_type.modes, default=session_type.default_mode)
     p.add_argument('--reference', help='JSON reference for one positional mission')
     p.add_argument('--max-submissions', type=int, default=1)
     p.add_argument('--details', action='store_true')
@@ -264,14 +288,14 @@ def main(argv):
         if a.status or a.rollback:
             if not a.db.is_file():
                 p.error('no existing database')
-            with Session(a.db) as session:
+            with session_type(a.db) as session:
                 output(session.rollback() if a.rollback else session.status(a.history))
             return
         if not a.budget or not (a.missions or a.queue or a.stream):
             p.error('provide a budget and missions, --queue or --stream')
         budget = Budget(a.budget, a.per_task, a.budget//10 if a.research_budget is None else a.research_budget)
         a.db.parent.mkdir(parents=True, exist_ok=True)
-        with Session(a.db) as session, tempfile.TemporaryDirectory() as tmp:
+        with session_type(a.db) as session, tempfile.TemporaryDirectory() as tmp:
             for i, (job, remaining) in enumerate(jobs(a)):
                 forecast = a.horizon if a.horizon is not None else (32 if a.stream else remaining)
                 try:

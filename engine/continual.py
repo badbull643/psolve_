@@ -19,6 +19,9 @@ def validate(state):
         adaptive.validate(edit)
         if goal != edit['goal']:
             raise ValueError('policy scope mismatch')
+    if 'vocabulary' in state:
+        import vocabulary
+        vocabulary.validate(state['vocabulary'])
     mask_programs.validate_memory(state['memory'])
     for key in ('improver', 'fixed_search'):
         if key in state:

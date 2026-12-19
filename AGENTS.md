@@ -6,6 +6,6 @@ Keep the full solver, discovery experiments and the original [minimal-foundation
 
 The [observation experiment](docs/OBSERVATIONS.md) follows up on the audit. The [probing experiment](docs/PROBING.md) then tests changes to the procedure that challenges new features. Track the cost of training the controller separately from the cost of using it.
 
-Start integrated work with [PSolver V1](docs/V1.md). Use the live worker, memory-only control and frozen control on the same problems. Include rejected research and restart costs in comparisons. Inspect actual failure records before adding another isolated experiment. Preserve the original baseline separately.
+Start integrated work with [PSolver V2](docs/V2.md) and retain [V1](docs/V1.md) as a control. Track the difference between a nominated definition, an independently checked promotion and a subsequent use on new B objects. Use the live worker, memory-only control and frozen control on the same problems. Include rejected research and restart costs in comparisons. Inspect actual failure records before adding another isolated experiment. Preserve the original baseline separately.
 
 The shared entry point is `solve.py`. Run `sh tests/run_all.sh` from the repository root for the regression suite. The [framework experiments](harness/framework/README.md) are isolated comparisons and leave the default solver unchanged.

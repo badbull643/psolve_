@@ -49,11 +49,15 @@ def cutoff(lab, poly, dims):
         return sum(w*s**j for j, w in enumerate(common))
     points = []
     def generate():
-        yield lab.const(0)
+        if lab.library is None:
+            yield lab.const(0)
         x = lab.var('shell')
         powers = [lab.const(1), x]
         for _ in range(2, d+1):
             powers.append(lab.t('mul', powers[-1], x))
+        if lab.library is not None:
+            yield from lab.library.propose(lab, 'future lower bound', powers)
+            yield lab.const(0)
         for width in range(1, d+2):
             yield from recall(lab, 'future lower bound', powers[:width])
             while True:

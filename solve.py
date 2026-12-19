@@ -1,5 +1,6 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
+    python3 solve.py v2 --help  (persistent named operations)
     python3 solve.py v1 --help  (persistent CPU engine)
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
                      [--state FILE | --integrated | --legacy]
@@ -44,6 +45,9 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
 
 
 def main():
+    if sys.argv[1:2] == ['v2']:
+        import v2
+        return v2.main(sys.argv[2:])
     if sys.argv[1:2] == ['v1']:
         import v1
         return v1.main(sys.argv[2:])

@@ -56,7 +56,15 @@ def recall(lab, goal, factors):
     # Only rebuild numeric coefficients in our locally typed basis. A forged
     # recipe must pass both the program hash and the new task's verifier.
     from invention import digest
+    audit = lab.events[-1].get('library') if lab.library is not None else None
+    if audit is not None:
+        if goal != 'future lower bound':
+            yield from lab.library.propose(lab, goal, factors)
+        if audit['paused']:
+            return
     for record in lab.prior:
+        if audit is not None:
+            lab.m.pay('recall_index')
         if record.get('goal') != goal:
             continue
         coeff = record.get('coefficients')
@@ -68,6 +76,8 @@ def recall(lab, goal, factors):
             continue
         tree = fitted(lab, factors, [Fraction(*p) for p in coeff])
         if digest(lab.a.pack(tree)) == record.get('id'):
+            if audit is not None:
+                audit['attempts'] += 1
             lab.recalled.add(tree)
             yield tree
 

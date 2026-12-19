@@ -37,7 +37,7 @@ class Lab:
         self.a = O.Arena(meter)
         self.task = self.a.unpack(O.Arena(meter).pack(task))
         self.run = C.Run(meter)
-        self.memory = None
+        self.memory = self.library = None
         self.representation = 'search'
         self.prior = prior
         self.ablate = ablate
@@ -97,6 +97,8 @@ class Lab:
         event = dict(goal=goal, witness=witness, tested=0, rejected=[], accepted=False)
         self.events.append(event)
         start = self.m.paid
+        if self.library is not None:
+            self.library.begin(self, goal, witness)
         deferred = []
 
         def ordered():
@@ -116,6 +118,8 @@ class Lab:
             if error is None:
                 event.update(id=key, program=packed, expression=O.show(tree), proof=proof,
                              reused=key in names and (not adaptive or tree in self.recalled), accepted=True, work=self.m.paid-start)
+                if event.get('library', {}).get('matched'):
+                    event['reused'] = True
                 if tree in self.recipes:
                     event['coefficients'] = self.recipes[tree]
                 if self.ablate:
@@ -155,6 +159,8 @@ def route(ctx, cap):
         else:
             from adaptive import Adaptive
             lab = Adaptive(ctx['task'], m, ctx['policies'], ctx['prior'], ctx['ablate'])
+        lab.library = ctx.get('library')
+        lab.task_digest = ctx.get('task_digest')
         ev.update(operations=lab.events, details=lab.detail)
         failures = probe['evidence']['attempts']
         need(any(r['status'] in ('unsupported', 'too_costly') for r in failures), 'no witnessed failure')

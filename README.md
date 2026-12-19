@@ -4,6 +4,16 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## PSolver V2
+
+The [V2 worker](docs/V2.md) turns checked numerical subtasks into named B operations. It learns which inputs vary, tests the proposed operation on a fresh task and can use earlier names inside later definitions. The existing solver and recursive controller stay in the same worker.
+
+```sh
+mkdir -p scratch
+python3 harness/v2/demo.py | python3 solve.py v2 --db scratch/demo-v2.db --stream --horizon 64 --budget 12000000 --research-budget 2000000
+python3 solve.py v2 --db scratch/demo-v2.db --status | python3 harness/v2/catalog.py
+```
+
 ## PSolver V1
 
 Use the persistent CPU engine to solve a queue, reuse checked methods and investigate changes to the learner. The same database carries knowledge between runs. Python 3.12 and the standard library are sufficient.

@@ -48,11 +48,11 @@ def worker(mode, first):
     return mode
 
 
-def run(mode, cases):
+def run(mode, cases, command='v1'):
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         queue = Path(tmp)/'jobs.jsonl'
-        cmd = [sys.executable, str(ROOT/'solve.py'), 'v1', '--db', str(Path(tmp)/'worker.db')]
+        cmd = [sys.executable, str(ROOT/'solve.py'), command, '--db', str(Path(tmp)/'worker.db')]
         for first in range(0, len(cases), V.BLOCK):
             group = cases[first:first+V.BLOCK]
             queue.write_text(''.join(json.dumps(dict(id=i, mission=m, reference=ref))+'\n'
