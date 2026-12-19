@@ -63,7 +63,16 @@ python3 harness/entry/run_entry.py                          # sanity problems + 
     | Round 2 | nothing adopted. Best edit: same 4 solved, 5.6% less work. 5 of 12 made it worse |
 
     The loop works end to end. But single-number edits can't reach the real bottlenecks: the learner's description search needs more budget than it gets, and the engine's own counting is too slow for strings. With the same state, two fresh measurements differ by 2 solves.
+  - **Knowledge and work savings.** The engine state can now carry knowledge: the learner's library of programs, plus how well each strategy has worked. The engine learns it from its own small-case sequences and tests it out of sample (learn on one training batch, score on the other). Adoption now follows BASELINE A6: more solved, *or the same solved with less work*, never more wrong answers. Series `b9s2`, strict arm:
+
+    | Generation | State | Solved | Work on 40 tasks | Adopted for the next generation |
+    |---|---|---:|---:|---|
+    | 0 | seed | 6/40 | 18.3M | knowledge (out of sample: same solved, 0.8% less work) |
+    | 1 | + knowledge | 5/40 | 19.4M | `sc_eligible` 3 → 2 (same solved, 11.7% less work) |
+    | 2 | + eligible ≥ 2 | 7/40 | 15.6M | — |
+
+    The engine made two changes to itself, and the edit that would have produced wrong answers was rejected. Work fell about 15% by generation 2. Solves are still within the noise (±2), so this isn't a stage 1 pass.
 - **Next (B9):**
-  1. Widen what the engine can change: its knowledge (the learner's library carried between generations) and its programs (the counter's `prog/*` trees), not just its numbers.
+  1. Widen what the engine can change to its programs (the counter's `prog/*` trees), so it can attack the real bottlenecks: description searches that run out of budget, and slow counting.
   2. Part 3: make the proposing and adopting rules part of the state, so the engine can rewrite them too.
   3. Run generations 1–5 on the strict arm, then the ablation.
