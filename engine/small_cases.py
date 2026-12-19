@@ -5,7 +5,9 @@
 2. Describe the sequence with CP84's learner (psolve.b_streams): the engine's own program search over B
    objects, not a supplied formula fitter. The last HOLDOUT points are withheld from the learner.
 3. Accept the description only if it reproduces the withheld points, then run it out to the stated value and
-   return that as the candidate answer.
+   return that as the candidate answer. A sequence with fewer than MIN_NONZERO non-zero terms is never
+   extrapolated (recovered from V114's HARDCODED.md, V104 audit fixes): its small cases haven't reached the
+   range where the problem's structure shows.
 
 Seed policy (declared, to become engine-rewritable under B9): constants are tried largest stated value first;
 each gets half of what is left; within a constant, a quarter goes to experiments and the rest to description
@@ -19,6 +21,7 @@ from psolve.b_streams import Streams, run, U
 MAX_POINTS = 12       # most small cases collected per constant
 MIN_POINTS = 8        # fewest needed: the learner wants at least 6, plus the withheld points
 HOLDOUT = 2           # points withheld from the learner and used to check its description
+MIN_NONZERO = 4       # recovered V104/V114 audit rule: never extrapolate a sequence with fewer non-zero terms
 MIN_SHARE = 5_000     # don't start a constant with less than this
 
 
@@ -68,6 +71,8 @@ def attempt(b, params, p, share, state):
     info = dict(constant=p, first=v0, points=len(seq))
     if len(seq) < MIN_POINTS:
         return dict(status='no_candidate', reason=f'{len(seq)} small cases (last experiment: {last})', **info)
+    if sum(1 for x in seq if x != 0) < MIN_NONZERO:
+        return dict(status='no_candidate', reason=f'small cases nearly all zero ({len(seq)} points)', **info)
 
     desc_budget = share - (b.status().get('paid', 0) - exp_start)
     s = Streams([])

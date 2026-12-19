@@ -61,6 +61,18 @@ class SmallCases(unittest.TestCase):
         self.assertEqual(r['boundary']['submissions'], 0)
         self.assertIn('small cases', r['reason'])
 
+    def test_degenerate_small_cases_are_not_extrapolated(self):
+        # x // 20 summed up to N is 0 for every N below 20: a sequence of zeros must not become an answer
+        import tempfile
+        m = dict(schema='psolver-v185', kind='evaluate', parameters=dict(N=5000, k=20), term='total(x, integers(1, N), x // k)')
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'floor.json'
+            path.write_text(json.dumps(m))
+            r = solve.run(path, 1_000_000, reference=sum(x // 20 for x in range(1, 5001)), record='floor')
+        self.assertEqual(r['status'], 'unsolved')
+        self.assertEqual(r['boundary']['submissions'], 0)
+        self.assertIn('nearly all zero', r['reason'])
+
 
 class FakeBoundary:
     def __init__(self, mission):
