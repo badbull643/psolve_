@@ -1,5 +1,6 @@
 """Choose the depth of a V1 investigation from earlier paid outcomes."""
 from adaptive import GOALS
+import controller
 
 # One optimistic observation per action, in thousandths of a practice fit.
 # Columns are total price, rule saving per use and search saving per future pair.
@@ -28,7 +29,7 @@ def validate_history(history):
             raise ValueError('invalid return observation')
 
 
-def plan(history, work, uses, pairs, available):
+def plan(history, work, uses, pairs, available, signals=None):
     """Replay a decision without access to either statement or any grade."""
     options = {}
     chosen, surplus = 'skip', 0
@@ -43,6 +44,9 @@ def plan(history, work, uses, pairs, available):
         price = work*cost//(1000*count)
         benefit = work*(rule*uses+search*pairs)//(1000*count)
         options[action] = dict(price=price, benefit=benefit, observations=count-1)
+        if signals is not None and price <= available:
+            rule_gain = work*rule*uses//(1000*count)
+            signals[action] = dict(price=price, work=work, rule=rule_gain, search=benefit-rule_gain)
         if price <= available and benefit-price > surplus:
             chosen, surplus = action, benefit-price
     return dict(action=chosen, options=options, work=work, uses=uses, pairs=pairs, available=available)
@@ -65,14 +69,14 @@ def observe(log, bill):
 # Count only fresh pairs where the learned prices say skip but the original
 # estimates would still justify this particular action.
 REVISIT = ('revisit', 'revisit-fixed')
-SELECTIVE = ('selective', 'selective-static', *REVISIT)
+SELECTIVE = ('selective', 'selective-static', *REVISIT, *controller.MODES)
 CONTEXT_COST = 5
 INITIAL_INTERVAL = 2
 MAX_INTERVAL = 16
 REVIEW_COST = 26  # reprice the three actions and maintain one schedule
 
 
-def validate_schedule(schedule):
+def validate_schedule(schedule, editable=False):
     if type(schedule) is not dict:
         raise ValueError('invalid retry schedule')
     for goal, actions in schedule.items():
@@ -82,7 +86,7 @@ def validate_schedule(schedule):
             if (action not in (*PRIOR, 'promising') or type(entry) is not dict or set(entry) != {'interval', 'waited'}
                     or type(entry['interval']) is not int or type(entry['waited']) is not int
                     or entry['interval'] not in (1, 2, 4, 8, MAX_INTERVAL)
-                    or not 0 <= entry['waited'] < entry['interval']):
+                    or not 0 <= entry['waited'] < (controller.MAX_WAIT if editable else entry['interval'])):
                 raise ValueError('invalid retry interval')
 
 

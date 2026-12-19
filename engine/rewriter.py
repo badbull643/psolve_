@@ -8,6 +8,8 @@ LEAVES = ('replace', 'grow', 'prune', 'swap')
 ARITY = dict.fromkeys(LEAVES, 0) | dict(odd=1, even=1, merge=2, then=2)
 SEED = ['merge', ['merge', ['prune'], ['swap']], ['merge', ['replace'], ['grow']]]
 MAX_DEPTH, MAX_NODES, WIDTH = 5, 15, 16
+CONTROL = {'rank': ('price', 'work', 'rule', 'search', 0),
+           'delay': (1, 'interval', 'waited', 0)}
 
 
 def validate(form):
@@ -54,14 +56,21 @@ def local(a, op, tree, domain):
     elif op == 'swap' and len(args) == 2 and domain != 'equations':
         yield a.call(tree.op, args[1], args[0])
     elif op == 'replace' and not args:
-        if domain == 'self':
+        if domain in CONTROL:
+            for atom in CONTROL[domain]:
+                yield portfolio.formula(a, atom)
+        elif domain == 'self':
             for name in LEAVES:
                 yield a.call('edit/'+name)
         else:
             for atom in ((2, 'attempt', 'cases', 'known', 1) if domain == 'feedback' else (1, 0)):
                 yield portfolio.formula(a, atom)
     elif op == 'grow':
-        if domain == 'self':
+        if domain in CONTROL:
+            for atom in CONTROL[domain]:
+                for name in ('sub', 'add'):
+                    yield a.call('term/'+name, tree, portfolio.formula(a, atom))
+        elif domain == 'self':
             yield a.call('edit/odd', tree)
             yield a.call('edit/even', tree)
             for child in args or (a.call('edit/replace'),):

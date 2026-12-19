@@ -3,6 +3,7 @@ from copy import deepcopy
 
 import adaptive
 import continual
+import controller as C
 import invention
 import rewriter as R
 import search_budget
@@ -23,8 +24,10 @@ def validate(data):
     R.validate(data['program'])
     search_budget.validate(data.get('returns', {}))
     search_budget.validate_promising(data.get('promising', {}))
-    for mode in search_budget.REVISIT:
-        search_budget.validate_schedule(data.get(mode, {}))
+    if 'controller_state' in data:
+        C.validate(data['controller_state'])
+    for mode in (*search_budget.REVISIT, *C.MODES):
+        search_budget.validate_schedule(data.get(mode, {}), mode in C.MODES)
     if (data['format'] != FORMAT or data['id'] != invention.digest(data['program'])
             or type(data['generation']) is not int or data['generation'] < 0):
         raise ValueError('invalid improver state')
@@ -178,8 +181,9 @@ def round_trip(machine, state, goal, pair, meter, log, remaining, recursive, dep
         log['adopted_program'] = describe(machine)
         # The new generator may produce different edits for every method.
         machine.pop('promising', None)
-        for schedule in machine.get('revisit', {}).values():
-            schedule.pop('promising', None)
+        for key in ('revisit', *C.MODES):
+            for schedule in machine.get(key, {}).values():
+                schedule.pop('promising', None)
     if deploy:
         state['policies'][goal] = winner
         log['adopted_policy'] = winner
@@ -198,21 +202,39 @@ def select_depth(machine, state, goal, pair, meter, log, remaining, mode):
     # Smooth the observed frequency with one opportunity in four inventions.
     pairs = remaining*(len(machine['used'])//2)//(4+state['seen'])
     promising = False
-    if mode == 'revisit':
+    controlled = mode in C.MODES
+    adaptive_wait = mode == 'revisit' or controlled
+    if adaptive_wait:
         meter.pay('retry_context', search_budget.CONTEXT_COST)
         bucket = search_budget.work_class(pair[0]['profile'])
         promising = machine.get('promising', {}).get(goal) == bucket
         log.update(work_class=bucket, promising=promising)
     available = max(0, meter.cap-meter.paid-5)
-    choice = search_budget.plan(history, work, uses, pairs, available)
+    frame = {} if controlled else None
+    choice = search_budget.plan(history, work, uses, pairs, available, frame)
+    original = choice['action']
+    if controlled:
+        policy = machine.setdefault('controller_state', C.initial()) if mode == 'controller' else C.initial()
+        generator = machine['program']
+        event = log['controller'] = dict(active=C.describe(policy), original=original,
+                                         proposer=invention.digest(generator))
+        choice['action'] = C.vote(policy, 'rank', frame, meter, event)
     log.update(plan=choice, tasks=[s['task'] for s in pair], goal=goal)
     action = choice['action']
     retry = None
-    if mode in search_budget.REVISIT:
+    if mode in search_budget.REVISIT or controlled:
         schedule = machine.get(mode, {}).get(goal, {})
-        if action == 'skip' and history and available > search_budget.REVIEW_COST:
+        # A veto of an ordinary paid search is final on this pair. Only
+        # price-driven skips are eligible for a second look.
+        if action == original == 'skip' and history and available > search_budget.REVIEW_COST:
             meter.pay('review_skip', search_budget.REVIEW_COST)
             retry = search_budget.review(choice, schedule, meter.cap, promising)
+            if retry and controlled:
+                timing = {key: retry[key] for key in ('waited', 'interval')}
+                retry['due'] = C.vote(policy, 'delay', timing, meter, event) == 'retry'
+                if meter.paid+5 >= retry['limit']:
+                    log.update(decision='skip', reason='retry allowance spent on planning')
+                    return
             if retry:
                 log['retry'] = retry
                 schedule = machine.setdefault(mode, {}).setdefault(goal, {})
@@ -236,13 +258,15 @@ def select_depth(machine, state, goal, pair, meter, log, remaining, mode):
                    action == 'full', depth=action)
     except Exhausted:
         log.update(decision='budget', reason='research limit reached')
+    if mode == 'controller':
+        C.finish(policy, generator, meter, log)
     if retry:
         credit = log['retry_credit'] = search_budget.retry_credit(log)
-        entry = search_budget.next_interval(retry, credit > meter.paid, mode == 'revisit')
+        entry = search_budget.next_interval(retry, credit > meter.paid, adaptive_wait)
         log['next_interval'] = entry['interval']
         if retry['key'] != 'promising' or 'adopted_program' not in log:
             schedule[retry['key']] = entry
-    if (mode == 'revisit' and 'challenge' in log and 'adopted_program' not in log
+    if (adaptive_wait and 'challenge' in log and 'adopted_program' not in log
             and log['decision'] != 'budget' and not promising):
         machine.setdefault('promising', {})[goal] = bucket
         machine.get(mode, {}).get(goal, {}).pop('promising', None)

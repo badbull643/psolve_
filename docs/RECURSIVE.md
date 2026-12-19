@@ -2,6 +2,8 @@
 
 The editable part is the procedure that proposes changes to a learning rule. In recursive mode it can also take its own instruction tree as input and propose replacements for itself. A replacement that passes both checks becomes the procedure used on the next pair of problems. This runs on the CPU inside the [V1 worker](V1.md).
 
+[Controller mode](CONTROLLER.md) extends the same generator to the expressions that choose a research depth and time the next retry. The modes below remain available as controls.
+
 ## Watch the replacement run
 
 Start with a fresh database. The [demo](../harness/v1/generations.py) generates inverse problems with separate reference answers. Its seeds were chosen during development to make the transitions easy to inspect.

@@ -21,6 +21,8 @@ Use [selective search](docs/RECURSIVE.md#choosing-how-much-to-investigate) to le
 
 With [revisit mode](docs/RECURSIVE.md#reconsidering-a-skipped-search), V1 can give an earlier failure another chance on a fresh pair. The schedule adapts to the estimated return on earlier retries.
 
+The [editable research controller](docs/CONTROLLER.md) lets that same generator rewrite the B expressions that rank investigations and decide when to retry. Use `--mode controller` to learn these expressions and `--mode controller-fixed` to hold them at their starting values.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.

@@ -14,6 +14,8 @@ A rich starting library is compatible with recursive self-improvement. An engine
 
 [Revisit mode](RECURSIVE.md#reconsidering-a-skipped-search) can reopen a method on new evidence after its estimated returns have fallen. Compare adaptive waits with both a fixed retry interval and leaving retries disabled. Separate an additional adoption from a net benefit. A replacement can pass two learning tests and still never recover the cost of finding it.
 
+The [editable controller](CONTROLLER.md) now lets the active generator rewrite two decisions about its own research. A replacement can change which searches run and when earlier failures are reconsidered. Compare full bills and later learning opportunities with the same controller held fixed. The evidence used for replacement is asymmetric. Seeing an unsuccessful search gives the worker evidence for skipping it, while a skip leaves the value of the untried search unknown.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |

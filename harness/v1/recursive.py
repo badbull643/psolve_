@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from harness.v1 import evaluate as V
 from harness.observations.trial import check, store
 import adaptive
+import controller as C
 import evolution as E
 import invention
 import rewriter as R
@@ -78,6 +79,9 @@ def audit_prices(data, learn, horizon, mode=None):
     """Reconstruct decisions from earlier checked pairs, including across restarts."""
     records, checked, spent, decisions = {}, {}, set(), []
     schedules, promising = {}, {}
+    controlled = mode in C.MODES
+    adaptive_wait = mode == 'revisit' or controlled
+    policy, generator = C.initial(), R.SEED
     seen = 0
     for i, row in enumerate(data['rows']):
         if row['status'] == 'solved' and not row['rejected'] and row['operations']:
@@ -99,25 +103,34 @@ def audit_prices(data, learn, horizon, mode=None):
         spent.update(s['tasks'])
         op = checked[first, goal]
         args = op['work'], uses, pairs, s['plan']['available']
-        choice = B.plan(history, *args)
+        frame = {} if controlled else None
+        choice = B.plan(history, *args, signals=frame)
+        original = choice['action']
+        if controlled:
+            meter = E.Meter(RESEARCH)
+            control = dict(active=C.describe(policy), original=original, proposer=invention.digest(generator))
+            choice['action'] = C.vote(policy, 'rank', frame, meter, control)
         check(s['plan'] == choice, 'wrong price or history')
         check(s['work'] == sum(s['ledger'].values()), 'wrong planning bill')
         action = choice['action']
         event = dict(index=i, action=action, prior=B.plan([], *args)['action'])
         decisions.append(event)
         retry = None
-        if mode in B.REVISIT:
+        if mode in B.REVISIT or controlled:
             schedule = schedules.get(goal, {})
             match = False
             fee = len(B.PRIOR)*(6+len(history))
-            if mode == 'revisit':
+            if adaptive_wait:
                 bucket = B.work_class(op['profile'])
                 match = promising.get(goal) == bucket
                 check(s['work_class'] == bucket and s['promising'] == match, 'wrong context')
                 fee += B.CONTEXT_COST
-            if action == 'skip' and history and choice['available'] > B.REVIEW_COST:
+            if action == original == 'skip' and history and choice['available'] > B.REVIEW_COST:
                 check(s['ledger']['review_skip'] == B.REVIEW_COST, 'missing review charge')
                 retry = B.review(choice, schedule, choice['available']+fee+5, match)
+                if retry and controlled:
+                    timing = {key: retry[key] for key in ('waited', 'interval')}
+                    retry['due'] = C.vote(policy, 'delay', timing, meter, control) == 'retry'
             check(s.get('retry') == retry, 'wrong retry schedule')
             if retry:
                 schedule = schedules.setdefault(goal, {})
@@ -127,7 +140,7 @@ def audit_prices(data, learn, horizon, mode=None):
                     check(s['work'] <= retry['limit'], 'retry overrun')
                     credit = B.retry_credit(s)
                     check(credit == s['retry_credit'], 'wrong retry credit')
-                    entry = B.next_interval(retry, credit > s['work'], mode == 'revisit')
+                    entry = B.next_interval(retry, credit > s['work'], adaptive_wait)
                     check(entry['interval'] == s['next_interval'], 'wrong backoff')
                     schedule[key] = entry
                 else:
@@ -140,11 +153,32 @@ def audit_prices(data, learn, horizon, mode=None):
                 promising.clear()
                 for prior in schedules.values():
                     prior.pop('promising', None)
-            elif mode == 'revisit' and 'challenge' in s and s['decision'] != 'budget' and not match:
+            elif adaptive_wait and 'challenge' in s and s['decision'] != 'budget' and not match:
                 promising[goal] = bucket
                 schedule.pop('promising', None)
+        allowed = {'price_search', 'retry_context', 'review_skip'}
+        if controlled:
+            allowed.update(meter.count)
+            check(all(s['ledger'][name] >= n for name, n in meter.count.items())
+                  and s['ledger'].get('control_instruction', 0) == meter.count['control_instruction'],
+                  'B decision bill')
+            if action != 'skip' and mode == 'controller':
+                cost = sum(n for name, n in s['ledger'].items() if name.startswith('controller_study/'))
+                cap = retry['limit'] if retry else choice['available']+fee+5
+                replay = E.Meter(cap)
+                replay.pay('observed', s['work']-cost)
+                C.finish(policy, generator, replay, dict(s, controller=control))
+                check(replay.paid == s['work'], 'controller learning bill')
+                if 'adopted_program' in s or 'adopted_policy' in s:
+                    check(s['decision'] == 'adopt', 'unrecorded gain')
+            check(s['controller'] == control, 'controller replay mismatch')
+            if 'adopted_program' in s:
+                generator = s['adopted_program']['program']
+            event['generation'] = control['active']['generation']
+            event['changed'] = (original != choice['action'] or
+                                bool(retry and retry['due'] != (retry['waited']+1 >= retry['interval'])))
         if action == 'skip':
-            check(s['decision'] == 'skip' and set(s['ledger']) <= {'price_search', 'retry_context', 'review_skip'}
+            check(s['decision'] == 'skip' and set(s['ledger']) <= allowed
                   and 'return_observation' not in s and 'source' not in s, 'skip performed research')
             continue
         check('source' in s, 'missing paid investigation')
@@ -162,7 +196,10 @@ def audit_prices(data, learn, horizon, mode=None):
             records[goal] = (history+[observation])[-B.WINDOW:]
     inventory = data['status']['inventory']
     check(records == inventory['search_returns'], 'history failed to persist')
-    if mode in B.REVISIT:
+    if controlled:
+        expected = C.describe(policy) if mode == 'controller' else None
+        check(inventory['controller'] == expected, 'lost controller')
+    if mode in B.REVISIT or controlled:
         check(schedules == inventory['retry_schedules'].get(mode, {})
               and promising == inventory['promising'], 'lost retry history')
     return decisions
@@ -252,6 +289,7 @@ def main():
     p.add_argument('--verify', action='store_true')
     p.add_argument('--seed', type=int)
     modes_group = p.add_mutually_exclusive_group()
+    modes_group.add_argument('--controller', action='store_true', help='compare editable and fixed B controllers')
     modes_group.add_argument('--revisit', action='store_true', help='compare adaptive, fixed and no retries')
     modes_group.add_argument('--selective', action='store_true', help='also compare learned and fixed prices')
     args = p.parse_args()
@@ -267,12 +305,14 @@ def main():
              ROOT/'harness/representations/reference.py', ROOT/'harness/representations/draw.py',
              ROOT/'harness/integrated/results/combined.json']
     store(out/'run.json', dict(seed=seed, engine=V.fingerprint(), cap=V.CAP, research=RESEARCH,
-          selective=args.selective, revisit=args.revisit,
+          selective=args.selective, revisit=args.revisit, controller=args.controller,
           files={str(p.resolve().relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in paths}),
           args.verify)
     cases = V.workload(seed)
     programs = {}
     modes = (*MODES, 'selective-static', 'selective') if args.selective else MODES
+    if args.controller:
+        modes = (*V.MODES, 'revisit', *C.MODES)
     if args.revisit:
         modes = (*V.MODES, 'selective', *B.REVISIT)
     if args.selective or args.revisit:
@@ -280,7 +320,7 @@ def main():
         earlier = ['then', R.SEED, ['merge', ['prune'], ['swap']]]
         programs[invention.digest(earlier)] = earlier
     exclude = set()
-    orders = ('increasing', 'shuffled', 'recurring') if args.revisit else ('increasing', 'shuffled')
+    orders = ('increasing', 'shuffled', 'recurring') if args.revisit or args.controller else ('increasing', 'shuffled')
     with ProcessPoolExecutor(4) as pool:
         for order in orders:
             if order == 'shuffled':
@@ -290,8 +330,12 @@ def main():
             horizons = (None, 64) if args.selective else (None,)
             if args.revisit:
                 horizons = (64,) if order == 'recurring' else (None, 64)
+            if args.controller:
+                horizons = (32, 64, 96) if order == 'recurring' else (None, 64)
             for horizon in horizons:
                 label = order if horizon is None else order+'-rolling'
+                if args.controller and horizon is not None:
+                    label += str(horizon)
                 jobs = [(k, cases) for k in modes]
                 run = partial(V.run, research_cap=RESEARCH, horizon=horizon)
                 data = dict(zip(modes, pool.map(run, jobs), strict=True))

@@ -11,6 +11,7 @@ import solve  # configure engine imports for API clients
 from boundary import convert
 from boundary.client import Boundary
 import continual
+import controller
 import entry
 import evolution
 import search_budget
@@ -37,7 +38,8 @@ def decode(blob, digest):
 def inventory(state):
     memory = state['memory']
     machine = state.get('improver', {})
-    return dict(retry_schedules={k: machine[k] for k in search_budget.REVISIT if k in machine},
+    return dict(controller=controller.describe(machine['controller_state']) if 'controller_state' in machine else None,
+                retry_schedules={k: machine[k] for k in (*search_budget.REVISIT, *controller.MODES) if k in machine},
                 promising=machine.get('promising', {}), search_returns=machine.get('returns', {}),
                 improver=evolution.describe(state['improver']) if 'improver' in state else None,
                 recipes=len(state['prior']), masks=len(memory['operations']),
