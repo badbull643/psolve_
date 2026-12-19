@@ -4,6 +4,26 @@
 
 A rich starting library is compatible with recursive self-improvement. An engine could begin with substantial mathematics and later invent a more effective way to learn. An engine that derives arithmetic from elementary instructions might still use the same fixed learning procedure forever. These are different research questions.
 
+## Integrated engine
+
+[PSolver V2](V2.md) links checked subtasks, abstraction, naming, promotion and composition to the existing persistent worker. A useful discovery should be available as an inspectable operation on later B objects. Measure the cost of invoking it, whether a later construction actually calls it and how it fares against a flat definition. Keep distinct the evidence for a reusable pattern, the mathematical obligation checked on every application and the cost of improving the learner itself.
+
+The immediate next direction is to let PSolver change **how it abstracts, forms subtasks and names discoveries**. V2 still supplies those procedures in Python. Keep their working implementations as seeds, and make their alternatives executable in B and learnable through the integrated worker. The recovered archive's naming and task concepts motivate a growing vocabulary of operations usable on new B objects, including by the learner itself. See [the V2 next research direction](V2.md#next-research-direction-learn-how-to-abstract). Prefer a substantive integrated capability to another chain of numbered checkpoints.
+
+[PSolver V1](V1.md) puts discovery, persistent memory, policy search and rollback in the same operating loop. Treat its checked jobs as the starting point for further investigation. The cost of unsuccessful searches and sensitivity to problem order are currently visible limits. The earlier experiments below explain how the components were chosen.
+
+[Recursive mode](RECURSIVE.md) now lets an adopted B program generate new learning rules and its own successors. The same engine can hold the program fixed for comparison. Track whether a successor ran, whether it learned better on fresh tasks and whether the change repaid its acquisition cost. In the first draw the later program could also be reached directly from the seed. A longer lineage alone gives no evidence of compounding improvement.
+
+[Selective search](RECURSIVE.md#choosing-how-much-to-investigate) adds a second control. Keep the same generator, cheap search options and horizon forecast, then freeze only the estimates of their returns. The first comparison attributed most of the savings over recursive mode to those supplied options. Updating estimates avoided additional rejected searches under a long horizon. Short queues could miss a useful change. Evaluate the final learner on fresh fits as well as counting work spent today.
+
+[Revisit mode](RECURSIVE.md#reconsidering-a-skipped-search) can reopen a method on new evidence after its estimated returns have fallen. Compare adaptive waits with both a fixed retry interval and leaving retries disabled. Separate an additional adoption from a net benefit. A replacement can pass two learning tests and still never recover the cost of finding it.
+
+The [editable controller](CONTROLLER.md) now lets the active generator rewrite two decisions about its own research. A replacement can change which searches run and when earlier failures are reconsidered. Compare full bills and later learning opportunities with the same controller held fixed. The evidence used for replacement is asymmetric. Seeing an unsuccessful search gives the worker evidence for skipping it, while a skip leaves the value of the untried search unknown.
+
+[Delayed feedback](VALUE.md) now tests skipped searches in isolation and follows acquired changes through later research. A replacement can cost more to find, make future searches dearer and still produce cheaper rules. Count how often the rule actually runs. Keep the cost of measuring an opportunity separate from its estimated return, then charge both to the experiment. Compare workers with identical training before drawing conclusions about reuse. The four-pair window, sampling rule and return calculation remain supplied research choices.
+
+The [sustained study](SUSTAIN.md) follows that question over longer queues. One worker recovered its measurement cost against the controller on one queue. The gain did not generalize, and solving work matched memory alone. Check which stored methods were tried and actually reused. Learning when to consult memory is a promising target because an unsuccessful recall can add work on every subsequent job.
+
 ## Three questions to keep separate
 
 | Question | What would count as progress? |
@@ -13,6 +33,18 @@ A rich starting library is compatible with recursive self-improvement. An engine
 | Can the engine improve how it learns? | An engine-authored change to the improvement process makes subsequent learning better than a frozen version on fresh, paired problems. Account for training costs and errors. |
 
 The original **minimal-foundation experiment** asks how much can arise from elementary operations. Preserve its [starting restrictions and pass criteria](BASELINE.md) as a separate control. Its restrictions apply when making that claim. Giving the full solver a mathematical library does not invalidate the control. Calling a run `strict` only describes access to the experiment service.
+
+## Evidence on changing the learner
+
+The [feedback experiment](../harness/feedback/README.md) tests one editable decision shared by four mathematical methods. PSolver can construct and install an expression that changes how later fits respond to failure. It still relies on a supplied search over those expressions. The mixed workload benefited during execution, but the held-out methods together cost more and training did not pay for itself.
+
+Keep these outcomes separate. A large gain on an expensive familiar problem can conceal a loss on a different method. Check transfer by method and charge for acquiring the proposed change. Retain the original learner for routine use.
+
+## Choosing where to spend improvement work
+
+In the [target selection experiment](../harness/targets/README.md), PSolver measured work across four methods and chose two places to investigate. It selected different interventions for different workloads, both in summation. The developer still supplied the editable mechanisms and the rule for ranking costs. The engine made its choice within those limits.
+
+Keep the default learner. Both adopted changes reduced operating work, but only one search recovered its cost. A cheap validation win can take many more uses to repay than the workload contains. The next question is whether the engine can decide when to **skip an investigation** before spending most of its budget. Compare that decision with doing nothing and with the best simple strategy available in advance. Keep the existing evaluation examples out of any fresh test.
 
 ## What belongs where
 

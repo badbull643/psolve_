@@ -4,11 +4,52 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## PSolver V2
+
+The [V2 worker](docs/V2.md) turns checked numerical subtasks into named B operations. It learns which inputs vary, tests the proposed operation on a fresh task and can use earlier names inside later definitions. The existing solver and recursive controller stay in the same worker.
+
+```sh
+mkdir -p scratch
+python3 harness/v2/demo.py | python3 solve.py v2 --db scratch/demo-v2.db --stream --horizon 64 --budget 12000000 --research-budget 2000000
+python3 solve.py v2 --db scratch/demo-v2.db --status | python3 harness/v2/catalog.py
+```
+
+## PSolver V1
+
+Use the persistent CPU engine to solve a queue, reuse checked methods and investigate changes to the learner. The same database carries knowledge between runs. Python 3.12 and the standard library are sufficient.
+
+```sh
+python3 harness/v1/demo.py | python3 solve.py v1 --db scratch/demo.db --stream --budget 5000000
+python3 solve.py v1 --db scratch/demo.db --status --history 4
+```
+
+The [V1 guide](docs/V1.md) covers mission files, streaming, budgets, rollback and the end-to-end comparison. Use `--mode memory` for checked reuse without research. The original one-problem interface remains available.
+
+V1 can also [rewrite its own proposal generator](docs/RECURSIVE.md) with `--mode recursive`. The CPU demo shows an adopted generator creating its own replacement. Compare it with `--mode fixed-search` to measure the cost of changing the search procedure.
+
+Use [selective search](docs/RECURSIVE.md#choosing-how-much-to-investigate) to let V1 estimate the cost and benefit of investigating a checked pair. It can skip, try a few rule edits, search more broadly or let the generator propose its own replacement.
+
+With [revisit mode](docs/RECURSIVE.md#reconsidering-a-skipped-search), V1 can give an earlier failure another chance on a fresh pair. The schedule adapts to the estimated return on earlier retries.
+
+The [editable research controller](docs/CONTROLLER.md) lets that same generator rewrite the B expressions that rank investigations and decide when to retry. Use `--mode controller` to learn these expressions and `--mode controller-fixed` to hold them at their starting values.
+
+[Delayed feedback](docs/VALUE.md) lets the controller measure what it missed by skipping a search. Use `--mode value` to learn from isolated comparisons and `--mode value-use` to reuse that evidence without running more comparisons.
+
+The [sustained study](docs/SUSTAIN.md) follows cumulative costs over 512 jobs. Use `--mode sustain` to let V1 pace its own comparisons and the offline chart to inspect when each worker pulls ahead.
+
 ## Start here for research
 
 **Give PSolver useful starting knowledge and test whether it can go beyond it.** We want the engine to inspect, extend and eventually replace the methods it inherits, including its own improvement procedures. The original minimal-foundation experiment remains a separate control.
 
 Read the [research direction](docs/RESEARCH.md), [audit of supplied and acquired mathematics](docs/FRAMEWORK_AUDIT.md) and [reproducible comparisons](harness/framework/README.md). The [baseline](docs/BASELINE.md) preserves the original Stage 1 criteria.
+
+## Choosing what to improve
+
+The [target selection experiment](harness/targets/README.md) lets PSolver compare the cost of fitting equations and checking failed candidates across four mathematical methods. It chooses where to investigate and whether to retain a change. The comparison includes all possible choices of two targets and charges for the search.
+
+## Changing how PSolver learns
+
+The [cross-method experiment](harness/feedback/README.md) lets PSolver edit how many counterexamples it collects before retrying a fit. It learns on sums and inverse problems, then uses the frozen edit on sequence and symmetry problems. The gains on familiar methods did not carry over reliably. Ordinary solving retains the original rule.
 
 ## Learning when to challenge a rule
 

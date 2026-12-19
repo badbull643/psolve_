@@ -4,7 +4,7 @@ from itertools import combinations_with_replacement, product
 from math import comb, prod
 
 from invention import need
-from invent_sum import fit, fitted, recall
+from invent_sum import fitted, recall
 
 
 def run_operator(lab):
@@ -39,20 +39,23 @@ def run_operator(lab):
                     if c:
                         row = [a-b for a, b in zip(row, feature([r, v, c-1]))]
                     rows.append((row, -v if c else r))
-                co = fit(lab.m, rows, len(terms))
+                co = lab.fit(rows, len(terms))
                 if co is None:
                     break
                 yield fitted(lab, factors, co)
     def verify(tree):
+        return lab.feedback(failures, 4**3, violations(tree))
+
+    def violations(tree):
         for r, v in product(range(4), repeat=2):
             prev = None
             for c in range(4):
                 actual = lab.apply(tree, remaining=r, value=v, copies=c)
                 required = r if c == 0 else prev - v
                 if actual != required:
-                    if (r,v,c) not in failures:
-                        failures.append((r, v, c))
-                    return dict(residual=r, symbol=v, multiplicity=c, actual=str(actual), required=str(required))
+                    error = dict(residual=r, symbol=v, multiplicity=c,
+                                 actual=str(actual), required=str(required))
+                    yield (r, v, c), (r*4+v)*4+c+1, error
                 prev = actual
     return lab.discover('run debit', dict(obstruction='nonlocal total', step='subtract one symbol'),
                         generate(), verify, 'Degree at most three in each argument. Base and successor '

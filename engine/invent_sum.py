@@ -8,7 +8,11 @@ from invention import need, Refusal
 
 def fit(m, rows, width):
     """Exact row reduction, with unconstrained coefficients set to zero."""
-    basis = {}
+    return extend_fit(m, rows, width, {})
+
+
+def extend_fit(m, rows, width, basis):
+    """Append equations to a basis for the same columns, then backsolve."""
     for row, rhs in rows:
         m.pay('equation', width + 1)
         r = list(map(Fraction, [*row, rhs]))
@@ -52,7 +56,15 @@ def recall(lab, goal, factors):
     # Only rebuild numeric coefficients in our locally typed basis. A forged
     # recipe must pass both the program hash and the new task's verifier.
     from invention import digest
+    audit = lab.events[-1].get('library') if lab.library is not None else None
+    if audit is not None:
+        if goal != 'future lower bound':
+            yield from lab.library.propose(lab, goal, factors)
+        if audit['paused']:
+            return
     for record in lab.prior:
+        if audit is not None:
+            lab.m.pay('recall_index')
         if record.get('goal') != goal:
             continue
         coeff = record.get('coefficients')
@@ -64,6 +76,8 @@ def recall(lab, goal, factors):
             continue
         tree = fitted(lab, factors, [Fraction(*p) for p in coeff])
         if digest(lab.a.pack(tree)) == record.get('id'):
+            if audit is not None:
+                audit['attempts'] += 1
             lab.recalled.add(tree)
             yield tree
 
@@ -109,12 +123,15 @@ def learn_sum(lab, d, h):
                 yield lab.const(0)
             while True:
                 rows = [([i**k * ((v+1)**j - v**j) for i, j in terms], v**k) for k, v in failures]
-                coeff = fit(lab.m, rows, len(terms))
+                coeff = lab.fit(rows, len(terms))
                 if coeff is None:
                     break
                 yield fitted(lab, factors, coeff)
 
     def verify(tree):
+        return lab.feedback(failures, (d+1)**2, violations(tree))
+
+    def violations(tree):
         for k in range(d+1):
             env = {'y'+str(i): i**k for i in range(d+1)}
             prev = lab.apply(tree, n=0, **env)
@@ -122,9 +139,8 @@ def learn_sum(lab, d, h):
             for v in range(d+1):
                 val = lab.apply(tree, n=v+1, **env)
                 if val-prev != v**k:
-                    if (k,v) not in failures:
-                        failures.append((k, v))
-                    return dict(power=k, n=v, increment=str(val-prev), expected=v**k)
+                    error = dict(power=k, n=v, increment=str(val-prev), expected=v**k)
+                    yield (k, v), k*(d+1)+v+1, error
                 prev = val
     return lab.discover('discrete primitive', dict(stride=h, degree=d, obstruction='nonconstant shift'),
                         generate(), verify,

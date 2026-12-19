@@ -4,7 +4,7 @@ from heapq import heappop, heappush
 from itertools import count, product
 
 from invention import need
-from invent_sum import fit, fitted, recall
+from invent_sum import fitted, recall
 
 
 def coefficients(lab, t, obj, dimensions):
@@ -49,25 +49,30 @@ def cutoff(lab, poly, dims):
         return sum(w*s**j for j, w in enumerate(common))
     points = []
     def generate():
-        yield lab.const(0)
+        if lab.library is None:
+            yield lab.const(0)
         x = lab.var('shell')
         powers = [lab.const(1), x]
         for _ in range(2, d+1):
             powers.append(lab.t('mul', powers[-1], x))
+        if lab.library is not None:
+            yield from lab.library.propose(lab, 'future lower bound', powers)
+            yield lab.const(0)
         for width in range(1, d+2):
             yield from recall(lab, 'future lower bound', powers[:width])
             while True:
-                c = fit(lab.m, [([s**i for i in range(width)], required(s)) for s in points], width)
+                c = lab.fit([([s**i for i in range(width)], required(s)) for s in points], width)
                 if c is None:
                     break
                 yield fitted(lab, powers[:width], c)
     def verify(tree):
+        return lab.feedback(points, d+1, violations(tree))
+
+    def violations(tree):
         for s in range(1, d+2):
             value = lab.apply(tree, shell=s)
             if value != required(s):
-                if s not in points:
-                    points.append(s)
-                return dict(shell=s, proposed=str(value), required=required(s))
+                yield s, s, dict(shell=s, proposed=str(value), required=required(s))
     return lab.discover('future lower bound', dict(obstruction='unbounded inverse queries',
                         projected=projected), generate(), verify,
                         'The polynomial agrees at d+1 inputs with the coefficientwise lower envelope. '

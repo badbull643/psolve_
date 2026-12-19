@@ -37,7 +37,7 @@ class Lab:
         self.a = O.Arena(meter)
         self.task = self.a.unpack(O.Arena(meter).pack(task))
         self.run = C.Run(meter)
-        self.memory = None
+        self.memory = self.library = None
         self.representation = 'search'
         self.prior = prior
         self.ablate = ablate
@@ -56,6 +56,37 @@ class Lab:
     def apply(self, term, **env):
         return self.run.value(term, env)
 
+    def fit(self, rows, width):
+        from invent_sum import fit
+        return fit(self.m, rows, width)
+
+    def feedback(self, failures, cases, violations):
+        """Only an exhausted, empty stream can certify a candidate.
+
+        Each violation supplies a key for the fitter, an ordinal and a
+        diagnostic. Ordinary solving still refits after the first failure.
+        """
+        first = next(violations, None)
+        if first is None:
+            return None
+        key, checked, error = first
+        limit = self.batch_size(cases, checked, len(failures))
+        if type(limit) is not int or not 1 <= limit <= cases:
+            raise ValueError('invalid feedback limit')
+        if key not in failures:
+            failures.append(key)
+        for _ in range(limit-1):
+            more = next(violations, None)
+            if more is None:
+                break
+            self.m.pay('additional_counterexample', 1+len(failures))
+            if more[0] not in failures:
+                failures.append(more[0])
+        return error
+
+    def batch_size(self, cases, checked, known):
+        return 1
+
     def discover(self, goal, witness, candidates, verify, proof, *, adaptive=False):
         """Verifier returns None on success or an explicit counterexample.
 
@@ -66,6 +97,8 @@ class Lab:
         event = dict(goal=goal, witness=witness, tested=0, rejected=[], accepted=False)
         self.events.append(event)
         start = self.m.paid
+        if self.library is not None:
+            self.library.begin(self, goal, witness)
         deferred = []
 
         def ordered():
@@ -85,6 +118,8 @@ class Lab:
             if error is None:
                 event.update(id=key, program=packed, expression=O.show(tree), proof=proof,
                              reused=key in names and (not adaptive or tree in self.recalled), accepted=True, work=self.m.paid-start)
+                if event.get('library', {}).get('matched'):
+                    event['reused'] = True
                 if tree in self.recipes:
                     event['coefficients'] = self.recipes[tree]
                 if self.ablate:
@@ -119,7 +154,13 @@ def route(ctx, cap):
     ev = dict(failure=probe['evidence'], probe_work=probe['paid'], operations=[], details={})
     outcome = dict(status='no_candidate', evidence=ev)
     try:
-        lab = Lab(ctx['task'], m, ctx['prior'], ctx['ablate'])
+        if ctx.get('policies') is None:
+            lab = Lab(ctx['task'], m, ctx['prior'], ctx['ablate'])
+        else:
+            from adaptive import Adaptive
+            lab = Adaptive(ctx['task'], m, ctx['policies'], ctx['prior'], ctx['ablate'])
+        lab.library = ctx.get('library')
+        lab.task_digest = ctx.get('task_digest')
         ev.update(operations=lab.events, details=lab.detail)
         failures = probe['evidence']['attempts']
         need(any(r['status'] in ('unsupported', 'too_costly') for r in failures), 'no witnessed failure')

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSolver · Research payback</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#192e35;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,96%);margin:3vh auto;padding:clamp(12px,3vw,38px)}
+header,section,footer,.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{font:600 13px monospace;letter-spacing:.08em;color:#426169;border-bottom:1px solid #cad4d4;padding-bottom:13px}
+h1{font:500 clamp(34px,5vw,54px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:24px 0 10px}
+p{margin:8px 0 18px;color:#46616b}label,article{flex:1 1 150px}select{width:100%;display:block;border:1px solid #b9c6c5;border-radius:6px;background:white;padding:10px;margin-top:5px;font:inherit;color:inherit}
+section{margin:20px 0}figure{background:white;margin:0;padding:clamp(12px,2vw,26px);border:1px solid #d7dfdb;border-radius:10px}
+label,footer,article,.row{font-size:14px;color:#46616b}
+b,output{font-variant-numeric:tabular-nums;color:#192e35}article b{display:block;font-size:clamp(22px,3.6vw,32px);letter-spacing:-.04em}
+svg{width:100%;height:auto;display:block;overflow:visible}input{width:100%;accent-color:#08786f;cursor:pointer}footer{border-top:1px solid #cad4d4;padding-top:16px}
+@media(max-width:620px){article{flex-basis:115px}section{gap:10px}header{font-size:11px}label{flex-basis:100%}}
+</style>
+<main>
+<header><span>PSOLVER / V1</span><span id="run"></span></header>
+<h1>When does research pay off?</h1>
+<p>Compare two workers on the same jobs. Above zero, the selected worker has spent less in total. Below zero, it has spent more.</p>
+<section>
+<label>Queue<select id="stream"></select></label>
+<label>Worker<select id="worker"></select></label>
+<label>Compare with<select id="baseline"></select></label>
+</section>
+<figure>
+<div class="row"><strong>Cumulative work saved</strong><span id="solved"></span></div>
+<section>
+<article>Total saved<b id="net"></b></article>
+<article>From solving<b id="solve"></b></article>
+<article>From research<b id="study"></b></article>
+</section>
+<svg id="plot" role="img" aria-label="Cumulative work saved by job"></svg>
+<div class="row"><strong>Job <output id="current"></output></strong><span id="bills"></span></div>
+<input type="range" id="point" min="1" aria-label="Inspect job">
+<p id="lead"></p>
+</figure>
+<p id="note"></p>
+<footer>Units include rejected research, comparisons and planning. Host time, storage and independent grading are excluded. Each worker restarts every 32 jobs with its own saved state.</footer>
+</main>
+<script>
+const data = /*PAYBACK_DATA*/null;
+const el = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const queues = {recurring:'Inverse A',shift:'Changing families',replication:'Inverse B'};
+const modes = {sustain:'Paced comparisons',controller:'Ordinary controller',value:'Continuous comparisons',reuse:'Reuse after 32',ignore:'Ignore after 32',live:'Live',memory:'Memory only',frozen:'Frozen'};
+const notes = {
+ sustain:'Paced comparisons pause when measurement has cost more than live research. A comparison in progress can finish.',
+ controller:'The ordinary controller can edit its ranking and retry decisions without running paired comparisons.',
+ value:'Continuous mode keeps sampling skipped searches and measuring discoveries throughout the run.',
+ reuse:'Reuse and ignore have identical training for the first 32 jobs. Reuse applies completed feedback without new comparisons.',
+ ignore:'After the first 32 jobs the ordinary controller continues without using the measured returns.',
+ live:'Live mode reuses checked knowledge and can improve learning rules using a fixed search procedure.',
+ memory:'Memory stores checked methods and bypasses research.',frozen:'Frozen starts with the supplied solver and never updates its knowledge.'};
+function options(id, names, value) {
+    for (const [key,label] of Object.entries(names)) el(id).add(new Option(label,key));
+    el(id).value=value;
+    el(id).onchange=draw;
+}
+options('stream',queues,'recurring'); options('worker',modes,'sustain'); options('baseline',modes,'controller');
+el('run').textContent='SEED '+data.seed+' / '+data.jobs+' JOBS';
+el('point').max=data.jobs;
+el('point').value=data.jobs;
+el('point').oninput=draw;
+function draw(){
+    const stream=el('stream').value, mode=el('worker').value, ref=el('baseline').value;
+    const q=data.runs[stream], a=q[mode], b=q[ref], n=+el('point').value;
+    const series=[0];
+    let solve=0, study=0, cost=0, first=0, since=0;
+    for(let i=0; i<data.jobs; i++){
+        const ds=b.solve[i]-a.solve[i], dr=b.study[i]-a.study[i];
+        const y=series[i]+ds+dr;
+        series.push(y);
+        if(i<n){ solve+=ds; study+=dr; cost+=a.solve[i]+a.study[i]; }
+        if(y>0){ first ||= i+1; since ||= i+1; } else since=0;
+    }
+    const ink=series[n]<0?'#a64b28':'#08786f';
+    for(const [id,v] of [['net',series[n]],['solve',solve],['study',study]]){
+        el(id).textContent=(v>0?'+':'')+fmt(v);
+        el(id).style.color=v<0?'#a64b28':'#08786f';
+    }
+    el('current').textContent=n+' / '+data.jobs;
+    el('solved').textContent='Full queue solved · '+a.solved+' vs '+b.solved;
+    el('bills').textContent=fmt(cost)+' vs '+fmt(cost+series[n])+' units';
+    el('lead').textContent=(!a.clean||!b.clean)?'Different or incomplete coverage. Work alone cannot establish a gain.':
+        mode===ref?'Both selections use the same worker.':!first?'The worker never pulled ahead on this queue.':
+        'First ahead at job '+first+'. '+(since?'Stayed ahead from job '+since+' through the end.':'Finished without a lead.');
+    el('note').textContent=notes[mode]+' '+(stream==='shift'?'The shaded ranges are sums. The other jobs are inverse problems.':'All jobs are inverse problems with varying coefficients.');
+    const svg=el('plot'), w=Math.max(300,svg.clientWidth), h=245, pad=63;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const hi=Math.max(0,...series), lo=Math.min(0,...series), x=i=>pad+(w-pad-14)*i/data.jobs;
+    const flat=hi===lo;
+    const y=v=>flat?h/2:18+(hi-v)*(h-54)/(hi-lo);
+    let body='';
+    if(stream==='shift')for(const i of [128,384])body+='<rect x="'+x(i)+'" width="'+(x(i+128)-x(i))+'" y="10" height="207" fill="#f2f0e7"/>';
+    for(const v of (flat?[0]:[hi,(hi+lo)/2,lo])){
+        const label=v.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:1});
+        body+='<path d="M'+pad+' '+y(v)+'H'+(w-14)+'" stroke="#dfe5e6"/><text x="'+(pad-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+label+'</text>';
+    }
+    for(let i=0;i<=data.jobs;i+=128) body+='<text x="'+x(i)+'" y="238" text-anchor="middle">'+i+'</text>';
+    const path=series.map((v,i)=>x(i)+','+y(v)).join(' ');
+    svg.innerHTML='<g font-size="12" fill="#49626b">'+body+'</g><path d="M'+pad+' '+y(0)+'H'+(w-14)+'" stroke="#52696e" stroke-dasharray="4 3"/>'+
+       '<polyline points="'+path+'" fill="none" stroke="#20536a" stroke-width="2" stroke-linejoin="round"/>'+
+       '<path d="M'+x(n)+' 10V217" stroke="#708d95"/><circle cx="'+x(n)+'" cy="'+y(series[n])+'" r="5" fill="'+ink+'" stroke="white"/>';
+}
+window.onresize=draw;
+draw();
+</script>
+</html>

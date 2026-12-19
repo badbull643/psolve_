@@ -1,5 +1,7 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
+    python3 solve.py v2 --help  (persistent named operations)
+    python3 solve.py v1 --help  (persistent CPU engine)
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
                      [--state FILE | --integrated | --legacy]
                      [--invent | --discover] [--memory FILE] [--observation FILE] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
@@ -22,7 +24,7 @@ ARMS = ('strict', 'experiments')
 
 
 def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None,
-        *, invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None):
+        *, invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None):
     """Use the combined policy unless the caller passes an explicit state.
     arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
@@ -39,10 +41,16 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
                   experiments=arm == 'experiments') as b:
         return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
                            state=state, invent=invent, prior=prior, ablate=ablate, memory=memory,
-                           representation=representation, observation=observation)
+                           representation=representation, observation=observation, policies=policies)
 
 
 def main():
+    if sys.argv[1:2] == ['v2']:
+        import v2
+        return v2.main(sys.argv[2:])
+    if sys.argv[1:2] == ['v1']:
+        import v1
+        return v1.main(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('mission')
     ap.add_argument('--budget', type=int, required=True)

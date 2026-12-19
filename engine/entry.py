@@ -37,8 +37,12 @@ def route_cp70(ctx, cap):
     r = H.run(ctx['mission'], ctx['book'], cap, ctx['record'])
     paid = r['paid']
     if r['status'] == 'certified':
-        a = O.Arena(U.Meter(2_000_000))
-        replayed = bool(C.replay(a, a.m, a.unpack(r['task']), a.unpack(r['proof'])))
+        available = max(0, cap-paid) if ctx.get('policies') is not None else 2_000_000
+        a = O.Arena(U.Meter(available))
+        try:
+            replayed = bool(C.replay(a, a.m, a.unpack(r['task']), a.unpack(r['proof'])))
+        except U.Exhausted:
+            return dict(status='no_candidate', reason='certificate replay budget', paid=cap)
         paid += a.m.paid
         if not replayed:
             return dict(status='no_candidate', reason='certificate failed replay', paid=paid)
@@ -65,7 +69,7 @@ BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may us
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
-          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None):
+          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, library=None):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
@@ -79,12 +83,16 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
     try:
         q = B.mission_task(a, mission)
         task = B.freeze_params(a, q.args[0], a.value(q.args[1]))
+        read = a.m.paid
+        packed = a.pack(task)
     except Exception as e:
+        meter.pay('entry/read', a.m.paid)
         report.update(status='unsolved', reason='mission could not be read as a B task: ' + type(e).__name__)
         return _finish(report, meter, boundary)
-    meter.pay('entry/read', a.m.paid)
+    # Preserve historical single-job accounting for existing controls.
+    meter.pay('entry/read', a.m.paid if policies is not None else read)
     report['root'] = task.op
-    report['task_digest'] = hashlib.sha256(json.dumps(a.pack(task), sort_keys=True).encode()).hexdigest()
+    report['task_digest'] = hashlib.sha256(json.dumps(packed, sort_keys=True).encode()).hexdigest()
 
     named = state.value('route_order')
     ordered = [r for n in named for r in ROUTES if r['name'] == n] + [r for r in ROUTES if r['name'] not in named]
@@ -104,7 +112,8 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
 
     ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state,
                prior=prior, ablate=ablate, memory=memory,
-               representation=representation, observation=observation)
+               representation=representation, observation=observation, policies=policies, library=library,
+               task_digest=report['task_digest'])
     rejected = set()
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget
