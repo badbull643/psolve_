@@ -1,0 +1,2518 @@
+{
+  "arms": {
+    "adaptive": {
+      "digest": "04e724fdeb0c5c451e75c79aa0208fe862c0c402c0cd69f40737fe772fb0ae01",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 42313,
+        "research": 0,
+        "solved": 24,
+        "verified_method": 20
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 112430,
+        "research": 11321,
+        "solved": 9,
+        "unsolved": 3,
+        "verified_method": 6
+      },
+      "paid": 154743,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          2228,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "shape",
+          1130,
+          0,
+          0
+        ],
+        [
+          "learn-square-2",
+          "solved",
+          "shape",
+          1430,
+          0,
+          0
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          2614,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "solved",
+          "shape",
+          2703,
+          0,
+          0
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          17168,
+          2050,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "solved",
+          "shape",
+          3086,
+          0,
+          0
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "shape",
+          2078,
+          0,
+          0
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          2829,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11385,
+          1600,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "shape",
+          1564,
+          0,
+          0
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "shape",
+          1864,
+          0,
+          0
+        ],
+        [
+          "frozen-square-2",
+          "solved",
+          "shape",
+          1964,
+          0,
+          0
+        ],
+        [
+          "frozen-square-3",
+          "solved",
+          "shape",
+          2120,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "shape",
+          1623,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "shape",
+          1550,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-0",
+          "solved",
+          "shape",
+          1836,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-1",
+          "solved",
+          "shape",
+          1836,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-2",
+          "solved",
+          "shape",
+          2676,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-3",
+          "solved",
+          "shape",
+          1832,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-0",
+          "solved",
+          "shape",
+          2597,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-1",
+          "solved",
+          "shape",
+          3185,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-2",
+          "solved",
+          "shape",
+          2205,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-3",
+          "solved",
+          "shape",
+          2003,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          1834,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1314,
+          0,
+          0
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 24
+      },
+      "uses": 0
+    },
+    "fixed-questions": {
+      "digest": "842a3e05a5422d1b0a8f9dd4aa1da28fa7dc7edc6e7d6ee41394926a8f78e2d6",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 290677,
+        "research": 0,
+        "solved": 14,
+        "unsolved": 10,
+        "verified_method": 4
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 370958,
+        "research": 181797,
+        "solved": 6,
+        "unsolved": 6,
+        "verified_method": 0
+      },
+      "paid": 661635,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "invention",
+          13099,
+          18000,
+          null
+        ],
+        [
+          "learn-square-2",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "invention",
+          12887,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          16422,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "invention",
+          14756,
+          18000,
+          null
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11131,
+          1797,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "invention",
+          13460,
+          0,
+          null
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "invention",
+          17298,
+          0,
+          null
+        ],
+        [
+          "frozen-square-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-square-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "invention",
+          12293,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "invention",
+          7651,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "invention",
+          11347,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "invention",
+          17696,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          1834,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1314,
+          0,
+          0
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 34,
+        "blocked": 10
+      },
+      "uses": 0
+    },
+    "full": {
+      "digest": "0176e8dc0b8406526ecde4c92f74fc6b407377b952e86760d17868e0c7d3dc30",
+      "frozen": {
+        "from_changed_controller": 18,
+        "paid": 74492,
+        "research": 0,
+        "solved": 22,
+        "unsolved": 2,
+        "verified_method": 18
+      },
+      "history": [
+        {
+          "child": {
+            "application": 901,
+            "covered": true,
+            "first": 1,
+            "measurement": 211,
+            "shift": 13,
+            "sites": [
+              1
+            ],
+            "work": 1112
+          },
+          "generation": 1,
+          "parent": {
+            "application": 951,
+            "covered": true,
+            "first": 0,
+            "measurement": 252,
+            "shift": 13,
+            "sites": [
+              0,
+              1
+            ],
+            "work": 1203
+          },
+          "prefer": true,
+          "program": [
+            "quote",
+            1
+          ],
+          "question": "2b3e34b0c52e6830e552c4238b51b724ee77b13d0da8dfade02a2e77670b6c6a",
+          "task": "9d73087fcf3ca241527077933b5a35f2b83b9a8ab294fa033d9fdf0e62608379"
+        },
+        {
+          "child": {
+            "application": 2135,
+            "covered": true,
+            "first": 2,
+            "measurement": 619,
+            "shift": 31,
+            "sites": [
+              2
+            ],
+            "work": 2754
+          },
+          "generation": 2,
+          "parent": {
+            "application": 2209,
+            "covered": true,
+            "first": 1,
+            "measurement": 667,
+            "shift": 31,
+            "sites": [
+              1,
+              0
+            ],
+            "work": 2876
+          },
+          "prefer": true,
+          "program": [
+            "if",
+            [
+              "<",
+              [
+                "at",
+                "$x",
+                0
+              ],
+              3
+            ],
+            [
+              "quote",
+              1
+            ],
+            [
+              "quote",
+              2
+            ]
+          ],
+          "question": "5ace5a20a99bad475438df35853a91fa61e3cd70b777602aa4b5fd7babd94ef3",
+          "task": "e2fc69f87cce532894e5a5b187ddffcd68aa7b9ad248db02e06e7f9134647601"
+        },
+        {
+          "child": {
+            "application": 2055,
+            "covered": true,
+            "first": 3,
+            "measurement": 601,
+            "shift": 19,
+            "sites": [
+              3,
+              0
+            ],
+            "work": 2656
+          },
+          "generation": 3,
+          "parent": {
+            "application": 2135,
+            "covered": true,
+            "first": 2,
+            "measurement": 733,
+            "shift": 19,
+            "sites": [
+              2,
+              3,
+              0
+            ],
+            "work": 2868
+          },
+          "prefer": true,
+          "program": [
+            "if",
+            [
+              "<",
+              [
+                "at",
+                "$x",
+                0
+              ],
+              4
+            ],
+            [
+              "if",
+              [
+                "<",
+                [
+                  "at",
+                  "$x",
+                  0
+                ],
+                3
+              ],
+              [
+                "quote",
+                1
+              ],
+              [
+                "quote",
+                2
+              ]
+            ],
+            [
+              "quote",
+              3
+            ]
+          ],
+          "question": "2ba09ab3a24e2ba651d70dc238b702248963582546fb4a17a433257407e7de41",
+          "task": "1aaedad352d3f31253094abe65be38e87df401a2ab9f0492ef683457d516f19c"
+        }
+      ],
+      "learn": {
+        "from_changed_controller": 4,
+        "paid": 161870,
+        "research": 61957,
+        "solved": 9,
+        "unsolved": 3,
+        "verified_method": 6
+      },
+      "paid": 236362,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          2907,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "shape",
+          1130,
+          4560,
+          0
+        ],
+        [
+          "learn-square-2",
+          "solved",
+          "shape",
+          1430,
+          2489,
+          0
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          4185,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "solved",
+          "shape",
+          2412,
+          11368,
+          1
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "shape",
+          972,
+          2349,
+          1
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          17886,
+          5305,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "solved",
+          "shape",
+          2420,
+          13488,
+          2
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "shape",
+          1412,
+          5312,
+          2
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          6024,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11385,
+          3970,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "shape",
+          980,
+          0,
+          1
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "shape",
+          1280,
+          0,
+          1
+        ],
+        [
+          "frozen-square-2",
+          "solved",
+          "shape",
+          1380,
+          0,
+          1
+        ],
+        [
+          "frozen-square-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "shape",
+          1258,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "shape",
+          898,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "shape",
+          898,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-0",
+          "solved",
+          "shape",
+          1836,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-1",
+          "solved",
+          "shape",
+          1836,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-2",
+          "solved",
+          "shape",
+          2676,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-3",
+          "solved",
+          "shape",
+          1810,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-0",
+          "solved",
+          "shape",
+          2286,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-1",
+          "solved",
+          "shape",
+          2874,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-2",
+          "solved",
+          "shape",
+          1894,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-3",
+          "solved",
+          "shape",
+          1654,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2094,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          1834,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2094,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1314,
+          0,
+          3
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 108
+      },
+      "uses": 9
+    },
+    "memory": {
+      "digest": "cdb833e122cbce65252916df24b78ded41f02da6c258995b31a2b8e7a08f05bf",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 352477,
+        "research": 0,
+        "solved": 11,
+        "unsolved": 13,
+        "verified_method": 0
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 189161,
+        "research": 0,
+        "solved": 6,
+        "unsolved": 6,
+        "verified_method": 0
+      },
+      "paid": 541638,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "invention",
+          13099,
+          0,
+          null
+        ],
+        [
+          "learn-square-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "invention",
+          12887,
+          0,
+          null
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          16422,
+          0,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "invention",
+          14756,
+          0,
+          null
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11131,
+          0,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "invention",
+          13460,
+          0,
+          null
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "invention",
+          17298,
+          0,
+          null
+        ],
+        [
+          "frozen-square-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-square-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "invention",
+          12293,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "invention",
+          7651,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "invention",
+          11347,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "invention",
+          17696,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "invention",
+          9136,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {},
+      "uses": 0
+    },
+    "no-elementary": {
+      "digest": "a91e9b585775cddc915d69e2bd0440f808aa9036adc325e860c2cc038bbc9b04",
+      "frozen": {
+        "from_changed_controller": 18,
+        "paid": 74492,
+        "research": 0,
+        "solved": 22,
+        "unsolved": 2,
+        "verified_method": 18
+      },
+      "history": [
+        {
+          "child": {
+            "application": 901,
+            "covered": true,
+            "first": 1,
+            "measurement": 211,
+            "shift": 13,
+            "sites": [
+              1
+            ],
+            "work": 1112
+          },
+          "generation": 1,
+          "parent": {
+            "application": 951,
+            "covered": true,
+            "first": 0,
+            "measurement": 252,
+            "shift": 13,
+            "sites": [
+              0,
+              1
+            ],
+            "work": 1203
+          },
+          "prefer": true,
+          "program": [
+            "quote",
+            1
+          ],
+          "question": "2b3e34b0c52e6830e552c4238b51b724ee77b13d0da8dfade02a2e77670b6c6a",
+          "task": "9d73087fcf3ca241527077933b5a35f2b83b9a8ab294fa033d9fdf0e62608379"
+        },
+        {
+          "child": {
+            "application": 2135,
+            "covered": true,
+            "first": 2,
+            "measurement": 619,
+            "shift": 31,
+            "sites": [
+              2
+            ],
+            "work": 2754
+          },
+          "generation": 2,
+          "parent": {
+            "application": 2209,
+            "covered": true,
+            "first": 1,
+            "measurement": 667,
+            "shift": 31,
+            "sites": [
+              1,
+              0
+            ],
+            "work": 2876
+          },
+          "prefer": true,
+          "program": [
+            "if",
+            [
+              "<",
+              [
+                "at",
+                "$x",
+                0
+              ],
+              3
+            ],
+            [
+              "quote",
+              1
+            ],
+            [
+              "quote",
+              2
+            ]
+          ],
+          "question": "5ace5a20a99bad475438df35853a91fa61e3cd70b777602aa4b5fd7babd94ef3",
+          "task": "e2fc69f87cce532894e5a5b187ddffcd68aa7b9ad248db02e06e7f9134647601"
+        },
+        {
+          "child": {
+            "application": 2055,
+            "covered": true,
+            "first": 3,
+            "measurement": 601,
+            "shift": 19,
+            "sites": [
+              3,
+              0
+            ],
+            "work": 2656
+          },
+          "generation": 3,
+          "parent": {
+            "application": 2135,
+            "covered": true,
+            "first": 2,
+            "measurement": 733,
+            "shift": 19,
+            "sites": [
+              2,
+              3,
+              0
+            ],
+            "work": 2868
+          },
+          "prefer": true,
+          "program": [
+            "if",
+            [
+              "<",
+              [
+                "at",
+                "$x",
+                0
+              ],
+              4
+            ],
+            [
+              "if",
+              [
+                "<",
+                [
+                  "at",
+                  "$x",
+                  0
+                ],
+                3
+              ],
+              [
+                "quote",
+                1
+              ],
+              [
+                "quote",
+                2
+              ]
+            ],
+            [
+              "quote",
+              3
+            ]
+          ],
+          "question": "2ba09ab3a24e2ba651d70dc238b702248963582546fb4a17a433257407e7de41",
+          "task": "1aaedad352d3f31253094abe65be38e87df401a2ab9f0492ef683457d516f19c"
+        }
+      ],
+      "learn": {
+        "from_changed_controller": 4,
+        "paid": 156832,
+        "research": 56919,
+        "solved": 9,
+        "unsolved": 3,
+        "verified_method": 6
+      },
+      "paid": 231324,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          2907,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "shape",
+          1130,
+          4560,
+          0
+        ],
+        [
+          "learn-square-2",
+          "solved",
+          "shape",
+          1430,
+          2489,
+          0
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          4185,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "solved",
+          "shape",
+          2412,
+          11368,
+          1
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "shape",
+          972,
+          2349,
+          1
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          17886,
+          4541,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "solved",
+          "shape",
+          2420,
+          12612,
+          2
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "shape",
+          1412,
+          4326,
+          2
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          4948,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11385,
+          2634,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "shape",
+          980,
+          0,
+          1
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "shape",
+          1280,
+          0,
+          1
+        ],
+        [
+          "frozen-square-2",
+          "solved",
+          "shape",
+          1380,
+          0,
+          1
+        ],
+        [
+          "frozen-square-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "shape",
+          1258,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "shape",
+          898,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "shape",
+          898,
+          0,
+          2
+        ],
+        [
+          "frozen-cube-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-0",
+          "solved",
+          "shape",
+          1836,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-1",
+          "solved",
+          "shape",
+          1836,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-2",
+          "solved",
+          "shape",
+          2676,
+          0,
+          3
+        ],
+        [
+          "frozen-roots-3",
+          "solved",
+          "shape",
+          1810,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-0",
+          "solved",
+          "shape",
+          2286,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-1",
+          "solved",
+          "shape",
+          2874,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-2",
+          "solved",
+          "shape",
+          1894,
+          0,
+          3
+        ],
+        [
+          "frozen-floor-3",
+          "solved",
+          "shape",
+          1654,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2094,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          1834,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2094,
+          0,
+          3
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1314,
+          0,
+          3
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 108
+      },
+      "uses": 9
+    },
+    "rc10": {
+      "digest": "18b7b2629194dc0f2a6f9b3e6f4fc90c0360e103ba50633dbc101ec01d7a0ff6",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 352477,
+        "research": 0,
+        "solved": 11,
+        "unsolved": 13,
+        "verified_method": 0
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 387161,
+        "research": 198000,
+        "solved": 6,
+        "unsolved": 6,
+        "verified_method": 0
+      },
+      "paid": 739638,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "invention",
+          13099,
+          18000,
+          null
+        ],
+        [
+          "learn-square-2",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "invention",
+          12887,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          16422,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "invention",
+          14756,
+          18000,
+          null
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          18000,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11131,
+          18000,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "invention",
+          13460,
+          0,
+          null
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "invention",
+          17298,
+          0,
+          null
+        ],
+        [
+          "frozen-square-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-square-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "invention",
+          12293,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "invention",
+          7651,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "invention",
+          11347,
+          0,
+          null
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "invention",
+          17696,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-roots-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-2",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-floor-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-0",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-1",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "invention",
+          9136,
+          0,
+          null
+        ],
+        [
+          "frozen-nested-3",
+          "unsolved",
+          null,
+          20000,
+          0,
+          null
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {},
+      "uses": 0
+    },
+    "recursive": {
+      "digest": "04e724fdeb0c5c451e75c79aa0208fe862c0c402c0cd69f40737fe772fb0ae01",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 42313,
+        "research": 0,
+        "solved": 24,
+        "verified_method": 20
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 112430,
+        "research": 11321,
+        "solved": 9,
+        "unsolved": 3,
+        "verified_method": 6
+      },
+      "paid": 154743,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          20000,
+          2228,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "shape",
+          1130,
+          0,
+          0
+        ],
+        [
+          "learn-square-2",
+          "solved",
+          "shape",
+          1430,
+          0,
+          0
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          20000,
+          2614,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "solved",
+          "shape",
+          2703,
+          0,
+          0
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "learn-roots-0",
+          "solved",
+          "invention",
+          17168,
+          2050,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "solved",
+          "shape",
+          3086,
+          0,
+          0
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "shape",
+          2078,
+          0,
+          0
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          20000,
+          2829,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "solved",
+          "invention",
+          11385,
+          1600,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          866,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "shape",
+          1564,
+          0,
+          0
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "shape",
+          1864,
+          0,
+          0
+        ],
+        [
+          "frozen-square-2",
+          "solved",
+          "shape",
+          1964,
+          0,
+          0
+        ],
+        [
+          "frozen-square-3",
+          "solved",
+          "shape",
+          2120,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "shape",
+          1623,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "shape",
+          1263,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "shape",
+          1550,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-0",
+          "solved",
+          "shape",
+          1836,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-1",
+          "solved",
+          "shape",
+          1836,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-2",
+          "solved",
+          "shape",
+          2676,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-3",
+          "solved",
+          "shape",
+          1832,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-0",
+          "solved",
+          "shape",
+          2597,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-1",
+          "solved",
+          "shape",
+          3185,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-2",
+          "solved",
+          "shape",
+          2205,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-3",
+          "solved",
+          "shape",
+          2003,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          1834,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2094,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1314,
+          0,
+          0
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          872,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          900,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          912,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 24
+      },
+      "uses": 0
+    }
+  },
+  "columns": [
+    "id",
+    "status",
+    "route",
+    "solve",
+    "research",
+    "verified_method_generation"
+  ],
+  "freeze": "1c88f93eedcca86914b17356d0fbda107b444f31",
+  "inputs": "bc591f522e0bbdfeb4f8655582de4064fdf676ab4feb86975fb31e45089e406b",
+  "release": "1.01-rc.1",
+  "research": 18000,
+  "seed": 2277066065109795096,
+  "solve": 20000
+}
