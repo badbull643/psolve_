@@ -4,6 +4,10 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Autonomous discovery experiment
+
+Run `python3 solve.py research --help` for the opt-in worker. It queues unresolved statements, synthesises B programs from measurements on small examples and checks the resulting methods on later jobs. The [experiment report and replay guide](docs/AUTONOMOUS.md) separates the supplied mathematics from the programs constructed by the worker. The [RC1 command](docs/FULL.md) remains the control.
+
 ## Full engine release candidate
 
 The [full worker](docs/FULL.md) continues unresolved V2 jobs inside the same budget and checker. It derives finite bounds, solves nested search obligations, counts constrained sequences using running summaries and learns named B programs that can help construct later programs. It runs on CPU with Python 3.12 and the standard library. The original V2 command remains available as a control.

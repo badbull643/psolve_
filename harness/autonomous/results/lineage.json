@@ -1,0 +1,202 @@
+[
+  {
+    "research": {
+      "events": [
+        {
+          "action": "experiment",
+          "direction": 0,
+          "rows": 8,
+          "space": "prefix"
+        },
+        {
+          "action": "nominate",
+          "counterexamples": 1,
+          "example": [
+            "3",
+            "6"
+          ],
+          "expression": "div(lab/read(0), div(lab/constant(2), add(lab/read(0), lab/constant(1))))",
+          "method": "model_0e2470b474e01c46e7b716de",
+          "parent": null
+        },
+        {
+          "action": "refute",
+          "method": "model_0e2470b474e01c46e7b716de",
+          "row": [
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "action": "nominate",
+          "counterexamples": 1,
+          "example": [
+            "2",
+            "3"
+          ],
+          "expression": "mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2)))",
+          "method": "model_76323ebb56c168ba13c40eda",
+          "parent": null
+        },
+        {
+          "action": "promote",
+          "challenges": 5,
+          "components": [],
+          "method": "model_76323ebb56c168ba13c40eda",
+          "selectors": 0
+        }
+      ],
+      "ledger": {
+        "B_export": 90,
+        "B_node": 3138,
+        "B_read": 7,
+        "affine_read": 3,
+        "backward": 6,
+        "degree": 9,
+        "dependency": 9,
+        "elementary_step": 5983,
+        "forward": 8,
+        "g_rank": 8,
+        "g_test": 581,
+        "identity": 6,
+        "inquiry_observe": 12,
+        "inquiry_prioritize": 11,
+        "inspect": 3,
+        "lab_enum": 1636,
+        "lab_instruction": 3538,
+        "lab_level": 14,
+        "node": 19,
+        "schedule": 1,
+        "subtask_site": 22,
+        "ud_scalar_bits": 17869
+      },
+      "source": "511d0f351b21208d21b9296ce1f22cfdf3f16834dd7ba7625c21e049c61c2d6a",
+      "work": 32973
+    },
+    "status": "unsolved",
+    "task": "511d0f351b21208d21b9296ce1f22cfdf3f16834dd7ba7625c21e049c61c2d6a"
+  },
+  {
+    "research": {
+      "events": [
+        {
+          "action": "experiment",
+          "direction": 0,
+          "rows": 8,
+          "space": "prefix"
+        },
+        {
+          "action": "nominate",
+          "counterexamples": 0,
+          "example": null,
+          "expression": "mul(mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2))), mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2))))",
+          "method": "model_947d2e96da80a4e25a1497cd",
+          "parent": null
+        },
+        {
+          "action": "promote",
+          "challenges": 6,
+          "components": [
+            "model_76323ebb56c168ba13c40eda"
+          ],
+          "method": "model_947d2e96da80a4e25a1497cd",
+          "selectors": 1
+        }
+      ],
+      "ledger": {
+        "B_export": 105,
+        "B_node": 552,
+        "B_read": 5,
+        "affine_combine": 3,
+        "affine_read": 6,
+        "backward": 6,
+        "degree": 21,
+        "dependency": 10,
+        "elementary_step": 539,
+        "forward": 8,
+        "g_align": 3,
+        "g_fill": 3,
+        "g_rank": 2,
+        "g_select": 7,
+        "g_test": 49,
+        "identity": 10,
+        "inquiry_observe": 11,
+        "inquiry_prioritize": 6,
+        "inspect": 3,
+        "lab_enum": 87,
+        "lab_instruction": 771,
+        "lab_level": 2,
+        "node": 97,
+        "schedule": 1,
+        "subtask_site": 28,
+        "ud_scalar_bits": 1503
+      },
+      "source": "ac2928697986b6221414fc1d9e5420c7cba5f2cf2cde53ed2654dc63b6a8ebb0",
+      "work": 3838
+    },
+    "status": "unsolved",
+    "task": "ac2928697986b6221414fc1d9e5420c7cba5f2cf2cde53ed2654dc63b6a8ebb0"
+  },
+  {
+    "research": {
+      "events": [
+        {
+          "action": "experiment",
+          "direction": 0,
+          "rows": 8,
+          "space": "prefix"
+        },
+        {
+          "action": "nominate",
+          "counterexamples": 0,
+          "example": null,
+          "expression": "add(mul(mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2))), mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2)))), mul(lab/read(0), div(add(lab/read(0), lab/constant(1)), lab/constant(2))))",
+          "method": "model_450032c6f3e3576dce17d2da",
+          "parent": null
+        },
+        {
+          "action": "promote",
+          "challenges": 6,
+          "components": [
+            "model_76323ebb56c168ba13c40eda",
+            "model_947d2e96da80a4e25a1497cd"
+          ],
+          "method": "model_450032c6f3e3576dce17d2da",
+          "selectors": 1
+        }
+      ],
+      "ledger": {
+        "B_export": 135,
+        "B_node": 703,
+        "B_read": 5,
+        "affine_combine": 3,
+        "affine_read": 7,
+        "backward": 6,
+        "degree": 31,
+        "dependency": 11,
+        "elementary_step": 873,
+        "forward": 8,
+        "g_align": 2,
+        "g_fill": 18,
+        "g_rank": 5,
+        "g_select": 10,
+        "g_test": 71,
+        "identity": 10,
+        "inquiry_observe": 27,
+        "inquiry_prioritize": 6,
+        "inspect": 3,
+        "lab_enum": 101,
+        "lab_instruction": 1398,
+        "lab_level": 2,
+        "node": 135,
+        "schedule": 1,
+        "subtask_site": 31,
+        "ud_scalar_bits": 2448
+      },
+      "source": "b1695ec033a499336595f5d1393d3fcde693cf8ca9b711cfca8930cbb7784bce",
+      "work": 6050
+    },
+    "status": "unsolved",
+    "task": "b1695ec033a499336595f5d1393d3fcde693cf8ca9b711cfca8930cbb7784bce"
+  }
+]

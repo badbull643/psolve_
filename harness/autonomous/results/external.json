@@ -1,0 +1,181 @@
+{
+  "results": {
+    "flat": {
+      "test": {
+        "abstained": 1,
+        "gained": 34,
+        "inquiry": 47,
+        "lost": 0,
+        "n": 192,
+        "paid": 12395914,
+        "research": 0,
+        "solved": 191,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 3,
+        "gained": 35,
+        "inquiry": 44,
+        "lost": 0,
+        "n": 192,
+        "paid": 14770091,
+        "research": 8246,
+        "solved": 189,
+        "wrong": 0
+      }
+    },
+    "fresh": {
+      "test": {
+        "abstained": 1,
+        "gained": 34,
+        "inquiry": 47,
+        "lost": 0,
+        "n": 192,
+        "paid": 12463185,
+        "research": 0,
+        "solved": 191,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 1,
+        "gained": 37,
+        "inquiry": 47,
+        "lost": 0,
+        "n": 192,
+        "paid": 12939080,
+        "research": 0,
+        "solved": 191,
+        "wrong": 0
+      }
+    },
+    "frozen": {
+      "test": {
+        "abstained": 35,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 39880233,
+        "research": 0,
+        "solved": 157,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 38,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 42802358,
+        "research": 0,
+        "solved": 154,
+        "wrong": 0
+      }
+    },
+    "live": {
+      "test": {
+        "abstained": 1,
+        "gained": 34,
+        "inquiry": 47,
+        "lost": 0,
+        "n": 192,
+        "paid": 12395914,
+        "research": 0,
+        "solved": 191,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 3,
+        "gained": 35,
+        "inquiry": 44,
+        "lost": 0,
+        "n": 192,
+        "paid": 14770191,
+        "research": 8346,
+        "solved": 189,
+        "wrong": 0
+      }
+    },
+    "memory": {
+      "test": {
+        "abstained": 35,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 39880233,
+        "research": 0,
+        "solved": 157,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 38,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 42802358,
+        "research": 0,
+        "solved": 154,
+        "wrong": 0
+      }
+    },
+    "rc1": {
+      "test": {
+        "abstained": 35,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 39878847,
+        "research": 0,
+        "solved": 157,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 38,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 0,
+        "n": 192,
+        "paid": 42802089,
+        "research": 898,
+        "solved": 154,
+        "wrong": 0
+      }
+    },
+    "v1": {
+      "test": {
+        "abstained": 107,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 72,
+        "n": 192,
+        "paid": 32416454,
+        "research": 0,
+        "solved": 85,
+        "wrong": 0
+      },
+      "train": {
+        "abstained": 110,
+        "gained": 0,
+        "inquiry": 0,
+        "lost": 72,
+        "n": 192,
+        "paid": 34573147,
+        "research": 0,
+        "solved": 82,
+        "wrong": 0
+      }
+    }
+  },
+  "spec": {
+    "cap": 1000000,
+    "inputs": [
+      "22ba250aa282ff1b7471219897cae4f9e5541528c4f6c58b1ed2f77f6ccbf6d0",
+      "b48aaca611ddb553cf70743cbc622190a3870817d6d5eb53cfd773e9637253b6"
+    ],
+    "reverse": false,
+    "seed": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "flat": {
+    "extra": 360002,
+    "outcomes": [
+      "defer",
+      "defer",
+      "wait"
+    ],
+    "solved": 12,
+    "test": 2799368,
+    "total": 3852301,
+    "train": 692931
+  },
+  "full": {
+    "extra": 38362,
+    "outcomes": [
+      "promote",
+      "promote"
+    ],
+    "solved": 36,
+    "test": 1600666,
+    "total": 2332003,
+    "train": 692975
+  }
+}

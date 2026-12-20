@@ -85,7 +85,7 @@ class Session(full.Session):
             study['work'] += receipt['work']
             study.setdefault('ledger', {})['inquiry'] = receipt['work']
 
-    def study(self, budget):
+    def study(self, budget, *, flat=False):
         if budget <= 0:
             raise ValueError('study needs a positive budget')
         with self.db:
@@ -93,7 +93,7 @@ class Session(full.Session):
             revision, state, digest = self.read()
             if not state.get('research', {}).get('pending'):
                 raise ValueError('no pending questions')
-            receipt = lab.study(state['research'], budget)
+            receipt = lab.study(state['research'], budget, flat)
             blob, key = v1.encode(state)
             if digest != key:
                 revision += 1
@@ -109,6 +109,7 @@ def main(argv):
     if '--study' in argv:
         p = argparse.ArgumentParser(description=__doc__)
         p.add_argument('--study', action='store_true')
+        p.add_argument('--mode', choices=('full', 'flat'), default='full')
         p.add_argument('--db', type=Path, required=True)
         p.add_argument('--budget', type=int, required=True)
         args = p.parse_args(argv)
@@ -116,7 +117,7 @@ def main(argv):
             p.error('missing database')
         try:
             with Session(args.db) as session:
-                v1.output(session.study(args.budget))
+                v1.output(session.study(args.budget, flat=args.mode == 'flat'))
         except ValueError as exc:
             p.error(str(exc))
         return

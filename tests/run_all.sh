@@ -30,3 +30,4 @@ python3 -m unittest -v tests.test_value
 python3 -m unittest -v tests.test_sustain
 python3 -m unittest -v tests.test_v2
 python3 -m unittest -v tests.test_full
+python3 -m unittest -v tests.test_research
