@@ -9,6 +9,8 @@ This repository starts fresh from the useful parts of [the old project](https://
 The [integrated CPU worker](docs/RC.md) investigates why a calculation
 failed, builds executable partition strategies and tests changes to the
 program that proposes them. It supports independent study and named snapshots.
+The [paired results](docs/RC.md#measured-results) show when the change helped
+and when a supplied preference matched it.
 
 ```sh
 mkdir -p scratch

@@ -1,0 +1,141 @@
+{
+  "first": "unsolved",
+  "generation": 1,
+  "method": "4ed5ac8ce385791ad93f60f78bf44a62408848b0a1ba608fc006ff4aa7dc254f",
+  "paid": 288136,
+  "retry": "solved",
+  "rounds": [
+    {
+      "adopt": null,
+      "decision": "certified",
+      "method": "4ed5ac8ce385791ad93f60f78bf44a62408848b0a1ba608fc006ff4aa7dc254f",
+      "nominate": "a7ba95d6329cddd0471195a3abd9209e61a66671a18c711b680eaf4a7ea6bad2",
+      "task": "93bccd7c417629bf45b5708287420e04f3a58ba075fa52a229d287d41c6f5243",
+      "work": 67686
+    },
+    {
+      "adopt": null,
+      "decision": "certified",
+      "method": "ad35e15da440687eb7a245111f65ddd08fce28742e72969ea2b28a91026b7381",
+      "nominate": "a802d88acdcd60b25a1a9933d5d20f38fa1a90193f6fddf8f914d20ea614da34",
+      "task": "438ae1ebbc5aa9eb82b5b03b9e2e9157c8dfd81fd2b780c2cc1acffe995367c5",
+      "work": 117021
+    }
+  ],
+  "solve": 3138,
+  "sources": {
+    "4ed5ac8ce385791ad93f60f78bf44a62408848b0a1ba608fc006ff4aa7dc254f": [
+      "if",
+      [
+        "=",
+        "$op",
+        "mod"
+      ],
+      [
+        "list",
+        "stride",
+        [
+          "//",
+          "$d",
+          "$slope"
+        ]
+      ],
+      [
+        "if",
+        [
+          "=",
+          "$op",
+          "lt"
+        ],
+        [
+          "list",
+          "cut",
+          [
+            "//",
+            "$length",
+            2
+          ]
+        ],
+        0
+      ]
+    ],
+    "ad35e15da440687eb7a245111f65ddd08fce28742e72969ea2b28a91026b7381": [
+      "if",
+      [
+        "=",
+        "$op",
+        "mod"
+      ],
+      [
+        "list",
+        "stride",
+        [
+          "let",
+          "$initial",
+          [
+            "request",
+            0
+          ],
+          [
+            "let",
+            "$next",
+            [
+              "request",
+              1
+            ],
+            [
+              "while",
+              1,
+              [
+                "if",
+                [
+                  "<",
+                  "$acc",
+                  128
+                ],
+                [
+                  "if",
+                  [
+                    "=",
+                    [
+                      "request",
+                      "$acc"
+                    ],
+                    "$initial"
+                  ],
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "request",
+                        [
+                          "+",
+                          "$acc",
+                          1
+                        ]
+                      ],
+                      "$next"
+                    ],
+                    0,
+                    1
+                  ],
+                  1
+                ],
+                0
+              ],
+              [
+                "+",
+                "$acc",
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      0
+    ]
+  },
+  "study": 184998,
+  "task": "93bccd7c417629bf45b5708287420e04f3a58ba075fa52a229d287d41c6f5243"
+}

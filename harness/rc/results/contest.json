@@ -1,0 +1,114 @@
+[
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 269043,
+    "task": "saturation-0"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 269811,
+    "task": "saturation-0"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 314043,
+    "task": "saturation-1"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 314815,
+    "task": "saturation-1"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 335305,
+    "task": "saturation-2"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 336055,
+    "task": "saturation-2"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 237451,
+    "task": "saturation-3"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 238157,
+    "task": "saturation-3"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 244072,
+    "task": "saturation-4"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 244780,
+    "task": "saturation-4"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 261919,
+    "task": "saturation-5"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 262623,
+    "task": "saturation-5"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 324614,
+    "task": "saturation-6"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 325294,
+    "task": "saturation-6"
+  },
+  {
+    "correct": false,
+    "picked": false,
+    "shared": false,
+    "study": 570923,
+    "task": "saturation-7"
+  },
+  {
+    "correct": true,
+    "picked": true,
+    "shared": true,
+    "study": 571659,
+    "task": "saturation-7"
+  }
+]
