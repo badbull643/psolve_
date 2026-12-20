@@ -1,5 +1,6 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
+    python3 solve.py meta --help  (research program synthesis)
     python3 solve.py research --help  (autonomous discovery)
     python3 solve.py full --help  (release candidate)
     python3 solve.py v2 --help  (persistent named operations)
@@ -47,6 +48,9 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
 
 
 def main():
+    if sys.argv[1:2] == ['meta']:
+        import meta_worker
+        return meta_worker.main(sys.argv[2:])
     if sys.argv[1:2] == ['research']:
         import research
         return research.main(sys.argv[2:])
