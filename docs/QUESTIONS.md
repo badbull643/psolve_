@@ -144,3 +144,70 @@ partitions and the first-measurement policy. It cannot replace the entire
 research procedure. The general question language is broader than the
 automatic solver integration, which currently focuses on modular and floor
 expressions. See the [comparison protocol](../harness/questions/PROTOCOL.md).
+
+## Measured results
+
+The [protocol](../harness/questions/PROTOCOL.md) and revised worker were
+frozen at [5abd0e4](https://github.com/badbull643/psolve_/commit/5abd0e4c6f84d95c3cc12765518ee9db13b65c16)
+before seed 1742103991467237418 was drawn. Each arm received the same
+[fresh instances](../harness/questions/results/fresh-cases.json). There
+were 12 learning jobs and 24 later jobs with all learning frozen. These
+are locally designed, related structures with new parameters. Five of
+the six groups exercise modular or floor expressions. This measures
+transfer within that setting. It cannot establish general self-improvement.
+
+| Worker | Learning solved /12 | Frozen solved /24 | Research work | Frozen work | Total work |
+|---|---:|---:|---:|---:|---:|
+| 1.0 | 1 | 12 | 198,000 | 355,155 | 774,033 |
+| 1.0 with larger study cap | 6 | 19 | 617,790 | 163,465 | 909,180 |
+| Memory | 1 | 12 | 0 | 355,155 | 576,033 |
+| Fixed questions | 1 | 15 | 181,730 | 296,027 | 698,635 |
+| Recursive | 7 | 24 | 11,755 | 45,560 | 170,927 |
+| Adaptive queue | 7 | 24 | 11,755 | 45,560 | 170,927 |
+| Full without composed features | 7 | 24 | 72,569 | 44,754 | 229,639 |
+| Full 1.01 RC2 | 7 | 24 | 77,607 | 44,754 | 234,677 |
+
+[All job outcomes and costs](../harness/questions/results/fresh.json)
+include the initial misses. No wrong submissions were recorded. Total
+work includes solving the learning jobs. The large-budget arm allowed
+240,000 study units per learning job versus 18,000 elsewhere.
+
+**Recursive questioning made the clearest difference.** The recursive
+worker gained nine frozen solves over fixed questions. Queue adaptation
+had no measurable effect here. The full worker saved 806 units (1.8%)
+on later jobs versus recursive but cost 63,750 more overall (37.3%).
+Composed elementary features saved a level in the sensor example, yet
+cost 5,038 extra units for the same solver outcome in this draw.
+
+The [policy and method trace](../harness/questions/results/lineage.json)
+shows six prospective comparisons, four rejections and two promotions.
+The first successful policy chose position 1 below degree 3 and position 2
+otherwise. The next added position 3 at degree 4 and higher. The resulting
+methods were used on 12 independently checked frozen jobs. This count
+attributes a method to its generator. It does not mean that 12 jobs
+required that policy, since the recursive control solved all of them too.
+When minimising work on similar short runs, use `--mode recursive`.
+Keep `full` for experiments on learning how to ask.
+
+### Earlier misses and regression checks
+
+The [first draw](../harness/questions/results/first.json) at 1c88f93
+gave full 22/24 and recursive 24/24. Two apparently good measurements
+failed when the interval origin moved. In RC2 the developer added the
+remaining difference checks before committing to a partition. Replaying
+[those exposed inputs](../harness/questions/results/first-cases.json)
+gave [24/24](../harness/questions/results/replay.json) for both. This
+replay is separate from the fresh draw.
+
+The complete suite passed 243 tests, including 12 new ones. The 1.01
+worker also passed [64/64 earlier jobs](../harness/questions/results/regression.json)
+in frozen mode. Reproduce the regression from the repository root.
+
+```sh
+sh tests/run_all.sh
+python3 - <<'PY'
+import runpy, rc_worker, questions_worker
+rc_worker.Session = questions_worker.Session
+runpy.run_path('harness/rc/replay.py')
+PY
+```

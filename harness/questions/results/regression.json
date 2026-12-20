@@ -1,0 +1,322 @@
+{
+  "A01": [
+    "solved",
+    "invention",
+    8283
+  ],
+  "A02": [
+    "solved",
+    "portfolio",
+    177433
+  ],
+  "A03": [
+    "solved",
+    "obligations",
+    812575
+  ],
+  "A04": [
+    "solved",
+    "portfolio",
+    458373
+  ],
+  "A05": [
+    "solved",
+    "shape",
+    5354
+  ],
+  "A06": [
+    "solved",
+    "shape",
+    618
+  ],
+  "A07": [
+    "solved",
+    "small-cases",
+    756843
+  ],
+  "A08": [
+    "solved",
+    "portfolio",
+    675311
+  ],
+  "A09": [
+    "solved",
+    "obligations",
+    10869
+  ],
+  "A10": [
+    "solved",
+    "invention",
+    5732
+  ],
+  "A11": [
+    "solved",
+    "obligations",
+    19194
+  ],
+  "A12": [
+    "solved",
+    "shape",
+    313
+  ],
+  "A13": [
+    "solved",
+    "portfolio",
+    123634
+  ],
+  "A14": [
+    "solved",
+    "invention",
+    4537
+  ],
+  "A15": [
+    "solved",
+    "obligations",
+    714492
+  ],
+  "A16": [
+    "solved",
+    "portfolio",
+    75102
+  ],
+  "divisors-0": [
+    "solved",
+    "shape",
+    40937
+  ],
+  "divisors-1": [
+    "solved",
+    "shape",
+    34121
+  ],
+  "divisors-2": [
+    "solved",
+    "shape",
+    31697
+  ],
+  "divisors-3": [
+    "solved",
+    "shape",
+    33713
+  ],
+  "divisors-4": [
+    "solved",
+    "shape",
+    41489
+  ],
+  "divisors-5": [
+    "solved",
+    "shape",
+    33785
+  ],
+  "divisors-6": [
+    "solved",
+    "shape",
+    42569
+  ],
+  "divisors-7": [
+    "solved",
+    "shape",
+    41057
+  ],
+  "intervals-0": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-1": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-2": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-3": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-4": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-5": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-6": [
+    "solved",
+    "shape",
+    254
+  ],
+  "intervals-7": [
+    "solved",
+    "shape",
+    254
+  ],
+  "middle-0": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-1": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-2": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-3": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-4": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-5": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-6": [
+    "solved",
+    "shape",
+    791
+  ],
+  "middle-7": [
+    "solved",
+    "shape",
+    791
+  ],
+  "packages-0": [
+    "solved",
+    "shape",
+    784
+  ],
+  "packages-1": [
+    "solved",
+    "shape",
+    806
+  ],
+  "packages-2": [
+    "solved",
+    "shape",
+    802
+  ],
+  "packages-3": [
+    "solved",
+    "shape",
+    800
+  ],
+  "packages-4": [
+    "solved",
+    "shape",
+    247
+  ],
+  "packages-5": [
+    "solved",
+    "shape",
+    206
+  ],
+  "packages-6": [
+    "solved",
+    "shape",
+    703
+  ],
+  "packages-7": [
+    "solved",
+    "shape",
+    206
+  ],
+  "ripple-0": [
+    "solved",
+    "shape",
+    208
+  ],
+  "ripple-1": [
+    "solved",
+    "shape",
+    208
+  ],
+  "ripple-2": [
+    "solved",
+    "shape",
+    260
+  ],
+  "ripple-3": [
+    "solved",
+    "shape",
+    260
+  ],
+  "ripple-4": [
+    "solved",
+    "shape",
+    208
+  ],
+  "ripple-5": [
+    "solved",
+    "shape",
+    195
+  ],
+  "ripple-6": [
+    "solved",
+    "shape",
+    260
+  ],
+  "ripple-7": [
+    "solved",
+    "shape",
+    260
+  ],
+  "saturation-0": [
+    "solved",
+    "shape",
+    1229
+  ],
+  "saturation-1": [
+    "solved",
+    "shape",
+    1171
+  ],
+  "saturation-2": [
+    "solved",
+    "shape",
+    1229
+  ],
+  "saturation-3": [
+    "solved",
+    "shape",
+    1045
+  ],
+  "saturation-4": [
+    "solved",
+    "shape",
+    1234
+  ],
+  "saturation-5": [
+    "solved",
+    "shape",
+    1171
+  ],
+  "saturation-6": [
+    "solved",
+    "shape",
+    1287
+  ],
+  "saturation-7": [
+    "solved",
+    "shape",
+    1345
+  ]
+}

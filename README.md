@@ -8,7 +8,9 @@ This repository starts fresh from the useful parts of [the old project](https://
 
 The [question worker](docs/QUESTIONS.md) can ask about arbitrary supplied
 data, its own programs and previous questions. It shares subquestions,
-learns where to look first and can investigate between jobs.
+learns where to look first and can investigate between jobs. In the
+[RC2 comparison](docs/QUESTIONS.md#measured-results) full and recursive
+each solved 24/24 later instances. Recursive used less total work.
 
 ```sh
 mkdir -p scratch

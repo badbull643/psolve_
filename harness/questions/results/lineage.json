@@ -1,0 +1,571 @@
+{
+  "comparisons": [
+    {
+      "question": "71b005e9ac3434417dd2cb2c9da5616f1d8d89b0d27549e3b49a0c617da93580",
+      "training": [
+        "learn-square-0"
+      ],
+      "validation": "learn-square-1",
+      "candidate": [
+        "quote",
+        1
+      ],
+      "child": {
+        "application": 1133,
+        "covered": true,
+        "first": 1,
+        "measurement": 267,
+        "shift": 17,
+        "sites": [
+          1
+        ],
+        "work": 1400
+      },
+      "parent": {
+        "application": 1061,
+        "covered": true,
+        "first": 0,
+        "measurement": 308,
+        "shift": 17,
+        "sites": [
+          0,
+          1
+        ],
+        "work": 1369
+      },
+      "prefer": false
+    },
+    {
+      "question": "657074e16a41c61631582c0aa17f2b5c923790f087bbff586c8330d917bbbd78",
+      "training": [
+        "learn-square-0",
+        "learn-square-1"
+      ],
+      "validation": "learn-square-2",
+      "candidate": [
+        "quote",
+        1
+      ],
+      "child": {
+        "application": 1433,
+        "covered": true,
+        "first": 1,
+        "measurement": 351,
+        "shift": 23,
+        "sites": [
+          1
+        ],
+        "work": 1784
+      },
+      "parent": {
+        "application": 1325,
+        "covered": true,
+        "first": 0,
+        "measurement": 392,
+        "shift": 23,
+        "sites": [
+          0,
+          1
+        ],
+        "work": 1717
+      },
+      "prefer": false
+    },
+    {
+      "question": "2da6b7c0670f1a0ba22cd1f565bd503ab68876e5672da029954c1801d9a2af51",
+      "training": [
+        "learn-square-0",
+        "learn-square-1",
+        "learn-square-2"
+      ],
+      "validation": "learn-cube-0",
+      "candidate": [
+        "quote",
+        1
+      ],
+      "child": {
+        "application": 1539,
+        "covered": true,
+        "first": 1,
+        "measurement": 451,
+        "shift": 19,
+        "sites": [
+          1,
+          0
+        ],
+        "work": 1990
+      },
+      "parent": {
+        "application": 1443,
+        "covered": true,
+        "first": 0,
+        "measurement": 468,
+        "shift": 19,
+        "sites": [
+          0,
+          1
+        ],
+        "work": 1911
+      },
+      "prefer": false
+    },
+    {
+      "question": "e2832663c3053c1e6753d4a8d13456734bf6c58cda1a015302c5b463bc3119d9",
+      "training": [
+        "learn-square-0",
+        "learn-square-1",
+        "learn-square-2",
+        "learn-cube-0"
+      ],
+      "validation": "learn-cube-1",
+      "candidate": [
+        "if",
+        [
+          "<",
+          [
+            "at",
+            "$x",
+            0
+          ],
+          3
+        ],
+        [
+          "quote",
+          1
+        ],
+        [
+          "quote",
+          2
+        ]
+      ],
+      "child": {
+        "application": 2219,
+        "covered": true,
+        "first": 2,
+        "measurement": 619,
+        "shift": 31,
+        "sites": [
+          2
+        ],
+        "work": 2838
+      },
+      "parent": {
+        "application": 2091,
+        "covered": true,
+        "first": 0,
+        "measurement": 684,
+        "shift": 31,
+        "sites": [
+          0,
+          1
+        ],
+        "work": 2775
+      },
+      "prefer": false
+    },
+    {
+      "question": "306cc14ae111856103dee15f9b44d190ce4d9fb4c56f23baddde7874d7ee2698",
+      "training": [
+        "learn-square-0",
+        "learn-square-1",
+        "learn-square-2",
+        "learn-cube-0",
+        "learn-cube-1"
+      ],
+      "validation": "learn-cube-2",
+      "candidate": [
+        "if",
+        [
+          "<",
+          [
+            "at",
+            "$x",
+            0
+          ],
+          3
+        ],
+        [
+          "quote",
+          1
+        ],
+        [
+          "quote",
+          2
+        ]
+      ],
+      "child": {
+        "application": 1499,
+        "covered": true,
+        "first": 2,
+        "measurement": 403,
+        "shift": 19,
+        "sites": [
+          2
+        ],
+        "work": 1902
+      },
+      "parent": {
+        "application": 1443,
+        "covered": true,
+        "first": 0,
+        "measurement": 468,
+        "shift": 19,
+        "sites": [
+          0,
+          1
+        ],
+        "work": 1911
+      },
+      "prefer": true
+    },
+    {
+      "question": "5e5e868af57cc04b27d1e0877097ce5473a916c246bc59e9a10dcd090c61668b",
+      "training": [
+        "learn-square-0",
+        "learn-square-1",
+        "learn-square-2",
+        "learn-cube-0",
+        "learn-cube-1",
+        "learn-cube-2",
+        "learn-roots-0"
+      ],
+      "validation": "learn-roots-1",
+      "candidate": [
+        "if",
+        [
+          "<",
+          [
+            "at",
+            "$x",
+            0
+          ],
+          4
+        ],
+        [
+          "if",
+          [
+            "<",
+            [
+              "at",
+              "$x",
+              0
+            ],
+            3
+          ],
+          [
+            "quote",
+            1
+          ],
+          [
+            "quote",
+            2
+          ]
+        ],
+        [
+          "quote",
+          3
+        ]
+      ],
+      "child": {
+        "application": 1991,
+        "covered": true,
+        "first": 3,
+        "measurement": 557,
+        "shift": 17,
+        "sites": [
+          3,
+          0
+        ],
+        "work": 2548
+      },
+      "parent": {
+        "application": 2053,
+        "covered": true,
+        "first": 2,
+        "measurement": 689,
+        "shift": 17,
+        "sites": [
+          2,
+          3,
+          0
+        ],
+        "work": 2742
+      },
+      "prefer": true
+    }
+  ],
+  "methods": {
+    "14e918b181dc452d5180fd95f3af34029467197d95488e1e1e9662f4ffab95f9": {
+      "source": "learn-nested-0",
+      "generation": 2,
+      "steps": [
+        {
+          "degree": 1,
+          "design": "a184e46bfeb901c765dfc877f40837f20f73833dddd27912954fe61791bdf080",
+          "op": "floordiv",
+          "sites": [
+            0
+          ]
+        }
+      ],
+      "trigger": [
+        "floordiv",
+        1
+      ]
+    },
+    "2bea014a6456d3daf84e577aa6660d7946d504d84d4d5af9f7f8931bc1fe7210": {
+      "source": "learn-roots-2",
+      "generation": 2,
+      "steps": [
+        {
+          "degree": 4,
+          "design": "c037e2a73cff82e7c1d7da08dd4a05c61c5615f39630d8e298b7ef757b8ab59a",
+          "op": "mod",
+          "sites": [
+            3,
+            0
+          ]
+        }
+      ],
+      "trigger": [
+        "mod",
+        4
+      ]
+    },
+    "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037": {
+      "source": "learn-cube-0",
+      "generation": 0,
+      "steps": [
+        {
+          "degree": 3,
+          "design": "3a1e7b7d3116435f07480cd56c15b3f9024636e07ffcdfce483bab4e1f62468c",
+          "op": "mod",
+          "sites": [
+            0,
+            1
+          ]
+        }
+      ],
+      "trigger": [
+        "mod",
+        3
+      ]
+    },
+    "5272d32d54514045d1925c24151604eac9b27dcce523d4c4c2c49879ba6088c8": {
+      "source": "learn-floor-0",
+      "generation": 2,
+      "steps": [
+        {
+          "degree": 3,
+          "design": "e18bca22a3bb71c0e85296a3504d4e422c52e3c8e6160c8471bc162ae442dc13",
+          "op": "floordiv",
+          "sites": [
+            2,
+            0
+          ]
+        }
+      ],
+      "trigger": [
+        "floordiv",
+        3
+      ]
+    },
+    "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52": {
+      "source": "learn-square-0",
+      "generation": 0,
+      "steps": [
+        {
+          "degree": 2,
+          "design": "226d5b51a5362da8c67c2675a79981d973d50fa75364439ca49c0e4eaad51964",
+          "op": "mod",
+          "sites": [
+            0,
+            1
+          ]
+        }
+      ],
+      "trigger": [
+        "mod",
+        2
+      ]
+    },
+    "81fdd721476ecfc93ae0e75692c0a8f084e9b294962b2d8a152d5f4a54b7ba1b": {
+      "source": "learn-roots-0",
+      "generation": 1,
+      "steps": [
+        {
+          "degree": 4,
+          "design": "850c5f9a2f065d52d93e4f5e224cef7e729e6b277609273c7f913b25dc3cf226",
+          "op": "mod",
+          "sites": [
+            2,
+            3,
+            0
+          ]
+        }
+      ],
+      "trigger": [
+        "mod",
+        4
+      ]
+    }
+  },
+  "uses": [
+    {
+      "record": "learn-square-1",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 1240
+    },
+    {
+      "record": "learn-square-2",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 1504
+    },
+    {
+      "record": "learn-cube-1",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 2585
+    },
+    {
+      "record": "learn-cube-2",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 1937
+    },
+    {
+      "record": "learn-roots-1",
+      "method": "81fdd721476ecfc93ae0e75692c0a8f084e9b294962b2d8a152d5f4a54b7ba1b",
+      "check": "pass",
+      "cost": 2338
+    },
+    {
+      "record": "learn-roots-2",
+      "method": "81fdd721476ecfc93ae0e75692c0a8f084e9b294962b2d8a152d5f4a54b7ba1b",
+      "check": "pass",
+      "cost": 1834
+    },
+    {
+      "record": "frozen-square-0",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 1406
+    },
+    {
+      "record": "frozen-square-1",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 1670
+    },
+    {
+      "record": "frozen-square-2",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 2110
+    },
+    {
+      "record": "frozen-square-3",
+      "method": "789acf7046fbbbc1e69087163fc88c25ab4c70044f46a27571dff9c0f58a1d52",
+      "check": "pass",
+      "cost": 1890
+    },
+    {
+      "record": "frozen-cube-0",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 2633
+    },
+    {
+      "record": "frozen-cube-1",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 2633
+    },
+    {
+      "record": "frozen-cube-2",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 1661
+    },
+    {
+      "record": "frozen-cube-3",
+      "method": "3bfc977488f7d665b9a4a0f2c10a553c4a2aa19b396f78e2d42b241b18796037",
+      "check": "pass",
+      "cost": 1252
+    },
+    {
+      "record": "frozen-roots-0",
+      "method": "2bea014a6456d3daf84e577aa6660d7946d504d84d4d5af9f7f8931bc1fe7210",
+      "check": "pass",
+      "cost": 1436
+    },
+    {
+      "record": "frozen-roots-1",
+      "method": "2bea014a6456d3daf84e577aa6660d7946d504d84d4d5af9f7f8931bc1fe7210",
+      "check": "pass",
+      "cost": 2780
+    },
+    {
+      "record": "frozen-roots-2",
+      "method": "2bea014a6456d3daf84e577aa6660d7946d504d84d4d5af9f7f8931bc1fe7210",
+      "check": "pass",
+      "cost": 1436
+    },
+    {
+      "record": "frozen-roots-3",
+      "method": "2bea014a6456d3daf84e577aa6660d7946d504d84d4d5af9f7f8931bc1fe7210",
+      "check": "pass",
+      "cost": 2228
+    },
+    {
+      "record": "frozen-floor-0",
+      "method": "5272d32d54514045d1925c24151604eac9b27dcce523d4c4c2c49879ba6088c8",
+      "check": "pass",
+      "cost": 1944
+    },
+    {
+      "record": "frozen-floor-1",
+      "method": "5272d32d54514045d1925c24151604eac9b27dcce523d4c4c2c49879ba6088c8",
+      "check": "pass",
+      "cost": 1748
+    },
+    {
+      "record": "frozen-floor-2",
+      "method": "5272d32d54514045d1925c24151604eac9b27dcce523d4c4c2c49879ba6088c8",
+      "check": "pass",
+      "cost": 2532
+    },
+    {
+      "record": "frozen-floor-3",
+      "method": "5272d32d54514045d1925c24151604eac9b27dcce523d4c4c2c49879ba6088c8",
+      "check": "pass",
+      "cost": 1704
+    },
+    {
+      "record": "frozen-nested-0",
+      "method": "14e918b181dc452d5180fd95f3af34029467197d95488e1e1e9662f4ffab95f9",
+      "check": "pass",
+      "cost": 2750
+    },
+    {
+      "record": "frozen-nested-1",
+      "method": "14e918b181dc452d5180fd95f3af34029467197d95488e1e1e9662f4ffab95f9",
+      "check": "pass",
+      "cost": 3246
+    },
+    {
+      "record": "frozen-nested-2",
+      "method": "14e918b181dc452d5180fd95f3af34029467197d95488e1e1e9662f4ffab95f9",
+      "check": "pass",
+      "cost": 2750
+    },
+    {
+      "record": "frozen-nested-3",
+      "method": "14e918b181dc452d5180fd95f3af34029467197d95488e1e1e9662f4ffab95f9",
+      "check": "pass",
+      "cost": 1262
+    }
+  ]
+}
