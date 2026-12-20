@@ -1,0 +1,95 @@
+# PSolver 1.0.0-rc.1
+
+A CPU research candidate for Python 3.12 with no third-party dependencies.
+Use a fresh database. The original commands and default solver are preserved.
+
+```sh
+mkdir -p scratch
+python3 harness/rc/demo.py | python3 solve.py rc --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
+python3 solve.py rc --db scratch/rc.db --status --history 2
+python3 solve.py rc --db scratch/rc.db --snapshot first
+python3 solve.py rc --db scratch/rc.db --study --budget 250000
+python3 solve.py rc --db scratch/rc.db --restore first
+python3 solve.py rc --db scratch/rc.db --rollback
+```
+
+Follow the [V1 formats](V1.md) for missions, queues and streams. Training
+spends spare budget after the solve reservation. Use --details to inspect
+the original question, proposed cuts, rejected strategies and cost ledger.
+Supply a reference when independent evaluation is too expensive. An undecided
+submission earns no checked use. Keep databases private since pending work
+can include user statements. Snapshots are named and immutable. Restore
+replaces live knowledge and preserves one undo slot and the work journal.
+Use separate databases for comparisons. The ledger counts metered operations,
+including rejected trials. Startup, database I/O, Python overhead and grading
+are outside this proxy.
+
+## What runs
+
+The [worker](../rc_worker.py) offers a third of the solve allowance to the
+[new kernel](../engine/shape/kernel.py). The rest and all unused work pass to
+the inherited [meta](META.md), [inquiry](AUTONOMOUS.md), [full](FULL.md),
+[V2](V2.md) and [V1](V1.md) stack when it declines. Successful covers submit
+once to the original independent checker. A failed check disables the named
+method during learning. The independent checker and problem semantics stay fixed.
+
+For a finite integer total, count, extremum or quantifier, write each cell as
+i = start + step × t. The kernel constructs integer polynomials in t, proving
+uniform predicate values by bounding each term over the full cell. It handles
+integer arithmetic, comparisons, conditional expressions, positive divisors,
+absolute values and bounded powers. Remainders and floor division simplify
+when varying coefficients are divisible by a constant denominator, or when a
+whole interval has a single quotient. Mixed signs may require more cuts.
+An extremum is taken at an endpoint only when coefficient signs justify it.
+Sums use exact forward differences of a known polynomial. Empty extrema,
+unsupported syntax, excessive degree, oversized integers, unresolved regions
+and exhausted searches decline. No sampling assumption can authorise a leaf.
+
+The [researcher](../engine/shape/learn.py) sees the blocking operation, cell
+and an executable observation of the residual. It can query individual sites.
+A cut or a partition by residue must cover every index exactly once. The
+kernel rechecks every leaf, even if a program guessed the wrong boundary.
+The supplied baseline bisects or splits by the denominator. Study starts
+with an empty plan and builds branches responding to actual failures. It
+can insert previously named policies into later plans. Only completed covers
+are named. A method's source, donor, generating program digest and generation
+are recorded. A checker pass on another statement earns a verified use.
+
+The [seed](../engine/shape/programs.py) emits conditional programs. Its
+rewrite rule splices a successful question into its own proposal sequence.
+On another statement the nominee and incumbent receive identical libraries
+and equal trial allowances. A complete cheaper search or new coverage earns
+deployment. Rejected experiments and both sides of the comparison are billed.
+The adopted source can be rewritten again. This is bounded search over
+supplied operations, observation types, generator edits and verification
+rules. The system learns which code to emit and in which order. A single
+comparison cannot establish broad generalisation.
+
+## Controls and independent study
+
+| Mode | Behaviour |
+|---|---|
+| full | Default. Learn methods and change the proposal generator. |
+| fixed | Learn methods with the starting shape generator held fixed. |
+| frozen | Use existing knowledge without changing it. Journalling continues. |
+| memory | Reuse shape methods, allow inherited memory, skip new research. |
+| direct | Supplied partition strategy and frozen inherited portfolio. |
+| off | Frozen inherited meta stack, no shape route. |
+| explore | Full plus the open experiment before meta on misses. Can submit incorrect conjectures. |
+
+Explore mode uses the [open interpreter](OPEN.md). Each replay survivor must
+also pass the other researchers' actual probe observations for the same
+statement. Conflicts, extra checks and work appear in the tournament receipt.
+This reduces selection errors. It cannot prove an extrapolation. The original
+open command retains the old contest for comparisons.
+
+Use --study on a previously populated database between jobs. It works through
+queued structural questions until a deferral, exhaustion or no eligible job,
+then offers remaining work to one inherited inquiry slice. A larger budget
+or changed generation can reopen deferred work. Study cannot submit an answer.
+It does not generate an independent curriculum from an empty database.
+The working set holds up to 32 pending shape statements, 32 methods and
+32 lineage entries. Generator source and VM fuel are bounded. The full
+journal and named snapshots live in SQLite.
+
+Run `sh tests/run_all.sh` for regressions. See the [comparison plan](../harness/rc/PROTOCOL.md).

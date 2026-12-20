@@ -1,5 +1,6 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
+    python3 solve.py rc --help    (integrated release candidate)
     python3 solve.py open --help  (reflective program invention)
     python3 solve.py meta --help  (research program synthesis)
     python3 solve.py research --help  (autonomous discovery)
@@ -49,6 +50,9 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
 
 
 def main():
+    if sys.argv[1:2] == ['rc']:
+        import rc_worker
+        return rc_worker.main(sys.argv[2:])
     if sys.argv[1:2] == ['open']:
         import open_worker
         return open_worker.main(sys.argv[2:])

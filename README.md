@@ -4,6 +4,18 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## PSolver 1.0 release candidate
+
+The [integrated CPU worker](docs/RC.md) investigates why a calculation
+failed, builds executable partition strategies and tests changes to the
+program that proposes them. It supports independent study and named snapshots.
+
+```sh
+mkdir -p scratch
+python3 harness/rc/demo.py | python3 solve.py rc --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
+python3 solve.py rc --db scratch/rc.db --status --history 2
+```
+
 ## Open-ended invention experiment
 
 The opt-in `python3 solve.py open --help` worker can rewrite its research program and test successors. It extrapolates from experiments and can make wrong submissions. Keep an independent answer checker. See [the two prospective comparisons](docs/OPEN.md) for the program it invented, the failure that affected selection, and the difference between adding a solver and improving how it learns.

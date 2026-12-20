@@ -6,7 +6,7 @@ import random
 import invention
 from psolve.universal_discovery import Meter, Exhausted
 from .machine import Fault, size, WORDS
-from .lab import attempt, initial
+from .lab import attempt, initial, Lab, World
 
 
 def sites(t, path=()):
@@ -45,7 +45,40 @@ def add(items,x,limit):
     del items[limit:]
 
 
-def study(data,mission,trial,children,cap):
+def cross_check(tasks, runs, meter):
+    """Recheck survivors against the union of actual probes on *that task*.
+    No guesses, edited worlds, grades or other tasks enter the pool.
+    """
+    for task, group in zip(tasks, runs):
+        pool = {}
+        for result, evidence in group:
+            for i, y in evidence.get('probes', []):
+                meter.pay('shared_insert')
+                pool[i] = y
+        if not pool:
+            continue
+        world = World(task['mission'], meter)
+        lab = Lab(world, initial(), 0, {})
+        for result, evidence in group:
+            if not result['survived']:
+                continue
+            own = {i for i, _ in evidence['probes']}
+            result['extra'] = 0
+            for i, y in pool.items():
+                meter.pay('shared_lookup')
+                if i in own:
+                    continue
+                result['extra'] += 1
+                try:
+                    v = lab.value(evidence['program'], i)
+                except Fault:
+                    v = None
+                if v != y:
+                    result.update(survived=False, conflict=[i,v,y])
+                    break
+
+
+def study(data,mission,trial,children,cap, *, shared=False):
     m = Meter(cap)
     ev = trial['evidence']
     log = dict(trials=[],decision='retain')
@@ -75,6 +108,8 @@ def study(data,mission,trial,children,cap):
         # Replay the latest two statements, including any misses. No memorised
         # formula, coordinate, answer or grade is available in this contest.
         tasks = data['history'][:2]
+        runs = [[] for _ in tasks]
+        sources = []
         ids = set()
         best, winner = None,None
         for agent,origin in [(parent,'parent'),*candidates]:
@@ -87,7 +122,8 @@ def study(data,mission,trial,children,cap):
                 add(data['pending'],agent,12)
             row = dict(id=key,origin=origin,results=[])
             log['trials'].append(row)
-            for task in tasks:
+            sources.append(agent)
+            for index, task in enumerate(tasks):
                 bill = min(140000,m.cap-m.paid)
                 if not bill:
                     raise Exhausted
@@ -97,8 +133,15 @@ def study(data,mission,trial,children,cap):
                 row['results'].append(dict(task=task['task'],work=r['paid'],
                       survived=r['status']=='candidate' and not e.get('fault'),questions=e.get('questions',0),
                       fault=e.get('fault',False)))
+                if shared:
+                    runs[index].append((row['results'][-1], e))
                 if bill<140000 and r['paid']>=bill:
                     raise Exhausted
+        if shared:
+            cross_check(tasks, runs, m)
+            log['shared'] = True
+        for agent, row in zip(sources, log['trials']):
+            origin = row['origin']
             # Pay real work above, but a fast failure cannot improve the
             # selection score. No challenger may lose a covered replay.
             results = row['results']
