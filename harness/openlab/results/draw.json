@@ -1,0 +1,14 @@
+{
+  "exclusions": [
+    [
+      "walks",
+      6,
+      "32b7f083639945576eb556d099fd3c0d1cc51516f146105d929fd90dec0bcbfc"
+    ]
+  ],
+  "inputs": "87a5faa1a753fa9ca50ca43147b79df5a1b5e5510a97f4fe9527ec750f893ee2",
+  "practice": "4d5ca6314821a6214586dde2281c7667be3df2c1e5322c6be669b55d40974734",
+  "prior": 1813,
+  "script": "1225546ca10ce4aff115466b6c3858e01ed1bae9e11effff82abf5e2bea0e5c7",
+  "seed": 7126239108245459743
+}
