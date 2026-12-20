@@ -99,8 +99,16 @@ def study(data,mission,trial,children,cap):
                       fault=e.get('fault',False)))
                 if bill<140000 and r['paid']>=bill:
                     raise Exhausted
-            hits = sum(x["survived"] for x in row['results'])
-            score = (hits,-sum(x['work'] for x in row['results']))
+            # Pay real work above, but a fast failure cannot improve the
+            # selection score. No challenger may lose a covered replay.
+            results = row['results']
+            old = log['trials'][0]['results']
+            if origin!='parent' and (any(x['fault'] for x in results) or
+                    any(a['survived'] and not b['survived'] for a,b in zip(old,results))):
+                row['veto'] = True
+                continue
+            hits = sum(x['survived'] for x in results)
+            score = (hits,-sum(x['work'] for x in results if x['survived']))
             if best is None or (hits and score>best):
                 best,winner = score,agent
     except Exhausted:

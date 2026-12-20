@@ -25,7 +25,7 @@ class Session(meta_worker.Session):
         if requested=='off':
             return super().solve_job(boundary,mission,state,inherited,budget,**options)
         data = lab.initial() if requested in ('plain','fresh') else state.get('open',lab.initial())
-        trial,self.children = lab.attempt(mission,data,budget*3//5,requested)
+        trial,self.children = lab.compete(mission,data,budget*3//5,requested)
         self.trial = trial
         used = trial['paid']
         rule = 'open up to 60%, meta with remainder, one independent checker'

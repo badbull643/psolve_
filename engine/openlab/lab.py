@@ -58,7 +58,10 @@ class Lab:
         # challenge sites itself. A scientist cannot nominate its own grade.
         extra = [x for x in CHALLENGE+list(range(48,64)) if x not in self.xs]
         need(len(extra)>=len(CHALLENGE))
-        for i in extra[:len(CHALLENGE)]:
+        checks = extra[:len(CHALLENGE)]
+        if self.world.stress>max(CHALLENGE) and self.world.stress not in self.xs+checks:
+            checks.append(self.world.stress)
+        for i in checks:
             y = self.world.probe(i)
             v = self.value(p,i)
             if v!=y:
@@ -67,7 +70,7 @@ class Lab:
                 return 0
         answer = self.value(p,self.world.n)
         self.hit = dict(program=p,features=features,coordinate=z,answer=answer,
-                        checked=extra[:len(CHALLENGE)],recall=p in self.env['$book'])
+                        checked=checks,recall=p in self.env['$book'])
         return features or [1]
 
     def signals(self, bank):
@@ -159,3 +162,21 @@ def attempt(mission,data,cap,mode='frozen',agent=None):
     except (Exhausted,*DECLINE) as exc:
         out['reason'] = 'open budget' if isinstance(exc,Exhausted) else str(exc)[:140] or 'declined'
     return dict(out,paid=m.paid,ledger=dict(m.count)),children
+
+
+def compete(mission,data,cap,mode):
+    """An acquired investigator can no longer monopolise the work queue.
+    Reserve at least two thirds of this route for the founding researcher
+    if its challenger fails. Keep both trials and their charges.
+    """
+    if mode not in ('full','frozen','memory') or data['agent']==seed():
+        return attempt(mission,data,cap,mode)
+    first,kids = attempt(mission,data,cap//3,mode)
+    if first['status']=='candidate':
+        return first,kids
+    other,more = attempt(mission,data,cap-first['paid'],'fixed')
+    other['evidence']['earlier'] = first
+    other['paid'] += first['paid']
+    for k,v in first['ledger'].items():
+        other['ledger'][k] = other['ledger'].get(k,0)+v
+    return other,kids+more

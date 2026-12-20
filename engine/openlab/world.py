@@ -36,6 +36,8 @@ class World:
         self.n = max(numbers,default=0)
         require(self.n>=64,'no large positive coordinate')
         self.constants = list(dict.fromkeys([v for v in numbers if 1<v<=32]+[2,3,4,5,6,7,8]))[:12]
+        # Check on the far side of the other explicit scales as well.
+        self.stress = min(self.n-1,2*max([abs(v) for v in numbers if v!=self.n] or [0])+1)
         self.cache = {}
 
     def experiment(self, edits):

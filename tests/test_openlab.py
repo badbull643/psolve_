@@ -96,3 +96,26 @@ class Open(unittest.TestCase):
         self.assertEqual(e['work'],1500)
         self.assertEqual(e['decision'],'retain')
         lab.check(d)
+
+    def test_far_scale_and_competing_agents(self):
+        d = lab.initial()
+        v = mission('total(i,integers(1,n),if_(i>112,i-112,0))',n=12345)
+        r,_ = lab.compete(v,d,200000,'frozen')
+        self.assertEqual(r['status'],'no_candidate')
+        self.assertTrue(any(w[0]>112 for w in r['evidence']['witnesses']))
+        d['agent'] = ['while',1,1,1]
+        v = mission('total(i,integers(1,n),i*i)',n=1000)
+        r,_ = lab.compete(v,d,200000,'frozen')
+        self.assertEqual(r['answer'],333833500)
+        self.assertEqual(r['paid'],sum(r['ledger'].values()))
+        self.assertLessEqual(r['paid'],200000)
+        self.assertIn('earlier',r['evidence'])
+
+    def test_selection_veto(self):
+        d = lab.initial()
+        v = mission('total(i,integers(1,n),i)',n=1001)
+        t,_ = lab.attempt(v,d,500000)
+        # A cheap, broken competitor must remain ineligible.
+        r = evolve.study(d,v,t,[['bad']],1800000)
+        self.assertTrue(r['trials'][1]['veto'])
+        self.assertNotEqual(d['agent'],['bad'])
