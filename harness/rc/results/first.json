@@ -1,0 +1,953 @@
+{
+  "adapt": 20000,
+  "arms": {
+    "direct": {
+      "adapt": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 6,
+        "paid": 197515,
+        "research": 0,
+        "solved": 5,
+        "unsolved": 1
+      },
+      "adapt-band-0": [
+        "solved",
+        "shape",
+        1783,
+        0
+      ],
+      "adapt-count-0": [
+        "solved",
+        "invention",
+        14490,
+        0
+      ],
+      "adapt-nested-0": [
+        "solved",
+        "invention",
+        2779,
+        0
+      ],
+      "adapt-square-0": [
+        "solved",
+        "invention",
+        15310,
+        0
+      ],
+      "adapt-weighted-0": [
+        "solved",
+        "invention",
+        63153,
+        0
+      ],
+      "adapt-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "compare": [
+        "solved",
+        "invention",
+        4542,
+        0
+      ],
+      "discover": [
+        "solved",
+        "invention",
+        3848,
+        0
+      ],
+      "generation": 0,
+      "practice": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 2,
+        "paid": 8390,
+        "research": 0,
+        "solved": 2
+      },
+      "state": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "transfer": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 18,
+        "paid": 705175,
+        "research": 0,
+        "solved": 15,
+        "unsolved": 3
+      },
+      "transfer-band-0": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-1": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-2": [
+        "solved",
+        "shape",
+        1586,
+        0
+      ],
+      "transfer-count-0": [
+        "solved",
+        "invention",
+        13698,
+        0
+      ],
+      "transfer-count-1": [
+        "solved",
+        "invention",
+        12510,
+        0
+      ],
+      "transfer-count-2": [
+        "solved",
+        "invention",
+        6822,
+        0
+      ],
+      "transfer-nested-0": [
+        "solved",
+        "portfolio",
+        69784,
+        0
+      ],
+      "transfer-nested-1": [
+        "solved",
+        "portfolio",
+        91520,
+        0
+      ],
+      "transfer-nested-2": [
+        "solved",
+        "invention",
+        946,
+        0
+      ],
+      "transfer-square-0": [
+        "solved",
+        "invention",
+        14474,
+        0
+      ],
+      "transfer-square-1": [
+        "solved",
+        "invention",
+        13220,
+        0
+      ],
+      "transfer-square-2": [
+        "solved",
+        "invention",
+        7216,
+        0
+      ],
+      "transfer-weighted-0": [
+        "solved",
+        "invention",
+        61657,
+        0
+      ],
+      "transfer-weighted-1": [
+        "solved",
+        "invention",
+        59413,
+        0
+      ],
+      "transfer-weighted-2": [
+        "solved",
+        "invention",
+        48669,
+        0
+      ],
+      "transfer-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-1": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-2": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ]
+    },
+    "fixed": {
+      "adapt": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 2,
+        "jobs": 6,
+        "paid": 182319,
+        "research": 60000,
+        "solved": 5,
+        "unsolved": 1
+      },
+      "adapt-band-0": [
+        "solved",
+        "shape",
+        1783,
+        0
+      ],
+      "adapt-count-0": [
+        "solved",
+        "shape",
+        667,
+        0
+      ],
+      "adapt-nested-0": [
+        "solved",
+        "invention",
+        3201,
+        20000
+      ],
+      "adapt-square-0": [
+        "solved",
+        "invention",
+        15739,
+        20000
+      ],
+      "adapt-weighted-0": [
+        "solved",
+        "shape",
+        929,
+        0
+      ],
+      "adapt-window-0": [
+        "unsolved",
+        null,
+        100000,
+        20000
+      ],
+      "compare": [
+        "solved",
+        "invention",
+        4542,
+        55580
+      ],
+      "discover": [
+        "solved",
+        "invention",
+        3848,
+        55476
+      ],
+      "generation": 0,
+      "practice": {
+        "adopted": 0,
+        "certified": 2,
+        "checked_transfer": 0,
+        "jobs": 2,
+        "paid": 119446,
+        "research": 111056,
+        "solved": 2
+      },
+      "state": "ab3f470b11b3730081216d6c6f534a9ac6f14d3ceb31a0d9946411a026fc0d37",
+      "transfer": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 6,
+        "jobs": 18,
+        "paid": 509021,
+        "research": 0,
+        "solved": 15,
+        "unsolved": 3
+      },
+      "transfer-band-0": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-1": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-2": [
+        "solved",
+        "shape",
+        1586,
+        0
+      ],
+      "transfer-count-0": [
+        "solved",
+        "shape",
+        667,
+        0
+      ],
+      "transfer-count-1": [
+        "solved",
+        "shape",
+        667,
+        0
+      ],
+      "transfer-count-2": [
+        "solved",
+        "shape",
+        487,
+        0
+      ],
+      "transfer-nested-0": [
+        "solved",
+        "portfolio",
+        70206,
+        0
+      ],
+      "transfer-nested-1": [
+        "solved",
+        "portfolio",
+        91942,
+        0
+      ],
+      "transfer-nested-2": [
+        "solved",
+        "invention",
+        1254,
+        0
+      ],
+      "transfer-square-0": [
+        "solved",
+        "invention",
+        14903,
+        0
+      ],
+      "transfer-square-1": [
+        "solved",
+        "invention",
+        13649,
+        0
+      ],
+      "transfer-square-2": [
+        "solved",
+        "invention",
+        7525,
+        0
+      ],
+      "transfer-weighted-0": [
+        "solved",
+        "shape",
+        929,
+        0
+      ],
+      "transfer-weighted-1": [
+        "solved",
+        "shape",
+        929,
+        0
+      ],
+      "transfer-weighted-2": [
+        "solved",
+        "shape",
+        617,
+        0
+      ],
+      "transfer-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-1": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-2": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ]
+    },
+    "full": {
+      "adapt": {
+        "adopted": 0,
+        "certified": 2,
+        "checked_transfer": 2,
+        "jobs": 6,
+        "paid": 159533,
+        "research": 36662,
+        "solved": 5,
+        "unsolved": 1
+      },
+      "adapt-band-0": [
+        "solved",
+        "shape",
+        1783,
+        0
+      ],
+      "adapt-count-0": [
+        "solved",
+        "shape",
+        706,
+        0
+      ],
+      "adapt-nested-0": [
+        "solved",
+        "invention",
+        3201,
+        9380
+      ],
+      "adapt-square-0": [
+        "solved",
+        "invention",
+        16207,
+        20000
+      ],
+      "adapt-weighted-0": [
+        "solved",
+        "shape",
+        974,
+        0
+      ],
+      "adapt-window-0": [
+        "unsolved",
+        null,
+        100000,
+        7282
+      ],
+      "compare": [
+        "solved",
+        "invention",
+        4542,
+        58344
+      ],
+      "discover": [
+        "solved",
+        "invention",
+        3848,
+        56443
+      ],
+      "generation": 1,
+      "practice": {
+        "adopted": 1,
+        "certified": 2,
+        "checked_transfer": 0,
+        "jobs": 2,
+        "paid": 123177,
+        "research": 114787,
+        "solved": 2
+      },
+      "state": "e244ec4a20518d6975a7c1860c0efd268ed69920eb65d8a2ab357b838d1d6d6f",
+      "transfer": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 12,
+        "jobs": 18,
+        "paid": 65279,
+        "research": 0,
+        "solved": 18
+      },
+      "transfer-band-0": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-1": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-2": [
+        "solved",
+        "shape",
+        1586,
+        0
+      ],
+      "transfer-count-0": [
+        "solved",
+        "shape",
+        706,
+        0
+      ],
+      "transfer-count-1": [
+        "solved",
+        "shape",
+        706,
+        0
+      ],
+      "transfer-count-2": [
+        "solved",
+        "shape",
+        526,
+        0
+      ],
+      "transfer-nested-0": [
+        "solved",
+        "shape",
+        1968,
+        0
+      ],
+      "transfer-nested-1": [
+        "solved",
+        "shape",
+        2672,
+        0
+      ],
+      "transfer-nested-2": [
+        "solved",
+        "shape",
+        1436,
+        0
+      ],
+      "transfer-square-0": [
+        "solved",
+        "invention",
+        15813,
+        0
+      ],
+      "transfer-square-1": [
+        "solved",
+        "invention",
+        14559,
+        0
+      ],
+      "transfer-square-2": [
+        "solved",
+        "invention",
+        8195,
+        0
+      ],
+      "transfer-weighted-0": [
+        "solved",
+        "shape",
+        974,
+        0
+      ],
+      "transfer-weighted-1": [
+        "solved",
+        "shape",
+        974,
+        0
+      ],
+      "transfer-weighted-2": [
+        "solved",
+        "shape",
+        662,
+        0
+      ],
+      "transfer-window-0": [
+        "solved",
+        "shape",
+        4156,
+        0
+      ],
+      "transfer-window-1": [
+        "solved",
+        "shape",
+        3444,
+        0
+      ],
+      "transfer-window-2": [
+        "solved",
+        "shape",
+        3242,
+        0
+      ]
+    },
+    "memory": {
+      "adapt": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 6,
+        "paid": 197467,
+        "research": 0,
+        "solved": 5,
+        "unsolved": 1
+      },
+      "adapt-band-0": [
+        "solved",
+        "shape",
+        1783,
+        0
+      ],
+      "adapt-count-0": [
+        "solved",
+        "invention",
+        14490,
+        0
+      ],
+      "adapt-nested-0": [
+        "solved",
+        "invention",
+        2779,
+        0
+      ],
+      "adapt-square-0": [
+        "solved",
+        "invention",
+        15310,
+        0
+      ],
+      "adapt-weighted-0": [
+        "solved",
+        "invention",
+        63105,
+        0
+      ],
+      "adapt-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "compare": [
+        "solved",
+        "invention",
+        4542,
+        0
+      ],
+      "discover": [
+        "solved",
+        "invention",
+        3848,
+        0
+      ],
+      "generation": 0,
+      "practice": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 2,
+        "paid": 8390,
+        "research": 0,
+        "solved": 2
+      },
+      "state": "30efd8f1ac1060e746493be2a05b393c7c2d5c5017342b715b465aee97855be5",
+      "transfer": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 18,
+        "paid": 685012,
+        "research": 0,
+        "solved": 15,
+        "unsolved": 3
+      },
+      "transfer-band-0": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-1": [
+        "solved",
+        "shape",
+        1830,
+        0
+      ],
+      "transfer-band-2": [
+        "solved",
+        "shape",
+        1586,
+        0
+      ],
+      "transfer-count-0": [
+        "solved",
+        "invention",
+        13698,
+        0
+      ],
+      "transfer-count-1": [
+        "solved",
+        "invention",
+        12510,
+        0
+      ],
+      "transfer-count-2": [
+        "solved",
+        "invention",
+        6822,
+        0
+      ],
+      "transfer-nested-0": [
+        "solved",
+        "portfolio",
+        69784,
+        0
+      ],
+      "transfer-nested-1": [
+        "solved",
+        "portfolio",
+        91520,
+        0
+      ],
+      "transfer-nested-2": [
+        "solved",
+        "invention",
+        946,
+        0
+      ],
+      "transfer-square-0": [
+        "solved",
+        "invention",
+        14474,
+        0
+      ],
+      "transfer-square-1": [
+        "solved",
+        "invention",
+        13220,
+        0
+      ],
+      "transfer-square-2": [
+        "solved",
+        "invention",
+        7216,
+        0
+      ],
+      "transfer-weighted-0": [
+        "solved",
+        "invention",
+        54936,
+        0
+      ],
+      "transfer-weighted-1": [
+        "solved",
+        "invention",
+        52692,
+        0
+      ],
+      "transfer-weighted-2": [
+        "solved",
+        "invention",
+        41948,
+        0
+      ],
+      "transfer-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-1": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-2": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ]
+    },
+    "off": {
+      "adapt": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 6,
+        "paid": 295080,
+        "research": 0,
+        "solved": 4,
+        "unsolved": 2
+      },
+      "adapt-band-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "adapt-count-0": [
+        "solved",
+        "invention",
+        14336,
+        0
+      ],
+      "adapt-nested-0": [
+        "solved",
+        "invention",
+        2613,
+        0
+      ],
+      "adapt-square-0": [
+        "solved",
+        "invention",
+        15142,
+        0
+      ],
+      "adapt-weighted-0": [
+        "solved",
+        "invention",
+        62989,
+        0
+      ],
+      "adapt-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "compare": [
+        "solved",
+        "invention",
+        4396,
+        0
+      ],
+      "discover": [
+        "solved",
+        "invention",
+        3702,
+        0
+      ],
+      "generation": 0,
+      "practice": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 2,
+        "paid": 8098,
+        "research": 0,
+        "solved": 2
+      },
+      "state": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "transfer": {
+        "adopted": 0,
+        "certified": 0,
+        "checked_transfer": 0,
+        "jobs": 18,
+        "paid": 997973,
+        "research": 0,
+        "solved": 12,
+        "unsolved": 6
+      },
+      "transfer-band-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-band-1": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-band-2": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-count-0": [
+        "solved",
+        "invention",
+        13544,
+        0
+      ],
+      "transfer-count-1": [
+        "solved",
+        "invention",
+        12356,
+        0
+      ],
+      "transfer-count-2": [
+        "solved",
+        "invention",
+        6668,
+        0
+      ],
+      "transfer-nested-0": [
+        "solved",
+        "portfolio",
+        69618,
+        0
+      ],
+      "transfer-nested-1": [
+        "solved",
+        "portfolio",
+        91354,
+        0
+      ],
+      "transfer-nested-2": [
+        "solved",
+        "invention",
+        780,
+        0
+      ],
+      "transfer-square-0": [
+        "solved",
+        "invention",
+        14306,
+        0
+      ],
+      "transfer-square-1": [
+        "solved",
+        "invention",
+        13052,
+        0
+      ],
+      "transfer-square-2": [
+        "solved",
+        "invention",
+        7048,
+        0
+      ],
+      "transfer-weighted-0": [
+        "solved",
+        "invention",
+        61493,
+        0
+      ],
+      "transfer-weighted-1": [
+        "solved",
+        "invention",
+        59249,
+        0
+      ],
+      "transfer-weighted-2": [
+        "solved",
+        "invention",
+        48505,
+        0
+      ],
+      "transfer-window-0": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-1": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ],
+      "transfer-window-2": [
+        "unsolved",
+        null,
+        100000,
+        0
+      ]
+    }
+  },
+  "inputs": "a89d43721d3e4a7de076af673af4b0167635df89b380b0f2093258d281355729",
+  "release": "1.0.0-rc.1",
+  "seed": 1086173640177847190,
+  "solve": 100000
+}

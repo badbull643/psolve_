@@ -39,7 +39,10 @@ uniform predicate values by bounding each term over the full cell. It handles
 integer arithmetic, comparisons, conditional expressions, positive divisors,
 absolute values and bounded powers. Remainders and floor division simplify
 when varying coefficients are divisible by a constant denominator, or when a
-whole interval has a single quotient. Mixed signs may require more cuts.
+whole interval has a single quotient. [Inner counts](../engine/shape/projection.py) with conjunctions of affine
+integer inequalities are projected onto the outer cell. The kernel rounds
+integer endpoints in the direction required by the original inequalities
+and checks empty intersections. Mixed signs may require more cuts.
 An extremum is taken at an endpoint only when coefficient signs justify it.
 Sums use exact forward differences of a known polynomial. Empty extrema,
 unsupported syntax, excessive degree, oversized integers, unresolved regions

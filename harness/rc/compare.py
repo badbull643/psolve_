@@ -10,6 +10,9 @@ from hashlib import sha256
 from demo import demo, job
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from rc_worker import Session, VERSION
+from shape import learn, programs
+from psolve.universal_discovery import Meter
+from unittest.mock import patch
 
 ARMS = ('full','fixed','memory','direct','off')
 SOLVE = 100000
@@ -43,6 +46,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',required=True,type=Path)
     p.add_argument('--seed',required=True,type=int)
+    p.add_argument('--challenge',action='store_true',
+                   help='include a supplied priority control and a larger fixed study allowance')
     args=p.parse_args()
     args.out.mkdir(parents=True)
     lessons=list(demo())[:2]
@@ -53,15 +58,22 @@ def main():
     (args.out/'cases.json').write_text(inputs)
     summary=dict(release=VERSION,seed=args.seed,inputs=sha256(inputs.encode()).hexdigest(),
                  solve=SOLVE,adapt=STUDY,arms={})
-    for arm in ARMS:
+    arms = ARMS+('priority','wide') if args.challenge else ARMS
+    # Give a stationary researcher the specific preference the release
+    # learned in the first comparison. No practice charge for writing it.
+    prior = programs.rewrite(programs.SEED,'mod',['list','stride',programs.recurrence()],Meter(50000))
+    for arm in arms:
         stats=summary['arms'][arm]={}
         db=args.out/(arm+'.db')
         path=args.out/'mission.json'
         for phase,x in tasks:
             path.write_text(json.dumps(x['mission']))
-            mode = 'frozen' if phase=='transfer' and arm in ('memory','fixed','full') else arm
-            allowance = dict(practice=240000,adapt=STUDY,transfer=0)[phase]
-            with Session(db) as s:
+            mode = 'fixed' if arm in ('priority','wide') else arm
+            if phase=='transfer' and mode in ('memory','fixed','full'):
+                mode='frozen'
+            allowance = dict(practice=240000,adapt=120000 if arm=='wide' else STUDY,transfer=0)[phase]
+            generator = prior if arm=='priority' else programs.SEED
+            with patch.object(learn,'SEED',generator), Session(db) as s:
                 before=s.status()['digest']
                 row=s.process(path,SOLVE,reference=x['reference'],record=x['id'],details=True,
                               mode=mode,research=allowance,remaining=64)

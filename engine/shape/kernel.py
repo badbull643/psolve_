@@ -107,6 +107,10 @@ def expression(node, var, x, n, m):
         v = args[0].atom
         return v if type(v) is bool else poly([v])
 
+    if op == 'count' and var is not None:
+        from .projection import project
+        return project(node,var,x,n,m)
+
     def read(i):
         return expression(args[i], var, x, n, m)
 

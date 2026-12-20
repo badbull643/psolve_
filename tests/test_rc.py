@@ -54,6 +54,19 @@ class Cover(unittest.TestCase):
             for kind,fn in [('minimum',min),('maximum',max),('total',sum)]:
                 self.answer(mission(f'{kind}({domain},{expr},{guard})'),fn(xs))
 
+    def test_nested_integer_projection(self):
+        rng = random.Random(329876)
+        for _ in range(50):
+            a,b,c,d = [rng.randint(1,8) for _ in range(4)]
+            e = rng.randint(-20,20)
+            term = (f'total(i,integers(-12,23),count(j,integers(-i-2,i+5),'
+                    f'{a}*j>{b}*i+{e} and {c}*j<={d}*i+2))')
+            ref = sum(a*j>b*i+e and c*j<=d*i+2
+                      for i in range(-12,24) for j in range(-i-2,i+6))
+            self.answer(mission(term), ref)
+        v=total('count(j,integers(0,i),j*j<i)')
+        self.assertNotIn('answer',kernel.attempt(v,programs.DIRECT,10000))
+
     def test_boundaries(self):
         for op,k in [('<',360),('<=',361)]:
             ev = self.answer(total(f'if_(i*i{op}19*19*19*19,1,2)',102571),205142-k)
