@@ -1,0 +1,426 @@
+{
+  "arms": {
+    "control": {
+      "from_open": 0,
+      "paid": 62562371,
+      "paid_training": 2979,
+      "research_training": 0,
+      "second_attempt": 0,
+      "solved": 24,
+      "unsolved": 56
+    },
+    "fixed": {
+      "from_open": 36,
+      "paid": 26190955,
+      "paid_training": 2807317,
+      "research_training": 1923849,
+      "second_attempt": 0,
+      "solved": 59,
+      "unsolved": 13,
+      "wrong": 8
+    },
+    "fresh": {
+      "from_open": 36,
+      "paid": 26615510,
+      "paid_training": 2807317,
+      "research_training": 1923849,
+      "second_attempt": 0,
+      "solved": 59,
+      "unsolved": 13,
+      "wrong": 8
+    },
+    "learn": {
+      "from_open": 22,
+      "paid": 36262708,
+      "paid_training": 2807317,
+      "research_training": 1923849,
+      "second_attempt": 0,
+      "solved": 45,
+      "unsolved": 27,
+      "wrong": 8
+    },
+    "memory": {
+      "from_open": 36,
+      "paid": 26615510,
+      "paid_training": 750192,
+      "research_training": 0,
+      "second_attempt": 0,
+      "solved": 59,
+      "unsolved": 13,
+      "wrong": 8
+    },
+    "off": {
+      "from_open": 0,
+      "paid": 62562371,
+      "paid_training": 2807317,
+      "research_training": 1923849,
+      "second_attempt": 0,
+      "solved": 24,
+      "unsolved": 56
+    },
+    "plain": {
+      "from_open": 0,
+      "paid": 54730314,
+      "paid_training": 2807317,
+      "research_training": 1923849,
+      "second_attempt": 0,
+      "solved": 24,
+      "unsolved": 48,
+      "wrong": 8
+    }
+  },
+  "comparisons": {
+    "control": {
+      "cheaper_wins": [],
+      "gained": [
+        "wedge-0",
+        "mirror-0",
+        "peak-1",
+        "mirror-1",
+        "wedge-1",
+        "wedge-2",
+        "peak-2",
+        "mirror-2",
+        "mirror-3",
+        "wedge-3",
+        "mirror-4",
+        "wedge-4",
+        "peak-5",
+        "mirror-5",
+        "wedge-5",
+        "wedge-6",
+        "moments-6",
+        "mirror-6",
+        "mirror-7",
+        "moments-7",
+        "wedge-7"
+      ],
+      "lost": [],
+      "same_solved": 24
+    },
+    "fixed": {
+      "cheaper_wins": [
+        "wedge-0",
+        "mirror-0",
+        "clocks-0",
+        "peak-1",
+        "mirror-1",
+        "clocks-1",
+        "wedge-1",
+        "wedge-2",
+        "peak-2",
+        "clocks-2",
+        "mirror-2",
+        "clocks-3",
+        "mirror-3",
+        "wedge-3",
+        "mirror-4",
+        "wedge-4",
+        "clocks-4",
+        "peak-5",
+        "mirror-5",
+        "wedge-5",
+        "wedge-6",
+        "clocks-6",
+        "mirror-6",
+        "mirror-7",
+        "clocks-7",
+        "wedge-7"
+      ],
+      "gained": [],
+      "lost": [
+        "alternating-0",
+        "moments-0",
+        "moments-1",
+        "alternating-1",
+        "moments-2",
+        "alternating-2",
+        "alternating-3",
+        "moments-3",
+        "moments-4",
+        "alternating-4",
+        "alternating-5",
+        "moments-5",
+        "alternating-6",
+        "alternating-7"
+      ],
+      "same_solved": 45
+    },
+    "fresh": {
+      "cheaper_wins": [
+        "clocks-0",
+        "mirror-1",
+        "clocks-1",
+        "clocks-2",
+        "mirror-2",
+        "clocks-3",
+        "mirror-3",
+        "mirror-4",
+        "clocks-4",
+        "clocks-5",
+        "mirror-5",
+        "clocks-6",
+        "mirror-6",
+        "mirror-7",
+        "clocks-7",
+        "moments-7"
+      ],
+      "gained": [],
+      "lost": [
+        "alternating-0",
+        "moments-0",
+        "moments-1",
+        "alternating-1",
+        "moments-2",
+        "alternating-2",
+        "alternating-3",
+        "moments-3",
+        "moments-4",
+        "alternating-4",
+        "alternating-5",
+        "moments-5",
+        "alternating-6",
+        "alternating-7"
+      ],
+      "same_solved": 45
+    }
+  },
+  "families": {
+    "alternating": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "unsolved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "clocks": {
+      "control": {
+        "solved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "solved": 8
+      },
+      "plain": {
+        "solved": 8
+      }
+    },
+    "delayed": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "wrong": 8
+      },
+      "fresh": {
+        "wrong": 8
+      },
+      "learn": {
+        "wrong": 8
+      },
+      "memory": {
+        "wrong": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "wrong": 8
+      }
+    },
+    "intercepts": {
+      "control": {
+        "solved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "solved": 8
+      },
+      "plain": {
+        "solved": 8
+      }
+    },
+    "mirror": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "moments": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 2,
+        "unsolved": 6
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "peak": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 3,
+        "unsolved": 5
+      },
+      "fresh": {
+        "solved": 3,
+        "unsolved": 5
+      },
+      "learn": {
+        "solved": 3,
+        "unsolved": 5
+      },
+      "memory": {
+        "solved": 3,
+        "unsolved": 5
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "squarefront": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "unsolved": 8
+      },
+      "fresh": {
+        "unsolved": 8
+      },
+      "learn": {
+        "unsolved": 8
+      },
+      "memory": {
+        "unsolved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "walks": {
+      "control": {
+        "solved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "solved": 8
+      },
+      "plain": {
+        "solved": 8
+      }
+    },
+    "wedge": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    }
+  },
+  "inputs": "87a5faa1a753fa9ca50ca43147b79df5a1b5e5510a97f4fe9527ec750f893ee2"
+}

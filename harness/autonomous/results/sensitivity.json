@@ -1,0 +1,90 @@
+{
+  "flat": {
+    "test": {
+      "digest": "c6972b77e82735aa844401e69bc4bd682c89c7cfc71202981407e599202d6ad4",
+      "inquiry": 12,
+      "n": 36,
+      "paid": 24399368,
+      "research": 0,
+      "solved": 12,
+      "submitted": 12,
+      "wrong": 0
+    },
+    "train": {
+      "digest": "c6972b77e82735aa844401e69bc4bd682c89c7cfc71202981407e599202d6ad4",
+      "inquiry": 0,
+      "n": 3,
+      "paid": 3392929,
+      "research": 392929,
+      "solved": 0,
+      "submitted": 0,
+      "wrong": 0
+    }
+  },
+  "fresh": {
+    "test": {
+      "digest": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "inquiry": 12,
+      "n": 36,
+      "paid": 24793076,
+      "research": 0,
+      "solved": 12,
+      "submitted": 12,
+      "wrong": 0
+    },
+    "train": {
+      "digest": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "inquiry": 1,
+      "n": 3,
+      "paid": 2051356,
+      "research": 0,
+      "solved": 1,
+      "submitted": 1,
+      "wrong": 0
+    }
+  },
+  "live": {
+    "test": {
+      "digest": "f91aa03f07ecedb96dbac647e8da3b397509c2d3c4c55e70c1e58457d19a8573",
+      "inquiry": 36,
+      "n": 36,
+      "paid": 1444666,
+      "research": 0,
+      "solved": 36,
+      "submitted": 36,
+      "wrong": 0
+    },
+    "train": {
+      "digest": "f91aa03f07ecedb96dbac647e8da3b397509c2d3c4c55e70c1e58457d19a8573",
+      "inquiry": 0,
+      "n": 3,
+      "paid": 3042861,
+      "research": 42861,
+      "solved": 0,
+      "submitted": 0,
+      "wrong": 0
+    }
+  },
+  "rc1": {
+    "test": {
+      "digest": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "inquiry": 0,
+      "n": 36,
+      "paid": 36000000,
+      "research": 0,
+      "solved": 0,
+      "submitted": 0,
+      "wrong": 0
+    },
+    "train": {
+      "digest": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+      "inquiry": 0,
+      "n": 3,
+      "paid": 3000000,
+      "research": 0,
+      "solved": 0,
+      "submitted": 0,
+      "wrong": 0
+    }
+  }
+}

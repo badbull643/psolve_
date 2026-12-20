@@ -1,0 +1,266 @@
+{
+  "arms": {
+    "control": {
+      "from_open": 0,
+      "paid": 32605861,
+      "paid_training": 2979,
+      "research_training": 0,
+      "second_attempt": 0,
+      "solved": 16,
+      "unsolved": 32
+    },
+    "fixed": {
+      "from_open": 29,
+      "paid": 13368601,
+      "paid_training": 3380038,
+      "research_training": 2761351,
+      "second_attempt": 0,
+      "solved": 29,
+      "unsolved": 11,
+      "wrong": 8
+    },
+    "fresh": {
+      "from_open": 29,
+      "paid": 13448078,
+      "paid_training": 3380038,
+      "research_training": 2761351,
+      "second_attempt": 0,
+      "solved": 29,
+      "unsolved": 11,
+      "wrong": 8
+    },
+    "learn": {
+      "from_open": 29,
+      "paid": 17326047,
+      "paid_training": 3380038,
+      "research_training": 2761351,
+      "second_attempt": 30,
+      "solved": 29,
+      "unsolved": 11,
+      "wrong": 8
+    },
+    "memory": {
+      "from_open": 29,
+      "paid": 13448078,
+      "paid_training": 750192,
+      "research_training": 0,
+      "second_attempt": 0,
+      "solved": 29,
+      "unsolved": 11,
+      "wrong": 8
+    },
+    "off": {
+      "from_open": 0,
+      "paid": 32605861,
+      "paid_training": 3380038,
+      "research_training": 2761351,
+      "second_attempt": 0,
+      "solved": 16,
+      "unsolved": 32
+    },
+    "plain": {
+      "from_open": 8,
+      "paid": 24363707,
+      "paid_training": 3380038,
+      "research_training": 2761351,
+      "second_attempt": 0,
+      "solved": 16,
+      "unsolved": 24,
+      "wrong": 8
+    }
+  },
+  "comparisons": {
+    "control": {
+      "cheaper_wins": [
+        "intervals-0",
+        "intervals-1",
+        "intervals-2",
+        "intervals-3",
+        "intervals-4",
+        "intervals-5",
+        "intervals-6",
+        "intervals-7"
+      ],
+      "gained": [
+        "middle-0",
+        "packages-0",
+        "middle-1",
+        "packages-1",
+        "middle-2",
+        "middle-3",
+        "packages-4",
+        "middle-4",
+        "middle-5",
+        "packages-5",
+        "middle-6",
+        "middle-7",
+        "packages-7"
+      ],
+      "lost": [],
+      "same_solved": 16
+    },
+    "fixed": {
+      "cheaper_wins": [
+        "packages-0",
+        "ripple-5"
+      ],
+      "gained": [],
+      "lost": [],
+      "same_solved": 29
+    },
+    "fresh": {
+      "cheaper_wins": [
+        "packages-0",
+        "ripple-5"
+      ],
+      "gained": [],
+      "lost": [],
+      "same_solved": 29
+    }
+  },
+  "families": {
+    "divisors": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "unsolved": 8
+      },
+      "fresh": {
+        "unsolved": 8
+      },
+      "learn": {
+        "unsolved": 8
+      },
+      "memory": {
+        "unsolved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "intervals": {
+      "control": {
+        "solved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "solved": 8
+      },
+      "plain": {
+        "solved": 8
+      }
+    },
+    "middle": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "packages": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "solved": 5,
+        "unsolved": 3
+      },
+      "fresh": {
+        "solved": 5,
+        "unsolved": 3
+      },
+      "learn": {
+        "solved": 5,
+        "unsolved": 3
+      },
+      "memory": {
+        "solved": 5,
+        "unsolved": 3
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "unsolved": 8
+      }
+    },
+    "ripple": {
+      "control": {
+        "solved": 8
+      },
+      "fixed": {
+        "solved": 8
+      },
+      "fresh": {
+        "solved": 8
+      },
+      "learn": {
+        "solved": 8
+      },
+      "memory": {
+        "solved": 8
+      },
+      "off": {
+        "solved": 8
+      },
+      "plain": {
+        "solved": 8
+      }
+    },
+    "saturation": {
+      "control": {
+        "unsolved": 8
+      },
+      "fixed": {
+        "wrong": 8
+      },
+      "fresh": {
+        "wrong": 8
+      },
+      "learn": {
+        "wrong": 8
+      },
+      "memory": {
+        "wrong": 8
+      },
+      "off": {
+        "unsolved": 8
+      },
+      "plain": {
+        "wrong": 8
+      }
+    }
+  },
+  "inputs": "375d1de61592b3ffe81d79f1bbcf3cbfea4f43b2e2d1d5a58eb57fa0f151b9e6"
+}

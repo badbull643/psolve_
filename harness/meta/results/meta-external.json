@@ -1,0 +1,20 @@
+{
+  "control": {
+    "final": "4a81e3702a41cd51ec1c628c91a347e7f949e1b3a346d4d26d1b949a5544d908",
+    "meta": 0,
+    "paid": 12395914,
+    "rejected": 0,
+    "research": 0,
+    "solved": 191,
+    "wrong": 0
+  },
+  "learn": {
+    "final": "c55571a6dfc6d6fee6d77a786693830f172b50af90adce2c70509e9568537c5a",
+    "meta": 0,
+    "paid": 12501205,
+    "rejected": 0,
+    "research": 0,
+    "solved": 191,
+    "wrong": 0
+  }
+}

@@ -1,0 +1,5 @@
+# Separate confirmation after the initial draw
+
+Keep the original score at 465e98a. The initial selection rewarded one mutated agent for crashing cheaply on an unsolved replay. Any faulty challenger now loses eligibility and a replay loss vetoes a promotion. Compare costs only on successful fits. The deployed candidate now reserves two thirds of its route for the original researcher if the acquired one fails. Every preceding failure is charged. An additional empirical challenge crosses the scale of the largest remaining literal when that scale exceeds the original sample range. This decision was informed by the delayed cases. It offers no proof against later changes.
+
+Reacquire on the identical training sequence and seal the new states. Rerun the 80 original questions as exposed regression only. Then score at least six other families of eight, drawn after the new seal with the same seven arms, same resources and same primary comparison. Include a challenge with a change that is not a literal threshold. No engine changes after this freeze. The first score and errors remain primary and must be reported regardless of outcome.
