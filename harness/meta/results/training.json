@@ -1,0 +1,17 @@
+{
+  "cap": 1000000,
+  "databases": {
+    "control": "ecc6420b9b889d0a030149b8922b6f171ffefb7fdb2f627f6ed5d48a3f999595",
+    "empty": "6b7a73864a743cdf86cd349e0c9e1c0661de17ba84ce12221b9891a1af4b30d1",
+    "learn": "4ab7c2c383c7ec7cc329d161f82cfe65b64f2dd7851e891edf1fba9ed4cf955e",
+    "memory": "189970ca0ab6f3ec4fd7c6fcd2d8db95bb7934bce10b4076ab248bf10995eed8"
+  },
+  "inputs": "eee820827182aef840efc840357037d7902a9e05319c4f5ae797a94e6d6fe175",
+  "receipts": {
+    "control": "a838e12bbd7da825bea1d9ef0d64eeab68949e2a84b5182f45c527a73f02c677",
+    "empty": "bdb26c85df93cb3889002628077dc1faadf238e058bfbc261e576229c3344a12",
+    "learn": "0a3dbb2cc494873fcc501864f364d1a76af6a0158e7ff6ee5521c6ce3fa70889",
+    "memory": "1f09cba6a14e295d3ef91fe2e19ee66bdeb23b7fbe1d0a4f4e5f71a2d9439243"
+  },
+  "seed": 4216337279739926475
+}

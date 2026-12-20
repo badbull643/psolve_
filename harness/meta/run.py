@@ -15,7 +15,7 @@ TRAIN = {'control': ('research','full'), 'learn': ('meta','full'),
          'memory': ('meta','memory'), 'empty': ('meta','frozen')}
 TEST = {'control': ('control','research','frozen'), 'learn': ('learn','meta','frozen'),
         'static': ('learn','meta','static'), 'fixed': ('learn','meta','fixed'),
-        'greedy': ('learn','meta','greedy'), 'memory': ('memory','meta','memory'),
+        'greedy': ('learn','meta','greedy'), 'memory': ('memory','meta','frozen'),
         'empty': ('empty','meta','frozen'), 'rebuild': ('learn','meta','rebuild'),
         'base-fresh': ('control','research','fresh')}
 CAP = 1_000_000
