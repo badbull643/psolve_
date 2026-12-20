@@ -4,6 +4,10 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## Open-ended invention experiment
+
+The opt-in `python3 solve.py open --help` worker can rewrite its research program and test successors. It extrapolates from experiments and can make wrong submissions. Keep an independent answer checker. See [the two prospective comparisons](docs/OPEN.md) for the program it invented, the failure that affected selection, and the difference between adding a solver and improving how it learns.
+
 ## Research program synthesis
 
 The opt-in `python3 solve.py meta --help` worker constructs structural questions, runs counterfactual experiments and synthesises programs that propose other programs. Read the [family transfer results and replay guide](docs/META.md) for the boundary between supplied mathematics and acquired procedures. The existing `research` worker remains the independent control.
