@@ -1,0 +1,10 @@
+{
+  "kind": "decision",
+  "subject": "Do the two sensors disagree?",
+  "rows": [
+    {"x": [0,0], "allow": ["no"]},
+    {"x": [0,1], "allow": ["yes"]},
+    {"x": [1,0], "allow": ["yes"]},
+    {"x": [1,1], "allow": ["no"]}
+  ]
+}

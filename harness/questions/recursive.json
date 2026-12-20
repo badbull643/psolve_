@@ -1,0 +1,7 @@
+{
+  "kind": "inspect",
+  "subject": [2,[3,4],[3,4]],
+  "program": ["if",["islist","$subject"],
+    ["fold","$subject",0,["+", "$acc", ["request",["list","inspect","$it","$self"]]]],
+    "$subject"]
+}

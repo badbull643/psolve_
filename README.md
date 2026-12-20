@@ -4,6 +4,19 @@ PSolver is a mathematical problem solver built on B objects. By default, it runs
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
 
+## PSolver 1.01 release candidate
+
+The [question worker](docs/QUESTIONS.md) can ask about arbitrary supplied
+data, its own programs and previous questions. It shares subquestions,
+learns where to look first and can investigate between jobs.
+
+```sh
+mkdir -p scratch
+python3 solve.py rc --db scratch/q.db --ask harness/questions/decision.json --budget 10000
+python3 solve.py rc --db scratch/q.db --study --rounds 4 --budget 50000
+python3 solve.py rc --db scratch/q.db --questions
+```
+
 ## PSolver 1.0 release candidate
 
 The [integrated CPU worker](docs/RC.md) investigates why a calculation
@@ -14,8 +27,8 @@ and when a supplied preference matched it.
 
 ```sh
 mkdir -p scratch
-python3 harness/rc/demo.py | python3 solve.py rc --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
-python3 solve.py rc --db scratch/rc.db --status --history 2
+python3 harness/rc/demo.py | python3 solve.py rc10 --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
+python3 solve.py rc10 --db scratch/rc.db --status --history 2
 ```
 
 ## Open-ended invention experiment

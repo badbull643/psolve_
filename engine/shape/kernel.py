@@ -179,6 +179,8 @@ def partition(question, cell, policy, m, ev):
         ev['questions'].append(info)
     if question.op not in ev['obstructions']:
         ev['obstructions'].append(question.op)
+    if 'residual' in ev:
+        ev['residual'] = dict(info, coefficients=list(p))
     env = {'$'+key: value for key, value in info.items()}
 
     def observe(i):
@@ -255,9 +257,11 @@ def evaluate(tree, policy, m, ev):
     return total
 
 
-def attempt(mission, policy, cap):
+def attempt(mission, policy, cap, *, explain=False):
     m = Meter(cap)
     ev = dict(questions=[], obstructions=[], cells=0, splits=0)
+    if explain:
+        ev['residual'] = None
     result = dict(name='shape', status='no_candidate', evidence=ev)
     try:
         require(mission.get('kind') == 'evaluate', 'need evaluation')

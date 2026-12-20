@@ -51,7 +51,11 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
 
 def main():
     if sys.argv[1:2] == ['rc']:
+        import questions_worker
+        return questions_worker.main(sys.argv[2:])
+    if sys.argv[1:2] == ['rc10']:
         import rc_worker
+        rc_worker.Session.command='rc10'
         return rc_worker.main(sys.argv[2:])
     if sys.argv[1:2] == ['open']:
         import open_worker

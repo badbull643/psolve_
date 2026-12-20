@@ -63,7 +63,15 @@ def run(mission, d, cap, mode):
         return trial
     choices = [(k, x) for k, x in d['methods'].items()
                if not x['disabled'] and any(op in x['scope'] for op in ev['obstructions'])]
-    choices.sort(key=lambda pair: (-pair[1]['uses'], -pair[1]['serial'], pair[0]))
+    # A later question policy gets the first trial only on the structure
+    # for which it completed a cover. Other specialists remain fallbacks.
+    q=ev['questions'][0]
+    def rank(pair):
+        key,item=pair
+        generation=(item.get('question_generation',0)
+                    if item.get('trigger')==[q['op'],q['degree']] else 0)
+        return -generation,-item['uses'],-item['serial'],key
+    choices.sort(key=rank)
     tried = []
     for key, item in choices[:4]:
         if left <= 0:

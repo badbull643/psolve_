@@ -87,7 +87,8 @@ class Session(open_worker.Session):
                 elif shape.get('check') == 'pass' and ev['novel']:
                     entry['uses'] += 1
                     study['shape_verified_use'] = method
-            if not bad and mode!='memory' and shape['status']!='candidate':
+            if (not bad and mode!='memory' and shape['status']!='candidate'
+                    and not study.get('question_covered')):
                 learn.enqueue(d,self.statement,ev)
                 study['shape_queued'] = ev['task']
                 if remaining:

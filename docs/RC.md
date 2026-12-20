@@ -1,16 +1,16 @@
 # PSolver 1.0.0-rc.1
 
 A CPU research candidate for Python 3.12 with no third-party dependencies.
-Use a fresh database. The original commands and default solver are preserved.
+Use a fresh database. On the 1.01 branch use rc10 for this worker. The default solver is preserved.
 
 ```sh
 mkdir -p scratch
-python3 harness/rc/demo.py | python3 solve.py rc --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
-python3 solve.py rc --db scratch/rc.db --status --history 2
-python3 solve.py rc --db scratch/rc.db --snapshot first
-python3 solve.py rc --db scratch/rc.db --study --budget 250000
-python3 solve.py rc --db scratch/rc.db --restore first
-python3 solve.py rc --db scratch/rc.db --rollback
+python3 harness/rc/demo.py | python3 solve.py rc10 --db scratch/rc.db --stream --per-task 100000 --budget 1500000 --research-budget 1000000
+python3 solve.py rc10 --db scratch/rc.db --status --history 2
+python3 solve.py rc10 --db scratch/rc.db --snapshot first
+python3 solve.py rc10 --db scratch/rc.db --study --budget 250000
+python3 solve.py rc10 --db scratch/rc.db --restore first
+python3 solve.py rc10 --db scratch/rc.db --rollback
 ```
 
 Follow the [V1 formats](V1.md) for missions, queues and streams. Training
