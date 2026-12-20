@@ -1,0 +1,38 @@
+{
+  "control": {
+    "final": "4f4589df0ce87d53fed6c20ed5af2a68f19daef73c69be09eb854d68437dfab4",
+    "meta": 0,
+    "paid": 9659045,
+    "rejected": 0,
+    "research": 17584,
+    "solved": 1,
+    "wrong": 0
+  },
+  "empty": {
+    "final": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+    "meta": 9,
+    "paid": 2610787,
+    "rejected": 0,
+    "research": 0,
+    "solved": 9,
+    "wrong": 0
+  },
+  "learn": {
+    "final": "e49a99f462d49e35ffda80f7bfafecdc1f87f76963e512ddddfdd6e103af9b47",
+    "meta": 10,
+    "paid": 5733639,
+    "rejected": 0,
+    "research": 5456795,
+    "solved": 10,
+    "wrong": 0
+  },
+  "memory": {
+    "final": "167c408bd7d1626692bebfc428aab02681ed4353e855cecaecddf0a10f797993",
+    "meta": 9,
+    "paid": 2610787,
+    "rejected": 0,
+    "research": 0,
+    "solved": 9,
+    "wrong": 0
+  }
+}

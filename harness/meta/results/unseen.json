@@ -1,0 +1,172 @@
+{
+  "cap": 1000000,
+  "comparisons": {
+    "base-fresh": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 0,
+        "signed_cycle": 0,
+        "terrace": 0,
+        "voting": 0,
+        "weighted_tree": 0,
+        "windows": 10
+      },
+      "gained": 0,
+      "lost": 0,
+      "solved": 10,
+      "work": 71401371,
+      "wrong": 0
+    },
+    "control": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 0,
+        "signed_cycle": 0,
+        "terrace": 0,
+        "voting": 0,
+        "weighted_tree": 0,
+        "windows": 10
+      },
+      "gained": 0,
+      "lost": 0,
+      "solved": 10,
+      "work": 71383489,
+      "wrong": 0
+    },
+    "empty": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 8,
+        "weighted_tree": 10,
+        "windows": 8
+      },
+      "gained": 48,
+      "lost": 2,
+      "solved": 56,
+      "work": 28329354,
+      "wrong": 0
+    },
+    "fixed": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 8,
+        "weighted_tree": 10,
+        "windows": 8
+      },
+      "gained": 48,
+      "lost": 2,
+      "solved": 56,
+      "work": 28329354,
+      "wrong": 0
+    },
+    "greedy": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 10,
+        "weighted_tree": 10,
+        "windows": 10
+      },
+      "gained": 50,
+      "lost": 0,
+      "solved": 60,
+      "work": 21349960,
+      "wrong": 0
+    },
+    "learn": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 10,
+        "weighted_tree": 10,
+        "windows": 10
+      },
+      "gained": 50,
+      "lost": 0,
+      "solved": 60,
+      "work": 21836825,
+      "wrong": 0
+    },
+    "memory": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 8,
+        "weighted_tree": 10,
+        "windows": 8
+      },
+      "gained": 48,
+      "lost": 2,
+      "solved": 56,
+      "work": 28329354,
+      "wrong": 0
+    },
+    "rebuild": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 7,
+        "weighted_tree": 10,
+        "windows": 10
+      },
+      "gained": 47,
+      "lost": 0,
+      "solved": 57,
+      "work": 41590430,
+      "wrong": 0
+    },
+    "static": {
+      "by_family": {
+        "annulus": 0,
+        "assignment": 0,
+        "curvature": 10,
+        "signed_cycle": 10,
+        "terrace": 10,
+        "voting": 10,
+        "weighted_tree": 10,
+        "windows": 10
+      },
+      "gained": 50,
+      "lost": 0,
+      "solved": 60,
+      "work": 21323642,
+      "wrong": 0
+    }
+  },
+  "experiments": {
+    "applications": 60,
+    "blend": 2,
+    "both_checked": 60,
+    "different_order": 44,
+    "execution": 674136,
+    "experimented": 60,
+    "generated_more_than_two": 60,
+    "new_cheaper_execution": 43,
+    "new_cheaper_net": 0,
+    "selected_new": 31,
+    "static_execution": 713623
+  },
+  "inputs": "cea4a7327a58f78fc868636bbb53f5d0739ca86b1b3734610d1220785e0cc32c"
+}
