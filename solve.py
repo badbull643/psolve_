@@ -1,5 +1,7 @@
 """Solve one problem: start its boundary process, hand the engine a handle to it, print the report.
 
+    python3 solve.py research --help  (autonomous discovery)
+    python3 solve.py full --help  (release candidate)
     python3 solve.py v2 --help  (persistent named operations)
     python3 solve.py v1 --help  (persistent CPU engine)
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
@@ -45,6 +47,12 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
 
 
 def main():
+    if sys.argv[1:2] == ['research']:
+        import research
+        return research.main(sys.argv[2:])
+    if sys.argv[1:2] == ['full']:
+        import full
+        return full.main(sys.argv[2:])
     if sys.argv[1:2] == ['v2']:
         import v2
         return v2.main(sys.argv[2:])

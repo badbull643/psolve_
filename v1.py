@@ -59,6 +59,17 @@ class Session:
     command = 'v1'
     default_mode = 'live'
 
+    def solve_job(self, boundary, mission, state, requested, budget, **options):
+        report = entry.solve(boundary, budget, **options)
+        self.finish_solve(boundary, mission, report, state, requested, budget)
+        return report
+
+    def finish_solve(self, boundary, mission, report, state, mode, budget):
+        """Optional continuation within this job and its original boundary."""
+
+    def review(self, state, report, study, mode, remaining, bad):
+        """Optional post-grading research within the session transaction."""
+
     def configure(self, state, mode):
         return mode, None
 
@@ -132,9 +143,9 @@ class Session:
                           experiments=False) as boundary:
                 if boundary.statement() != mission:
                     raise ValueError('mission changed while opening')
-                report = entry.solve(boundary, budget, book=book, record=record or path.stem,
-                                     invent=True, memory=state['memory'], prior=state['prior'],
-                                     policies=policies, library=library)
+                report = self.solve_job(boundary, mission, state, requested, budget, book=book,
+                                        record=record or path.stem, invent=True, memory=state['memory'],
+                                        prior=state['prior'], policies=policies, library=library)
             if not 0 <= report['paid'] <= budget:
                 raise RuntimeError('invalid solver charge')
             ops = list(continual.operations(report))
@@ -177,6 +188,7 @@ class Session:
                 study['work'] += naming['work']
                 if naming['work']:
                     study.setdefault('ledger', {})['naming'] = naming['work']
+            self.review(state, report, study, requested, research-study['work'], bad)
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
             if invention.digest(state) != digest:
@@ -203,6 +215,8 @@ class Session:
                     summary['investigation'] = dict(probe=ev.get('probe_work', 0),
                         attempts=[dict(method=t['repair'], reason=t['reason'],
                                        declined=t.get('declined')) for t in ev.get('triggers', [])])
+            if 'extension' in report:
+                summary['extension'] = report['extension']
             self.log(summary)
             if 'answer' in report:
                 summary['answer'] = report['answer']
