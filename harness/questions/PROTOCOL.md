@@ -35,3 +35,20 @@ Retain the per-job outcomes and costs for every arm, state and case hashes,
 promotion evidence and seed in the repository. Full event receipts and
 databases remain local. Run the exposed regression suite separately.
 Do not tune the engine or change settings during the draw.
+
+## RC2 follow-up
+
+The first [frozen draw](results/first.json) at 1c88f93 gave full 22/24,
+recursive 24/24 and rc10 11/24. On frozen-square-3 and frozen-cube-3 a
+shifted lower bound caused a false repeat. Each failed trial spent the
+remaining shape budget on subdivisions. RC2 compiles an extra check of
+the remaining difference witnesses before splitting on an apparent match.
+This is supplied knowledge. Keep the learned position order.
+
+Commit that revision before running the exposed seed 2277066065109795096
+as a regression and one fresh 63-bit draw. Keep all seven arms, the same
+generator, caps and order. Add wide10 for a sensitivity check, giving the
+old researcher up to 240,000 study units per learning job. Its original
+18,000-unit allowance yielded no verified transfers in the first draw.
+Compare full with recursive separately on both checked solves and total
+work. All tuning examples and the entire first draw are exposed.

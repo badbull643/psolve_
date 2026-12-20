@@ -1,4 +1,4 @@
-# PSolver 1.01-rc.1
+# PSolver 1.01-rc.2
 
 This CPU candidate adds persistent recursive questions to the
 [1.0 engine](RC.md). Python 3.12 and the standard library suffice.
@@ -97,7 +97,9 @@ shift. The difference P(t+k) − P(t) has degree at most degree(P) − 1.
 Testing degree(P) consecutive positions suffices by finite differences,
 or all overlapping positions if fewer. An observed difference supplies
 an exact counterexample site to the next experiment. The compiled program
-contains positions to read and searches for the shift afresh. An erroneous
+tries those positions first and searches for the shift afresh. Starting
+with RC2, any apparent match has to pass the remaining difference checks
+on the new interval before it can trigger a partition. An erroneous
 proposal can still fail. The original partition kernel has to prove a complete
 cover before a method enters the library, and checks it again on every job.
 Failed external checks quarantine the method during live learning.

@@ -6,8 +6,8 @@ import unittest
 
 import questions_worker as worker
 import rc_worker
-from questions import graph
-from shape import learn
+from questions import graph, scientist
+from shape import learn, kernel
 from tests.test_full import mission
 from tests.test_meta import trial
 
@@ -87,6 +87,16 @@ class Questions(unittest.TestCase):
         n['spec']['subject']='mutated'
         with self.assertRaises(ValueError):
             graph.check(self.g.d)
+
+    def test_recheck_aliases_before_partition(self):
+        for degree,site,lo,n,k,p in [(2,1,1,85731,58,23),(3,2,0,71618,60,13)]:
+            v=mission(f'total(i,integers({lo},n),({k}*i**{degree})%{k*p})',n=n)
+            # Position alone would stop at a false repeat after the origin shifts.
+            program=scientist.instruction([site],degree)
+            row=kernel.attempt(v,program,6000)
+            self.assertEqual(row['answer'],sum(k*(i**degree%p) for i in range(lo,n+1)))
+            self.assertEqual(row['evidence']['questions'][0]['action'],['stride',p])
+            self.assertEqual(row['evidence']['splits'],1)
 
     def test_queue_priority(self):
         g=self.g

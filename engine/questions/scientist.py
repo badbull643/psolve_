@@ -69,17 +69,21 @@ def measure(r, first, m, fixed=False):
     return dict(sites=pos,shift=None,conflicts=evidence)
 
 
-def instruction(sites):
-    """Compile the actual counterexample positions, not the observed period.
-    On short cells the program can request a complete singleton partition.
+def instruction(sites,degree):
+    """Try the learned positions first. A positive match may be an alias
+    on a new cell, so only then check the remaining difference witnesses.
+    A mismatch continues the scan before spending work on any partition.
     """
-    mismatch = 0
-    for i in reversed(sites):
-        check = ['=',['request',i],['request',['+','$acc',i]]]
-        mismatch = ['if',check,mismatch,1]
-    bound = ['<',['+','$acc',max(sites)],'$length']
-    loop = ['while',1,['if',['<','$acc',128],['if',bound,mismatch,0],0],
-            ['+','$acc',1]]
+    order=sites+[i for i in range(degree) if i not in sites]
+    mismatch=0
+    for i in reversed(order):
+        index=['+','$acc',i]
+        check=['=',['request',i],['request',index]]
+        # In a short overlap, test only positions common to both windows.
+        if i:
+            check=['if',['<',index,'$length'],check,1]
+        mismatch=['if',check,mismatch,1]
+    loop=['while',1,['if',['<','$acc',129],mismatch,0],['+','$acc',1]]
     return ['list','stride',['if',['<','$length',129],'$length',loop]]
 
 
@@ -181,7 +185,7 @@ def cover(g,node,m):
         info=g.need(node,design)
         if not info.get('shift') or info['shift']<2:
             raise Blocked(info.get('reason','degenerate shift'))
-        action=instruction(info['sites'])
+        action=instruction(info['sites'],r['degree'])
         match=['if',['=','$op',r['op']],['=','$degree',r['degree']],0]
         updated=['if',match,action,policy]
         m.pay('question_compile',size(updated))
@@ -207,7 +211,7 @@ def compare(g,node,m):
         if plan['shift']:
             r=s['residual']
             match=['if',['=','$op',r['op']],['=','$degree',r['degree']],0]
-            program=['if',match,instruction(plan['sites']),s['base']]
+            program=['if',match,instruction(plan['sites'],r['degree']),s['base']]
             trial=replay(s['mission'],program,m)
             row.update(covered=trial['status']=='candidate',application=trial['paid'])
         results.append(dict(row,work=m.paid-start))

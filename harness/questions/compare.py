@@ -11,9 +11,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import questions_worker
 import rc_worker
 
-ARMS=('rc10','memory','fixed-questions','recursive','adaptive','no-elementary','full')
+ARMS=('rc10','memory','fixed-questions','recursive','adaptive','no-elementary','full','wide10')
 SOLVE=20000
 STUDY=18000
+WIDE=240000
 
 
 def cases(seed):
@@ -52,17 +53,18 @@ def run(args):
     inputs=json.dumps(tasks,sort_keys=True)
     (out/'cases.json').write_text(inputs)
     summary=dict(release=questions_worker.VERSION,freeze=args.freeze,seed=args.seed,
-                 inputs=sha256(inputs.encode()).hexdigest(),solve=SOLVE,research=STUDY,
+                 inputs=sha256(inputs.encode()).hexdigest(),solve=SOLVE,research=STUDY,wide_research=WIDE,
                  columns=['id','status','route','solve','research','verified_method_generation'],arms={})
     for arm in ARMS:
-        cls=rc_worker.Session if arm=='rc10' else questions_worker.Session
+        previous=arm in ('rc10','wide10')
+        cls=rc_worker.Session if previous else questions_worker.Session
         stats=summary['arms'][arm]=dict(learn=Counter(),frozen=Counter(),rows=[])
         for x in tasks:
             path=out/'mission.json'
             path.write_text(json.dumps(x['mission']))
             phase=x['phase']
-            mode='frozen' if phase=='frozen' else 'full' if arm=='rc10' else arm
-            allowance=STUDY if phase=='learn' else 0
+            mode='frozen' if phase=='frozen' else 'full' if previous else arm
+            allowance=(WIDE if arm=='wide10' else STUDY) if phase=='learn' else 0
             with cls(out/(arm+'.db')) as s:
                 before=s.status()['digest']
                 r=s.process(path,SOLVE,reference=x['reference'],record=x['id'],details=True,

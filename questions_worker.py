@@ -16,7 +16,7 @@ from psolve.program_kernel import Invalid
 from questions import graph, scientist
 from shape import learn
 
-VERSION='1.01-rc.1'
+VERSION='1.01-rc.2'
 
 
 def workspace(state,mode):
