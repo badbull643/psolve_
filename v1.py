@@ -59,6 +59,11 @@ class Session:
     command = 'v1'
     default_mode = 'live'
 
+    def solve_job(self, boundary, mission, state, requested, budget, **options):
+        report = entry.solve(boundary, budget, **options)
+        self.finish_solve(boundary, mission, report, state, requested, budget)
+        return report
+
     def finish_solve(self, boundary, mission, report, state, mode, budget):
         """Optional continuation within this job and its original boundary."""
 
@@ -138,10 +143,9 @@ class Session:
                           experiments=False) as boundary:
                 if boundary.statement() != mission:
                     raise ValueError('mission changed while opening')
-                report = entry.solve(boundary, budget, book=book, record=record or path.stem,
-                                     invent=True, memory=state['memory'], prior=state['prior'],
-                                     policies=policies, library=library)
-                self.finish_solve(boundary, mission, report, state, requested, budget)
+                report = self.solve_job(boundary, mission, state, requested, budget, book=book,
+                                        record=record or path.stem, invent=True, memory=state['memory'],
+                                        prior=state['prior'], policies=policies, library=library)
             if not 0 <= report['paid'] <= budget:
                 raise RuntimeError('invalid solver charge')
             ops = list(continual.operations(report))
