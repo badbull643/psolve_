@@ -26,7 +26,8 @@ class Session(v2.Session):
         result['inventory']['obligations'] = self.read()[1].get('obligations', methods.initial())
         return result
 
-    def finish_solve(self, boundary, mission, report, state, mode, budget):
+    @staticmethod
+    def finish_solve(boundary, mission, report, state, mode, budget):
         if (report['status'] != 'unsolved' or 'task_digest' not in report
                 or any(r['status'] in ('candidate', 'error') for r in report['routes'])):
             return

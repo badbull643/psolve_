@@ -90,6 +90,11 @@ class Task:
         require(len(order) == n and all(type(i) is int for i in order)
                 and sorted(order) == list(range(n)), 'invalid elimination certificate')
         factors = [self.table(*f, m) for f in self.factors]
+        return self._contract(order,m,self.domains,factors)
+
+    def _contract(self,order,m,domains,factors):
+        """Internal contraction for native tables or replayed quotient tables."""
+        sizes = tuple(map(len,domains))
         combine = max if self.op == 'term/maximum' else min
         trace = []
         for i in order:
@@ -99,13 +104,13 @@ class Task:
             remaining = tuple(sorted(set().union(*(set(s) for s,_ in group))-{i}))
             axes = (i,)+remaining
             ports = [(tuple(axes.index(j) for j in s), t) for s,t in group]
-            trace.append([i, list(remaining), prod(self.sizes[j] for j in axes)])
+            trace.append([i, list(remaining), prod(sizes[j] for j in axes)])
             table = {}
-            for key in product(*(self.domains[j] for j in remaining)):
+            for key in product(*(domains[j] for j in remaining)):
                 best = None
                 total = 0
                 m.pay('output_cell', len(key)+1)
-                for v in self.domains[i]:
+                for v in domains[i]:
                     m.pay('reduce')
                     data = (v,)+key
                     z = 0 if self.extreme else 1

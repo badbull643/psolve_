@@ -1,8 +1,38 @@
 # PSolver
 
-PSolver is a mathematical problem solver built on B objects. By default, it runs the combined engine with learned procedures and supplied fallbacks. The original Stage 1 seed is available for research comparisons.
+PSolver is a mathematical problem solver built on B objects. The [hub](docs/HUB.md)
+coordinates specialists and the combined portfolio by default. The independent
+checker grades answers. The original Stage 1 seed remains available for comparisons.
 
 This repository starts fresh from the useful parts of [the old project](https://github.com/badbull643/Psolverproj). Everything here is traceable to its source (`docs/PROVENANCE.md`).
+
+## Solve a problem
+
+Run from the repository root with Python 3.12. This example lets the solver
+[discover a method and retry the same problem](docs/GOALS.md) in memory.
+
+```sh
+python3 solve.py harness/questions/same-job.json --budget 20000 --reference 12406779
+```
+
+For learning across jobs, give the worker a database. The second command
+uses the saved method on a new problem with learning frozen.
+
+```sh
+mkdir -p scratch
+python3 solve.py rc --db scratch/hub.db --budget 20000 --reference 12406779 harness/questions/same-job.json
+python3 solve.py rc --db scratch/hub.db --mode hub-frozen --budget 20000 --reference 43057616 harness/questions/later-job.json
+python3 solve.py rc --db scratch/hub.db --workspace
+```
+
+For the previous single-job solver use `--no-hub`. For the previous RC2
+worker use `rc --mode full`. See [the controls and comparison](docs/HUB.md#default-and-controls)
+for the remaining options. The [research notes](docs/HUB_RESEARCH.md) cover
+guarded clocks, minimum-price repairs, graph pruning and their experiments.
+
+See [finite representations](docs/ABSTRACTION.md) for automatic subset
+certificates, grouping larger alphabets, learning labels through OpenLab
+and a comparison separating label reuse from route history.
 
 ## PSolver 1.01 release candidate
 
@@ -145,7 +175,7 @@ The default solver, `--invent` and original foundation comparisons remain availa
 
 ## Failure-driven operation synthesis
 
-[The twelve-problem replay](harness/invention/README.md) records nine correct answers, three abstentions and no wrong answers on previously seen development tasks. Use `--invent` to enable the experimental route. The default remains the combined engine. A saved report can guide a later search with `--operations`.
+[The twelve-problem replay](harness/invention/README.md) records nine correct answers, three abstentions and no wrong answers on previously seen development tasks. Use `--invent` to enable the experimental route. The hub can also coordinate this route. A saved report can guide a later search with `--operations`.
 
 ```sh
 python3 solve.py harness/invention/missions/12.json --budget 1000000 --invent --reference 2459156240366372096089 --out first.json
@@ -163,7 +193,7 @@ python3 harness/integrated/run.py --out my-run --rounds 4
 python3 harness/integrated/verify.py
 ```
 
-The first command grades a known example. Omit `--reference` for an unknown answer. Without a feasible independent check the boundary can return `undecided`. `solve.py` and `solve.run()` use the [combined state](harness/integrated/results/combined.json) by default. Use `--legacy` for the original seed, `--integrated` for the supplied policy alone, or `--state FILE` to load a saved state. Research campaigns still select their starting states explicitly.
+The first command grades a known example. Omit `--reference` for an unknown answer. Without a feasible independent check the boundary can return `undecided`. `solve.py` and `solve.run()` use the [combined state](harness/integrated/results/combined.json) with hub coordination by default. Use `--no-hub` for that state alone, `--legacy` for the original seed, `--integrated` for the supplied policy alone, or `--state FILE` to load a saved state. Research campaigns still select their starting states explicitly.
 
 On five new draws the combined and supplied policies each solved 224/225 with no wrong answers. The learned agenda transferred to permutations. Freezing the controller gave the same results. The [report and replay commands](docs/INTEGRATED.md) explain what was supplied, what was learned and what remains open.
 

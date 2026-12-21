@@ -104,7 +104,10 @@ def route(ctx, cap):
             continue
         _, quote, program = row[3]
         allowance = min(cap - paid, quote)
-        result = execute(ctx['mission'], task, st, program, allowance, ctx.get('observation'))
+        if 'campaign' in ctx and program[0] == 'fold':
+            result = ctx['campaign'].fold(ctx, program, allowance)
+        else:
+            result = execute(ctx['mission'], task, st, program, allowance, ctx.get('observation'))
         if not 0 <= result['work'] <= allowance:
             raise S.InvalidState('invalid procedure cost')
         paid += result['work']

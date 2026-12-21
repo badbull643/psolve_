@@ -1,0 +1,10 @@
+{
+  "kind": "stability",
+  "subject": {
+    "actions": [[0, 2, 1, 3]],
+    "features": [[0, 0, 1, 1]],
+    "mandatory": [0]
+  },
+  "repairs": 1,
+  "allow": [["stay"], ["move"], ["stay"], ["move"]]
+}

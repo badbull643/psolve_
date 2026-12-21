@@ -16,16 +16,35 @@ def supplied(a, mode):
     return a.call('hypothesis', q)
 
 
-def attempt(mission, knowledge, cap, mode):
+def _read_examples(task, order, m):
+    """Two cuts around the last read of a coordinate with a pending use."""
+    m.pay('read_examples', len(order) + sum(map(len, task.scopes)))
+    pos = {i: k for k, i in enumerate(order)}
+    last = pos.copy()
+    for scope in task.scopes:
+        end = max(pos[i] for i in scope)
+        for i in scope:
+            last[i] = max(last[i], end)
+    for i in order:
+        if last[i] > pos[i]:
+            return [(last[i]-1, pos[i], i, True), (last[i], pos[i], i, False)]
+    return []
+
+
+def attempt(mission, knowledge, cap, mode, *, read_examples=False, prepared=None):
     m = Meter(cap)
     a = B.Arena(m)
     ev = dict(experiments=[])
     out = dict(name='meta', status='no_candidate', evidence=ev)
     try:
-        tree = statement(a,mission)
+        if prepared is None:
+            tree = statement(a,mission)
+        else:
+            m.pay('meta_input')
+            tree, key = prepared
         task = Task(tree,m)
         world = World.create(task)
-        ev['task'] = lab.identity(a,tree)
+        ev['task'] = lab.identity(a,tree) if prepared is None else key
         if mode == 'rebuild':
             knowledge = initial()
             study = train(knowledge,mission,ev['task'],cap//2)
@@ -43,6 +62,8 @@ def attempt(mission, knowledge, cap, mode):
         ev['program'] = B.show(p)
         question, order, trace = generate(a,p,world,ev['experiments'])
         ev.update(question=B.show(question), order=order, predicted=objective(trace,m))
+        if read_examples and task.op == 'term/count':
+            ev['read_examples'] = _read_examples(task, order, m)
         require(max(z[0] for z in trace) < cap-m.paid,'projection exceeds solve cap')
         answer, certificate = task.execute(order,m)
         ev['contractions'] = certificate

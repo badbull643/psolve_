@@ -59,6 +59,9 @@ class Session:
     command = 'v1'
     default_mode = 'live'
 
+    def job_options(self, requested, research):
+        return {}
+
     def solve_job(self, boundary, mission, state, requested, budget, **options):
         report = entry.solve(boundary, budget, **options)
         self.finish_solve(boundary, mission, report, state, requested, budget)
@@ -145,9 +148,14 @@ class Session:
                     raise ValueError('mission changed while opening')
                 report = self.solve_job(boundary, mission, state, requested, budget, book=book,
                                         record=record or path.stem, invent=True, memory=state['memory'],
-                                        prior=state['prior'], policies=policies, library=library)
+                                        prior=state['prior'], policies=policies, library=library,
+                                        **self.job_options(requested,research))
             if not 0 <= report['paid'] <= budget:
                 raise RuntimeError('invalid solver charge')
+            discovery = report.get('discovery')
+            upfront = discovery['work'] if discovery else 0
+            if not 0 <= upfront <= research or (discovery and sum(discovery['ledger'].values())!=upfront):
+                raise RuntimeError('invalid discovery charge')
             ops = list(continual.operations(report))
             bad = any(r.get('check') == 'fail' or r['status'] == 'error' for r in report['routes'])
             study = dict(work=0, decision='skip', reason='no eligible pass')
@@ -165,9 +173,9 @@ class Session:
                                 action = 'quarantine'
             elif report['status'] == 'solved':
                 continual.remember(state, mission, report, book)
-                allowance = research
-                if library is not None and ops and research:
-                    state['vocabulary'], naming = library.learn(ops, report['task_digest'], research)
+                allowance = research-upfront
+                if library is not None and ops and allowance:
+                    state['vocabulary'], naming = library.learn(ops, report['task_digest'], allowance)
                     allowance -= naming['work']
                 if mode == 'live' and ops:
                     study = continual.investigate(state, allowance, remaining)
@@ -188,6 +196,13 @@ class Session:
                 study['work'] += naming['work']
                 if naming['work']:
                     study.setdefault('ledger', {})['naming'] = naming['work']
+            if discovery:
+                study['work'] += upfront
+                study.setdefault('ledger',{})['discovery'] = upfront
+                study.update(decision='research',reason='solve-time subgoal',discovery=discovery)
+                for k in ('question','question_covered'):
+                    if k in discovery:
+                        study[k] = discovery[k]
             self.review(state, report, study, requested, research-study['work'], bad)
             if not 0 <= study['work'] <= research:
                 raise RuntimeError('invalid research charge')
@@ -215,6 +230,8 @@ class Session:
                     summary['investigation'] = dict(probe=ev.get('probe_work', 0),
                         attempts=[dict(method=t['repair'], reason=t['reason'],
                                        declined=t.get('declined')) for t in ev.get('triggers', [])])
+            if 'hub' in report:
+                summary['hub'] = report['hub']
             if 'extension' in report:
                 summary['extension'] = report['extension']
             self.log(summary)
@@ -227,20 +244,27 @@ class Session:
 
 class Budget:
     """Spend one invocation's budget. Reserve future solve shares before research."""
-    def __init__(self, total, per_task, research):
+    def __init__(self, total, per_task, research, *, share_research=False):
         if total <= 0 or per_task <= 0 or not 0 <= research <= total:
             raise ValueError('invalid budget')
         self.left = total
         self.per_task = per_task
         self.research = research
+        self.share_research = share_research
 
     def run(self, session, path, remaining, *, forecast=None, **options):
         if self.left <= 0:
             raise ValueError('budget exhausted')
         # Reserve the current and remaining fair shares even when the
         # invocation cannot fund every job at its requested ceiling.
-        cap = min(self.per_task, max(1, self.left//(remaining+1)))
+        fair = max(1, self.left//(remaining+1))
+        # With no explicit task cap, make discovery possible on the first
+        # hub job. Preserve at least half the fair share for the solve.
+        reserve = min(fair//2, self.research//(remaining+1)) if self.share_research else 0
+        cap = min(self.per_task, fair-reserve)
         allowance = min(self.research, max(0, self.left-cap*(remaining+1)))
+        if self.share_research:
+            allowance = min(allowance, self.research//(remaining+1))
         row = session.process(path, cap, research=allowance,
                               remaining=remaining if forecast is None else forecast, **options)
         self.left -= row['paid']
@@ -284,10 +308,10 @@ def main(argv, session_type=Session):
     group.add_argument('--rollback', action='store_true')
     p.add_argument('--history', type=int, default=0)
     p.add_argument('--budget', type=int, help='total work across jobs and research')
-    p.add_argument('--per-task', type=int, default=1_000_000)
+    p.add_argument('--per-task', type=int, help='solve ceiling (default 1000000). An explicit cap reserves solve shares first')
     p.add_argument('--research-budget', type=int, help='ceiling within the total, default 10 percent')
     p.add_argument('--horizon', type=int, help='planning estimate, defaults to queue length or 32 in streaming mode')
-    p.add_argument('--mode', choices=session_type.modes, default=session_type.default_mode)
+    p.add_argument('--mode', choices=session_type.modes, default=session_type.default_mode, help='worker policy (default %(default)s)')
     p.add_argument('--reference', help='JSON reference for one positional mission')
     p.add_argument('--max-submissions', type=int, default=1)
     p.add_argument('--details', action='store_true')
@@ -307,7 +331,9 @@ def main(argv, session_type=Session):
             return
         if not a.budget or not (a.missions or a.queue or a.stream):
             p.error('provide a budget and missions, --queue or --stream')
-        budget = Budget(a.budget, a.per_task, a.budget//10 if a.research_budget is None else a.research_budget)
+        budget = Budget(a.budget, 1_000_000 if a.per_task is None else a.per_task,
+                        a.budget//10 if a.research_budget is None else a.research_budget,
+                        share_research=a.mode=='hub' and a.per_task is None)
         a.db.parent.mkdir(parents=True, exist_ok=True)
         with session_type(a.db) as session, tempfile.TemporaryDirectory() as tmp:
             for i, (job, remaining) in enumerate(jobs(a)):

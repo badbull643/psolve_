@@ -8,7 +8,7 @@
     python3 solve.py v2 --help  (persistent named operations)
     python3 solve.py v1 --help  (persistent CPU engine)
     python3 solve.py MISSION.json --budget N [--arm strict|experiments] [--reference JSON] [--max-submissions K]
-                     [--state FILE | --integrated | --legacy]
+                     [--state FILE | --integrated | --legacy] [--hub | --no-hub | --hub-trial]
                      [--invent | --discover] [--memory FILE] [--observation FILE] [--operations PRIOR_REPORT.json] [--book BOOK.json] [--save-book BOOK.json] [--log BOUNDARY_LOG.jsonl] [--out REPORT.json]
 """
 import argparse
@@ -29,10 +29,18 @@ ARMS = ('strict', 'experiments')
 
 
 def run(mission, budget, reference=None, max_submissions=3, book=None, log=None, record=None, arm='strict', state=None,
-        *, invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None):
-    """Use the combined policy unless the caller passes an explicit state.
+        *, invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, use_hub=None, hub_trial=False):
+    """Coordinate a single job in memory. An explicit state selects a policy control.
+    use_hub=True also coordinates explicit states. False selects the prior entry.
+    hub_trial=True replays the original one-pass plugin comparison.
     arm='strict': no experiment service, the engine computes small cases itself.
     arm='experiments': the boundary's experiment service is available (a labelled control)."""
+    if hub_trial and use_hub is not None:
+        raise ValueError('choose one coordination mode')
+    if use_hub is None:
+        use_hub = state is None and not hub_trial
+    if use_hub and budget <= 0:
+        raise ValueError('expected a positive budget')
     if observation is not None:
         import observations
         observations.validate(observation)
@@ -44,9 +52,21 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
         raise ValueError('arm must be one of ' + ', '.join(ARMS))
     with Boundary(mission, budget=budget, max_submissions=max_submissions, log=log, reference=reference,
                   experiments=arm == 'experiments') as b:
-        return entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
+        plan = None
+        if use_hub:
+            from campaign import Campaign
+            plan = Campaign({}, budget, transient=True)
+        report = entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
                            state=state, invent=invent, prior=prior, ablate=ablate, memory=memory,
-                           representation=representation, observation=observation, policies=policies)
+                           representation=representation, observation=observation, policies=policies, use_hub=hub_trial, campaign=plan)
+        if plan is None:
+            return report
+        if report['status'] == 'unsolved' and report.get('root') in (
+                'term/count', 'term/total', 'term/minimum', 'term/maximum'):
+            # Reuse the RC exact fallback on the same boundary and remaining credit.
+            import full
+            full.Session.finish_solve(b, plan.mission, report, plan.state, 'frozen', budget)
+        return plan.finish(report, budget)
 
 
 def main():
@@ -81,6 +101,12 @@ def main():
     ap.add_argument('--reference', help='hidden answer as JSON; passed straight to the boundary process')
     ap.add_argument('--max-submissions', type=int, default=3)
     ap.add_argument('--arm', choices=ARMS, default='strict')
+    coordination = ap.add_mutually_exclusive_group()
+    coordination.add_argument('--hub', action='store_true', default=None,
+                              help='coordinate specialists in memory (default unless a policy is selected)')
+    coordination.add_argument('--no-hub', action='store_false', dest='hub', default=None,
+                              help='run the previous combined solver without coordination')
+    coordination.add_argument('--hub-trial', action='store_true', help='replay the original one-pass plugin trial')
     ap.add_argument('--invent', action='store_true', help='try verified B synthesis on a failed probe')
     ap.add_argument('--discover', action='store_true', help='extend invention with finite-set synthesis')
     ap.add_argument('--representation', choices=('off', 'single', 'average', 'search'),
@@ -98,6 +124,10 @@ def main():
     ap.add_argument('--log', type=Path)
     ap.add_argument('--out', type=Path)
     a = ap.parse_args()
+    if a.budget <= 0:
+        ap.error('expected a positive budget')
+    if a.legacy and (a.hub or a.hub_trial):
+        ap.error('--legacy selects the isolated Stage 1 control')
     book = H.import_book(json.loads(a.book.read_text())) if a.book else None
     if a.save_book and book is None:
         book = H.import_book(json.loads(entry.DEFAULT_BOOK.read_text()))
@@ -134,7 +164,7 @@ def main():
         ap.error('invention needs a portfolio state')
     report = run(a.mission, a.budget, json.loads(a.reference) if a.reference else None, a.max_submissions, book, a.log,
                  arm=a.arm, state=state, invent=a.invent or bool(a.operations), prior=prior, memory=memory,
-                 representation=a.representation or 'search', observation=observation)
+                 representation=a.representation or 'search', observation=observation, use_hub=a.hub, hub_trial=a.hub_trial)
     if a.memory:
         def size():
             return len(memory['operations']) + len(memory.get('partitions', []))

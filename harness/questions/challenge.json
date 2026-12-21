@@ -1,0 +1,10 @@
+{
+  "kind": "challenge",
+  "subject": {
+    "schema": "psolver-v185",
+    "kind": "evaluate",
+    "parameters": {"n": 999},
+    "term": "total(i,integers(1,n),i)"
+  },
+  "sites": [65, 66]
+}

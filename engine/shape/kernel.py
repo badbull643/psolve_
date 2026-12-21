@@ -257,7 +257,7 @@ def evaluate(tree, policy, m, ev):
     return total
 
 
-def attempt(mission, policy, cap, *, explain=False):
+def attempt(mission, policy, cap, *, explain=False, prepared=None):
     m = Meter(cap)
     ev = dict(questions=[], obstructions=[], cells=0, splits=0)
     if explain:
@@ -265,9 +265,13 @@ def attempt(mission, policy, cap, *, explain=False):
     result = dict(name='shape', status='no_candidate', evidence=ev)
     try:
         require(mission.get('kind') == 'evaluate', 'need evaluation')
-        a = B.Arena(m)
-        tree = statement(a, mission)
-        ev['task'] = identity(a,tree)
+        if prepared is None:
+            a = B.Arena(m)
+            tree = statement(a, mission)
+            ev['task'] = identity(a,tree)
+        else:
+            m.pay('shape_input')
+            tree, ev['task'] = prepared
         m.pay('shape_policy', size(policy))
         answer = evaluate(tree, policy, m, ev)
         result.update(status='candidate', answer=answer, kind='computed')

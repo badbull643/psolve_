@@ -51,7 +51,9 @@ class Session(research.Session):
         if mode!='full':
             return
         room = remaining-(study['work']-before)
-        trial = report['routes'][0]
+        trial = next((r for r in report['routes'] if r['name']=='meta' and 'evidence' in r), None)
+        if trial is None:
+            return
         data = state.get('meta',induce.initial())
         if bad:
             if trial.get('check')=='fail':

@@ -1,0 +1,333 @@
+{
+  "arms": {
+    "hub": {
+      "digest": "280698ffda07c6016e2b35def5bdddbebe8a157a520d7a5293d7ff26390c5fc2",
+      "frozen": {
+        "from_changed_controller": 0,
+        "paid": 40124,
+        "research": 0,
+        "solved": 24,
+        "verified_method": 20
+      },
+      "history": [],
+      "learn": {
+        "from_changed_controller": 0,
+        "paid": 120800,
+        "research": 11755,
+        "solved": 7,
+        "unsolved": 5,
+        "verified_method": 6
+      },
+      "paid": 160924,
+      "rows": [
+        [
+          "learn-square-0",
+          "unsolved",
+          null,
+          19504,
+          2126,
+          null
+        ],
+        [
+          "learn-square-1",
+          "solved",
+          "shape",
+          1112,
+          0,
+          0
+        ],
+        [
+          "learn-square-2",
+          "solved",
+          "shape",
+          1376,
+          0,
+          0
+        ],
+        [
+          "learn-cube-0",
+          "unsolved",
+          null,
+          19504,
+          2616,
+          null
+        ],
+        [
+          "learn-cube-1",
+          "solved",
+          "shape",
+          2292,
+          0,
+          0
+        ],
+        [
+          "learn-cube-2",
+          "solved",
+          "shape",
+          1644,
+          0,
+          0
+        ],
+        [
+          "learn-roots-0",
+          "unsolved",
+          null,
+          19504,
+          3111,
+          null
+        ],
+        [
+          "learn-roots-1",
+          "solved",
+          "shape",
+          2343,
+          0,
+          0
+        ],
+        [
+          "learn-roots-2",
+          "solved",
+          "shape",
+          1875,
+          0,
+          0
+        ],
+        [
+          "learn-floor-0",
+          "unsolved",
+          null,
+          19504,
+          2208,
+          null
+        ],
+        [
+          "learn-nested-0",
+          "unsolved",
+          null,
+          19504,
+          1694,
+          null
+        ],
+        [
+          "learn-control-0",
+          "solved",
+          "shape",
+          883,
+          0,
+          null
+        ],
+        [
+          "frozen-square-0",
+          "solved",
+          "shape",
+          1009,
+          0,
+          0
+        ],
+        [
+          "frozen-square-1",
+          "solved",
+          "shape",
+          1273,
+          0,
+          0
+        ],
+        [
+          "frozen-square-2",
+          "solved",
+          "shape",
+          1713,
+          0,
+          0
+        ],
+        [
+          "frozen-square-3",
+          "solved",
+          "shape",
+          1523,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-0",
+          "solved",
+          "shape",
+          2337,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-1",
+          "solved",
+          "shape",
+          2337,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-2",
+          "solved",
+          "shape",
+          1365,
+          0,
+          0
+        ],
+        [
+          "frozen-cube-3",
+          "solved",
+          "shape",
+          976,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-0",
+          "solved",
+          "shape",
+          1210,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-1",
+          "solved",
+          "shape",
+          2458,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-2",
+          "solved",
+          "shape",
+          1210,
+          0,
+          0
+        ],
+        [
+          "frozen-roots-3",
+          "solved",
+          "shape",
+          1988,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-0",
+          "solved",
+          "shape",
+          1835,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-1",
+          "solved",
+          "shape",
+          1651,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-2",
+          "solved",
+          "shape",
+          2387,
+          0,
+          0
+        ],
+        [
+          "frozen-floor-3",
+          "solved",
+          "shape",
+          1649,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-0",
+          "solved",
+          "shape",
+          2626,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-1",
+          "solved",
+          "shape",
+          3122,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-2",
+          "solved",
+          "shape",
+          2626,
+          0,
+          0
+        ],
+        [
+          "frozen-nested-3",
+          "solved",
+          "shape",
+          1138,
+          0,
+          0
+        ],
+        [
+          "frozen-control-0",
+          "solved",
+          "shape",
+          943,
+          0,
+          null
+        ],
+        [
+          "frozen-control-1",
+          "solved",
+          "shape",
+          943,
+          0,
+          null
+        ],
+        [
+          "frozen-control-2",
+          "solved",
+          "shape",
+          937,
+          0,
+          null
+        ],
+        [
+          "frozen-control-3",
+          "solved",
+          "shape",
+          868,
+          0,
+          null
+        ]
+      ],
+      "states": {
+        "answered": 24
+      },
+      "uses": 0
+    }
+  },
+  "columns": [
+    "id",
+    "status",
+    "route",
+    "solve",
+    "research",
+    "verified_method_generation"
+  ],
+  "freeze": "local-integration-on-f8e8b706badd6c2fdfda23560bf57085aca43966",
+  "inputs": "9b053fa353e2b44c30b5a5908387d9d1000f7a81fb4ce63426d8d0fffb9c0886",
+  "release": "1.01-rc.2",
+  "research": 18000,
+  "seed": 1742103991467237418,
+  "solve": 20000,
+  "wide_research": 240000
+}

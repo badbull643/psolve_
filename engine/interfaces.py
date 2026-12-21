@@ -37,10 +37,13 @@ class Reader(C.Run):
 
 
 class Projection:
-    def __init__(self, task, cap):
-        self.m = Meter(cap)
+    def __init__(self, task, cap, *, arena=None):
+        self.m = Meter(cap) if arena is None else arena.m
+        if self.m is None or self.m.cap - self.m.paid != cap:
+            raise ValueError('projection needs the remaining arena budget')
         self.r = Reader(self.m)
-        self.arena = Arena(self.m)
+        self.arena = Arena(self.m) if arena is None else arena
+        self.witnesses = []
         self.task = task
         self.stats = dict(states=0, merges=0, transitions=0, peak=0, discarded=0)
         self.checks, self.fields, self.final = [], [], []
@@ -186,7 +189,7 @@ class Projection:
             cache[key] = ok
         return cache[key]
 
-    def synthesize(self, indices, last, freq, library):
+    def synthesize(self, indices, last, freq, library, *, examples=()):
         """Find a smallest live set by testing B predicates of two scalars.
 
         A rejected deletion carries a specific pending read. Historical
@@ -205,9 +208,12 @@ class Projection:
             return dict(step=k, position=pos, frequency=freq[i], last=last[i])
         def evaluate(rule, k, pos, i):
             return self.r.value(rule, env(k, pos, i)) is True
-        seen, witnesses = set(), []
+        # Keep the complete trace even when the fold later runs out of work.
+        seen = set()
+        self.witnesses = witnesses = list(examples)
+        seeded = len(witnesses)
         first = None
-        self.stats.update(counterexamples=0, tested=0)
+        self.stats.update(counterexamples=seeded, tested=0)
         a = self.arena
         for form in forms():
             require(len(form) == 3 and form[0] in ('lt', 'eq', 'le') and
@@ -217,7 +223,11 @@ class Projection:
             seen.add(tuple(form))
             self.stats['tested'] += 1
             rule = a.call('term/' + form[0], *(a.call('term/var', a.datum(x)) for x in form[1:]))
-            if any(evaluate(rule, k, pos, i) != need for k, pos, i, need in witnesses):
+            conflict = next((j for j, (k, pos, i, need) in enumerate(witnesses)
+                             if evaluate(rule, k, pos, i) != need), None)
+            if conflict is not None:
+                if conflict < seeded:
+                    self.stats['shared_rejections'] = self.stats.get('shared_rejections', 0) + 1
                 continue
             for k in range(len(indices)):
                 for pos, i in enumerate(indices[:k + 1]):
@@ -237,13 +247,17 @@ class Projection:
         raise C.Unsupported('no verified representation')
 
     def count(self, order, forget, library, observation=None):
-        self.task = self.arena.unpack(Arena(self.m).pack(self.task))
+        if self.arena.rows.get(self.task.ref.slot) is not self.task:
+            self.task = self.arena.unpack(Arena(self.m).pack(self.task))
         condition = self.domain()
         self.split(condition, {})
         n = len(self.coords)
         freq = Counter(chain.from_iterable(c[0] for c in self.checks))
         indices = list(range(n))
-        if order == 'reverse':
+        if isinstance(order, tuple):
+            require(all(type(i) is int for i in order) and sorted(order) == indices, 'order')
+            indices = list(order)
+        elif order == 'reverse':
             indices.reverse()
         elif order == 'connected':
             indices.sort(key=lambda i: (-freq[i], i))

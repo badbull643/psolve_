@@ -74,7 +74,10 @@ class Session(open_worker.Session):
     def review(self, state, report, study, mode, remaining, bad):
         if mode in ('frozen','direct','off'):
             return
-        shape, *rest = report['routes']
+        shape = next((r for r in report['routes'] if r['name']=='shape' and 'evidence' in r), None)
+        if shape is None:
+            return meta_worker.Session.review(self,state,report,study,self.inherited(mode),remaining,bad)
+        rest = [r for r in report['routes'] if r is not shape]
         ev = shape['evidence']
         if 'task' in ev and ev['obstructions']:
             d = state.setdefault('shape',learn.initial())

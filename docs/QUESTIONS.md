@@ -2,8 +2,9 @@
 
 This CPU candidate adds persistent recursive questions to the
 [1.0 engine](RC.md). Python 3.12 and the standard library suffice.
-Use `solve.py rc` for 1.01 and `solve.py rc10` for 1.0. The ordinary solver
-is unchanged. Use a fresh database per comparison. Back up existing databases
+Use `solve.py rc` for 1.01 and `solve.py rc10` for 1.0. The [hub](HUB.md)
+now coordinates jobs, questions and study by default. Use `--mode full`
+for the earlier RC2 behavior. Use a fresh database per comparison. Back up existing databases
 before experimenting. The database contains statements and question subjects.
 
 ## Try a question

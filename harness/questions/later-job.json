@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "term": "total(i,integers(-7,65827),(109*i**2)%1417)",
+  "parameters": {}
+}

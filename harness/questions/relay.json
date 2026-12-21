@@ -1,0 +1,12 @@
+{
+  "kind": "clock",
+  "subject": {
+    "bits": 4,
+    "rules": [
+      {"flip": 3, "ones": 1, "zeros": 0, "price": 1},
+      {"flip": 6, "ones": 2, "zeros": 1, "price": 1},
+      {"flip": 12, "ones": 4, "zeros": 3, "price": 1},
+      {"flip": 8, "ones": 8, "zeros": 7, "price": 1}
+    ]
+  }
+}

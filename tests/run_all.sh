@@ -11,6 +11,7 @@ python3 -m unittest -v tests.test_improve
 python3 -m unittest -v tests.test_tasks
 (cd tests/cp84 && PYTHONPATH=../../engine:. python3 -m unittest -v test_cp84)
 python3 -m unittest -v tests.test_integrated
+python3 -m unittest -v tests.test_hub
 python3 -m unittest -v tests.test_invention
 python3 -m unittest -v tests.test_masks
 python3 -m unittest -v tests.test_partitions
@@ -35,3 +36,10 @@ python3 -m unittest -v tests.test_meta
 python3 -m unittest -v tests.test_openlab
 python3 -m unittest -v tests.test_rc
 python3 -m unittest -v tests.test_questions
+python3 -m unittest -v tests.test_stability
+python3 -m unittest -v tests.test_campaign
+python3 -m unittest -v tests.test_repairs
+python3 -m unittest -v tests.test_clock
+python3 -m unittest -v tests.test_goals
+python3 -m unittest -v tests.test_defaults
+python3 -m unittest -v tests.test_abstraction

@@ -8,10 +8,11 @@ from openlab.machine import Fault, VM, size
 from psolve import elementary as E, base_objects as B
 from psolve.program_kernel import Invalid
 from psolve.universal_discovery import Meter, Exhausted
-from . import decisions
+from . import challenge, clock, coordinates, decisions, independent, obstructions, stability
 
 LIMIT = 2048
-KINDS = ('decision','decide','separate','compute','inspect','cover','design',
+KINDS = ('clock','coordinates','independent','repair','purchase',
+         'challenge','conjecture','probe','apply','stability','decision','decide','separate','compute','inspect','cover','design',
          'contrast','experiment','reflect','compare','transfer','audit')
 MODES = ('fixed-questions','recursive','adaptive','full','no-elementary')
 
@@ -89,6 +90,27 @@ def ask_spec(item):
     if len(canonical(item))>32000:
         raise ValueError('question too large')
     B.Arena().datum(subject)
+    if kind=='repair':
+        return obstructions.spec(item)
+    if kind=='independent':
+        return independent.spec(item)
+    if kind=='coordinates':
+        coordinates.validate(subject)
+        return dict(kind=kind,subject=subject)
+    if kind=='clock':
+        return clock.spec(item)
+    if kind=='challenge':
+        return challenge.spec(item)
+    if kind=='apply':
+        name, args = item.get('name'), item.get('args')
+        if type(name) is not str or type(args) is not list or not 1 <= len(args) <= 32:
+            raise ValueError('expected a promoted numeric name and argument expressions')
+        return dict(kind=kind,subject=subject,name=name,args=args)
+    if kind=='stability':
+        spec = stability.spec(item)
+        if 'allow' in spec:
+            spec['elementary'] = item.get('elementary',True) is True
+        return spec
     if kind=='decision':
         rows = item.get('rows')
         decisions.validate(rows)
@@ -101,7 +123,7 @@ def ask_spec(item):
         size(item.get('program'))
         size(b_value(subject))
         return dict(kind=kind,subject=subject,program=item['program'])
-    raise ValueError('use decision, compute or inspect')
+    raise ValueError('use clock, coordinates, independent, repair, challenge, apply, stability, decision, compute or inspect')
 
 
 def compute(g,node,m):
@@ -149,8 +171,33 @@ def compute(g,node,m):
     return dict(value=value)
 
 
+def apply_name(g, node, m):
+    """Compile promoted V2 definitions only, with the original expansion limits."""
+    import vocabulary
+    import own_cases
+    s = node['spec']
+    m.pay('available_names',1+len(g.book['definitions']))
+    if s['name'] not in vocabulary.available(g.book):
+        raise Blocked('unknown or unpromoted operation')
+    answers = g.all(node, [dict(kind='compute',subject=s['subject'],expr=x) for x in s['args']])
+    a = B.Arena(m)
+    values = [r['value'] for r in answers]
+    args = [a.call('term/const',a.atom(Fraction(*v) if isinstance(v,list) else v)) for v in values]
+    tree = vocabulary.compile_term(g.book, a, a.call(s['name'],*args), m)
+    try:
+        value = own_cases.Run(m).value(tree,{})
+    except own_cases.Unsupported as err:
+        raise Blocked(str(err)) from err
+    if type(value) is Fraction:
+        value = [value.numerator, value.denominator]
+    if any(v.bit_length()>2048 for v in (value if type(value) is list else [value])):
+        raise Blocked('arithmetic size limit')
+    return dict(value=value, operation=s['name'])
+
+
 class Graph:
-    def __init__(self,d,shape,mode):
+    def __init__(self,d,shape,mode,book=None):
+        self.book = book or dict(definitions={},slots={},recall={})
         self.d, self.nodes, self.shape, self.mode = d,d['nodes'],shape,mode
         self.events = []
         self.m = None
@@ -201,6 +248,20 @@ class Graph:
     def step(self,node,m):
         spec = node['spec']
         kind = spec['kind']
+        if kind in ('repair','purchase'):
+            return obstructions.dispatch(self,node,m)
+        if kind=='independent':
+            return independent.solve(spec['subject'],spec['pruning'],m)
+        if kind=='coordinates':
+            return coordinates.solve(spec['subject'],m)
+        if kind=='clock':
+            return clock.dispatch(self,node,m)
+        if kind in ('challenge','conjecture','probe'):
+            return challenge.dispatch(self,node,m)
+        if kind=='apply':
+            return apply_name(self,node,m)
+        if kind=='stability':
+            return stability.dispatch(self,node,m)
         if kind in ('decision','decide','separate'):
             return decisions.dispatch(self,node,m)
         if kind=='compute':

@@ -37,7 +37,7 @@ def route_cp70(ctx, cap):
     r = H.run(ctx['mission'], ctx['book'], cap, ctx['record'])
     paid = r['paid']
     if r['status'] == 'certified':
-        available = max(0, cap-paid) if ctx.get('policies') is not None else 2_000_000
+        available = max(0, cap-paid) if ctx.get('policies') is not None or ctx.get('campaign') is not None else 2_000_000
         a = O.Arena(U.Meter(available))
         try:
             replayed = bool(C.replay(a, a.m, a.unpack(r['task']), a.unpack(r['proof'])))
@@ -69,7 +69,7 @@ BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may us
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
-          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, library=None):
+          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, library=None, use_hub=False, campaign=None):
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
@@ -90,7 +90,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         report.update(status='unsolved', reason='mission could not be read as a B task: ' + type(e).__name__)
         return _finish(report, meter, boundary)
     # Preserve historical single-job accounting for existing controls.
-    meter.pay('entry/read', a.m.paid if policies is not None else read)
+    meter.pay('entry/read', a.m.paid if policies is not None or campaign is not None else read)
     report['root'] = task.op
     report['task_digest'] = hashlib.sha256(json.dumps(packed, sort_keys=True).encode()).hexdigest()
 
@@ -106,6 +106,12 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         import invention
         applicable.insert(0, dict(name='invention', run=invention.route))
         report['invention'] = 'withheld' if ablate else 'enabled'
+    if campaign is not None:
+        campaign.register(a, task, report['task_digest'], applicable, mission=mission,
+                          prefer_fold=observation is not None)
+    if use_hub:
+        import hub
+        hub.register(task, applicable)
     if not applicable:
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
@@ -114,6 +120,9 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
                prior=prior, ablate=ablate, memory=memory,
                representation=representation, observation=observation, policies=policies, library=library,
                task_digest=report['task_digest'])
+    if campaign is not None:
+        ctx['campaign'] = campaign
+        report['budget_rule'] = campaign.budget_rule
     rejected = set()
     for r in applicable:
         left = meter.cap - meter.paid - boundary.status().get('paid', 0)   # experiments share the budget

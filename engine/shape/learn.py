@@ -50,10 +50,10 @@ def enqueue(d, mission, evidence):
                             question=evidence['obstructions'], generation=-1)
 
 
-def run(mission, d, cap, mode):
+def run(mission, d, cap, mode, *, prepared=None):
     """Inspect once with the seed. Compare at most four relevant specialists."""
     direct = mode == 'direct'
-    trial = kernel.attempt(mission, DIRECT, cap)
+    trial = kernel.attempt(mission, DIRECT, cap, prepared=prepared)
     ev = trial['evidence']
     ev['method'] = 'direct' if direct else 'seed'
     if direct or trial['status']=='candidate' or not ev['obstructions']:
@@ -76,7 +76,7 @@ def run(mission, d, cap, mode):
     for key, item in choices[:4]:
         if left <= 0:
             break
-        r = kernel.attempt(mission,item['program'],min(left, max(TRIAL, cap//4)))
+        r = kernel.attempt(mission,item['program'],min(left, max(TRIAL, cap//4)), prepared=prepared)
         left -= r['paid']
         tried.append(dict(method=key, work=r['paid'], status=r['status']))
         if r['status']=='candidate':
