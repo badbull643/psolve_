@@ -72,6 +72,13 @@ comparison](../harness/claims/RESULTS9.md) it chose exactly the termwise bound, 
 35,539 later questions, and won back 24 of the 26 claims the removal lost. Learning from shuffled answers produced
 nothing. The default engine still uses the supplied copy.
 
+When no supplied test can stand in, the vocabulary grows. `claim_settle.grow` composes the engine's own order
+substitution, used inside a test as a case split, with a base test and a degree guard, again keeping only composites
+with no wrong "yes". In the [tenth comparison](../harness/claims/RESULTS10.md), with the sums-of-squares copies
+switched off, none of the 25 base tests helped, and growth found "degree at most 2, in every sorted order, the negative
+terms at the middle point are nonnegative". It won back 11 of the 12 claims lost, all 12 of them quadratic. The test is
+not sound in general, so a cell could defeat it and the boundary would reject that certificate; none was rejected.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

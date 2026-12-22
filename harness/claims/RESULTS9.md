@@ -65,3 +65,7 @@ No verdict was wrong and no certificate was rejected.
   empty in normal use, so the default engine is unchanged.
 - The hub does not yet ask, learn or store a test. Doing so needs a question budget in the hub's session and a place
   in `state['claims']` for the learned test.
+
+Later change: the tenth comparison changed how `claim_settle` charges a learned test (per atom, only for the
+evaluation done), which changes this harness's fingerprint. For a single base test the charge is the same. Fifty rows of
+this run, from the learned and removed arms, replayed afterwards with identical verdicts and work.

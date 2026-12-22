@@ -166,6 +166,30 @@ class Rebuild(unittest.TestCase):
             if p:
                 self.assertEqual(S.atom(('negative', 'far'), p, sizes), claims.Cell(sizes, M(10**9)).plain(p))
 
+    def test_composites_are_sound(self):
+        """A composite that says yes must hold at every point of the cell (checked on a grid)."""
+        import random
+        from itertools import product
+        import claim_settle as S
+        rng = random.Random(5)
+        # A composite is as sound as the atom inside it; these two atoms are sound on any cell.
+        atoms = [(g, sp, 'negative', q) for g in S.GUARDS for sp in ('pair', 'sort') for q in ('far', 'corners')]
+        checked = 0
+        for _ in range(150):
+            n = rng.choice([2, 3])
+            sizes = [rng.choice([None, rng.randrange(2, 7)]) for _ in range(n)]
+            p = {tuple(rng.randrange(3) for _ in range(n)): rng.randrange(-6, 7) for _ in range(rng.randrange(2, 6))}
+            p = {e: c for e, c in p.items() if c}
+            if not p:
+                continue
+            grid = product(*[range(8 if k is None else k) for k in sizes])
+            low = min(S.value(p, x) for x in grid)
+            for a in atoms:
+                if S.composite(a, p, sizes):
+                    checked += 1
+                    self.assertGreaterEqual(low, 0, (a, p, sizes))
+        self.assertGreater(checked, 20)
+
     def test_substitute_takes_the_slot(self):
         import claim_settle as S
         from boundary import box

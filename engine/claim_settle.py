@@ -13,10 +13,14 @@ this module lets the engine rebuild a replacement:
    disagreement is recorded and the test is learned again.
 
 The vocabulary is supplied. It does not name the termwise bound: that bound is one combination among 25.
+4. Grow. If 'yes' answers remain that no atom covers, try composite atoms (grow below). A composite splits the
+   cell into cases with the engine's own order substitution (claims.merged), requires an atom in every case, and may
+   be guarded by degree. Composites obey the same rule: no wrong 'yes' on any recorded answer.
+
 At test time no questions are asked. The boundary still proves every certificate, so a wrong test can cost a claim
 (its certificate is rejected) but cannot make a wrong claim pass.
 """
-from itertools import product
+from itertools import permutations, product
 
 FILTERS = ('all', 'negative', 'positive', 'even', 'odd')
 POINTS = ('origin', 'one', 'middle', 'far', 'corners')
@@ -69,8 +73,91 @@ def atom(a, p, sizes):
     return all(v is not None and v >= 0 for v in values)
 
 
-def cost(atoms, p, sizes):
-    return 1+sum(len(p)*len(points(sizes, a[1])) for a in atoms)
+def cost(a, p, sizes):
+    """Work to evaluate one atom: one unit when a guard turns it away, else terms times points times cases."""
+    if len(a) == 4 and not guarded(a[0], p):
+        return 1
+    return 1+len(p)*len(points(sizes, a[-1]))*(cases_count(a, p, sizes) if len(a) == 4 else 1)
+
+
+# ---------------------------------------------------------------- composites
+
+GUARDS = ('any', 'degree 2', 'degree 3')
+SPLITS = ('none', 'pair', 'sort')
+
+
+def live(p, sizes):
+    return [i for i in range(len(sizes)) if sizes[i] != 1 and any(e[i] for e in p)]
+
+
+def guarded(guard, p):
+    return guard == 'any' or max((sum(e) for e in p), default=0) <= int(guard[-1])
+
+
+def cases(split, p, sizes):
+    """Lists of (polynomial, sizes) whose cases together cover the cell. Order substitutions enlarge each case,
+    which keeps the test sound. 'pair' gives one list per pair of live axes; any one list may be used."""
+    import claims
+    axes = live(p, sizes)
+    if split == 'none':
+        return [[(p, list(sizes))]]
+    if split == 'pair':
+        out = []
+        for a, i in enumerate(axes):
+            for j in axes[a+1:]:
+                out.append([(claims.merged(p, i, j, 0), sizes[:i]+[None]+sizes[i+1:]),
+                            (claims.merged(p, j, i, 0), sizes[:j]+[None]+sizes[j+1:])])
+        return out
+    if len(axes) < 2 or len(axes) > 4:
+        return []
+    group = []
+    for order in permutations(axes):
+        q, s = p, list(sizes)
+        for k in range(len(order)-1):
+            q = claims.merged(q, order[k], order[k+1], 0)
+            s[order[k]] = None
+        group.append((q, s))
+    return [group]
+
+
+def cases_count(a, p, sizes):
+    return max(1, sum(len(g) for g in cases(a[1], p, sizes)))
+
+
+def composite(a, p, sizes):
+    guard, split, f, where = a
+    if not guarded(guard, p):
+        return False
+    return any(all(atom((f, where), q, s) for q, s in group) for group in cases(split, p, sizes))
+
+
+def holds(a, p, sizes):
+    return composite(a, p, sizes) if len(a) == 4 else atom(a, p, sizes)
+
+
+def grow(examples, chosen, limit=4):
+    """Composite atoms covering 'yes' answers that the chosen atoms miss, with no wrong 'yes' on any answer."""
+    left = [(p, s) for p, s, yes in examples if yes and not any(holds(a, p, s) for a in chosen)]
+    noes = [(p, s) for p, s, yes in examples if not yes]
+    candidates = [(g, sp, f, q) for g in GUARDS for sp in SPLITS for f in FILTERS for q in POINTS
+                  if (g, sp) != ('any', 'none')]
+    added = []
+    while left and len(added) < limit:
+        scored = sorted(((sum(composite(a, p, s) for p, s in left), -candidates.index(a), a) for a in candidates),
+                        reverse=True)
+        pick = None
+        for n, _, a in scored:
+            if n == 0:
+                break
+            if not any(composite(a, p, s) for p, s in noes):
+                pick = a
+                break
+        if pick is None:
+            break
+        added.append(pick)
+        candidates.remove(pick)
+        left = [(p, s) for p, s in left if not composite(pick, p, s)]
+    return added
 
 
 def learn(examples, limit=4):
@@ -93,8 +180,12 @@ class Learned:
         self.atoms, self.audit, self.found = [tuple(a) for a in atoms], audit, []
 
     def __call__(self, p, sizes, m):
-        m.pay('settle_test', cost(self.atoms, p, sizes))
-        yes = any(atom(a, p, sizes) for a in self.atoms)
+        yes = False
+        for a in self.atoms:
+            m.pay('settle_test', cost(a, p, sizes))
+            if holds(a, p, sizes):
+                yes = True
+                break
         if yes and self.audit is not None:
             m.pay('settle_query', 1+len(p)+len(sizes)**3)
             truth = self.audit(p, list(sizes))
