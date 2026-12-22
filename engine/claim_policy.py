@@ -55,6 +55,9 @@ def outline(q, sizes, m):
     """Descriptions of an obstruction, most detailed first."""
     p = q.p
     m.pay('policy_outline',1+len(p))
+    if 'outline' in claims.OFF:
+        # Ablation: every obstruction of a kind looks the same.
+        return tuple(f'{level}|{q.kind}' for level in '3210')
     used = [i for i in range(len(sizes)) if any(e[i] for e in p)]
     powers = sorted((max(e[i] for e in p) for i in used),reverse=True)
     totals = {sum(e) for e in p}

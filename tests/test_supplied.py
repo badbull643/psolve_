@@ -1,0 +1,97 @@
+"""The registry of supplied pieces, and the switches that remove them for ablation."""
+import ast
+from pathlib import Path
+import unittest
+
+import questions_worker as worker  # noqa: F401  (puts engine/ on the path)
+import claim_deep
+import claims
+import supplied
+from boundary import certificate as CERT
+from inquiry.spaces import UNSUPPORTED, statement
+from psolve.base_objects import Arena
+from psolve.universal_discovery import Exhausted, Meter
+from tests.test_certificate import mission
+
+ROOT = Path(__file__).resolve().parents[1]
+CLAIMS = [
+    ('forall(a,integers(0,None),forall(b,integers(0,None),a**4+b**4>=a**3*b+a*b**3))', True),
+    ('forall(n,integers(None,None),(n**3-n)%6==0)', True),
+    ('exists(x,integers(None,None),exists(y,integers(None,None),3*x*x-5*y*y==2))', False),
+    ('forall(a,integers(1,None),forall(b,integers(1,a),a**3>=b**3))', True),
+    ('forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),'
+     '(a+b)*(b+c)*(c+a)>=8*a*b*c)))', True),
+    ('forall(a,integers(0,None),forall(b,integers(0,None),a**3+b**3+5>=6*a*b))', False),
+]
+
+
+def run(term, cap=300000, deep=True):
+    m, ev = Meter(cap), {}
+    tree = claims.search(statement(Arena(m), mission(term)), m, ev, claims.default,
+                         deep=claim_deep.settings(None) if deep else None)[1]
+    return CERT.prove(mission(term), dict(kind=claims.KIND, tree=tree)), tree, m.paid
+
+
+class Registry(unittest.TestCase):
+    def test_records_are_b_objects(self):
+        records = supplied.records()
+        self.assertEqual(len(records), len(supplied.ITEMS))
+        self.assertTrue(all(r.kind == 'record' for r in records))
+        names = [x['name'] for x in supplied.ITEMS]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_only_search_pieces_switch_off(self):
+        for x in supplied.ITEMS:
+            self.assertEqual(bool(x['switch']), x['layer'] == 'search', x['name'])
+
+    def test_every_switch_is_read_somewhere(self):
+        """A misspelt switch would silently remove nothing."""
+        text = '\n'.join((ROOT/p).read_text() for p in ('engine/claims.py', 'engine/claim_deep.py',
+                                                      'engine/claim_policy.py'))
+        strings = {n.value for n in ast.walk(ast.parse(text)) if isinstance(n, ast.Constant) and type(n.value) is str}
+        for name in supplied.ABLATABLE:
+            for switch in supplied.switches(name):
+                self.assertTrue(switch in claims.MOVES or switch in strings, switch)
+
+
+class Switches(unittest.TestCase):
+    def tearDown(self):
+        claims.OFF.clear()
+
+    def test_nothing_off_changes_nothing(self):
+        before = [run(t) for t, _ in CLAIMS]
+        claims.OFF.clear()
+        self.assertEqual(before, [run(t) for t, _ in CLAIMS])
+
+    def test_removing_a_piece_never_breaks_soundness(self):
+        """Without any one piece the engine may fail, but a verdict it reaches still passes the boundary."""
+        for name in supplied.ABLATABLE:
+            claims.OFF.clear()
+            claims.OFF.update(supplied.switches(name))
+            for term, expected in CLAIMS:
+                try:
+                    value = run(term, 150000)[0]
+                except (Exhausted, TypeError, *UNSUPPORTED):
+                    continue
+                self.assertIs(value, expected, (name, term))
+
+    def test_switches_bite(self):
+        claims.OFF.update({'decisive'})
+        term = CLAIMS[5][0]
+        ev, m = {}, Meter(300000)
+        claims.search(statement(Arena(m), mission(term)), m, ev)
+        self.assertNotIn('decided_by', ev)
+        claims.OFF.clear()
+        claims.OFF.update({'lookahead', 'deep search'})
+        claims.OFF.update(claims.MOVES)
+        with self.assertRaises((Exhausted, TypeError, *UNSUPPORTED)):
+            run(CLAIMS[0][0], deep=True)
+
+    def test_usage_is_counted(self):
+        claims.FIRED.clear()
+        run(CLAIMS[0][0])
+        self.assertTrue(claims.FIRED)
+
+
+if __name__ == '__main__':
+    unittest.main()

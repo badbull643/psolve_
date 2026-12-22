@@ -41,6 +41,21 @@ With `compose=True` a stored move is also one step of deep search: it is followe
 
 In the [fourth comparison](../harness/claims/RESULTS4.md), deep search raised six new families from 11 to 35 verified claims out of 60, and invented moves raised that to 40.4 with 30% less work. At 50,000 units per claim deep search lost three remainder claims.
 
+## What was supplied
+
+[`engine/supplied.py`](../engine/supplied.py) lists every piece of this route that a developer wrote: stages, moves,
+the primitive steps of deep search, the engine's copies of the boundary's arguments, the outline, settings and the
+learners' own features. Each is a B record with its location and layer. The 21 search pieces have switches
+(`claims.OFF`) for ablation, and `claims.FIRED` counts how often each succeeds without charging the meter.
+
+The [seventh comparison](../harness/claims/RESULTS7.md) removed them one at a time on 112 claims from 28 families.
+The engine's termwise bound, the deep search's ordering step, its gcd test, the residue and scan moves and the
+small-point stage are load-bearing: their losses stay lost at five times the budget, and practice with invented
+moves won back one claim in total. Practice recombines supplied steps; it cannot replace a missing argument or step.
+Without the outline, practice itself fell from 99 to a mean of 91.3. An exploratory follow-up found that shift,
+bisect and peel substitute for each other, and that dropping the cut-at-1 and stride-by-2 primitives gained the same
+4 claims that practice gains. That change needs a fresh confirmation before it becomes the default.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

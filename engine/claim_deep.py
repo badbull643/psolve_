@@ -36,9 +36,10 @@ def live_axes(q, sizes):
 def primitives(q, cell):
     axes = live_axes(q, cell[1])
     sizes = cell[1]
-    out = [['order', i, j] for i in axes for j in axes if i != j]
-    out += [['cut', i, 1] for i in axes if sizes[i] is None or sizes[i] > 1]
-    out += [['stride', i, 2] for i in axes if sizes[i] is None or sizes[i] >= 2]
+    off = claims.OFF
+    out = [['order', i, j] for i in axes for j in axes if i != j] if 'primitive order' not in off else []
+    out += [['cut', i, 1] for i in axes if sizes[i] is None or sizes[i] > 1] if 'primitive cut' not in off else []
+    out += [['stride', i, 2] for i in axes if sizes[i] is None or sizes[i] >= 2] if 'primitive stride' not in off else []
     return out
 
 
@@ -149,18 +150,22 @@ def node(cell, q, d, guides, neutral, predicate, m, library):
             if a and valid(a, cell[1]) and json.dumps(a) not in seen:
                 seen.add(json.dumps(a))
                 order.append((a, t[1]))
-    proposals = primitives(q, cell)
+    proposals = [(a, 'primitive '+a[0]) for a in primitives(q, cell)]
     if q.kind != 'sign':
         # Remainders and equations need the supplied residue moves.
         known = []
         for name in claims.CHOICES[q.kind]:
+            if name in claims.OFF:
+                continue
             a = claims.MOVES[name](q, cell, m, known)
             if a and valid(a, cell[1]):
-                proposals.append(a)
-    for a in proposals:
+                proposals.append((a, 'move '+name))
+    source = {json.dumps(a): 'template' for a, _ in order}
+    for a, name in proposals:
         if json.dumps(a) not in seen:
             seen.add(json.dumps(a))
             order.append((a, None))
+            source[json.dumps(a)] = name
     for action, kids in order:
         m.pay('deep_try')
         parts = claims.children(cell, action)
@@ -186,8 +191,10 @@ def node(cell, q, d, guides, neutral, predicate, m, library):
                 value = got[0]
                 break
         else:
+            claims.fired(source[json.dumps(action)])
             return value, tree, [to_roles(action, axes), templates]
         if value is not neutral:
+            claims.fired(source[json.dumps(action)])
             return value, tree, [to_roles(action, axes), templates]
     return None
 
@@ -293,6 +300,8 @@ def composed(cell, q, d, guides, neutral, predicate, m, library):
     if q.kind != 'sign':
         known = []
         for name in claims.CHOICES[q.kind]:
+            if name in claims.OFF:
+                continue
             a = claims.MOVES[name](q, cell, m, known)
             if a and valid(a, cell[1]):
                 proposals.append(a)

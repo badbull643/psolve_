@@ -22,6 +22,14 @@ from psolve.universal_discovery import Exhausted, Meter
 KIND = 'box_cover/v1'
 LIMIT = 20000
 AXES = 4
+# Supplied pieces switched off for an ablation run (see supplied.py). Empty in normal use.
+OFF = set()
+# How often each supplied piece succeeded during a search. Never charged to a meter.
+FIRED = {}
+
+
+def fired(name):
+    FIRED[name] = FIRED.get(name, 0)+1
 
 
 class Question(Exception):
@@ -166,10 +174,16 @@ class Cell:
         for h in [{},*(self.given if given else ())]:
             q = self.join(p,h,-1)
             self.m.pay('claim_sign',1+len(q)+self.n**3)
-            if self.plain(q) or squares(q,self.n) or squares(
-                    {e:c for e,c in q.items() if c<0 or not any(k%2 for k in e)},self.n):
-                return True
-        return given and any(self.exchanged(p,j) for j in range(len(self.given)))
+            for name,test in (('termwise',lambda:self.plain(q)),('squares',lambda:squares(q,self.n)),
+                              ('even squares',lambda:squares(
+                                  {e:c for e,c in q.items() if c<0 or not any(k%2 for k in e)},self.n))):
+                if name not in OFF and test():
+                    fired(name)
+                    return True
+        if given and 'exchange' not in OFF and any(self.exchanged(p,j) for j in range(len(self.given))):
+            fired('exchange')
+            return True
+        return False
 
     def exchanged(self, p, j):
         """Use h = s - r as a coordinate in place of s."""
@@ -214,7 +228,10 @@ class Cell:
         c = d.get(self.one,0)
         g = gcd(*(v for e,v in d.items() if e != self.one))
         one = self.constant(1)
-        if not g or c%g or self.positive(self.join(d,one,-1)) or self.positive(self.join(self.negate(d),one,-1)):
+        if g and c%g and 'gcd' not in OFF:
+            fired('gcd')
+            return False
+        if not g or self.positive(self.join(d,one,-1)) or self.positive(self.join(self.negate(d),one,-1)):
             return False
         raise Question('equation',d)
 
@@ -613,6 +630,8 @@ def lookahead(q, cell, m, known, neutral, predicate):
     """Try every move for one step. Keep the results so that no cell is paid for twice."""
     best = None
     for name in CHOICES[q.kind]:
+        if name in OFF:
+            continue
         action = MOVES[name](q,cell,m,known)
         if action is None or action[0]=='stride' and action[2] > 32:
             continue
@@ -657,6 +676,8 @@ def by_policy(policy):
     """First applicable move in the order the policy gives for this obstruction."""
     def choose(q, cell, m, known):
         for name in policy(q,cell[1],m):
+            if name in OFF:
+                continue
             action = MOVES[name](q,cell,m,known)
             if action:
                 return name,action
@@ -693,17 +714,19 @@ def search(task, m, ev, policy=default, *, trace=None, fallback=None, deep=None)
     ev['variables'] = len(starts[0][1])
     # Reserve most of the allowance for a proof.
     try:
-        found = within((m.cap-m.paid)//4,m,lambda sub: decisive(starts,neutral,predicate,sub))
+        found = None if 'decisive' in OFF else within((m.cap-m.paid)//4,m,
+                                                      lambda sub: decisive(starts,neutral,predicate,sub))
     except Exhausted:
         found = None
     if found:
+        fired('stage decisive')
         ev['decided_by'] = found[1]
         return not neutral,found[0]
     trace = [] if trace is None else trace
     # A learned policy gets a bounded share. A supplied fallback order gets the
     # next one, so a bad strategy costs at most a third of the allowance.
     stages = [(policy,'policy')]+([(fallback,'fallback')] if fallback is not None else [])
-    if deep is not None:
+    if deep is not None and 'deep search' not in OFF:
         # Exhaustive search to a fixed depth. With a library, a template that
         # matches the first obstruction is tried before the greedy stages.
         import claim_deep
@@ -730,11 +753,14 @@ def search(task, m, ev, policy=default, *, trace=None, fallback=None, deep=None)
             else:
                 out = within(share,m,lambda sub: cover(starts,neutral,predicate,sub,by_policy(order),trace))
             ev['chosen_by'] = name
+            fired('stage '+name)
             break
         except FAILED:
             trace.clear()
     else:
+        require('lookahead' not in OFF, 'lookahead switched off')
         ev['chosen_by'] = 'lookahead'
+        fired('stage lookahead')
         out = cover(starts,neutral,predicate,m,
                     lambda q,cell,m,known: lookahead(q,cell,m,known,neutral,predicate),trace)
     for _,q,name,_ in trace:
