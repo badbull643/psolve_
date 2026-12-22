@@ -372,26 +372,73 @@ def shape_limits(polynomials):
     return [neg, pos]
 
 
+FEATURES = ('negative terms', 'positive terms', 'degree', 'largest exponent', 'variables')
+
+
+def features(p):
+    terms = [(e, c) for e, c in p.items() if any(e)]
+    return (sum(c < 0 for _, c in terms), sum(c > 0 for _, c in terms), max((sum(e) for e, _ in terms), default=0),
+            max((max(e) for e, _ in terms), default=0), sum(any(e[i] for e, _ in terms) for i in range(len(next(iter(p))))))
+
+
+def learn_guard(polynomials):
+    """The range of each feature over polynomials the boundary settled by AM-GM. Nothing in that sample falls outside."""
+    rows = [features(p) for p in polynomials]
+    return [[min(r[i] for r in rows), max(r[i] for r in rows)] for i in range(len(FEATURES))] if rows else None
+
+
+def inside(guard, p):
+    return all(lo <= x <= hi for x, (lo, hi) in zip(features(p), guard))
+
+
 class Patterns:
     """A settle test from learned AM-GM patterns, with the termwise bound on what is left. limits, learned from the
-    witnesses, skip polynomials with more negative or positive terms than any the boundary settled this way."""
-    def __init__(self, patterns, audit=None, limits=None):
+    witnesses, skip polynomials with more negative or positive terms than any the boundary settled this way. guard,
+    if given, is a range for each of FEATURES and replaces limits. With remember on, the allocation for a polynomial is
+    computed once and looked up afterwards; only the termwise check on what is left depends on the cell."""
+    def __init__(self, patterns, audit=None, limits=None, guard=None, remember=False):
         self.patterns, self.audit, self.found, self.wrong = list(patterns), audit, [], []
-        self.limits = limits
+        self.limits, self.guard, self.memo = limits, guard, ({} if remember else None)
         # Index by offset, so a negative term only tries patterns that reach a positive term it has.
         self.by_offset = {}
         for rows in self.patterns:
             for d, _ in rows:
                 self.by_offset.setdefault(d, []).append(rows)
 
+    def forget(self):
+        if self.memo is not None:
+            self.memo.clear()
+
     def allocate(self, p, sizes, m):
-        from fractions import Fraction
-        zero = (0,)*len(sizes)
         m.pay('settle_pattern', 1)
-        if self.limits is not None:
+        if self.guard is not None and not inside(self.guard, p):
+            return False, []
+        if self.memo is None:
+            return self.split(p, sizes, m)
+        key = tuple(sorted(p.items()))
+        m.pay('settle_memo', 1+len(p))
+        if key not in self.memo:
+            self.memo[key] = self.paid(p, m)
+        left, used = self.memo[key]
+        if not used:
+            return False, used
+        m.pay('settle_pattern', 1+len(left))
+        return atom(('negative', 'far'), left, sizes), used
+
+    def split(self, p, sizes, m):
+        if self.guard is None and self.limits is not None:
             neg, pos = shape_limits([p])
             if neg > self.limits[0] or pos > self.limits[1]:
                 return False, []
+        left, used = self.paid(p, m)
+        if not used:
+            return False, used
+        return atom(('negative', 'far'), left, sizes), used
+
+    def paid(self, p, m):
+        """Allocate what the patterns can pay for. Returns what is left and the patterns used."""
+        from fractions import Fraction
+        zero = (0,)*len(next(iter(p)))
         positive = {e: Fraction(c) for e, c in p.items() if c > 0 and e != zero}
         rest = {e: Fraction(c) for e, c in p.items() if c < 0 or e == zero}
         used = []
@@ -414,10 +461,7 @@ class Patterns:
                         break
                 if done:
                     break
-        if not used:
-            return False, used
-        left = {**{e: c for e, c in positive.items() if c}, **rest}
-        return atom(('negative', 'far'), left, sizes), used
+        return {**{e: c for e, c in positive.items() if c}, **rest}, used
 
     def __call__(self, p, sizes, m):
         yes, used = self.allocate(p, sizes, m)

@@ -58,3 +58,7 @@ No verdict was wrong and no certificate was rejected.
   `claim_settle` gains `pattern`, `learn_patterns`, `shape_limits` and `Patterns`. The default engine and the hub do not
   aim at the new argument yet. Questions to the hub's boundary still answer with it, because `settles` uses every
   argument.
+
+Later finding: the [thirteenth comparison](RESULTS13.md) made the pattern check cheaper and nothing changed, so the
+reading above that checking cost lost the near-cap claims was wrong. The losses come from a mismatch between the
+engine's allocation and the boundary's own search, through the audit that drops patterns the boundary did not confirm.

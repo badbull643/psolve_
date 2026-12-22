@@ -93,7 +93,11 @@ each negative term with two or three positive terms whose exponents average to i
 could not express it. Learning from the boundary's reasons could: `box.explain` returns the allocation, and the engine
 keeps it as a pattern of exponent offsets and weights (`claim_settle.Patterns`), each a valid AM-GM step. In the
 [twelfth comparison](../harness/claims/RESULTS12.md) the patterns won every `muir3` claim that asking won, with no
-questions at test time, but the cost of checking them lost two claims near the cap: 40 against 39, while asking gave 43.
+questions at test time, but lost two other claims: 40 against 39, while asking gave 43. The
+[thirteenth](../harness/claims/RESULTS13.md) made the check cheaper and nothing changed. The losses come from a mismatch:
+the boundary searches for its own allocation and may not find the engine's, and the audit that prevents rejected
+certificates also drops patterns the engine needs. Letting a certificate carry the allocation, for the boundary to check
+rather than search for, is the fix this points to.
 
 ## Order and budget
 

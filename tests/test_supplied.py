@@ -285,6 +285,30 @@ class NewArgument(unittest.TestCase):
         self.assertFalse(test({(4, 0): 1, (0, 4): 1, (3, 1): -3}, [None, None], M(10**6)))
         self.assertIsNone(S.pattern((0, 0), [((1, 0), (1, 2)), ((0, 1), (1, 2))]))
 
+    def test_memory_and_guard_do_not_change_answers(self):
+        import random
+        import claim_settle as S
+        from boundary import box
+        from psolve.universal_discovery import Meter as M
+        rng, witnesses, settled = random.Random(2), [], []
+        polys = []
+        for _ in range(400):
+            p = {(rng.randrange(5), rng.randrange(5)): rng.randrange(-4, 5) for _ in range(rng.randrange(2, 6))}
+            p = {e: c for e, c in p.items() if c}
+            if p:
+                polys.append(p)
+                why = box.explain(p, [None, None])
+                if type(why) is tuple:
+                    witnesses.append(why[1])
+                    settled.append(p)
+        pats = S.learn_patterns(witnesses)
+        plain, kept = S.Patterns(pats), S.Patterns(pats, guard=S.learn_guard(settled), remember=True)
+        for p in polys+polys:
+            if S.inside(kept.guard, p):
+                self.assertEqual(plain(p, [None, 4], M(10**9)), kept(p, [None, 4], M(10**9)))
+        for p in settled:
+            self.assertTrue(S.inside(kept.guard, p))
+
 
 if __name__ == '__main__':
     unittest.main()
