@@ -32,6 +32,14 @@ def validate(d):
             import claim_deep
             claim_deep.check(d['library'])
             d = {k:v for k,v in d.items() if k != 'library'}
+        if type(d) is dict and 'menu' in d:
+            import claim_menu
+            claim_menu.check(d['menu'])
+            d = {k:v for k,v in d.items() if k != 'menu'}
+        if type(d) is dict and 'settle' in d:
+            import claim_settle
+            claim_settle.check(d['settle'])
+            d = {k:v for k,v in d.items() if k != 'settle'}
         if type(d) is dict and 'evolved' in d:
             import claim_strategy
             claim_strategy.check(d['evolved'])
@@ -239,4 +247,9 @@ def describe(d):
             out[key] = row[0]
     if 'library' in d:
         extra['invented_moves'] = len(d['library'])
+    if 'menu' in d:
+        extra['menu'] = dict(removed=d['menu']['removed'], rejected=d['menu']['rejected'], learn=d['menu']['learn'])
+    if 'settle' in d:
+        extra['settle'] = dict(answers={k: len(v) for k, v in d['settle']['answers'].items()},
+                               tests=d['settle']['tests'])
     return dict(jobs=d['jobs'],records=len(d['table']),first_move=out,**extra)

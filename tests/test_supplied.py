@@ -201,5 +201,44 @@ class Rebuild(unittest.TestCase):
         self.assertTrue(asking.found)
 
 
+class Hub(unittest.TestCase):
+    def test_session_answers_and_limits_questions(self):
+        from boundary.session import Session
+        s = Session(mission(CLAIMS[0][0]), budget=10, max_questions=2)
+        self.assertEqual(s.settles([[[0, 0], 5], [[1, 0], -1]], [6, None]), dict(status='answered', yes=True))
+        self.assertEqual(s.settles([[[1], -1]], [None]), dict(status='answered', yes=False))
+        self.assertEqual(s.settles([[[0], 1]], [3])['status'], 'refused')
+        self.assertEqual((s.questions, s.meter.paid), (2, 0))
+        s2 = Session(mission(CLAIMS[0][0]), budget=10)
+        self.assertEqual(s2.settles('bad', [3])['status'], 'refused')
+        self.assertEqual(s2.settles([[[0, 0], 1], [[0, 0], 2]], [3, 3])['status'], 'refused')
+
+    def test_settle_state_round_trip(self):
+        import claim_settle as S
+        d = S.initial()
+        rows = [S.encode({(0, 0): 5, (1, 0): -1}, [6, None], True), S.encode({(1,): -1}, [None], False)]
+        S.merge(d, 'termwise', rows+rows)
+        self.assertEqual(len(d['answers']['termwise']), 2)
+        d['tests']['termwise'] = [['negative', 'far'], ['degree 2', 'sort', 'negative', 'middle']]
+        S.check(d)
+        for bad in (dict(d, learn='yes'), dict(d, tests={'termwise': [['nowhere', 'far']]}),
+                    dict(d, answers={'other': []})):
+            with self.assertRaises(ValueError):
+                S.check(bad)
+        self.assertIsNone(S.relearn(d, 'termwise'))          # too few answers yet
+
+    def test_menu_state(self):
+        import claim_menu
+        m = claim_menu.initial(learn=True)
+        claim_menu.check(m)
+        for bad in (dict(m, removed=['no such piece']), dict(m, removed=['peel'], rejected=['peel']), dict(m, x=1)):
+            with self.assertRaises(ValueError):
+                claim_menu.check(bad)
+        result = claim_menu.step(m, [t for t, _ in CLAIMS[:3]])
+        self.assertEqual(result['tried'], supplied.ABLATABLE[0])
+        self.assertIn(result['tried'], m['removed']+m['rejected'])
+        self.assertFalse(claims.OFF)
+
+
 if __name__ == '__main__':
     unittest.main()

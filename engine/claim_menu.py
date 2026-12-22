@@ -74,8 +74,53 @@ def prune(terms, cap, check, candidates=None):
 
 
 def reader(state):
-    """The switches for a stored menu, or none. An invalid entry is ignored."""
+    """The switches for a stored menu, or none. An invalid entry is ignored. state is state['claims']."""
     names = state.get('menu', {}).get('removed', []) if type(state.get('menu')) is dict else []
     if type(names) is not list or any(n not in supplied.ABLATABLE for n in names):
         return set()
     return switches(names)
+
+
+# ---------------------------------------------------------------- in the hub
+# state['claims']['menu'] = dict(removed=[...], rejected=[...], learn=False)
+# With learn on, each hub review that can afford it tries one more removal on the most recent practice claims.
+
+MIN_SAVING = 0.02       # a removal that proves no more claims must save at least this share of the work
+TRIAL_CLAIMS = 12       # most recent practice claims used for a trial
+TRIAL_CAP = 100_000     # units per claim in a trial
+
+
+def initial(learn=False):
+    return dict(removed=[], rejected=[], learn=learn)
+
+
+def check(menu):
+    if (type(menu) is not dict or set(menu) != {'removed', 'rejected', 'learn'} or type(menu['learn']) is not bool
+            or any(type(menu[k]) is not list or any(n not in supplied.ABLATABLE for n in menu[k])
+                   for k in ('removed', 'rejected'))
+            or set(menu['removed']) & set(menu['rejected'])):
+        raise ValueError('invalid claims menu')
+
+
+def step_cost(terms):
+    return 2*len(terms[-TRIAL_CLAIMS:])*TRIAL_CAP
+
+
+def step(menu, terms):
+    """Try removing the next untried piece on recent practice claims. A claim counts as proved when the search
+    finishes with a certificate; the boundary is not consulted. Returns the trial record and its work, or None."""
+    terms = terms[-TRIAL_CLAIMS:]
+    left = [n for n in supplied.ABLATABLE if n not in menu['removed'] and n not in menu['rejected']]
+    if not terms or not left:
+        return None
+    name = left[0]
+
+    def finished(task, certificate):
+        return True
+    base = trial(terms, menu['removed'], TRIAL_CAP, finished)
+    t = trial(terms, menu['removed']+[name], TRIAL_CAP, finished)
+    keep = t['solved'] >= base['solved'] and (len(t['solved']) > len(base['solved'])
+                                              or t['work'] <= (1-MIN_SAVING)*base['work'])
+    menu['removed' if keep else 'rejected'].append(name)
+    return dict(tried=name, kept=keep, proved=[len(base['solved']), len(t['solved'])],
+                trial_work=[base['work'], t['work']], work=base['work']+t['work'])

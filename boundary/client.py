@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Boundary:
     def __init__(self, mission_path, budget, max_submissions=3, log=None, meter=None, reference=None,
-                 experiments=True):
+                 experiments=True, max_questions=None):
         # reference is passed straight to the server process; the client never stores it
         cmd = [sys.executable, '-m', 'boundary.server', str(mission_path), '--budget', str(budget),
                '--max-submissions', str(max_submissions)] + (['--log', str(log)] if log else []) \
             + (['--reference', json.dumps(reference)] if reference is not None else []) \
-            + ([] if experiments else ['--no-experiments'])
+            + ([] if experiments else ['--no-experiments']) \
+            + ([] if max_questions is None else ['--max-questions', str(max_questions)])
         env = dict(os.environ, PYTHONPATH=str(ROOT))
         self._p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self._meter = meter
@@ -39,6 +40,11 @@ class Boundary:
         if certificate is None:
             return self._ask(op='submit', answer=answer)
         return self._ask(op='submit', answer=answer, certificate=certificate)
+
+    def settles(self, p, sizes):
+        """Ask whether p (exponent tuple -> int) is nonnegative on a cell. None when the boundary refuses."""
+        reply = self._ask(op='settles', terms=[[list(e), c] for e, c in p.items()], sizes=list(sizes))
+        return reply['yes'] if reply.get('status') == 'answered' else None
 
     def status(self):
         return self._ask(op='status')

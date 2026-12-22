@@ -79,6 +79,15 @@ switched off, none of the 25 base tests helped, and growth found "degree at most
 terms at the middle point are nonnegative". It won back 11 of the 12 claims lost, all 12 of them quadratic. The test is
 not sound in general, so a cell could defeat it and the boundary would reject that certificate; none was rejected.
 
+Both mechanisms now run inside the hub. The boundary answers a limited number of logged settle questions per problem
+(`Boundary.settles`). When the hub's stored menu (`state['claims']['menu']`) switches off a settle piece, the claims
+route asks in its place, and the review stores the answers, learns a test and audits it until 200 of its "yes" answers
+in a row agree with the boundary (`state['claims']['settle']`). With `menu.learn` on, each review tries one more
+removal from the menu. In the [eleventh comparison](../harness/claims/RESULTS11.md), the hub without its termwise copy
+relearned the termwise bound within 8 jobs and solved 31 late claims against 22 without learning and 34 for the default
+hub. Menu learning matched the default hub with 5% less solve work, at 74% more research work. Menu learning is off by
+default.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

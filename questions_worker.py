@@ -150,6 +150,8 @@ class Session(rc_worker.Session):
                     state['claims']=d
                     study.update(decision='research',reason='compare moves on a claim')
                 remaining-=result['work']
+            if not bad and any(r['name']=='claims' and r['status']!='skipped' for r in report['routes']):
+                remaining-=self.upkeep(state,report,study,remaining)
             mode='recursive'
         if mode in graph.MODES and not bad:
             row=next((r for r in report['routes'] if r['name']=='shape'), {})
@@ -177,6 +179,44 @@ class Session(rc_worker.Session):
                 if root and g.nodes[root]['state']=='answered':
                     study['question_covered']=g.nodes[root]['answer'].get('method')
         super().review(state,report,study,mode,remaining,bad)
+
+    def upkeep(self,state,report,study,remaining):
+        """Store the boundary's settle answers and learn tests from them; try one more removal from the menu.
+        Returns the work spent, which never exceeds remaining."""
+        import claim_menu, claim_policy, claim_settle
+        spent=0
+        row=next(r for r in report['routes'] if r['name']=='claims')
+        found=row.get('evidence',{}).get('settle',{})
+        d=state.get('claims')
+        rejected='certificate_rejected' in row
+        s=d.get('settle') if d else None
+        if found or (rejected and s):
+            d=state.setdefault('claims',claim_policy.initial())
+            s=d.setdefault('settle',claim_settle.initial())
+            audits=row.get('evidence',{}).get('settle_audit',{})
+            for slot in claim_settle.SLOTS:
+                rows=found.get(slot,[])
+                claim_settle.merge(s,slot,rows) if rows else None
+                again=claim_settle.audited(s,slot,**audits[slot]) if slot in audits else False
+                if rejected and slot in s['tests']:
+                    s['audit'][slot]=0          # a learned test may have misled the search
+                if not (rows or again):
+                    continue
+                cost=claim_settle.relearn_cost(s,slot)
+                if spent+cost<=remaining and claim_settle.relearn(s,slot) is not None:
+                    spent+=cost
+                    rc_worker.charge(study,'settle_'+slot,dict(work=cost,ledger={'settle_learn':cost}))
+            claim_settle.check(s)
+        menu=d.get('menu') if d else None
+        pool=[x['term'] for x in d.get('evolved',{}).get('pool',[])] if d else []
+        if menu and menu['learn'] and pool and spent+claim_menu.step_cost(pool)<=remaining:
+            result=claim_menu.step(menu,pool)
+            if result:
+                spent+=result['work']
+                rc_worker.charge(study,'menu',dict(work=result['work'],ledger={'menu_trials':result['work']},
+                                                    tried=result['tried'],kept=result['kept']))
+                claim_menu.check(menu)
+        return spent
 
     def study(self,budget,*,mode=None,rounds=1,ask=None):
         requested=mode=self.default_mode if mode is None else mode

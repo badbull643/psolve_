@@ -69,3 +69,5 @@ No verdict was wrong and no certificate was rejected in any arm.
 Later change: the ninth comparison added `claims.SUBSTITUTE`, which changes this harness's fingerprint. Sixty rows of
 this run, from the supplied and self-pruned arms on the new and familiar sets, replayed afterwards with identical
 verdicts and work.
+
+Later change: the eleventh comparison changed `claims.py` and `claim_menu.py` again. Fifteen rows of the self-pruned arm replayed afterwards with identical verdicts and work.

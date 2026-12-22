@@ -65,3 +65,5 @@ No verdict was wrong and no certificate was rejected.
   `holds`) and `grow`, and charges each atom only for the evaluation it actually does.
 - The default engine is unchanged: `claims.SUBSTITUTE` is empty unless an experiment fills it.
 - Fifty rows of the ninth comparison replayed afterwards with identical verdicts and work.
+
+Later change: the eleventh comparison changed `claims.py`, `claim_settle.py` and the boundary, which changes this harness's fingerprint. Forty rows of this run, from the grown and supplied arms, replayed afterwards with identical verdicts and work.

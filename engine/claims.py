@@ -826,10 +826,42 @@ def attempt(ctx, cap):
             fallback = claim_policy.reader(state,strategy=[])
         import claim_menu
         off = claim_menu.reader(state)
+    substitutes = settle_substitutes(campaign, off, ctx.get('boundary'))
+    SUBSTITUTE.update(substitutes)
     try:
         value,tree = search(ctx['task'],m,ev,policy,fallback=fallback,deep=deep,off=off)
         ev.update(cells=tree.count(0),certificate=dict(kind=KIND,tree=tree))
         out.update(status='candidate',answer=value,kind='computed')
     except (Exhausted,TypeError,*UNSUPPORTED) as err:
         out['reason'] = 'claim budget' if isinstance(err,Exhausted) else str(err)[:120] or 'declined'
+    finally:
+        SUBSTITUTE.clear()
+    asked = {slot:sub.found for slot,sub in substitutes.items() if hasattr(sub,'ask') or sub.audit is not None}
+    if asked:
+        import claim_settle
+        ev['settle'] = {slot:[claim_settle.encode(*x) for x in claim_settle.unique(found)][:claim_settle.EVIDENCE]
+                        for slot,found in asked.items()}
+        ev['questions_asked'] = sum(len(f) for f in asked.values())
+        ev['settle_audit'] = {slot:dict(checked=len(sub.found),wrong=sum(not y for _,_,y in sub.found))
+                              for slot,sub in substitutes.items() if not hasattr(sub,'ask') and sub.audit is not None}
     return dict(out,paid=m.paid)
+
+
+def settle_substitutes(campaign, off, boundary):
+    """In the hub, a switched-off settle piece is replaced by its learned test, or else by questions to the boundary."""
+    if campaign is None or not off:
+        return {}
+    import claim_settle
+    d = campaign.state.get('claims',{}).get('settle',claim_settle.initial())
+    out = {}
+    for slot in claim_settle.SLOTS:
+        if slot not in off:
+            continue
+        atoms = d['tests'].get(slot)
+        ask = d['learn'] and boundary is not None and hasattr(boundary,'settles')
+        if atoms:
+            audit = boundary.settles if ask and not claim_settle.trusted(d,slot) else None
+            out[slot] = claim_settle.Learned([tuple(a) for a in atoms],audit=audit)
+        elif ask:
+            out[slot] = claim_settle.Asking(boundary.settles)
+    return out

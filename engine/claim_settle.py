@@ -200,8 +200,13 @@ class Asking:
         self.ask, self.found = ask, []
 
     def __call__(self, p, sizes, m):
+        if self.ask is None:
+            return False
         m.pay('settle_query', 1+len(p)+len(sizes)**3)
         yes = self.ask(dict(p), list(sizes))
+        if yes is None:                 # the boundary has no questions left for this problem
+            self.ask = None
+            return False
         self.found.append((dict(p), list(sizes), yes))
         return yes
 
@@ -214,3 +219,110 @@ def unique(examples):
             seen.add(key)
             out.append((p, s, yes))
     return out
+
+
+# ---------------------------------------------------------------- in the hub
+# state['claims']['settle'] = dict(learn=True, answers={slot: [[terms, sizes, yes], ...]}, tests={slot: [atom, ...]},
+#                                   audit={slot: agreed})
+# A slot is the name of a switched-off piece (termwise or squares). While a slot has no test the claims route asks the
+# boundary and returns the answers in its evidence; the review stores them and learns a test once there are enough.
+# A new test is then audited: each 'yes' it gives is checked with the boundary until AUDIT_TARGET checks in a row
+# agree. A disagreement is stored as an answer and the test is learned again; a rejected certificate restarts the audit.
+
+SLOTS = ('termwise', 'squares')
+ENOUGH, MIN_YES = 300, 10          # answers before a test is learned, and 'yes' answers among them
+KEEP_YES, KEEP_NO = 1500, 2500     # answers kept per slot
+EVIDENCE = 3000                    # answers one job may return
+AUDIT_TARGET = 200                 # agreeing checks before a learned test is trusted without questions
+
+
+def initial():
+    return dict(learn=True, answers={}, tests={}, audit={})
+
+
+def encode(p, sizes, yes):
+    return [[[list(e), c] for e, c in sorted(p.items())], list(sizes), bool(yes)]
+
+
+def decode(row):
+    terms, sizes, yes = row
+    return {tuple(e): c for e, c in terms}, list(sizes), yes
+
+
+def valid_atom(a):
+    a = tuple(a)
+    if len(a) == 2:
+        return a in ATOMS
+    return len(a) == 4 and a[0] in GUARDS and a[1] in SPLITS and (a[2], a[3]) in ATOMS
+
+
+def check(d):
+    """Validate a stored settle state."""
+    if type(d) is not dict or set(d) != {'learn', 'answers', 'tests', 'audit'} or type(d['learn']) is not bool:
+        raise ValueError('invalid settle state')
+    if type(d['audit']) is not dict or any(k not in SLOTS or type(v) is not int or v < 0 for k, v in d['audit'].items()):
+        raise ValueError('invalid settle audit')
+    for slot, rows in d['answers'].items():
+        if slot not in SLOTS or type(rows) is not list or len(rows) > KEEP_YES+KEEP_NO:
+            raise ValueError('invalid settle answers')
+        for row in rows:
+            if (type(row) is not list or len(row) != 3 or type(row[2]) is not bool or type(row[1]) is not list
+                    or not 1 <= len(row[1]) <= 4 or any(n is not None and (type(n) is not int or n < 1) for n in row[1])
+                    or type(row[0]) is not list or len(row[0]) > 400
+                    or any(type(t) is not list or len(t) != 2 or type(t[1]) is not int or type(t[0]) is not list
+                           or len(t[0]) != len(row[1]) or any(type(k) is not int or k < 0 for k in t[0])
+                           for t in row[0])):
+                raise ValueError('invalid settle answer')
+    for slot, atoms in d['tests'].items():
+        if slot not in SLOTS or type(atoms) is not list or len(atoms) > 8 or not all(
+                type(a) is list and valid_atom(a) for a in atoms):
+            raise ValueError('invalid settle test')
+
+
+def merge(d, slot, rows):
+    """Add answers a job returned, without repeats, keeping the newest of each kind."""
+    kept = d['answers'].setdefault(slot, [])
+    seen = {json_key(r) for r in kept}
+    for r in rows:
+        if json_key(r) not in seen:
+            seen.add(json_key(r))
+            kept.append(r)
+    yes = [r for r in kept if r[2]][-KEEP_YES:]
+    no = [r for r in kept if not r[2]][-KEEP_NO:]
+    d['answers'][slot] = yes+no
+
+
+def json_key(row):
+    import json
+    return json.dumps(row[:2])
+
+
+def relearn_cost(d, slot):
+    return 1+len(d['answers'].get(slot, []))*(len(ATOMS)+len(GUARDS)*len(SPLITS)*len(ATOMS))
+
+
+def relearn(d, slot):
+    """Learn a test for a slot once enough answers are stored. Returns the atoms, or None if not yet."""
+    rows = d['answers'].get(slot, [])
+    if len(rows) < ENOUGH or sum(r[2] for r in rows) < MIN_YES:
+        return None
+    examples = [decode(r) for r in rows]
+    base = learn(examples)
+    atoms = [list(a) for a in base+grow(examples, base)]
+    if d['tests'].get(slot) != atoms:
+        d['audit'][slot] = 0                    # a changed test is audited from the start
+    d['tests'][slot] = atoms
+    return atoms
+
+
+def audited(d, slot, checked, wrong):
+    """Record an audit. Returns True when the test must be learned again."""
+    if wrong:
+        d['audit'][slot] = 0
+        return True
+    d['audit'][slot] = d['audit'].get(slot, 0)+checked
+    return False
+
+
+def trusted(d, slot):
+    return d['audit'].get(slot, 0) >= AUDIT_TARGET

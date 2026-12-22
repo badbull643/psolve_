@@ -20,6 +20,7 @@ EVALUATOR_PATH = HERE / 'evaluator' / 'v114'
 
 EXPERIMENT_OVERHEAD = 100          # units charged per experiment on top of the work it does
 DEFAULT_SUBMISSIONS = 3            # checker submissions allowed per problem
+DEFAULT_QUESTIONS = 50_000         # settle questions allowed per problem (see settles)
 CHECK_WORK_CAP = 50_000_000        # the checker's own evaluation limit (never charged to the engine)
 WALL_SECONDS = 120                 # safety limit per evaluator process
 
@@ -60,7 +61,7 @@ def evaluate(encoding, params, work_cap):
 
 class Session:
     def __init__(self, mission, budget=None, meter=None, max_submissions=DEFAULT_SUBMISSIONS, reference=None,
-                 experiments=True):
+                 experiments=True, max_questions=DEFAULT_QUESTIONS):
         """reference: the hidden answer, computed independently (task generator or harness). Without one the
         checker falls back to evaluating the stated problem, which only works when that is feasible."""
         validate(mission)
@@ -77,6 +78,7 @@ class Session:
         self._basis = None                      # 'certificate' once a checked certificate settled the value
         self.experiments = experiments          # False in the strict arm: the service refuses every request
         self._cache = {}
+        self.max_questions, self.questions = max_questions, 0
 
     # ------------------------------------------------------------------ what the engine may see
     def statement(self):
@@ -85,7 +87,8 @@ class Session:
 
     def status(self):
         return dict(paid=self.meter.paid, cap=self.meter.cap, submissions=self.submissions, experiments=self.experiments,
-                    submissions_left=self.max_submissions - self.submissions, log_digest=self.digest())
+                    submissions_left=self.max_submissions - self.submissions, questions=self.questions,
+                    log_digest=self.digest())
 
     # ------------------------------------------------------------------ A8 experiment service
     def experiment(self, constants, max_work=None):
@@ -133,6 +136,24 @@ class Session:
         if not smaller:
             return 'at least one constant must be smaller than stated'
         return None
+
+    # ------------------------------------------------------------------ settle questions
+    def settles(self, terms, sizes):
+        """Is the polynomial nonnegative on a cell of these sizes, by the box checker's own arguments? terms is a list
+        of [exponents, coefficient]. The answer concerns the polynomial only, never this problem's claim. The number of
+        questions is limited and each one is logged; the engine pays for them from its own budget at a fixed rate."""
+        args = dict(terms=terms, sizes=sizes)
+        if self.questions >= self.max_questions:
+            return self._record('settles', args, dict(status='refused', reason='no questions left'), 0)
+        try:
+            p = {tuple(e): c for e, c in terms}
+            if len(p) != len(terms):
+                raise ValueError
+        except (TypeError, ValueError):
+            return self._record('settles', args, dict(status='refused', reason='malformed polynomial'), 0)
+        from . import box
+        self.questions += 1
+        return self._record('settles', args, dict(status='answered', yes=box.settles(p, sizes)), 0)
 
     # ------------------------------------------------------------------ A2/A3 checker with a submission limit
     def submit(self, answer, certificate=None):
