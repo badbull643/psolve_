@@ -26,6 +26,8 @@ AXES = 4
 OFF = set()
 # How often each supplied piece succeeded during a search. Never charged to a meter.
 FIRED = {}
+# A replacement the engine built for a switched-off piece, by name (see claim_settle.py). Empty in normal use.
+SUBSTITUTE = {}
 
 
 def fired(name):
@@ -179,6 +181,9 @@ class Cell:
                                   {e:c for e,c in q.items() if c<0 or not any(k%2 for k in e)},self.n))):
                 if name not in OFF and test():
                     fired(name)
+                    return True
+                if name in OFF and name in SUBSTITUTE and SUBSTITUTE[name](q,self.sizes,self.m):
+                    fired('substitute '+name)
                     return True
         if given and 'exchange' not in OFF and any(self.exchanged(p,j) for j in range(len(self.given))):
             fired('exchange')

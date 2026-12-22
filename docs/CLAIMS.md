@@ -64,6 +64,14 @@ and stride primitives. On families it had never seen it lost nothing, proved one
 The hub reads a stored menu (`state['claims']['menu']`) but does not yet learn one: the keep rule accepted a 197-unit
 saving that probably cost two claims, so it needs a minimum saving first.
 
+The engine can also rebuild a piece rather than drop it. With its termwise copy switched off,
+[`claim_settle.py`](../engine/claim_settle.py) asks the boundary during practice whether each polynomial is nonnegative
+on its cell (`boundary.box.settles`, each question paid for), then picks tests from a vocabulary of 25 (which terms to
+keep, where to evaluate, compare with zero) that never give a wrong "yes". In the [ninth
+comparison](../harness/claims/RESULTS9.md) it chose exactly the termwise bound, which agreed with the copy on all
+35,539 later questions, and won back 24 of the 26 claims the removal lost. Learning from shuffled answers produced
+nothing. The default engine still uses the supplied copy.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

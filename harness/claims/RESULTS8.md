@@ -65,3 +65,7 @@ No verdict was wrong and no certificate was rejected in any arm.
 - The default hub study does **not** run `prune`, and stores no menu. The supplied menu remains the default. Before that
   changes, the keep rule needs a minimum saving, and the menu should be relearned as practice grows rather than fixed
   from one set.
+
+Later change: the ninth comparison added `claims.SUBSTITUTE`, which changes this harness's fingerprint. Sixty rows of
+this run, from the supplied and self-pruned arms on the new and familiar sets, replayed afterwards with identical
+verdicts and work.

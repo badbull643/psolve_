@@ -478,3 +478,20 @@ def prove(mission, certificate):
     need(position == len(tree), 'unused certificate entries')
     need(not open_cells, 'cells left open')
     return neutral
+
+
+def settles(p, sizes):
+    """Answer one question for a learner: is p >= 0 at every point of a cell with these sizes, by the arguments above?
+
+    p maps exponent tuples to integers; sizes[i] is the number of positions on axis i, or None for no end. The answer
+    uses no hypotheses and says nothing about any claim. A polynomial outside the checker's limits gets False.
+    """
+    try:
+        need(type(sizes) in (list, tuple) and 1 <= len(sizes) <= MAX_AXES, 'axes')
+        need(all(n is None or (type(n) is int and n >= 1) for n in sizes), 'sizes')
+        need(type(p) is dict and all(type(e) is tuple and len(e) == len(sizes) and all(type(k) is int and k >= 0
+                                                                                      for k in e)
+                                     and type(c) is int for e, c in p.items()), 'polynomial')
+        return Box(list(sizes), [MAX_WORK]).nonnegative(tidy(p), given=False)
+    except Rejected:
+        return False

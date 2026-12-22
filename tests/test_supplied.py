@@ -128,5 +128,54 @@ class Menu(unittest.TestCase):
         self.assertEqual(claims.OFF, {'peel'})
 
 
+class Rebuild(unittest.TestCase):
+    def tearDown(self):
+        claims.OFF.clear()
+        claims.SUBSTITUTE.clear()
+
+    def test_boundary_answers_one_question(self):
+        from boundary import box
+        self.assertTrue(box.settles({(0, 0): 5, (1, 0): -1}, [6, None]))
+        self.assertFalse(box.settles({(0, 0): 5, (1, 0): -1}, [7, None]))
+        self.assertTrue(box.settles({(2, 0): 1, (1, 1): -2, (0, 2): 1}, [None, None]))
+        self.assertFalse(box.settles({(1,): -1}, [None]))
+        self.assertFalse(box.settles({'bad': 1}, [3]))
+        self.assertFalse(box.settles({(1, 0): 1}, [0, 3]))
+
+    def test_learning_never_keeps_a_false_yes(self):
+        import claim_settle as S
+        examples = [({(0, 0): 5, (1, 0): -1}, [6, None], True), ({(0, 0): 5, (1, 0): -1}, [7, None], False),
+                    ({(0,): 3, (1,): -1, (2,): 1}, [None], True), ({(1,): -1}, [None], False),
+                    ({(0,): 4, (1,): -4, (2,): 1}, [5], True), ({(0,): 1, (1,): -3, (2,): 1}, [5], False)]
+        atoms = S.learn(examples)
+        self.assertTrue(atoms)
+        for p, s, yes in examples:
+            if not yes:
+                self.assertFalse(any(S.atom(a, p, s) for a in atoms))
+
+    def test_the_termwise_bound_is_in_the_vocabulary(self):
+        import random
+        import claim_settle as S
+        from psolve.universal_discovery import Meter as M
+        rng = random.Random(3)
+        for _ in range(300):
+            n = rng.randrange(1, 4)
+            sizes = [rng.choice([None, rng.randrange(1, 9)]) for _ in range(n)]
+            p = {tuple(rng.randrange(3) for _ in range(n)): rng.randrange(-9, 10) for _ in range(rng.randrange(1, 6))}
+            p = {e: c for e, c in p.items() if c}
+            if p:
+                self.assertEqual(S.atom(('negative', 'far'), p, sizes), claims.Cell(sizes, M(10**9)).plain(p))
+
+    def test_substitute_takes_the_slot(self):
+        import claim_settle as S
+        from boundary import box
+        claims.OFF.add('termwise')
+        asking = S.Asking(box.settles)
+        claims.SUBSTITUTE['termwise'] = asking
+        value = run(CLAIMS[0][0])[0]
+        self.assertIs(value, True)
+        self.assertTrue(asking.found)
+
+
 if __name__ == '__main__':
     unittest.main()
