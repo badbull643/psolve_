@@ -60,7 +60,8 @@ second submission.
   keep their own search routines. Methods are proposals for replay.
 
 The exchange stages graph and Shape changes separately. A failed check,
-route error or undecided grade discards staged changes. Safe incomplete
+route error or undecided grade discards staged changes. An integer cover can be graded
+without a reference through a [boundary certificate](../boundary/README.md#certificates). Safe incomplete
 work can persist. Local relation programs are published only on an accepted
 representation result. Frozen jobs may compute temporary proposals and log
 events while leaving the learned state unchanged.

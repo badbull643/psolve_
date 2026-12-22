@@ -11,6 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import certificate as CERT
 from .convert import to_v114, validate
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +74,7 @@ class Session:
         self.submissions = 0
         self.log = []
         self._reference = ('ok', reference) if reference is not None else None
+        self._basis = None                      # 'certificate' once a checked certificate settled the value
         self.experiments = experiments          # False in the strict arm: the service refuses every request
         self._cache = {}
 
@@ -133,16 +135,29 @@ class Session:
         return None
 
     # ------------------------------------------------------------------ A2/A3 checker with a submission limit
-    def submit(self, answer):
+    def submit(self, answer, certificate=None):
+        """A certificate is a hint for the boundary's own proof (certificate.py), never evidence by itself. It is used
+        only when there is no hidden reference. A rejected certificate leaves the ordinary evaluation in place."""
+        args = dict(answer=answer) if certificate is None else dict(answer=answer, certificate=certificate)
         if self.submissions >= self.max_submissions:
-            return self._record('submit', dict(answer=answer), dict(status='refused', reason='no submissions left'), 0)
+            return self._record('submit', args, dict(status='refused', reason='no submissions left'), 0)
+        rejected = None
+        if certificate is not None and (self._reference is None or self._reference[0] == 'undecided'):
+            try:
+                self._reference = ('ok', CERT.prove(self._mission, certificate))
+                self._basis = 'certificate'
+            except Exception as e:              # malformed input must never settle a claim or stop the boundary
+                rejected = (str(e) if isinstance(e, CERT.Rejected) else type(e).__name__)[:120]
         ref = self._reference_answer()
+        note = {} if rejected is None else dict(certificate_rejected=rejected)
         if ref is None:
-            # The checker cannot decide this claim by evaluation and no certificate route exists yet.
-            return self._record('submit', dict(answer=answer), dict(status='undecided'), 0)
+            # Evaluation is infeasible and no accepted certificate settled the value.
+            return self._record('submit', args, dict(status='undecided', **note), 0)
         self.submissions += 1
         ok = _same(answer, ref)
-        return self._record('submit', dict(answer=answer), dict(status='pass' if ok else 'fail'), 0)
+        if self._basis:
+            note['basis'] = self._basis
+        return self._record('submit', args, dict(status='pass' if ok else 'fail', **note), 0)
 
     def _reference_answer(self):
         if self._reference is None:

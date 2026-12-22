@@ -13,6 +13,17 @@ from psolve import base_objects as B
 from psolve.universal_discovery import Exhausted, Meter
 
 
+# Splits in the order the cover visits them. The boundary replays them with
+# its own arithmetic. Longer covers are still computed but travel without one.
+CERTIFICATE = 'integer_cover/v1'
+CERTIFICATE_LIMIT = 20000
+
+
+def take_certificate(evidence):
+    """Detach the proof from the evidence kept in reports and journals."""
+    return evidence.pop('certificate', None) if type(evidence) is dict else None
+
+
 def poly(xs):
     require(type(xs) in (tuple, list) and 0 < len(xs) <= 13, 'degree limit')
     require(all(type(v) is int and v.bit_length() <= 512 for v in xs), 'coefficient limit')
@@ -204,6 +215,7 @@ def partition(question, cell, policy, m, ev):
         m.pay('shape_residues', k)
         parts = [(start+j*step, step*k, 1+(n-1-j)//k) for j in range(k)]
     info['action'] = action
+    ev['tree'].append([kind, k])
     ev['splits'] += 1
     return parts
 
@@ -245,6 +257,7 @@ def evaluate(tree, policy, m, ev):
             continue
         covered += n
         ev['cells'] += 1
+        ev['tree'].append(0)
     ev['covered'] = covered
     require(covered == max(0,hi-lo+1), 'incomplete cover')
     if op in ('minimum','maximum'):
@@ -259,7 +272,7 @@ def evaluate(tree, policy, m, ev):
 
 def attempt(mission, policy, cap, *, explain=False, prepared=None):
     m = Meter(cap)
-    ev = dict(questions=[], obstructions=[], cells=0, splits=0)
+    ev = dict(questions=[], obstructions=[], cells=0, splits=0, tree=[])
     if explain:
         ev['residual'] = None
     result = dict(name='shape', status='no_candidate', evidence=ev)
@@ -277,4 +290,7 @@ def attempt(mission, policy, cap, *, explain=False, prepared=None):
         result.update(status='candidate', answer=answer, kind='computed')
     except (Exhausted, Fault, TypeError, *UNSUPPORTED) as exc:
         result['reason'] = 'shape budget' if isinstance(exc, Exhausted) else str(exc)[:120] or 'declined'
+    tree = ev.pop('tree')
+    if result['status'] == 'candidate' and len(tree) <= CERTIFICATE_LIMIT:
+        ev['certificate'] = dict(kind=CERTIFICATE, tree=tree)
     return dict(result, paid=m.paid, ledger=dict(m.count))

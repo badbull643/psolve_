@@ -22,6 +22,7 @@ from psolve import universal_discovery as U
 from psolve.residual_unified import Meter
 
 import small_cases
+from shape.kernel import take_certificate
 import state as STATE
 
 HERE = Path(__file__).resolve().parent
@@ -109,6 +110,15 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
     if campaign is not None:
         campaign.register(a, task, report['task_digest'], applicable, mission=mission,
                           prefer_fold=observation is not None)
+        import claims
+        if claims.applicable(task):
+            # CP70 learns from finite existential claims, so it keeps the first turn on those.
+            # It cannot refute one and would spend everything trying, so hold back a small share for that.
+            if applicable[0]['name'] == 'cp70-hypersection' and not claims.unbounded(task):
+                applicable[0] = dict(applicable[0], run=claims.holding_back(applicable[0]['run']))
+                applicable.insert(1, dict(name='claims', run=claims.last_look))
+            else:
+                applicable.insert(0, dict(name='claims', run=claims.route))
     if use_hub:
         import hub
         hub.register(task, applicable)
@@ -134,6 +144,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         except Exception as e:  # a route failure is recorded, never fatal
             out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=left)
         meter.pay('route/' + r['name'], min(out.get('paid', 0), max(0, meter.cap - meter.paid)))
+        certificate = take_certificate(out.get('evidence'))
         rec = dict(name=r['name'], **{k: v for k, v in out.items() if k != 'answer'})
         if out['status'] == 'candidate':
             rec['answer'] = out['answer']
@@ -143,13 +154,16 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
             if key in rejected:
                 rec.update(check='fail', reused_check=True)
             else:
-                rec['check'] = boundary.submit(out['answer']).get('status')
+                reply = boundary.submit(out['answer'], **({'certificate': certificate} if certificate else {}))
+                rec['check'] = reply.get('status')
+                rec.update({k: reply[k] for k in ('basis', 'certificate_rejected') if k in reply})
                 if rec['check'] == 'fail':
                     rejected.add(key)
             report['routes'].append(rec)
             if rec['check'] == 'pass':
                 report.update(status='solved', answer=out['answer'], solved_by=r['name'],
-                              evidence_kind=out.get('kind', 'unlabelled'))
+                              evidence_kind='certified' if rec.get('basis') == 'certificate'
+                              else out.get('kind', 'unlabelled'))
                 break
             if rec['check'] == 'fail':
                 report.update(status='wrong', answer=out['answer'])

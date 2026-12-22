@@ -13,6 +13,7 @@ import v1
 from inquiry import lab as inquiry
 from openlab import evolve, lab
 from shape import learn
+from shape.kernel import take_certificate
 
 VERSION = '1.0.0-rc.1'
 
@@ -53,11 +54,15 @@ class Session(open_worker.Session):
         cost = shape['paid']
         rule = 'shape up to one third, inherited portfolio with remainder'
         if shape['status']=='candidate':
-            check = shape['check'] = boundary.submit(shape['answer'])['status']
+            certificate = take_certificate(shape['evidence'])
+            reply = boundary.submit(shape['answer'], **({'certificate': certificate} if certificate else {}))
+            check = shape['check'] = reply['status']
+            shape.update({k: reply[k] for k in ('basis','certificate_rejected') if k in reply})
             return dict(record=options['record'], status={'pass':'solved','fail':'wrong',
                         'undecided':'undecided'}[check], answer=shape['answer'],
                         solved_by='shape' if check=='pass' else None,
-                        evidence_kind='computed' if check=='pass' else None,
+                        evidence_kind=None if check!='pass' else
+                        'certified' if reply.get('basis')=='certificate' else 'computed',
                         budget=budget, budget_rule=rule, arm='strict', paid=cost,
                         ledger={'route/shape':cost}, routes=[shape],
                         task_digest=shape['evidence']['task'], boundary=boundary.status())

@@ -98,7 +98,9 @@ def main():
             spec.space = lambda P: Counted(space(P))
             spec.holds = lambda x, P: (charge(), holds(x, P))[1]
             msgs = []
-            E._work(spec, dict(req['params']), msgs.append)
+            # Progress messages carry a copy of everything found so far. Only the last one is used, so keep only that:
+            # storing them all took gigabytes on ranges of a few million.
+            E._work(spec, dict(req['params']), lambda msg: msgs.append(msg) if msg[0] == 'done' else None)
             done = [m for tag, m in msgs if tag == 'done']
             if done:
                 out = dict(status='done' if done[-1].get('exhausted', True) else 'incomplete',

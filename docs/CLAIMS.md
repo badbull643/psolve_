@@ -1,0 +1,50 @@
+# Nested and unbounded claims
+
+The default hub can prove or refute claims such as
+
+```
+forall(n, integers(1, None), (n**3 - n) % 6 == 0)
+forall(a, integers(None, None), forall(b, integers(None, None), (a*a + b*b) % 4 != 3))
+exists(x, integers(None, None), exists(y, integers(None, None), x*x - 7*y*y == 3))
+```
+
+[`engine/claims.py`](../engine/claims.py) searches and [the boundary](../boundary/README.md#certificates) proves. No reference answer is needed. A result settled this way has `evidence_kind: certified`.
+
+## How the search works
+
+1. Try small points. One counterexample or witness decides the claim.
+2. Otherwise try to settle the whole box. A cell that resists reports the polynomial responsible.
+3. That polynomial chooses the next split. A remainder asks for residue classes. An equation asks for a small modulus without solutions. An inequality asks for a cut after which its sign is constant, or for splitting into `a >= b` and `a < b`.
+4. Several moves usually apply. A policy picks one. If that uses up half the remaining allowance, the search restarts and compares moves by one step of lookahead.
+
+The engine sends only the splits. The moves, the outlines and the learning procedure are supplied knowledge.
+
+## What it learns
+
+In `hub` mode with a research budget, [`claim_policy.py`](../engine/claim_policy.py) reruns a finished claim with one move changed at a time and records the relative cost under an outline of the obstruction. Outlines ignore coefficients, so they can recur on new problems. The learned order is tried first on later claims. It cannot affect correctness, because the boundary proves every result again. See `inventory.claims` in `--status` for the first move it now prefers. `hub-frozen` reads the policy without changing it.
+
+A [frozen comparison](../harness/claims/RESULTS.md) on six unseen families gave 42 verified claims out of 60 against 40 without learning, with 18% less work. Most of that comes from one generally useful move, and an order written by hand does as well.
+
+## Strategy search
+
+[`claim_strategy.py`](../engine/claim_strategy.py) evolves a short list of rules from features of a stuck polynomial to moves. The hub worker keeps up to 24 recent claims as practice. When practice is all solved, it makes harder claims by changing variables (`v` to `v + w`, `v*v` or `2*v + 1`) and keeps those it cannot finish. A child replaces the parent if it finishes more practice covers, or the same with less work. No answer key is used. `inventory.claims.strategy` shows the current rules.
+
+In the [second comparison](../harness/claims/RESULTS2.md), search raised the mean on six new families from 49 to 52.7 out of 60, but one draw of three fell below no learning, blind proposals did as well, and two draws regressed on remainder problems. A [third comparison](../harness/claims/RESULTS3.md) added a guard, agreement between three members and a bounded share for the learned order. These removed the regressions and also the gains, and a searched practice generator did no better than a coin-flip control. Strategy search is therefore not part of the default `hub` study. Call `claim_strategy.study` to run it. When a stored strategy exists, the solver gives it a third of the allowance and then falls back to the first-move order.
+
+## Deep search and invented moves
+
+When the greedy cover fails, [`claim_deep.py`](../engine/claim_deep.py) tries every ordering, cut at 1 and stride by 2 at each stuck cell, depth first to depth 3. Three nested orderings sort three variables, which proves claims such as Schur's inequality that the greedy order never reaches.
+
+A proof found this way becomes a composite move: the tree of splits, with each axis written as its rank among the cell's live axes. In `hub` mode the worker stores it under the outline of the obstruction it solved, up to 32 moves (`inventory.claims.invented_moves`). Later claims try a matching move's step first at each node. If one matches the first obstruction, deep search runs before the greedy stage. Every result is still proved by the boundary, which did not change.
+
+With `compose=True` a stored move is also one step of deep search: it is followed from a cell with its ranks rotated over the live axes, and the cells it leaves open are searched with one less level. The whole proof is then stored, so moves are built from earlier moves. In a [confirmatory run](../harness/claims/RESULTS6.md) this proved four-variable claims that nothing else could, 22 of 60 against 20 without composition, with stored moves of up to 302 splits. At 2,000,000 units per claim it [made no difference](../harness/claims/RESULTS5.md). It is off by default.
+
+In the [fourth comparison](../harness/claims/RESULTS4.md), deep search raised six new families from 11 to 35 verified claims out of 60, and invented moves raised that to 40.4 with 30% less work. At 50,000 units per claim deep search lost three remainder claims.
+
+## Order and budget
+
+The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.
+
+## Known limits
+
+Many inequalities in three variables, mixed quantifiers, variable exponents and large smallest solutions (`x*x - 61*y*y == 1`) are not handled. Three-variable congruences can exhaust the allowance.

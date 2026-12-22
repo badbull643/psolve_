@@ -34,7 +34,7 @@ def main():
         elif op == 'experiment':
             reply = s.experiment(req.get('constants'), req.get('max_work'))
         elif op == 'submit':
-            reply = s.submit(req.get('answer'))
+            reply = s.submit(req.get('answer'), req.get('certificate'))
         elif op == 'status':
             reply = s.status()
         elif op == 'close':

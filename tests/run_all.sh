@@ -43,3 +43,5 @@ python3 -m unittest -v tests.test_clock
 python3 -m unittest -v tests.test_goals
 python3 -m unittest -v tests.test_defaults
 python3 -m unittest -v tests.test_abstraction
+python3 -m unittest -v tests.test_certificate
+python3 -m unittest -v tests.test_box

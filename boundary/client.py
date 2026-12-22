@@ -35,8 +35,10 @@ class Boundary:
     def experiment(self, constants, max_work=None):
         return self._ask(op='experiment', constants=constants, max_work=max_work)
 
-    def submit(self, answer):
-        return self._ask(op='submit', answer=answer)
+    def submit(self, answer, certificate=None):
+        if certificate is None:
+            return self._ask(op='submit', answer=answer)
+        return self._ask(op='submit', answer=answer, certificate=certificate)
 
     def status(self):
         return self._ask(op='status')

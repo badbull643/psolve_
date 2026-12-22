@@ -44,11 +44,14 @@ class Solving(unittest.TestCase):
             self.assertTrue(route['evidence']['proof_replayed'])
             self.assertEqual(r['boundary']['submissions'], 1)
 
-    def test_false_claim_is_not_answered_and_budget_holds(self):
+    def test_false_claim_is_refuted_with_a_proof_and_budget_holds(self):
         r = solve.run(ENTRY / 'E3.json', 50_000, record='E3')
-        self.assertEqual(r['status'], 'unsolved')
-        self.assertEqual(r['boundary']['submissions'], 0)
+        self.assertEqual((r['status'], r['answer'], r['evidence_kind']), ('solved', False, 'certified'))
+        self.assertEqual(r['boundary']['submissions'], 1)
         self.assertLessEqual(r['paid'], 50_000)
+        # The controls have no way to refute it and must still say nothing.
+        r = solve.run(ENTRY / 'E3.json', 50_000, record='E3', use_hub=False)
+        self.assertEqual((r['status'], r['boundary']['submissions']), ('unsolved', 0))
 
 
 class WholeProblems(unittest.TestCase):

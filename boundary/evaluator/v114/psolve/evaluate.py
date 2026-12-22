@@ -104,7 +104,7 @@ def _work(spec, P, send):
         for i, x in enumerate(S):
             last_x = x
             if spec.holds(x, P): found.append(x if (k == 'all' or spec.score is None) else spec.val(x, P))
-            if i % 2048 == 0: tick(dict(found=list(found), checked=i + 1, last=last_x, exhausted=False))
+            if i % 2048 == 0: tick(dict(found=found, checked=i + 1, last=last_x, exhausted=False))
         v = sorted(found) if k == 'all' else sum(found)
         send(('done', dict(value=v, found=found, exhausted=True))); return
     raise ValueError(k)

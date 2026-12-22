@@ -30,6 +30,9 @@ worker use `rc --mode full`. See [the controls and comparison](docs/HUB.md#defau
 for the remaining options. The [research notes](docs/HUB_RESEARCH.md) cover
 guarded clocks, minimum-price repairs, graph pruning and their experiments.
 
+See [nested and unbounded claims](docs/CLAIMS.md) for proofs over all integers
+that need no reference answer.
+
 See [finite representations](docs/ABSTRACTION.md) for automatic subset
 certificates, grouping larger alphabets, learning labels through OpenLab
 and a comparison separating label reuse from route history.

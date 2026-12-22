@@ -88,6 +88,9 @@ class Session(rc_worker.Session):
             hub_state.validate(row[1]['hub'])
         if 'questions' in row[1]:
             graph.check(row[1]['questions'])
+        if 'claims' in row[1]:
+            import claim_policy
+            claim_policy.validate(row[1]['claims'])
         return row
 
     def status(self,history=0):
@@ -98,6 +101,9 @@ class Session(rc_worker.Session):
         if 'hub' in state:
             import hub_state
             out['inventory']['hub']=hub_state.describe(state['hub'])
+        if 'claims' in state:
+            import claim_policy
+            out['inventory']['claims']=claim_policy.describe(state['claims'])
         return out
 
     def workspace(self):
@@ -122,6 +128,28 @@ class Session(rc_worker.Session):
         if mode=='hub-frozen':
             return
         if mode=='hub':
+            if not bad and any(r['name']=='claims' and r['status']!='skipped' for r in report['routes']):
+                import claim_policy, claim_strategy
+                d=state.setdefault('claims',claim_policy.initial())
+                claim_strategy.remember(d.setdefault('evolved',claim_strategy.initial()),self.statement)
+                row=next(r for r in report['routes'] if r['name']=='claims')
+                found=row.get('evidence',{}).get('templates',[]) if row.get('check')=='pass' else []
+                if found:
+                    import claim_deep
+                    library=claim_deep.Library()
+                    library.entries=d.setdefault('library',[])
+                    for x in found:
+                        library.store(x['keys'],x['template'])
+                    claim_deep.check(library.entries)
+            if remaining and not bad and any(r['name']=='claims' and r['status']!='skipped' for r in report['routes']):
+                import claim_policy
+                d=state.get('claims',claim_policy.initial())
+                result=claim_policy.study(d,self.statement,remaining)
+                rc_worker.charge(study,'claims',result)
+                if result['decision']=='learned':
+                    state['claims']=d
+                    study.update(decision='research',reason='compare moves on a claim')
+                remaining-=result['work']
             mode='recursive'
         if mode in graph.MODES and not bad:
             row=next((r for r in report['routes'] if r['name']=='shape'), {})
