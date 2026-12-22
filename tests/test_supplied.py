@@ -240,5 +240,51 @@ class Hub(unittest.TestCase):
         self.assertFalse(claims.OFF)
 
 
+class NewArgument(unittest.TestCase):
+    def test_amgm_says_yes_only_when_nonnegative(self):
+        import math
+        import random
+        from itertools import product
+        from boundary import box
+        rng, yes = random.Random(11), 0
+        for _ in range(1500):
+            n = rng.choice([1, 2, 3])
+            sizes = [rng.choice([None, rng.randrange(2, 6)]) for _ in range(n)]
+            p = {}
+            for _ in range(rng.randrange(2, 7)):
+                e = tuple(rng.randrange(0, 5) for _ in range(n))
+                p[e] = p.get(e, 0)+rng.randrange(-6, 7)
+            p = {e: c for e, c in p.items() if c}
+            if p and box.Box(list(sizes), [box.MAX_WORK]).amgm(p):
+                yes += 1
+                grid = product(*[range(7 if k is None else k) for k in sizes])
+                low = min(sum(c*math.prod(x**k for x, k in zip(pt, e)) for e, c in p.items()) for pt in grid)
+                self.assertGreaterEqual(low, 0, (p, sizes))
+        self.assertGreater(yes, 50)
+
+    def test_amgm_examples_and_witness(self):
+        from boundary import box
+        self.assertTrue(box.settles({(6, 0, 0): 1, (0, 6, 0): 1, (0, 0, 6): 1, (2, 2, 2): -3}, [None]*3))
+        self.assertFalse(box.settles({(6, 0, 0): 1, (0, 6, 0): 1, (0, 0, 6): 1, (2, 2, 2): -4}, [None]*3))
+        why = box.explain({(4, 0): 1, (0, 4): 1, (3, 1): -1, (1, 3): -1}, [None, None])
+        self.assertEqual(why[0], 'amgm')
+        self.assertEqual(box.explain({(1, 0): -1}, [None, None]), None)
+        self.assertIsNone(box.barycentric((1, 1), [(2, 0), (0, 3)]))
+        self.assertEqual(box.barycentric((1, 1), [(2, 0), (0, 2)]), [1/2, 1/2])
+
+    def test_patterns_are_valid_steps(self):
+        import claim_settle as S
+        from boundary import box
+        from psolve.universal_discovery import Meter as M
+        why = box.explain({(4, 0): 1, (0, 4): 1, (3, 1): -1, (1, 3): -1}, [None, None])
+        pats = S.learn_patterns([why[1]])
+        for rows in pats:
+            self.assertIsNotNone(S.pattern((0, 0), [(d, (w.numerator, w.denominator)) for d, w in rows]))
+        test = S.Patterns(pats, limits=[2, 2])
+        self.assertTrue(test({(4, 0): 2, (0, 4): 2, (3, 1): -2, (1, 3): -2}, [None, None], M(10**6)))
+        self.assertFalse(test({(4, 0): 1, (0, 4): 1, (3, 1): -3}, [None, None], M(10**6)))
+        self.assertIsNone(S.pattern((0, 0), [((1, 0), (1, 2)), ((0, 1), (1, 2))]))
+
+
 if __name__ == '__main__':
     unittest.main()

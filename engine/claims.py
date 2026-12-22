@@ -28,6 +28,8 @@ OFF = set()
 FIRED = {}
 # A replacement the engine built for a switched-off piece, by name (see claim_settle.py). Empty in normal use.
 SUBSTITUTE = {}
+# Arguments the boundary has and the engine has no copy of. Only a substitute can aim at them.
+MISSING = ('amgm',)
 
 
 def fired(name):
@@ -183,6 +185,10 @@ class Cell:
                     fired(name)
                     return True
                 if name in OFF and name in SUBSTITUTE and SUBSTITUTE[name](q,self.sizes,self.m):
+                    fired('substitute '+name)
+                    return True
+            for name in MISSING:
+                if name in SUBSTITUTE and SUBSTITUTE[name](q,self.sizes,self.m):
                     fired('substitute '+name)
                     return True
         if given and 'exchange' not in OFF and any(self.exchanged(p,j) for j in range(len(self.given))):

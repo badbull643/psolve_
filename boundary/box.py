@@ -17,13 +17,16 @@ A comparison is settled over a whole cell by one of these arguments. All use int
   * Every power of t is nonnegative, so terms can be bounded one by one.
   * A quadratic polynomial is a sum of squares over the rationals, checked by exact elimination.
   * The common divisor of the varying coefficients does not divide the constant, so the polynomial is never zero.
+  * Weighted AM-GM: for t >= 0 and weights w_i >= 0 summing to one, sum w_i t^(e_i) >= t^m when m = sum w_i e_i. Each
+    negative term c t^m is paid for by giving c w_i of the coefficient of t^(e_i) from two or three positive terms;
+    what is left must pass the first argument.
 Integer values let p > 0 be replaced by p - 1 >= 0. A range like integers(1, a) is held as an infinite coordinate with
 the hypothesis a - 1 - t >= 0. It may be subtracted from an inequality. When it reads s - r >= 0 for a coordinate s that
 r does not contain, h = s - r may also replace s as a nonnegative coordinate, which only enlarges the cell.
 """
 import ast
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import gcd
 
 from .certificate import MAX_BITS, MAX_NODES, MAX_STRIDE, Rejected, RESERVED, need
@@ -33,6 +36,8 @@ MAX_AXES = 4
 MAX_DEGREE = 24
 MAX_TERMS = 400
 MAX_WORK = 5_000_000
+MAX_AMGM_TERMS = 12              # positive terms the AM-GM argument will combine
+MAX_AMGM_WORK = 4000             # combinations it may try in one call before giving up
 
 
 class Varies(Rejected):
@@ -52,6 +57,31 @@ def add(p, q, k=1):
     for e, c in q.items():
         out[e] = out.get(e, 0) + k*c
     return tidy(out)
+
+
+def barycentric(m, points):
+    """Weights w_i >= 0 with sum 1 and sum w_i points[i] == m, as Fractions, or None. Two or three points."""
+    k = len(points)
+    rows = [[Fraction(pt[d]) for pt in points]+[Fraction(m[d])] for d in range(len(m))]+[[Fraction(1)]*k+[Fraction(1)]]
+    pivots, r = [], 0
+    for col in range(k):
+        pick = next((i for i in range(r, len(rows)) if rows[i][col]), None)
+        if pick is None:
+            continue
+        rows[r], rows[pick] = rows[pick], rows[r]
+        rows[r] = [x/rows[r][col] for x in rows[r]]
+        for i in range(len(rows)):
+            if i != r and rows[i][col]:
+                f = rows[i][col]
+                rows[i] = [a-f*b for a, b in zip(rows[i], rows[r])]
+        pivots.append(col)
+        r += 1
+    if any(not any(row[:k]) and row[k] for row in rows) or len(pivots) < k:
+        return None                     # inconsistent, or the points do not fix the weights
+    w = [Fraction(0)]*k
+    for i, col in enumerate(pivots):
+        w[col] = rows[i][k]
+    return w if all(x >= 0 for x in w) else None
 
 
 def semidefinite(p, axes):
@@ -141,11 +171,46 @@ class Box:
             low += c
         return low >= 0
 
+    def amgm(self, p, record=None):
+        """Pay for each negative term by weighted AM-GM over two or three positive terms, then bound the rest termwise.
+        record, if given, receives the allocations made: (m, [(e, w), ...])."""
+        positive = {e: Fraction(c) for e, c in p.items() if c > 0 and e != self.zero}
+        if not positive or len(positive) > MAX_AMGM_TERMS:
+            return False
+        rest = {e: Fraction(c) for e, c in p.items() if c < 0 or e == self.zero}
+        tries = 0
+        for m in sorted((e for e in rest if e != self.zero and rest[e] < 0), key=lambda e: rest[e]):
+            need_ = -rest[m]
+            names = sorted(positive)
+            for size in (2, 3):
+                done = False
+                for combo in combinations(names, size):
+                    # m must lie inside the box spanned by the exponents, a cheap test before solving
+                    if any(not min(e[d] for e in combo) <= m[d] <= max(e[d] for e in combo) for d in range(self.axes)):
+                        continue
+                    tries += 1
+                    if tries > MAX_AMGM_WORK:
+                        return False
+                    self.pay(1+size*self.axes)
+                    w = barycentric(m, combo)
+                    if w is None or any(positive[e] < need_*x for e, x in zip(combo, w)):
+                        continue
+                    for e, x in zip(combo, w):
+                        positive[e] -= need_*x
+                    if record is not None:
+                        record.append((m, list(zip(combo, w))))
+                    del rest[m]
+                    done = True
+                    break
+                if done:
+                    break
+        return self.floor_is_nonnegative({**{e: c for e, c in positive.items() if c}, **rest})
+
     def nonnegative(self, p, given=True):
         for h in [None, *(self.given if given else ())]:
             q = p if h is None else add(p, h, -1)
             self.pay(1+len(q)+self.axes**3)
-            if self.floor_is_nonnegative(q) or semidefinite(q, self.axes):
+            if self.floor_is_nonnegative(q) or semidefinite(q, self.axes) or self.amgm(q):
                 return True
             # Terms which are nonnegative on the cell can be dropped before looking for squares.
             core = {e: c for e, c in q.items() if c < 0 or all(k % 2 == 0 for k in e)}
@@ -495,3 +560,21 @@ def settles(p, sizes):
         return Box(list(sizes), [MAX_WORK]).nonnegative(tidy(p), given=False)
     except Rejected:
         return False
+
+
+def explain(p, sizes):
+    """settles, with the reason: None, 'termwise', 'squares' or ('amgm', allocations). An allocation is
+    [m, [[e, [numerator, denominator]], ...]]: the negative term t^m paid for by the weighted terms t^e."""
+    if not settles(p, sizes):
+        return None
+    b = Box(list(sizes), [MAX_WORK])
+    q = tidy(p)
+    if b.floor_is_nonnegative(q):
+        return 'termwise'
+    core = {e: c for e, c in q.items() if c < 0 or all(k % 2 == 0 for k in e)}
+    if semidefinite(q, b.axes) or semidefinite(core, b.axes):
+        return 'squares'
+    record = []
+    b.amgm(q, record)
+    return ('amgm', [[list(m), [[list(e), [w.numerator, w.denominator]] for e, w in parts]] for m, parts in record])
+

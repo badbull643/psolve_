@@ -88,6 +88,13 @@ relearned the termwise bound within 8 jobs and solved 31 late claims against 22 
 hub. Menu learning matched the default hub with 5% less solve work, at 74% more research work. Menu learning is off by
 default.
 
+The boundary has since gained an argument the engine never had: weighted AM-GM allocation (`Box.amgm`), which pays for
+each negative term with two or three positive terms whose exponents average to its own. The engine's existing learner
+could not express it. Learning from the boundary's reasons could: `box.explain` returns the allocation, and the engine
+keeps it as a pattern of exponent offsets and weights (`claim_settle.Patterns`), each a valid AM-GM step. In the
+[twelfth comparison](../harness/claims/RESULTS12.md) the patterns won every `muir3` claim that asking won, with no
+questions at test time, but the cost of checking them lost two claims near the cap: 40 against 39, while asking gave 43.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

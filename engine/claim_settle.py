@@ -326,3 +326,106 @@ def audited(d, slot, checked, wrong):
 
 def trusted(d, slot):
     return d['audit'].get(slot, 0) >= AUDIT_TARGET
+
+
+# ---------------------------------------------------------------- patterns learned from the boundary's reasons
+# When the boundary settles a cell by weighted AM-GM it can say how: each negative term t^m was paid for by weighted
+# positive terms t^(e_i). Written as offsets d_i = e_i - m with their weights, an allocation is a pattern that can be
+# tried on other polynomials. Any pattern with weights summing to one and sum w_i d_i = 0 is a valid AM-GM step, so a
+# 'yes' from patterns is always a true statement; the boundary's own search may still not find the same allocation.
+
+PATTERN_LIMIT = 64
+
+
+def pattern(m, parts):
+    """A normalised pattern from one allocation, or None if it is not a valid AM-GM step."""
+    from fractions import Fraction
+    rows = tuple(sorted((tuple(a-b for a, b in zip(e, m)), Fraction(*w)) for e, w in parts))
+    if sum(w for _, w in rows) != 1 or any(sum(w*d[k] for d, w in rows) for k in range(len(m))):
+        return None
+    return rows
+
+
+def closure(rows):
+    """The pattern under every permutation of the coordinates."""
+    n = len(rows[0][0])
+    return {tuple(sorted((tuple(d[i] for i in perm), w) for d, w in rows)) for perm in permutations(range(n))}
+
+
+def learn_patterns(witnesses, limit=PATTERN_LIMIT):
+    """witnesses: lists of allocations from the boundary. Keep the most frequent patterns, closed under permutation."""
+    from collections import Counter
+    seen = Counter()
+    for allocations in witnesses:
+        for m, parts in allocations:
+            rows = pattern(m, parts)
+            if rows is not None:
+                for r in closure(rows):
+                    seen[r] += 1
+    return [r for r, _ in sorted(seen.items(), key=lambda x: (-x[1], x[0]))[:limit]]
+
+
+def shape_limits(polynomials):
+    """The largest numbers of negative and positive terms among polynomials the boundary settled by AM-GM."""
+    neg = max((sum(c < 0 for e, c in p.items() if any(e)) for p in polynomials), default=0)
+    pos = max((sum(c > 0 for e, c in p.items() if any(e)) for p in polynomials), default=0)
+    return [neg, pos]
+
+
+class Patterns:
+    """A settle test from learned AM-GM patterns, with the termwise bound on what is left. limits, learned from the
+    witnesses, skip polynomials with more negative or positive terms than any the boundary settled this way."""
+    def __init__(self, patterns, audit=None, limits=None):
+        self.patterns, self.audit, self.found, self.wrong = list(patterns), audit, [], []
+        self.limits = limits
+        # Index by offset, so a negative term only tries patterns that reach a positive term it has.
+        self.by_offset = {}
+        for rows in self.patterns:
+            for d, _ in rows:
+                self.by_offset.setdefault(d, []).append(rows)
+
+    def allocate(self, p, sizes, m):
+        from fractions import Fraction
+        zero = (0,)*len(sizes)
+        m.pay('settle_pattern', 1)
+        if self.limits is not None:
+            neg, pos = shape_limits([p])
+            if neg > self.limits[0] or pos > self.limits[1]:
+                return False, []
+        positive = {e: Fraction(c) for e, c in p.items() if c > 0 and e != zero}
+        rest = {e: Fraction(c) for e, c in p.items() if c < 0 or e == zero}
+        used = []
+        for t in sorted((e for e in rest if e != zero and rest[e] < 0), key=lambda e: rest[e]):
+            need, done, tried = -rest[t], False, set()
+            for e in list(positive):
+                m.pay('settle_pattern', 1)
+                for rows in self.by_offset.get(tuple(a-b for a, b in zip(e, t)), ()):
+                    if rows in tried:
+                        continue
+                    tried.add(rows)
+                    m.pay('settle_pattern', len(rows))
+                    targets = [(tuple(a+b for a, b in zip(t, d)), w) for d, w in rows]
+                    if all(x in positive and positive[x] >= need*w for x, w in targets):
+                        for x, w in targets:
+                            positive[x] -= need*w
+                        del rest[t]
+                        used.append(rows)
+                        done = True
+                        break
+                if done:
+                    break
+        if not used:
+            return False, used
+        left = {**{e: c for e, c in positive.items() if c}, **rest}
+        return atom(('negative', 'far'), left, sizes), used
+
+    def __call__(self, p, sizes, m):
+        yes, used = self.allocate(p, sizes, m)
+        if yes and self.audit is not None:
+            m.pay('settle_query', 1+len(p)+len(sizes)**3)
+            truth = self.audit(dict(p), list(sizes))
+            self.found.append((dict(p), list(sizes), truth))
+            if not truth:
+                self.wrong.extend(used)
+            return truth
+        return yes

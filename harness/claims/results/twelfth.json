@@ -1,0 +1,3567 @@
+{
+ "seed": 7583906320150924062,
+ "freeze": "79a279d428aa684ae14ff9d894ec6c7e3ddbbed60371d76d7b06d6a0e0961db7",
+ "cap": 200000,
+ "practice": [
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(2*a**3+b**3)+1>=3*a**2*b))",
+   "expected": true
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(3*a**4+b**4)+4>=4*a**3*b))",
+   "expected": true
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+1>=9*a*a*b*b*c*c)))",
+   "expected": true
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+4>=3*a*a*b*b*c*c)))",
+   "expected": true
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+2>=3*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+1>=3*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**4+b**4+c**4)+2>=1*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),3*(a**4+b**4)+2>=3*(a**3*b+a*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(-3,None),forall(b,integers(-3,None),2*(a**4+b**4)+1>=2*(a**3*b+a*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),1*(a**5+b**5)+5>=1*(a**3*b**2+a**2*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),1*(a**7+b**7)+2>=1*(a**5*b**2+a**2*b**5)))",
+   "expected": true
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+1>=2*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+0>=2*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+   "expected": true
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+3>=0)))",
+   "expected": true
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a**3+b**3+c**3)+5>=2*(3*a*b*c))))",
+   "expected": true
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*((a+b)*(b+c)*(c+a))+3>=1*(8*a*b*c))))",
+   "expected": true
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),4*(a**4+b**4+c**4)+6>=4*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+5>=3*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(4,None),n**4+154>=8*n**3+(-47)*n)",
+   "expected": true
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(15,None),n**4+-4379>=13*n**3+(156)*n)",
+   "expected": true
+  },
+  {
+   "family": "muir3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+5>=4*a*b*c*(a*b+b*c+c*a))))",
+   "expected": true
+  },
+  {
+   "family": "muir3",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+5>=4*a*b*c*(a*b+b*c+c*a))))",
+   "expected": true
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**3+b**3+c**3)+379>=10*a*b*c)))",
+   "expected": false
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+708>=7*a*b*c)))",
+   "expected": false
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-2*y*y==-3))",
+   "expected": false
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==6))",
+   "expected": false
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(3*n**3-3*n+4)%3==1)",
+   "expected": true
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(8*n**7-8*n+1)%42==1)",
+   "expected": true
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,a),1*a**3>=1*b**3))",
+   "expected": true
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,a),a**2+b**2>=2*a**1*b**1-4*a**2))",
+   "expected": true
+  }
+ ],
+ "tests": [
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+   "expected": true
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+   "expected": true
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+   "expected": true
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+   "expected": true
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+   "expected": true
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+   "expected": true
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+   "expected": true
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+   "expected": true
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+   "expected": true
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+   "expected": true
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+   "expected": true
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+   "expected": true
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+   "expected": true
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+   "expected": true
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+   "expected": true
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+   "expected": true
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+   "expected": true
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+   "expected": true
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+   "expected": true
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+   "expected": true
+  },
+  {
+   "family": "muir3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+   "expected": true
+  },
+  {
+   "family": "muir3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+   "expected": true
+  },
+  {
+   "family": "muir3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+   "expected": true
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+   "expected": false
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+   "expected": false
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+   "expected": false
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+   "expected": false
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+   "expected": false
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+   "expected": false
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+   "expected": true
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+   "expected": true
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+   "expected": true
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+   "expected": true
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+   "expected": true
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+   "expected": true
+  }
+ ],
+ "learning": {
+  "asked": 5793,
+  "asked_yes": 41,
+  "witnesses": 49,
+  "patterns": 64,
+  "blamed": 1,
+  "kept": 63,
+  "audited": 42,
+  "audited_wrong": 2,
+  "vocabulary": [
+   [
+    "degree 3",
+    "pair",
+    "negative",
+    "middle"
+   ]
+  ],
+  "limits": [
+   16,
+   12
+  ],
+  "setup": 4909577,
+  "kept_patterns": [
+   [
+    [
+     [
+      -3,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      -1
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -3
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      -2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      -2,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -2,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      -2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      -1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      -1,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      -2,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -2,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      -1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -3,
+      -1,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      -3,
+      4,
+      -1
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      -2,
+      4
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      -2,
+      4,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      4,
+      -2,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      -1,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      -2,
+      3,
+      -1
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0,
+      2
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    [
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    [
+     [
+      1,
+      -1,
+      0
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2,
+      0
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      -1
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -3,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     [
+      4,
+      -3,
+      -1
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -2,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      3,
+      -2,
+      -1
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      -1
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    [
+     [
+      2,
+      -2,
+      0
+     ],
+     [
+      1,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      -1,
+      3,
+      -2
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      -2
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     [
+      -1,
+      4,
+      -3
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      4,
+      -1,
+      -3
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      -2
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    [
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      2,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1,
+      0
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    [
+     [
+      0,
+      -2,
+      2
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    [
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      2,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    [
+     [
+      0,
+      -1,
+      1
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      -2
+     ],
+     [
+      1,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -3,
+      0,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      -1
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -3,
+      3
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -3,
+      3,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      -1,
+      0
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     [
+      3,
+      -3
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      0,
+      -3
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1,
+      0
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -3,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -3,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      -1
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1,
+      1
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      0,
+      3,
+      -3
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -5,
+      5
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    [
+     [
+      1,
+      -1
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -5,
+      5
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -4,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     [
+      1,
+      -1
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -4,
+      4
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      4,
+      -4
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    [
+     [
+      5,
+      -5
+     ],
+     [
+      2,
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      -1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      4,
+      -4
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -1,
+      1
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     [
+      5,
+      -5
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -2,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -2,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      -2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      -2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "arms": [
+  {
+   "arm": "no slot",
+   "verified": 39,
+   "wrong": 0,
+   "rejected": 0,
+   "work": 5099943,
+   "first_stage": 0,
+   "rows": [
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+     "status": "verified",
+     "work": 92287
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+     "status": "verified",
+     "work": 92005
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+     "status": "verified",
+     "work": 91818
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 141130
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 141130
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 134649
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+     "status": "verified",
+     "work": 105034
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 105431
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 166683
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+     "status": "verified",
+     "work": 102680
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+     "status": "verified",
+     "work": 100574
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+     "status": "verified",
+     "work": 102609
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 129509
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143267
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143267
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 126387
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+     "status": "verified",
+     "work": 126551
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 126387
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 123753
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+     "status": "verified",
+     "work": 126446
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 131463
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143142
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143142
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 127914
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+     "status": "verified",
+     "work": 7048
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+     "status": "verified",
+     "work": 6995
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+     "status": "verified",
+     "work": 7848
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+     "status": "verified",
+     "work": 19164
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+     "status": "verified",
+     "work": 9206
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+     "status": "verified",
+     "work": 34686
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+     "status": "verified",
+     "work": 50759
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+     "status": "verified",
+     "work": 50274
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+     "status": "verified",
+     "work": 52645
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+     "status": "verified",
+     "work": 12577
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+     "status": "verified",
+     "work": 6767
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+     "status": "verified",
+     "work": 12577
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+     "status": "verified",
+     "work": 24014
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+     "status": "verified",
+     "work": 24014
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+     "status": "verified",
+     "work": 14111
+    }
+   ]
+  },
+  {
+   "arm": "asking",
+   "verified": 43,
+   "wrong": 0,
+   "rejected": 0,
+   "work": 3240527,
+   "first_stage": 0,
+   "rows": [
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+     "status": "verified",
+     "work": 37260
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+     "status": "verified",
+     "work": 37142
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+     "status": "verified",
+     "work": 37174
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 50460
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 50460
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 50698
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 50500
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+     "status": "verified",
+     "work": 51665
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 106241
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 172035
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+     "status": "verified",
+     "work": 102768
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+     "status": "verified",
+     "work": 50021
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+     "status": "verified",
+     "work": 102699
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50452
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50619
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50619
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 133646
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+     "status": "verified",
+     "work": 133843
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 133646
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 50452
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+     "status": "verified",
+     "work": 50487
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 50554
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50561
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50561
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50408
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+     "status": "verified",
+     "work": 7048
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+     "status": "verified",
+     "work": 7051
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+     "status": "verified",
+     "work": 8093
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50667
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50671
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50671
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+     "status": "verified",
+     "work": 19164
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+     "status": "verified",
+     "work": 9206
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+     "status": "verified",
+     "work": 34686
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+     "status": "verified",
+     "work": 50863
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+     "status": "verified",
+     "work": 50274
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+     "status": "verified",
+     "work": 52961
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+     "status": "verified",
+     "work": 12590
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+     "status": "verified",
+     "work": 6789
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+     "status": "verified",
+     "work": 12590
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+     "status": "verified",
+     "work": 24037
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+     "status": "verified",
+     "work": 24037
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+     "status": "verified",
+     "work": 14158
+    }
+   ]
+  },
+  {
+   "arm": "vocabulary",
+   "verified": 39,
+   "wrong": 0,
+   "rejected": 0,
+   "work": 5031015,
+   "first_stage": 0,
+   "rows": [
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+     "status": "verified",
+     "work": 92289
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+     "status": "verified",
+     "work": 92007
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+     "status": "verified",
+     "work": 37173
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 141258
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 141258
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 134777
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+     "status": "verified",
+     "work": 105064
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 105473
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 166937
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+     "status": "verified",
+     "work": 102682
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+     "status": "verified",
+     "work": 100576
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+     "status": "verified",
+     "work": 102611
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 129645
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143403
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143403
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 126515
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+     "status": "verified",
+     "work": 126679
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 126515
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 119499
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+     "status": "verified",
+     "work": 120885
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 124670
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143278
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 143278
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 128042
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+     "status": "verified",
+     "work": 7048
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+     "status": "verified",
+     "work": 7003
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+     "status": "verified",
+     "work": 7885
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+     "status": "verified",
+     "work": 19164
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+     "status": "verified",
+     "work": 9206
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+     "status": "verified",
+     "work": 34686
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+     "status": "verified",
+     "work": 50831
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+     "status": "verified",
+     "work": 50274
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+     "status": "verified",
+     "work": 52869
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+     "status": "verified",
+     "work": 12579
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+     "status": "verified",
+     "work": 6785
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+     "status": "verified",
+     "work": 12579
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+     "status": "verified",
+     "work": 24026
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+     "status": "verified",
+     "work": 24026
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+     "status": "verified",
+     "work": 14137
+    }
+   ]
+  },
+  {
+   "arm": "patterns",
+   "verified": 40,
+   "wrong": 0,
+   "rejected": 0,
+   "work": 4112614,
+   "first_stage": 0,
+   "rows": [
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+     "status": "verified",
+     "work": 37277
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+     "status": "verified",
+     "work": 37139
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+     "status": "verified",
+     "work": 37174
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 50439
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 50439
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 50480
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+     "status": "verified",
+     "work": 52187
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 107144
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 190892
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+     "status": "verified",
+     "work": 102682
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+     "status": "verified",
+     "work": 50018
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+     "status": "verified",
+     "work": 102611
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50447
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 147110
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 147110
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 137791
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+     "status": "verified",
+     "work": 137957
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 137791
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 50435
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 149804
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 149804
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 50390
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+     "status": "verified",
+     "work": 7048
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+     "status": "verified",
+     "work": 7024
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+     "status": "verified",
+     "work": 7988
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50664
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50667
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "verified",
+     "work": 50667
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+     "status": "verified",
+     "work": 19164
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+     "status": "verified",
+     "work": 9206
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+     "status": "verified",
+     "work": 34686
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+     "status": "verified",
+     "work": 50885
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+     "status": "verified",
+     "work": 50274
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+     "status": "verified",
+     "work": 53049
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+     "status": "verified",
+     "work": 12580
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+     "status": "verified",
+     "work": 6771
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+     "status": "verified",
+     "work": 12580
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+     "status": "verified",
+     "work": 24038
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+     "status": "verified",
+     "work": 24038
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+     "status": "verified",
+     "work": 14164
+    }
+   ]
+  },
+  {
+   "arm": "random patterns",
+   "verified": 39,
+   "wrong": 0,
+   "rejected": 0,
+   "work": 5189767,
+   "first_stage": 0,
+   "rows": [
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(4*a**5+b**5)+5>=5*a**4*b))",
+     "status": "verified",
+     "work": 92407
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(5*a**6+b**6)+4>=18*a**5*b))",
+     "status": "verified",
+     "work": 92017
+    },
+    {
+     "family": "amgm",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+4>=9*a**2*b))",
+     "status": "verified",
+     "work": 91864
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+2>=3*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "amgm3z",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+1>=6*a*a*b*b*c*c)))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 144709
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+0>=3*a*b*c*(a*a+b*b+c*c))))",
+     "status": "verified",
+     "work": 144709
+    },
+    {
+     "family": "muirhead5",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**4+b**4+c**4)+3>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4+b**4+c**4)+2>=3*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "quartic3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**4+b**4+c**4)+0>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+     "status": "verified",
+     "work": 139465
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),1*(a**4+b**4)+6>=1*(2*a**2*b**2)))",
+     "status": "verified",
+     "work": 106639
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-1,None),forall(b,integers(-1,None),4*(a**4+b**4)+7>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 107176
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(-2,None),forall(b,integers(-2,None),4*(a**4+b**4)+5>=4*(a**3*b+a*b**3)))",
+     "status": "verified",
+     "work": 182796
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+2>=3*(a**6*b**2+a**2*b**6)))",
+     "status": "verified",
+     "work": 102682
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(a**5+b**5)+6>=1*(a**3*b**2+a**2*b**3)))",
+     "status": "verified",
+     "work": 100592
+    },
+    {
+     "family": "powers",
+     "term": "forall(a,integers(3,None),forall(b,integers(3,None),3*(a**8+b**8)+4>=3*(a**5*b**3+a**3*b**5)))",
+     "status": "verified",
+     "work": 102611
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3*b+b**3*c+c**3*a)+3>=2*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 133861
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**3*b+b**3*c+c**3*a)+3>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 144698
+    },
+    {
+     "family": "cyclic4",
+     "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**3*b+b**3*c+c**3*a)+4>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 144698
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 130476
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+     "status": "verified",
+     "work": 130640
+    },
+    {
+     "family": "schur2",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+     "status": "verified",
+     "work": 130476
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+3>=4*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 132322
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a*a*b+b*b*c+c*c*a)+4>=3*(3*a*b*c))))",
+     "status": "verified",
+     "work": 135635
+    },
+    {
+     "family": "three",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**3+b**3+c**3)+5>=1*(a*a*b+b*b*c+c*c*a))))",
+     "status": "verified",
+     "work": 142096
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 146047
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),1*(a**4+b**4+c**4)+1>=1*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 146047
+    },
+    {
+     "family": "fourth3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+0>=3*a*b*c*(a+b+c))))",
+     "status": "verified",
+     "work": 131975
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(17,None),n**4+734>=18*n**3+(-246)*n)",
+     "status": "verified",
+     "work": 7048
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(11,None),n**4+7809>=16*n**3+(73)*n)",
+     "status": "verified",
+     "work": 7024
+    },
+    {
+     "family": "quartic1",
+     "term": "forall(n,integers(4,None),n**4+7739>=16*n**3+(67)*n)",
+     "status": "verified",
+     "work": 7988
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "muir3",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=4*a*b*c*(a*b+b*c+c*a))))",
+     "status": "open",
+     "work": 200000
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+355>=7*a*b*c)))",
+     "status": "verified",
+     "work": 19164
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+177>=7*a*b*c)))",
+     "status": "verified",
+     "work": 9206
+    },
+    {
+     "family": "falsesym",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+730>=7*a*b*c)))",
+     "status": "verified",
+     "work": 34686
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x*x-4*y*y==-10))",
+     "status": "verified",
+     "work": 50813
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-6*y*y==-1))",
+     "status": "verified",
+     "work": 50274
+    },
+    {
+     "family": "squares",
+     "term": "exists(x,integers(None,None),exists(y,integers(None,None),2*x*x-9*y*y==-3))",
+     "status": "verified",
+     "work": 52817
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+1)%10==1)",
+     "status": "verified",
+     "work": 12580
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(n**3)%16!=12)",
+     "status": "verified",
+     "work": 6771
+    },
+    {
+     "family": "residues",
+     "term": "forall(n,integers(None,None),(5*n**5-5*n+2)%10==2)",
+     "status": "verified",
+     "work": 12580
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-3*a**2))",
+     "status": "verified",
+     "work": 24022
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),a**2+b**2>=2*a**1*b**1-2*a**2))",
+     "status": "verified",
+     "work": 24022
+    },
+    {
+     "family": "nested",
+     "term": "forall(a,integers(0,None),forall(b,integers(0,a),3*a**3>=3*b**3))",
+     "status": "verified",
+     "work": 14134
+    }
+   ]
+  }
+ ],
+ "questions": {
+  "wrong": 0,
+  "rejected": {
+   "no slot": 0,
+   "asking": 0,
+   "vocabulary": 0,
+   "patterns": 0,
+   "random patterns": 0
+  },
+  "question1": true,
+  "question2": true,
+  "question3": true,
+  "question4": false,
+  "question5": true
+ }
+}
