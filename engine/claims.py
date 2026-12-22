@@ -706,7 +706,20 @@ def within(cap, m, run):
             m.pay(k,v)
 
 
-def search(task, m, ev, policy=default, *, trace=None, fallback=None, deep=None):
+def search(task, m, ev, policy=default, *, trace=None, fallback=None, deep=None, off=()):
+    """off names supplied pieces to leave out of this search only, such as a menu the engine pruned."""
+    if not off:
+        return searching(task, m, ev, policy, trace, fallback, deep)
+    saved = set(OFF)
+    OFF.update(off)
+    try:
+        return searching(task, m, ev, policy, trace, fallback, deep)
+    finally:
+        OFF.clear()
+        OFF.update(saved)
+
+
+def searching(task, m, ev, policy, trace, fallback, deep):
     neutral,predicate,starts = prepare(task,m)
     ev.update(questions={})
     if starts is None:
@@ -791,7 +804,7 @@ def attempt(ctx, cap):
     ev = {}
     out = dict(status='no_candidate',evidence=ev)
     campaign = ctx.get('campaign')
-    policy, fallback, deep = default, None, None
+    policy, fallback, deep, off = default, None, None, ()
     if campaign is not None:
         # The hub searches deeper and reads the moves it has invented. It stores
         # new ones only in learning modes (see questions_worker.review).
@@ -806,8 +819,10 @@ def attempt(ctx, cap):
         evolved = state.get('evolved',{})
         if evolved.get('strategy') or evolved.get('members'):
             fallback = claim_policy.reader(state,strategy=[])
+        import claim_menu
+        off = claim_menu.reader(state)
     try:
-        value,tree = search(ctx['task'],m,ev,policy,fallback=fallback,deep=deep)
+        value,tree = search(ctx['task'],m,ev,policy,fallback=fallback,deep=deep,off=off)
         ev.update(cells=tree.count(0),certificate=dict(kind=KIND,tree=tree))
         out.update(status='candidate',answer=value,kind='computed')
     except (Exhausted,TypeError,*UNSUPPORTED) as err:

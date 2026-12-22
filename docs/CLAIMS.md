@@ -56,6 +56,14 @@ Without the outline, practice itself fell from 99 to a mean of 91.3. An explorat
 bisect and peel substitute for each other, and that dropping the cut-at-1 and stride-by-2 primitives gained the same
 4 claims that practice gains. That change needs a fresh confirmation before it becomes the default.
 
+[`claim_menu.py`](../engine/claim_menu.py) lets the engine prune that menu itself. On practice claims, with no answer
+key, it leaves out one more piece at a time and keeps a removal only if no proved claim is lost and the trial proves
+more or spends less. In the [eighth comparison](../harness/claims/RESULTS8.md) it removed lookahead, shift and the cut
+and stride primitives. On families it had never seen it lost nothing, proved one more claim at 50,000 units, and used
+24% less work overall, 29% less on four-variable claims. The 97.9 million units of trials repay after about 2,100 claims.
+The hub reads a stored menu (`state['claims']['menu']`) but does not yet learn one: the keep rule accepted a 197-unit
+saving that probably cost two claims, so it needs a minimum saving first.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

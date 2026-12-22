@@ -95,3 +95,7 @@ records, 21 of them with switches. `claims.OFF` holds the switches for an ablati
 `claims.FIRED` counts successes without charging the meter. Twelve replayed claims from comparison 4 gave identical
 verdicts and work, and [`tests/test_supplied.py`](../../tests/test_supplied.py) checks that every switch is read and
 that no removal lets a wrong verdict through.
+
+Later change: the eighth comparison added `off` to `claims.search`, which changes this harness's fingerprint. Fifty rows
+of this run, 30 from the full engine and 20 without the ordering step, replayed afterwards with identical verdicts and
+work.

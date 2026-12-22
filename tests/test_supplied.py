@@ -59,6 +59,7 @@ class Switches(unittest.TestCase):
         claims.OFF.clear()
 
     def test_nothing_off_changes_nothing(self):
+        claims.OFF.clear()
         before = [run(t) for t, _ in CLAIMS]
         claims.OFF.clear()
         self.assertEqual(before, [run(t) for t, _ in CLAIMS])
@@ -91,6 +92,40 @@ class Switches(unittest.TestCase):
         claims.FIRED.clear()
         run(CLAIMS[0][0])
         self.assertTrue(claims.FIRED)
+
+
+class Menu(unittest.TestCase):
+    def tearDown(self):
+        claims.OFF.clear()
+
+    def check(self, task, cert):
+        try:
+            return CERT.prove(task, cert)
+        except CERT.Rejected:
+            return None
+
+    def test_pruning_never_loses_a_practice_claim(self):
+        import claim_menu
+        terms = [t for t, _ in CLAIMS[:4]]
+        menu = claim_menu.prune(terms, 150000, self.check, candidates=['primitive cut', 'termwise', 'peel'])
+        full = claim_menu.trial(terms, [], 150000, self.check)
+        self.assertNotIn('termwise', menu['removed'])
+        self.assertGreaterEqual(menu['solved'], len(full['solved']))
+        self.assertEqual(len(menu['log']), 4)
+        self.assertGreaterEqual(menu['setup'], full['work'])
+        self.assertFalse(claims.OFF)
+
+    def test_reader_ignores_bad_menus(self):
+        import claim_menu
+        self.assertEqual(claim_menu.reader({}), set())
+        self.assertEqual(claim_menu.reader({'menu': {'removed': ['no such piece']}}), set())
+        self.assertEqual(claim_menu.reader({'menu': {'removed': ['fixed moduli']}}), set(supplied.MODULI))
+
+    def test_search_restores_switches(self):
+        claims.OFF.add('peel')
+        m = Meter(100000)
+        claims.search(statement(Arena(m), mission(CLAIMS[1][0])), m, {}, off={'scan'})
+        self.assertEqual(claims.OFF, {'peel'})
 
 
 if __name__ == '__main__':
