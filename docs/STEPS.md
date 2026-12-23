@@ -1,0 +1,94 @@
+# Step-checked proofs
+
+The boundary checks a proof as a chain of steps. Each step states one fact, names one rule and the earlier steps it
+uses. The checker verifies every step on its own. A proof is accepted when every step checks and the last step is the
+stated claim. When a step fails, the checker reports which step, why, and where it can a point at which the step's
+premises hold and its conclusion does not.
+
+This replaces "is this certificate one of the shapes the boundary knows?" with "does each step follow?". A method the
+engine discovers needs no new boundary code; it only has to produce steps the rules accept. The existing certificate
+kinds (`integer_cover/v1`, `box_cover/v1`) stay as they are.
+
+The checker lives in [`boundary/steps.py`](../boundary/steps.py) and imports nothing from the engine.
+
+## Statements
+
+Variables range over the integers. Polynomials have integer coefficients and are written as text (`a**4 + b**4 -
+a**3*b`). A formula is one of
+
+| Form | Meaning |
+| --- | --- |
+| `["ge", p]`, `["eq", p]`, `["ne", p]` | p ≥ 0, p = 0, p ≠ 0 |
+| `["true"]`, `["false"]` | |
+| `["and", f, g]`, `["or", f, g]`, `["not", f]`, `["implies", f, g]` | |
+| `["forall", x, lo, hi, f]`, `["exists", x, lo, hi, f]` | x ranges over lo ≤ x ≤ hi; lo or hi may be `null` for no end |
+
+A claim in the problem language is translated to a formula when it uses only these forms (comparisons of polynomials,
+`And`, `Or`, `Not`, quantifiers over `integers(lo, hi)`), and `p % k` or `p // k` for a positive constant k. A
+comparison containing `p % k` becomes: for every q, and every r from 0 to k − 1, if p = kq + r then the comparison
+with r in its place (q for `//`). Claims using `abs` or `if_`, or dividing by a variable, stay with the cover
+certificates for now.
+
+## Steps
+
+A proof is `{"kind": "steps/v1", "steps": [...]}`. Each step is a sequent: from the hypotheses `given`, the formula
+`show` follows.
+
+```json
+{"id": "s7", "given": [["ge", "a"], ["ge", "b"]], "show": ["ge", "a**2 + b**2 - 2*a*b"],
+ "by": "combine", "use": {"squares": [["1", "a - b"]]}}
+```
+
+A premise named in `from` may be used if its hypotheses are among the step's hypotheses. The last step must have no
+hypotheses and show the claim.
+
+## Rules
+
+Logic: `hyp` (a hypothesis), `and`, `and_left`, `and_right`, `or_left`, `or_right`, `cases` (from f ∨ g and a proof
+from each), `intro` and `apply` for implication, `not_intro` (from a proof of false), `absurd` (from f and not f),
+`generalize` (for-all from a proof about a fresh variable inside the range), `instance` (for-all at a term, with its
+range checked), `witness` (there-exists from an instance), `choose` (use a there-exists by naming a fresh variable), `lemma` (a proved fact may be assumed), `negate`
+(for integers, not p ≥ 0 is −p − 1 ≥ 0, and not p = 0 is p ≠ 0).
+
+Integers: `split` (for an integer polynomial p and constant c, either p ≤ c or p ≥ c + 1), `residues` (x = kq + r for
+some integer q and one r from 0 to k − 1), `substitute` (a hypothesis x = t lets x be replaced by t everywhere),
+`divide` (from k·p + c ≥ 0 with k ≥ 1, p + ⌊c/k⌋ ≥ 0), `define` (a fresh name for a polynomial), `equal` (from
+p ≥ 0 and −p ≥ 0, p = 0), `apart` (from p − 1 ≥ 0 or −p − 1 ≥ 0, p ≠ 0), `induction` (for-all n ≥ a from the case a and the step from
+n to n + 1).
+
+Arithmetic: `combine` proves r ≥ 0 (or r = 0) when r minus a stated combination of hypotheses is evidently
+nonnegative. The combination gives each hypothesis h ≥ 0 a multiplier m ≥ 0, each hypothesis g = 0 any multiplier,
+and any number of terms λ·s² with λ ≥ 0. A multiplier or remainder is evidently nonnegative when every coefficient is
+nonnegative and every variable with an odd exponent has a hypothesis v ≥ 0. Coefficients may be fractions. This one
+rule covers the boundary's termwise bounds, sums of squares and hypothesis subtraction once the engine supplies the
+multipliers. `amgm` gives Σ wᵢ·Mᵢ − M ≥ 0 for monomials of nonnegative variables when the weights are nonnegative,
+sum to one and average the exponents to M's. `congruence` gives p ≠ 0 when every non-constant coefficient is divisible
+by k and the constant is not. `compute` checks a statement with no free variables, or one over finite ranges, by
+evaluation within a work limit.
+
+Every rule is a few lines that can be read and checked by hand. The rules are the whole trusted base; nothing about
+how a proof was found is trusted.
+
+## Failure reports
+
+`check` returns either the proved claim or the first failing step:
+
+```json
+{"ok": false, "step": "s7", "rule": "combine", "why": "remainder has a negative coefficient on a*b",
+ "witness": {"a": 3, "b": 1}}
+```
+
+For an arithmetic step the checker searches small integer points that satisfy the step's atomic hypotheses. A point
+where the conclusion is false shows the step is wrong, not just unjustified. Steps that check are kept as proved
+lemmas, so a failed proof still returns what it established.
+
+## Staging
+
+1. **Done:** the kernel and the translation of claims.
+2. **Done:** a converter from `box_cover/v1` certificates to steps
+   ([`harness/steps/chains.py`](../harness/steps/chains.py)), with explicit multipliers for each settled cell.
+3. **Done:** `%` and `//` with a constant divisor. `p % k` is translated by its definition (for all q, and r from 0
+   to k − 1, if p = kq + r then …), and in each cell `divide` and `combine` show that q and r are the cell's quotient
+   and remainder. All 95 certificates the engine produced across the 36 claim families now check step by step
+   ([coverage](../harness/steps/README.md)).
+4. Then engine methods that produce steps directly, and that learn from the failing step and its witness.

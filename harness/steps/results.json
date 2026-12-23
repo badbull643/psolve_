@@ -1,0 +1,945 @@
+{
+ "seed": 6,
+ "per_family": 3,
+ "cap": 200000,
+ "summary": {
+  "checked step by step": 95,
+  "engine did not prove": 13
+ },
+ "reasons": {},
+ "rows": [
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),5*(a**4+b**4)+1>=5*(2*a**2*b**2)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 60,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),1*(a**4+b**4)+2>=1*(2*a**2*b**2)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "quartic",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),3*(a**4+b**4)+0>=3*(2*a**2*b**2)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 60,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),3*x*x-13*y*y==1))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 102,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),3*x*x-5*y*y==6))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 150,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "squares",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),3*x*x-12*y*y==7))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 34,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(6*n**5-6*n+0)%10==0)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 198,
+   "seconds": 0.09,
+   "report": null
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(5*n**5-5*n+3)%10==3)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 84,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "residues",
+   "term": "forall(n,integers(None,None),(n**2)%16!=15)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 298,
+   "seconds": 0.08,
+   "report": null
+  },
+  {
+   "family": "cubic",
+   "term": "forall(n,integers(-3,None),n**3+838>=19*n*n+(-201)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 16,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "cubic",
+   "term": "forall(n,integers(26,None),n**3+-6982>=13*n*n+(69)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 4,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "cubic",
+   "term": "forall(n,integers(27,None),n**3+12178>=33*n*n+(289)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 4,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*b+b*b*c+c*c*a)+1>=3*(3*a*b*c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*a*b+b*b*c+c*c*a)+2>=3*(3*a*b*c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "three",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a*a*b+b*b*c+c*c*a)+4>=1*(3*a*b*c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(a**5+b**5)+3>=3*(a**3*b**2+a**2*b**3)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),2*(a**8+b**8)+3>=2*(a**6*b**2+a**2*b**6)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "powers",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,None),2*(a**5+b**5)+0>=2*(a**4*b**1+a**1*b**4)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "cubes",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),3*x**3+6*y**3==4))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 34,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "cubes",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),1*x**3+7*y**3==-2))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 118,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "cubes",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),3*x**3+3*y**3==7))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 34,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "forms",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),forall(z,integers(0,None),(4*x*x+7*y*y+7*z*z)%8!=5)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 700,
+   "seconds": 0.24,
+   "report": null
+  },
+  {
+   "family": "forms",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),forall(z,integers(0,None),(5*x*x+4*y*y+4*z*z)%4!=3)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 50,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "forms",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),forall(z,integers(0,None),(1*x*x+2*y*y+6*z*z)%8!=5)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 360,
+   "seconds": 0.13,
+   "report": null
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,a),2*a**5>=2*b**5))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 9,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,a),4*a**2>=3*a**1*b**1+b**2))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 9,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "nested",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,a),4*a**5>=3*a**4*b**1+b**5))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 9,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "both",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),4*(a**3+b**3)+2>=4*(a*a*b+a*b*b) and ((a+b)**5-(a+b))%10==0))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "both",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),4*(a**3+b**3)+1>=4*(a*a*b+a*b*b) and ((a+b)**5-(a+b))%10==0))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "both",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(a**3+b**3)+5>=3*(a*a*b+a*b*b) and ((a+b)**5-(a+b))%10==0))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4+b**4+c**4)+5>=3*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),4*(a**4+b**4+c**4)+5>=4*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "fourth3",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),forall(c,integers(2,None),3*(a**4+b**4+c**4)+2>=3*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),2*(5*a**6+b**6)+5>=12*a**5*b))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(4*a**5+b**5)+0>=15*a**4*b))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "amgm",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(2*a**3+b**3)+0>=3*a**2*b))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "falsewide",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),a**5+b**5+130>=4*(a**4*b+a*b**4)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "falsewide",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),a**5+b**5+8>=2*(a**4*b+a*b**4)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "falsewide",
+   "term": "forall(a,integers(2,None),forall(b,integers(2,None),a**5+b**5+1500>=2*(a**4*b+a*b**4)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "squares3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x*x+y*y+z*z==39)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 3930,
+   "seconds": 0.88,
+   "report": null
+  },
+  {
+   "family": "squares3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x*x+y*y+z*z==247)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 3930,
+   "seconds": 0.9,
+   "report": null
+  },
+  {
+   "family": "squares3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x*x+y*y+z*z==119)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 3930,
+   "seconds": 1.03,
+   "report": null
+  },
+  {
+   "family": "divides2",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(3*(a*b*(a*a-b*b)))%6==0))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 269,
+   "seconds": 0.17,
+   "report": null
+  },
+  {
+   "family": "divides2",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(2*(a*b*(a**4-b**4)))%30==0))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "divides2",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(2*(a*b*(a+b)*(a-b)))%3==0))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 593,
+   "seconds": 0.41,
+   "report": null
+  },
+  {
+   "family": "nested3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,a),forall(c,integers(0,b),1*a**4+0>=1*b**2*c**2)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 14,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "nested3",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,a),forall(c,integers(1,b),1*a**4+3>=1*b**1*c**3)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 14,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "nested3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,a),forall(c,integers(0,b),3*a**4+0>=3*b**1*c**3)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 14,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "schur",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*(a-b)*(a-c)+b*(b-a)*(b-c)+c*(c-a)*(c-b))+0>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "schur",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*(a-b)*(a-c)+b*(b-a)*(b-c)+c*(c-a)*(c-b))+5>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "schur",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*(a-b)*(a-c)+b*(b-a)*(b-c)+c*(c-a)*(c-b))+3>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**4+b**4+c**4)+5>=1*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4+b**4+c**4)+3>=2*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "quartic3",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),4*(a**4+b**4+c**4)+3>=4*(a*a*b*b+b*b*c*c+c*c*a*a))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "cubes3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==77)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1614,
+   "seconds": 0.51,
+   "report": null
+  },
+  {
+   "family": "cubes3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==202)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1614,
+   "seconds": 0.5,
+   "report": null
+  },
+  {
+   "family": "cubes3",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==86)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1614,
+   "seconds": 0.5,
+   "report": null
+  },
+  {
+   "family": "divides3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),(3*((a-b)*(b-c)*(c-a)))%2==0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 1118,
+   "seconds": 0.98,
+   "report": null
+  },
+  {
+   "family": "divides3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),(1*((a+b+c)**3-a**3-b**3-c**3))%6==0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 1118,
+   "seconds": 1.08,
+   "report": null
+  },
+  {
+   "family": "divides3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),(3*((a*b+b*c+c*a)*(a+b+c)-a*b*c))%2==0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 1118,
+   "seconds": 1.09,
+   "report": null
+  },
+  {
+   "family": "nestmix",
+   "term": "exists(a,integers(1,None),exists(b,integers(1,a),a*a-b*b==59))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 6,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "nestmix",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,a),2*a**2>=3*b**2))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 9,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "nestmix",
+   "term": "forall(a,integers(3,None),forall(b,integers(3,a),1*a**4>=2*b**4))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 9,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(18,None),n**4+-4795>=18*n**3+(-267)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 4,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(-4,None),n**4+2172>=11*n**3+(79)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 29,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "quartic1",
+   "term": "forall(n,integers(17,None),n**4+33471>=24*n**3+(-86)*n)",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+0>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.06,
+   "report": null
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+5>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "schur2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a**3*b+b**3*c+c**3*a)+5>=2*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.07,
+   "report": null
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**3*b+b**3*c+c**3*a)+0>=3*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.05,
+   "report": null
+  },
+  {
+   "family": "cyclic4",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**3*b+b**3*c+c**3*a)+2>=1*a*b*c*(a+b+c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**5+b**5+c**5)+4>=1*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.08,
+   "report": null
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**5+b**5+c**5)+2>=1*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.08,
+   "report": null
+  },
+  {
+   "family": "muirhead5",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**5+b**5+c**5)+4>=3*a*b*c*(a*a+b*b+c*c))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+1>=3*a*a*b*b*c*c)))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+4>=9*a*a*b*b*c*c)))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "amgm3z",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+1>=9*a*a*b*b*c*c)))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+708>=7*a*b*c)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 10,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**3+b**3+c**3)+776>=4*a*b*c)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 10,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "falsesym",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+247>=7*a*b*c)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 10,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "divides4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),(18*(a-b)*(a-c)*(a-d)*(b-c)*(b-d)*(c-d))%12==0))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "divides4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),(19*(a-b)*(a-c)*(a-d)*(b-c)*(b-d)*(c-d))%12==0))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "divides4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),(1*(a-b)*(a-c)*(a-d)*(b-c)*(b-d)*(c-d))%12==0))))",
+   "expected": true,
+   "outcome": "engine did not prove"
+  },
+  {
+   "family": "schur3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**3*(a-b)*(a-c)+b**3*(b-a)*(b-c)+c**3*(c-a)*(c-b))+3>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.08,
+   "report": null
+  },
+  {
+   "family": "schur3",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a**3*(a-b)*(a-c)+b**3*(b-a)*(b-c)+c**3*(c-a)*(c-b))+3>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.12,
+   "report": null
+  },
+  {
+   "family": "schur3",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**3*(a-b)*(a-c)+b**3*(b-a)*(b-c)+c**3*(c-a)*(c-b))+3>=0)))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 40,
+   "seconds": 0.08,
+   "report": null
+  },
+  {
+   "family": "powermean",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),12*(a**3+b**3)+1>=3*(a+b)**3))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "powermean",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),8*(a**3+b**3)+5>=2*(a+b)**3))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "powermean",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),4*(a**3+b**3)+1>=1*(a+b)**3))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 13,
+   "seconds": 0.01,
+   "report": null
+  },
+  {
+   "family": "quad4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),2*(a*a+b*b+c*c+d*d)+0>=2*(a*b+b*c+c*d+d*a)))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 95,
+   "seconds": 0.06,
+   "report": null
+  },
+  {
+   "family": "quad4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),1*(a*a+b*b+c*c+d*d)+0>=1*(a*b+b*c+c*d+d*a)))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 95,
+   "seconds": 0.06,
+   "report": null
+  },
+  {
+   "family": "quad4",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),forall(d,integers(None,None),1*(a*a+b*b+c*c+d*d)+3>=1*(a*b+b*c+c*d+d*a)))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 95,
+   "seconds": 0.06,
+   "report": null
+  },
+  {
+   "family": "quad3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a*a+b*b+c*c)+0>=1*(a*b+b*c+c*a))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 46,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "quad3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a*a+b*b+c*c)+5>=3*(a*b+b*c+c*a))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 46,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "quad3",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a*a+b*b+c*c)+0>=3*(a*b+b*c+c*a))))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 46,
+   "seconds": 0.02,
+   "report": null
+  },
+  {
+   "family": "divab",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(24*a*b*(a*a-b*b))%6==0))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 77,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "divab",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(39*a*b*(a*a-b*b))%6==0))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 269,
+   "seconds": 0.17,
+   "report": null
+  },
+  {
+   "family": "divab",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),(3*a*b*(a*a-b*b))%6==0))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 269,
+   "seconds": 0.16,
+   "report": null
+  },
+  {
+   "family": "forms2",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),(2*x*x+1*y*y)%8!=5))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 177,
+   "seconds": 0.06,
+   "report": null
+  },
+  {
+   "family": "forms2",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),(2*x*x+2*y*y)%8!=3))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 97,
+   "seconds": 0.03,
+   "report": null
+  },
+  {
+   "family": "forms2",
+   "term": "forall(x,integers(0,None),forall(y,integers(0,None),(5*x*x+8*y*y)%5!=1))",
+   "expected": true,
+   "outcome": "checked step by step",
+   "steps": 107,
+   "seconds": 0.04,
+   "report": null
+  },
+  {
+   "family": "cubesum",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==-68)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1614,
+   "seconds": 0.52,
+   "report": null
+  },
+  {
+   "family": "cubesum",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==-23)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1515,
+   "seconds": 0.44,
+   "report": null
+  },
+  {
+   "family": "cubesum",
+   "term": "exists(x,integers(None,None),exists(y,integers(None,None),exists(z,integers(None,None),x**3+y**3+z**3==-31)))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 1566,
+   "seconds": 0.45,
+   "report": null
+  },
+  {
+   "family": "false2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),a*a+b*b+796>=3*a*b))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "false2",
+   "term": "forall(a,integers(0,None),forall(b,integers(0,None),a*a+b*b+599>=3*a*b))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  },
+  {
+   "family": "false2",
+   "term": "forall(a,integers(1,None),forall(b,integers(1,None),a*a+b*b+371>=3*a*b))",
+   "expected": false,
+   "outcome": "checked step by step",
+   "steps": 8,
+   "seconds": 0.0,
+   "report": null
+  }
+ ]
+}
