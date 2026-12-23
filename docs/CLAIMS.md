@@ -110,6 +110,11 @@ copy, 93. Fair enumeration and plain bottom-up search could not reach it, and gu
 alone produced the only rejected certificates. A recovered program runs in a switched-off slot through
 `recover.ProgramTest`.
 
+Certificates can also be step proofs ([`docs/STEPS.md`](STEPS.md)). `claims.stepped` writes one with
+[`engine/stepwrite.py`](../engine/stepwrite.py) when a substitute carries its own allocations, or when the context asks
+for steps, and keeps the cover as the fallback that `entry.py` submits if the step proof is rejected. With learned AM-GM
+patterns as allocations, step proofs turned the thirteenth comparison's 40 claims into 41, as many as asking.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

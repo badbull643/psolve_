@@ -53,3 +53,23 @@ No verdict was wrong. The engine kept 63 of 64 patterns after the audit, and lea
 `claim_settle.Patterns` takes `guard` (feature ranges from `learn_guard`) and `remember`, and `forget` clears its
 memory. Neither changes an answer, which a test checks. The engine's default behaviour is unchanged. Twenty-four rows
 of the twelfth comparison's pattern arm replayed with identical verdicts and work after the refactor.
+
+## Later finding: step proofs remove the mismatch
+
+Exploratory, written after the step checker existed ([`followup13_steps.py`](followup13_steps.py),
+[receipts](results/thirteenth_steps.json)). Same seed, so the same practice, learned patterns and 48 test claims. The
+cover arms reproduce the table above exactly. In the step arms the engine wrote a `steps/v1` proof
+([`engine/stepwrite.py`](../../engine/stepwrite.py)) in which each allocation the patterns made is an `amgm` step, and
+the boundary checked those steps instead of searching for its own allocation.
+
+| Arm | Box cover | Step proof |
+| --- | ---: | ---: |
+| cheaper patterns (after the audit) | 40 | 40 |
+| patterns, nothing blamed | 40, 1 rejected | **41, none rejected** |
+| asking every time (cover) | 41 | |
+
+With step proofs, the patterns with nothing blamed prove the same 41 claims as asking the boundary every time, with no
+questions at test time. The `schur2` certificate the boundary rejected as a cover is accepted as steps. The audit is
+then unnecessary: it only dropped patterns the boundary could not re-find, which is exactly what step proofs make
+irrelevant. Every proved claim was written as steps (at most 448 steps, 0.02 s to write).
+

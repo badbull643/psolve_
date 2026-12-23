@@ -35,7 +35,10 @@ def main():
     ap.add_argument('--per-family', type=int, default=3)
     ap.add_argument('--cap', type=int, default=200_000)
     ap.add_argument('--out')
+    ap.add_argument('--writer', choices=('harness', 'engine'), default='harness',
+                    help='harness: convert the cover with the boundary\'s semantics; engine: engine/stepwrite.py')
     a = ap.parse_args()
+    import stepwrite
     rng = random.Random(a.seed)
     rows = []
     for fam in ablate.FAMILIES+compare8.NEW:
@@ -44,13 +47,16 @@ def main():
             row = dict(family=fam, term=term, expected=expected)
             m = Meter(a.cap)
             try:
-                tree = claims.search(statement(Arena(m), mission(term)), m, {}, claims.default,
-                                     deep=claim_deep.settings(None))[1]
+                value, tree = claims.search(statement(Arena(m), mission(term)), m, {}, claims.default,
+                                            deep=claim_deep.settings(None))
             except Exception:
                 rows.append(dict(row, outcome='engine did not prove'))
                 continue
             t0 = time.time()
-            proof, why = chains.convert(mission(term), dict(kind=claims.KIND, tree=tree))
+            if a.writer == 'engine':
+                proof, why = stepwrite.write(term, {}, tree, value)
+            else:
+                proof, why = chains.convert(mission(term), dict(kind=claims.KIND, tree=tree))
             if proof is None:
                 rows.append(dict(row, outcome='not converted', reason=why))
                 continue
@@ -61,7 +67,7 @@ def main():
                              report=None if ok else r))
     summary = Counter(r['outcome'] for r in rows)
     reasons = Counter(r.get('reason') for r in rows if r['outcome'] == 'not converted')
-    out = dict(seed=a.seed, per_family=a.per_family, cap=a.cap, summary=dict(summary), reasons=dict(reasons), rows=rows)
+    out = dict(seed=a.seed, per_family=a.per_family, cap=a.cap, writer=a.writer, summary=dict(summary), reasons=dict(reasons), rows=rows)
     print(json.dumps(dict(summary=out['summary'], reasons=out['reasons']), indent=1))
     sizes = [r['steps'] for r in rows if r.get('steps')]
     if sizes:

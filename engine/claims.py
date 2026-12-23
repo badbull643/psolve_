@@ -841,6 +841,7 @@ def attempt(ctx, cap):
         value,tree = search(ctx['task'],m,ev,policy,fallback=fallback,deep=deep,off=off)
         ev.update(cells=tree.count(0),certificate=dict(kind=KIND,tree=tree))
         out.update(status='candidate',answer=value,kind='computed')
+        stepped(ctx,ev,tree,value)
     except (Exhausted,TypeError,*UNSUPPORTED) as err:
         out['reason'] = 'claim budget' if isinstance(err,Exhausted) else str(err)[:120] or 'declined'
     finally:
@@ -854,6 +855,26 @@ def attempt(ctx, cap):
         ev['settle_audit'] = {slot:dict(checked=len(sub.found),wrong=sum(not y for _,_,y in sub.found))
                               for slot,sub in substitutes.items() if not hasattr(sub,'ask') and sub.audit is not None}
     return dict(out,paid=m.paid)
+
+
+def stepped(ctx, ev, tree, value):
+    """Offer a steps/v1 proof instead of the cover when one helps: when a substitute with its own allocations is in a
+    switched-off slot (the boundary would otherwise search for its own), or when ctx asks for steps. The cover stays
+    as the fallback certificate."""
+    alloc = next((s.allocations for s in SUBSTITUTE.values() if hasattr(s,'allocations')),None)
+    mission = ctx.get('mission')
+    if not (ctx.get('steps') or alloc) or not mission:
+        return
+    import stepwrite
+    stepwrite.ALLOCATOR = alloc
+    try:
+        proof,why = stepwrite.write(mission['term'],mission.get('parameters',{}),tree,value)
+    finally:
+        stepwrite.ALLOCATOR = None
+    if proof is None:
+        ev['steps_not_written'] = why
+        return
+    ev.update(fallback_certificate=ev['certificate'],certificate=proof,proof_steps=len(proof['steps']))
 
 
 def settle_substitutes(campaign, off, boundary):

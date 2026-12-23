@@ -160,3 +160,68 @@ class Converter(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EngineWriter(unittest.TestCase):
+    """engine/stepwrite.py writes the proofs itself, with the engine's own statement language and arithmetic."""
+
+    def test_the_engine_writes_proofs_the_boundary_accepts(self):
+        import stepwrite
+        for term, truth in CLAIMS:
+            m = Meter(400000)
+            value, tree = claims.search(statement(Arena(m), mission(term)), m, {}, claims.default,
+                                        deep=claim_deep.settings(None))
+            proof, why = stepwrite.write(term, {}, tree, value)
+            self.assertIsNotNone(proof, (term, why))
+            r = S.check(mission(term), proof)
+            self.assertTrue(r['ok'], (term, r))
+            self.assertEqual(r['value'], truth)
+
+    def test_a_learned_allocation_becomes_amgm_steps(self):
+        from fractions import Fraction
+        import claim_settle
+        import stepwrite
+        term = 'forall(x,integers(0,None),forall(y,integers(0,None),forall(z,integers(0,None),x**3+y**3+z**3>=3*x*y*z)))'
+        third = Fraction(1, 3)
+        pattern = ((((2, -1, -1), third), ((-1, 2, -1), third), ((-1, -1, 2), third)),)
+        sub = claim_settle.Patterns(pattern)
+        claims.OFF.clear()
+        claims.SUBSTITUTE.clear()
+        claims.SUBSTITUTE['amgm'] = sub
+        try:
+            m = Meter(400000)
+            value, tree = claims.search(statement(Arena(m), mission(term)), m, {}, claims.default,
+                                        deep=claim_deep.settings(None))
+        finally:
+            claims.SUBSTITUTE.clear()
+        stepwrite.ALLOCATOR = sub.allocations
+        try:
+            proof, why = stepwrite.write(term, {}, tree, value)
+        finally:
+            stepwrite.ALLOCATOR = None
+        self.assertIsNotNone(proof, why)
+        self.assertIn('amgm', {s['by'] for s in proof['steps']})
+        self.assertEqual(S.check(mission(term), proof), dict(ok=True, value=True, steps=len(proof['steps'])))
+
+    def test_the_check_question_reports_the_failing_step(self):
+        import stepwrite
+        from boundary.session import Session
+        term = CLAIMS[0][0]
+        m = Meter(400000)
+        value, tree = claims.search(statement(Arena(m), mission(term)), m, {}, claims.default,
+                                    deep=claim_deep.settings(None))
+        proof, _ = stepwrite.write(term, {}, tree, value)
+        s = Session(mission(term), budget=10**6)
+        self.assertEqual(s.check(proof)['ok'], True)
+        bad = copy.deepcopy(proof)
+        first = next(st for st in bad['steps'] if st['by'] == 'combine')
+        first['show'] = ['ge', first['show'][1]+' - 1']
+        r = s.check(bad)
+        self.assertFalse(r['ok'])
+        self.assertEqual(r['step'], first['id'])
+        self.assertIn('witness', r)
+        reply = s.submit(True, bad)
+        self.assertEqual(reply['status'], 'undecided')
+        self.assertEqual(reply['step_report']['step'], first['id'])
+        self.assertEqual(s.submit(True, proof)['status'], 'pass')
+        self.assertEqual(s.status()['questions'], 2)

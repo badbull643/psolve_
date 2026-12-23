@@ -199,6 +199,9 @@ def prove(mission, certificate):
     if type(certificate) is dict and certificate.get('kind') == 'box_cover/v1':
         from . import box
         return box.prove(mission, certificate)
+    if type(certificate) is dict and certificate.get('kind') == 'steps/v1':
+        from . import steps
+        return steps.prove(mission, certificate)          # raises steps.Failed, a Rejected with a report
     need(type(certificate) is dict and set(certificate) == {'kind', 'tree'} and certificate['kind'] == KIND,
          'unknown certificate')
     tree = certificate['tree']

@@ -91,4 +91,14 @@ lemmas, so a failed proof still returns what it established.
    to k − 1, if p = kq + r then …), and in each cell `divide` and `combine` show that q and r are the cell's quotient
    and remainder. All 95 certificates the engine produced across the 36 claim families now check step by step
    ([coverage](../harness/steps/README.md)).
-4. Then engine methods that produce steps directly, and that learn from the failing step and its witness.
+4. **Done:** the engine writes step proofs itself ([`engine/stepwrite.py`](../engine/stepwrite.py), with its own
+   statement language in [`engine/steplang.py`](../engine/steplang.py) and its own cell arithmetic). All 95 of the
+   engine's certificates on the coverage claims are written by the engine and accepted. The claims route offers a step
+   proof, with the cover as fallback, when a learned AM-GM allocator is active or when asked (`ctx['steps']`).
+   Learned AM-GM patterns supply their allocations as `amgm` steps, which removed the mismatch of the thirteenth
+   comparison ([later finding](../harness/claims/RESULTS13.md#later-finding-step-proofs-remove-the-mismatch)).
+5. **Done:** the failure channel. A rejected step proof returns `step_report` (step, rule, reason, witness, how many
+   steps checked) with the submission, and the `check` question checks a proof without submitting
+   (`Session.check`, `Boundary.check`).
+6. Next: the hub learning patterns from the boundary's reasons and proving with them through steps; then learned
+   certificate generators that can be wrong, repaired from the failing step and its witness.

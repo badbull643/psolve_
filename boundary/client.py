@@ -46,6 +46,10 @@ class Boundary:
         reply = self._ask(op='settles', terms=[[list(e), c] for e, c in p.items()], sizes=list(sizes))
         return reply['yes'] if reply.get('status') == 'answered' else None
 
+    def check(self, proof):
+        """Check a steps/v1 proof without submitting. The reply: ok and value, or the failing step, why, a witness."""
+        return self._ask(op='check', proof=proof)
+
     def status(self):
         return self._ask(op='status')
 

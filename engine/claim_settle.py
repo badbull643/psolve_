@@ -435,8 +435,9 @@ class Patterns:
             return False, used
         return atom(('negative', 'far'), left, sizes), used
 
-    def paid(self, p, m):
-        """Allocate what the patterns can pay for. Returns what is left and the patterns used."""
+    def paid(self, p, m, record=None):
+        """Allocate what the patterns can pay for. Returns what is left and the patterns used. record, if given,
+        receives each allocation as (negative term, [(positive term, weight), ...]), for writing amgm steps."""
         from fractions import Fraction
         zero = (0,)*len(next(iter(p)))
         positive = {e: Fraction(c) for e, c in p.items() if c > 0 and e != zero}
@@ -457,11 +458,20 @@ class Patterns:
                             positive[x] -= need*w
                         del rest[t]
                         used.append(rows)
+                        if record is not None:
+                            record.append((t, [(x, Fraction(w)) for x, w in targets]))
                         done = True
                         break
                 if done:
                     break
         return {**{e: c for e, c in positive.items() if c}, **rest}, used
+
+    def allocations(self, p, sizes):
+        """For the step writer: the allocations the patterns make for p, or None."""
+        from psolve.universal_discovery import Meter
+        record = []
+        _, used = self.paid(p, Meter(10**12), record)
+        return record or None
 
     def __call__(self, p, sizes, m):
         yes, used = self.allocate(p, sizes, m)

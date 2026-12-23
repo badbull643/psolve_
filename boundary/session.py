@@ -21,6 +21,7 @@ EVALUATOR_PATH = HERE / 'evaluator' / 'v114'
 EXPERIMENT_OVERHEAD = 100          # units charged per experiment on top of the work it does
 DEFAULT_SUBMISSIONS = 3            # checker submissions allowed per problem
 DEFAULT_QUESTIONS = 50_000         # settle questions allowed per problem (see settles)
+MAX_PROOF_BYTES = 20_000_000       # largest proof the check op reads
 CHECK_WORK_CAP = 50_000_000        # the checker's own evaluation limit (never charged to the engine)
 WALL_SECONDS = 120                 # safety limit per evaluator process
 
@@ -155,6 +156,26 @@ class Session:
         self.questions += 1
         return self._record('settles', args, dict(status='answered', yes=box.settles(p, sizes)), 0)
 
+    def check(self, proof):
+        """Check a steps/v1 proof of this problem's claim without submitting an answer. The reply says whether every
+        step checks and, if not, which step failed, why, and a witness point when the step is false. Counts as a
+        question; the engine pays for it from its own budget. The proof is logged by its digest."""
+        body = json.dumps(proof, sort_keys=True, default=str)
+        args = dict(proof_sha256=hashlib.sha256(body.encode()).hexdigest(), size=len(body))
+        if self.questions >= self.max_questions:
+            return self._record('check', args, dict(status='refused', reason='no questions left'), 0)
+        if len(body) > MAX_PROOF_BYTES:
+            return self._record('check', args, dict(status='refused', reason='proof too large'), 0)
+        from . import steps
+        self.questions += 1
+        try:
+            r = steps.check(self._mission, proof)
+        except Exception as e:                  # malformed input is a failed check, never an error of the boundary
+            r = dict(ok=False, step=None, why=f'malformed proof ({type(e).__name__})')
+        if r['ok']:
+            return self._record('check', args, dict(status='answered', ok=True, value=r['value'], steps=r['steps']), 0)
+        return self._record('check', args, dict(status='answered', ok=False, **short_report(r)), 0)
+
     # ------------------------------------------------------------------ A2/A3 checker with a submission limit
     def submit(self, answer, certificate=None):
         """A certificate is a hint for the boundary's own proof (certificate.py), never evidence by itself. It is used
@@ -162,15 +183,18 @@ class Session:
         args = dict(answer=answer) if certificate is None else dict(answer=answer, certificate=certificate)
         if self.submissions >= self.max_submissions:
             return self._record('submit', args, dict(status='refused', reason='no submissions left'), 0)
-        rejected = None
+        rejected = report = None
         if certificate is not None and (self._reference is None or self._reference[0] == 'undecided'):
             try:
                 self._reference = ('ok', CERT.prove(self._mission, certificate))
                 self._basis = 'certificate'
             except Exception as e:              # malformed input must never settle a claim or stop the boundary
                 rejected = (str(e) if isinstance(e, CERT.Rejected) else type(e).__name__)[:120]
+                report = getattr(e, 'report', None)
         ref = self._reference_answer()
         note = {} if rejected is None else dict(certificate_rejected=rejected)
+        if rejected is not None and report is not None:
+            note['step_report'] = short_report(report)
         if ref is None:
             # Evaluation is infeasible and no accepted certificate settled the value.
             return self._record('submit', args, dict(status='undecided', **note), 0)
@@ -217,6 +241,15 @@ def verify_log(log):
             return False
         prev = rec['hash']
     return True
+
+
+def short_report(r):
+    """What the engine is told about a failed step: its id, rule, the reason, a witness, and how many steps checked."""
+    out = dict(step=r.get('step'), rule=r.get('rule'), why=str(r.get('why'))[:300], proved=len(r.get('proved') or ()))
+    w = r.get('witness')
+    if isinstance(w, dict) and len(w) <= 8:
+        out['witness'] = {str(k): int(v) for k, v in w.items()}
+    return out
 
 
 def _same(answer, ref):

@@ -145,6 +145,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
             out = dict(status='error', reason=type(e).__name__ + ': ' + str(e)[:160], paid=left)
         meter.pay('route/' + r['name'], min(out.get('paid', 0), max(0, meter.cap - meter.paid)))
         certificate = take_certificate(out.get('evidence'))
+        fallback = out['evidence'].pop('fallback_certificate', None) if type(out.get('evidence')) is dict else None
         rec = dict(name=r['name'], **{k: v for k, v in out.items() if k != 'answer'})
         if out['status'] == 'candidate':
             rec['answer'] = out['answer']
@@ -155,8 +156,12 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
                 rec.update(check='fail', reused_check=True)
             else:
                 reply = boundary.submit(out['answer'], **({'certificate': certificate} if certificate else {}))
+                if 'certificate_rejected' in reply and fallback is not None and reply.get('status') == 'undecided':
+                    # A rejected step proof leaves the claim undecided without using a submission; try the cover.
+                    rec['first_certificate'] = {k: reply[k] for k in ('certificate_rejected', 'step_report') if k in reply}
+                    reply = boundary.submit(out['answer'], certificate=fallback)
                 rec['check'] = reply.get('status')
-                rec.update({k: reply[k] for k in ('basis', 'certificate_rejected') if k in reply})
+                rec.update({k: reply[k] for k in ('basis', 'certificate_rejected', 'step_report') if k in reply})
                 if rec['check'] == 'fail':
                     rejected.add(key)
             report['routes'].append(rec)
