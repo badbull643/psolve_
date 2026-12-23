@@ -130,6 +130,10 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
         if task.op in ('term/forall', 'term/exists') and needs_prover(mission):
             import prover
             applicable.insert(0, dict(name='prover', run=prover.route))
+        elif task.op in ('term/forall', 'term/exists') and campaign.state.get('prover', {}).get('lemmas'):
+            # With learned lemmas, the step prover also follows the other routes on claims a cover can state.
+            import prover
+            applicable.append(dict(name='prover', run=prover.route))
         # Direct evaluation gets a first look (router.py). Controls without a campaign, and explicit experiments
         # (an observation, memory or invention), are unchanged.
         if observation is None and memory is None and not invent:

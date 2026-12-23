@@ -220,3 +220,56 @@ class Templates(unittest.TestCase):
         self.assertEqual(row['evidence']['replay']['source'], 'template')
         self.assertNotIn('steps_proof', row)
         self.assertEqual(sum(len(t['rows']) for ts in stored.values() for t in ts), 3)
+
+
+import lemmas as LM  # noqa: E402
+
+
+class Lemmas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lib = LM.Library()
+        term = dominate(4, 2)
+        cls.n = cls.lib.harvest(prover.prove_claim(term)[0], term)
+
+    def test_harvest_keeps_hard_facts_and_their_smaller_forms(self):
+        found = {e.export()['q'] for e in self.lib.entries}
+        self.assertIn('a**2 - a', found)                     # from a**2 + b**2 - a >= 0, with b = 0
+        for e in self.lib.entries:
+            r = K.check(dict(term=prover.to_term(e.formula), parameters={}), dict(kind='steps/v1', steps=e.steps))
+            self.assertTrue(r['ok'], e.export()['q'])
+
+    def test_a_lemma_reaches_a_shape_never_seen(self):
+        term = ('forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),'
+                'forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=a-b+d+e-f)))))')
+        proof, value, log = prover.prove_claim(term, lemmas=self.lib)
+        self.assertEqual(K.check(dict(term=term, parameters={}), proof)['value'], True)
+        self.assertIn(('lemma', 'a**2 - a'), log)
+        self.assertLess(next(d for k, d in log if k == 'work'), 50_000)
+
+    def test_lemmas_inside_a_witness_proof(self):
+        term = 'forall(a,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=3-a))'
+        proof, value, log = prover.prove_claim(term, lemmas=self.lib)
+        self.assertEqual(K.check(dict(term=term, parameters={}), proof)['value'], True)
+        self.assertTrue(any(k == 'lemma' for k, _ in log))
+
+    def test_stored_lemmas_are_validated(self):
+        LM.check_store(self.lib.export())
+        bad = self.lib.export()
+        bad[0]['names'] = ['not a name']
+        with self.assertRaises(ValueError):
+            LM.check_store(bad)
+
+    def test_the_hub_learns_and_uses_lemmas(self):
+        with TemporaryDirectory() as d:
+            db, path = Path(d)/'s.db', Path(d)/'m.json'
+            for term in (dominate(4, 2), 'forall(a,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=3-a))'):
+                path.write_text(json.dumps(mission(term)))
+                with worker.Session(db) as s:
+                    last = s.process(path, 1_000_000, mode='hub', research=4_000_000, details=True)
+            with worker.Session(db) as s:
+                stored = s.read()[1]['prover']['lemmas']
+        self.assertEqual((last['status'], last['answer']), ('solved', True))
+        row = next(x for x in last['report']['routes'] if x['name'] == 'prover')
+        self.assertIn('a**2 - a', row['evidence']['lemmas_used'])
+        self.assertIn('a**2 - a', [e['q'] for e in stored])

@@ -122,5 +122,12 @@ lemmas, so a failed proof still returns what it established.
    large-number claims: 76 verified against 60 for search and 65 for restarting the search after a rejection, and
    rejected checks in the learning arm fell from 42 to 13 over three rounds
    ([results](../harness/bench/RESULTS_REPAIR.md)).
-9. Next: claims of new shapes, by templates that generalise across shapes (sub-proofs as lemmas), and fewer checks
-   through a cheaper engine-side estimate of which steps will fail.
+9. **Done:** lemmas across shapes ([`engine/lemmas.py`](../engine/lemmas.py)). Closed inequalities that the cheap
+   closers could not prove are harvested from checked proofs, with smaller forms. The prover closes inequalities by
+   subtracting positive multiples of lemma instances (at a variable, its negative, its square or 0). The hub stores
+   lemmas (`prover.lemmas`), and with lemmas the prover route also follows the other routes on claims a cover can
+   state. Frozen run on 39 claims of shapes not in training: 37 verified against 27 for search, and 39 when test
+   proofs are harvested too ([results](../harness/bench/RESULTS_LEMMAS.md)).
+10. Next: lemmas beyond inequalities (equations, divisibility, there-exists statements); a library that orders and
+    prunes lemmas by use; and fewer boundary checks for templates, through an engine-side estimate of which steps
+    will fail.

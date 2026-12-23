@@ -1,0 +1,1998 @@
+{
+ "seed": 2159429495161423374,
+ "freeze": "795d66579c7610e2af69dfac6d575f6f02ab4f7064a0336d7a3782e1ab0710a5",
+ "work": 1000000,
+ "seconds": 60,
+ "train": 6,
+ "test": 6,
+ "training": [
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-6*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-2*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--4*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-12*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--10*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--12*y+x>=0))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))",
+   "verified": true,
+   "harvested": 3
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+4)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+6 and c>=b+5)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=b+5)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=b+2)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+1)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+5 and c>=b+5)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+1 and c>=b+1)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+3 and c>=b+2)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+5 and c>=b+3)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+6 and c>=b+6)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+3 and c>=b+5)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-4)**3-(n+-4)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-1)**3-(n+-1)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-2)**3-(n+-2)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+6)**3-(n+6)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+2)**3-(n+2)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+5)**3-(n+5)==6*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+3*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-9*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+5*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-1*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-5*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-7*n==2*k))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=6+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=-9+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=10+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=3+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=2+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=-5+0*y))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),4*x+-1*y+z==-5)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),3*x+2*y+z==-8)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),1*x+0*y+z==3)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),2*x+3*y+z==-4)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),3*x+-3*y+z==-8)))",
+   "verified": true,
+   "harvested": 0
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+4*y+z==-10)))",
+   "verified": true,
+   "harvested": 0
+  }
+ ],
+ "lemmas": [
+  {
+   "lemma": "a**2 - a",
+   "names": [
+    "a"
+   ],
+   "steps": 65,
+   "ok": true,
+   "source": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))"
+  },
+  {
+   "lemma": "a**2 + b**2 - a",
+   "names": [
+    "a",
+    "b"
+   ],
+   "steps": 62,
+   "ok": true,
+   "source": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))"
+  },
+  {
+   "lemma": "a**2 + b**2 - b",
+   "names": [
+    "a",
+    "b"
+   ],
+   "steps": 43,
+   "ok": true,
+   "source": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))"
+  }
+ ],
+ "arms": {
+  "search": {
+   "summary": {
+    "verified": 27,
+    "wrong": 0,
+    "rejected": 0,
+    "timeouts": 0,
+    "claims": 39,
+    "work": 12517971,
+    "median_work": 12105,
+    "used_lemmas": 0
+   },
+   "rows": [
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+1>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 5.17,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+0>=a*a+b*b))",
+     "expected": true,
+     "work": 57817,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 166,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+5)))",
+     "expected": true,
+     "work": 4118,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a+b-d-e-f)))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 6.7,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+1>=a*a)",
+     "expected": true,
+     "work": 9224,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 19,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+2>=a*a)",
+     "expected": true,
+     "work": 9157,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 19,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=2-a))",
+     "expected": true,
+     "work": 6217,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 13,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+0>=a+b+d+e))))",
+     "expected": true,
+     "work": 65450,
+     "seconds": 0.07,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 499,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=2-a))",
+     "expected": true,
+     "work": 6365,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 31,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b-d-e-f+g))))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 3.55,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b+d+e-f+g))))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 3.52,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+0>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 4.29,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+3)))",
+     "expected": true,
+     "work": 4890,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a*a+b*b+0>=a+b))",
+     "expected": true,
+     "work": 51197,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 85,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=3-a))",
+     "expected": true,
+     "work": 12095,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 39,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+0)))",
+     "expected": true,
+     "work": 8484,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+0>=a*a)",
+     "expected": true,
+     "work": 7707,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 28,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+1>=a+b+d+e))))",
+     "expected": true,
+     "work": 15,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 5,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e+f)))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 6.62,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+2)))",
+     "expected": true,
+     "work": 5896,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+1>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 5.15,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+2>=a*a+b*b))",
+     "expected": true,
+     "work": 57024,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 69,
+     "lemmas_used": []
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+2>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 5.46,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=2-a))",
+     "expected": true,
+     "work": 12105,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 39,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+1>=a*a+b*b))",
+     "expected": true,
+     "work": 56665,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 82,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f+0>=a+b+d+e+f)))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 7.26,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g+1>=a+b+d+e+f+g))))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 3.88,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0+a-b+d+e+f)))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 8.05,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=3-a))",
+     "expected": true,
+     "work": 6365,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 31,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+0>=a*a+b*b))",
+     "expected": true,
+     "work": 58770,
+     "seconds": 0.07,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 162,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+0>=a*a)",
+     "expected": true,
+     "work": 7621,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 28,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+1)))",
+     "expected": true,
+     "work": 7190,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e-f)))))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 7.76,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=3-a))",
+     "expected": true,
+     "work": 6207,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 13,
+     "lemmas_used": []
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+4)))",
+     "expected": true,
+     "work": 6274,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a*a+b*b+d*d+1>=a+b+d)))",
+     "expected": true,
+     "work": 12,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+0>=x))",
+     "expected": true,
+     "work": 51088,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": []
+    }
+   ]
+  },
+  "lemmas": {
+   "summary": {
+    "verified": 37,
+    "wrong": 0,
+    "rejected": 0,
+    "timeouts": 0,
+    "claims": 39,
+    "work": 2611942,
+    "median_work": 5896,
+    "used_lemmas": 22
+   },
+   "rows": [
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+1>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 4009,
+     "seconds": 0.03,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+0>=a*a+b*b))",
+     "expected": true,
+     "work": 317,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 70,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+5)))",
+     "expected": true,
+     "work": 4118,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a+b-d-e-f)))))",
+     "expected": true,
+     "work": 38485,
+     "seconds": 0.25,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+1>=a*a)",
+     "expected": true,
+     "work": 9297,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 19,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+2>=a*a)",
+     "expected": true,
+     "work": 43,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 68,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=2-a))",
+     "expected": true,
+     "work": 508,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+0>=a+b+d+e))))",
+     "expected": true,
+     "work": 14725,
+     "seconds": 0.1,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 74,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=2-a))",
+     "expected": true,
+     "work": 512,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b-d-e-f+g))))))",
+     "expected": true,
+     "work": 82129,
+     "seconds": 0.51,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 78,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b+d+e-f+g))))))",
+     "expected": true,
+     "work": 82129,
+     "seconds": 0.45,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 78,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+0>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 3407,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+3)))",
+     "expected": true,
+     "work": 4890,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a*a+b*b+0>=a+b))",
+     "expected": true,
+     "work": 377,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 70,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=3-a))",
+     "expected": true,
+     "work": 533,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+0)))",
+     "expected": true,
+     "work": 8484,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+0>=a*a)",
+     "expected": true,
+     "work": 7770,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 28,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+1>=a+b+d+e))))",
+     "expected": true,
+     "work": 15,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 5,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e+f)))))",
+     "expected": true,
+     "work": 38485,
+     "seconds": 0.24,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+2)))",
+     "expected": true,
+     "work": 5896,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+1>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 5.76,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+2>=a*a+b*b))",
+     "expected": true,
+     "work": 57372,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 69,
+     "lemmas_used": []
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+2>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": []
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 1000000,
+     "seconds": 5.95,
+     "timeout": false,
+     "verified": false,
+     "wrong": false,
+     "rejected": false,
+     "steps": 0,
+     "lemmas_used": []
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=2-a))",
+     "expected": true,
+     "work": 543,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+1>=a*a+b*b))",
+     "expected": true,
+     "work": 361,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 70,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f+0>=a+b+d+e+f)))))",
+     "expected": true,
+     "work": 38485,
+     "seconds": 0.24,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g+1>=a+b+d+e+f+g))))))",
+     "expected": true,
+     "work": 7121,
+     "seconds": 0.12,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 74,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0+a-b+d+e+f)))))",
+     "expected": true,
+     "work": 38485,
+     "seconds": 0.24,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=3-a))",
+     "expected": true,
+     "work": 512,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+0>=a*a+b*b))",
+     "expected": true,
+     "work": 59076,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 162,
+     "lemmas_used": []
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+0>=a*a)",
+     "expected": true,
+     "work": 41,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 68,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+1)))",
+     "expected": true,
+     "work": 7190,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e-f)))))",
+     "expected": true,
+     "work": 38485,
+     "seconds": 0.24,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=3-a))",
+     "expected": true,
+     "work": 498,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ]
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+4)))",
+     "expected": true,
+     "work": 6274,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a*a+b*b+d*d+1>=a+b+d)))",
+     "expected": true,
+     "work": 12,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": []
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+0>=x))",
+     "expected": true,
+     "work": 51340,
+     "seconds": 0.06,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": []
+    }
+   ]
+  },
+  "online": {
+   "summary": {
+    "verified": 39,
+    "wrong": 0,
+    "rejected": 0,
+    "timeouts": 0,
+    "claims": 39,
+    "work": 685045,
+    "median_work": 5778,
+    "used_lemmas": 26
+   },
+   "rows": [
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+1>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 4009,
+     "seconds": 0.03,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 4
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+0>=a*a+b*b))",
+     "expected": true,
+     "work": 4379,
+     "seconds": 0.08,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 70,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+5)))",
+     "expected": true,
+     "work": 4118,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a+b-d-e-f)))))",
+     "expected": true,
+     "work": 39422,
+     "seconds": 0.36,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 76,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+1>=a*a)",
+     "expected": true,
+     "work": 10071,
+     "seconds": 0.03,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 19,
+     "lemmas_used": [],
+     "harvested": 1
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+2>=a*a)",
+     "expected": true,
+     "work": 148,
+     "seconds": 0.01,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 68,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=2-a))",
+     "expected": true,
+     "work": 613,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+0>=a+b+d+e))))",
+     "expected": true,
+     "work": 16334,
+     "seconds": 0.2,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 74,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=2-a))",
+     "expected": true,
+     "work": 617,
+     "seconds": 0.02,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b-d-e-f+g))))))",
+     "expected": true,
+     "work": 85426,
+     "seconds": 0.62,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 78,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g>=0+a-b+d+e-f+g))))))",
+     "expected": true,
+     "work": 85426,
+     "seconds": 0.62,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 78,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**4+b**4+d**4+0>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 9162,
+     "seconds": 0.11,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 142,
+     "lemmas_used": [
+      "a**2 - a",
+      "a**4 + b**4 - a**2 - b**2"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+3)))",
+     "expected": true,
+     "work": 4890,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a*a+b*b+0>=a+b))",
+     "expected": true,
+     "work": 1195,
+     "seconds": 0.11,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 70,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=3-a))",
+     "expected": true,
+     "work": 899,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+0)))",
+     "expected": true,
+     "work": 8484,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),a**6+0>=a*a)",
+     "expected": true,
+     "work": 8823,
+     "seconds": 0.03,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 28,
+     "lemmas_used": [],
+     "harvested": 1
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),a*a+b*b+d*d+e*e+1>=a+b+d+e))))",
+     "expected": true,
+     "work": 15,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 5,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e+f)))))",
+     "expected": true,
+     "work": 26784,
+     "seconds": 0.29,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 146,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b",
+      "a**2 - a"
+     ],
+     "harvested": 2
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+2)))",
+     "expected": true,
+     "work": 5896,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+1>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 87280,
+     "seconds": 0.44,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 33,
+     "lemmas_used": [
+      "a**6 - a**2"
+     ],
+     "harvested": 2
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+2>=a*a+b*b))",
+     "expected": true,
+     "work": 3123,
+     "seconds": 0.16,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 43,
+     "lemmas_used": [
+      "b**6 + d**6 - b**2 - d**2 + 1"
+     ],
+     "harvested": 2
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+2>=x))",
+     "expected": true,
+     "work": 9,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 3,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a**6+b**6+d**6+2>=a*a+b*b+d*d)))",
+     "expected": true,
+     "work": 23227,
+     "seconds": 0.27,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 40,
+     "lemmas_used": [
+      "a**6 + b**6 + d**6 - a**2 - b**2 - d**2 + 1"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=2-a))",
+     "expected": true,
+     "work": 1293,
+     "seconds": 0.08,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 72,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**4+b**4+1>=a*a+b*b))",
+     "expected": true,
+     "work": 2007,
+     "seconds": 0.2,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 75,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b"
+     ],
+     "harvested": 2
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f+0>=a+b+d+e+f)))))",
+     "expected": true,
+     "work": 49391,
+     "seconds": 0.57,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 146,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b",
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),forall(g,integers(None,None),a*a+b*b+d*d+e*e+f*f+g*g+1>=a+b+d+e+f+g))))))",
+     "expected": true,
+     "work": 5778,
+     "seconds": 0.4,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 79,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0+a-b+d+e+f)))))",
+     "expected": true,
+     "work": 49391,
+     "seconds": 0.57,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 146,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b",
+      "a**2 - a"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=3-a))",
+     "expected": true,
+     "work": 920,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "sextic",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),a**6+b**6+0>=a*a+b*b))",
+     "expected": true,
+     "work": 17216,
+     "seconds": 0.28,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 31,
+     "lemmas_used": [
+      "a**6 - a**2"
+     ],
+     "harvested": 1
+    },
+    {
+     "family": "quartic",
+     "term": "forall(a,integers(None,None),a**4+0>=a*a)",
+     "expected": true,
+     "work": 464,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 68,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+1)))",
+     "expected": true,
+     "work": 7190,
+     "seconds": 0.04,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "signed_sum",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),forall(e,integers(None,None),forall(f,integers(None,None),a*a+b*b+d*d+e*e+f*f>=0-a-b-d+e-f)))))",
+     "expected": true,
+     "work": 60149,
+     "seconds": 0.66,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 146,
+     "lemmas_used": [
+      "a**2 + b**2 - a - b",
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "two_sided",
+     "term": "forall(a,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=3-a))",
+     "expected": true,
+     "work": 921,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [
+      "a**2 - a"
+     ],
+     "harvested": 0
+    },
+    {
+     "family": "pair_bound",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+b+4)))",
+     "expected": true,
+     "work": 6274,
+     "seconds": 0.05,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "sum_squares",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(d,integers(None,None),a*a+b*b+d*d+1>=a+b+d)))",
+     "expected": true,
+     "work": 12,
+     "seconds": 0.0,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 4,
+     "lemmas_used": [],
+     "harvested": 0
+    },
+    {
+     "family": "tilted",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),x*x+x*y+y*y+0>=x))",
+     "expected": true,
+     "work": 53680,
+     "seconds": 0.26,
+     "timeout": false,
+     "verified": true,
+     "wrong": false,
+     "rejected": false,
+     "steps": 71,
+     "lemmas_used": [],
+     "harvested": 1
+    }
+   ]
+  }
+ }
+}

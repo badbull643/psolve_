@@ -93,12 +93,15 @@ class Session(rc_worker.Session):
             claim_policy.validate(row[1]['claims'])
         if 'prover' in row[1]:
             import prover
-            if type(row[1]['prover']) is not dict or not set(row[1]['prover']) <= {'library', 'templates'}:
+            if type(row[1]['prover']) is not dict or not set(row[1]['prover']) <= {'library', 'templates', 'lemmas'}:
                 raise ValueError('invalid prover state')
             prover.check_library(row[1]['prover'].get('library', {}))
             if 'templates' in row[1]['prover']:
                 import replay
                 replay.check_store(row[1]['prover']['templates'])
+            if 'lemmas' in row[1]['prover']:
+                import lemmas
+                lemmas.check_store(row[1]['prover']['lemmas'])
         return row
 
     def status(self,history=0):
@@ -184,6 +187,15 @@ class Session(rc_worker.Session):
                 cert=row.pop('steps_proof',None)
                 if row.get('check')=='pass' and isinstance(cert,dict) and cert.get('kind')=='steps/v1':
                     T.learn(self.statement['term'],cert,self.statement.get('parameters',{}))
+                    # Closed inequalities in the proof become lemmas for claims of other shapes (engine/lemmas.py).
+                    import lemmas as LM
+                    lib=LM.Library.load(d.get('lemmas',[]))
+                    used=set(ev.get('lemmas_used',[]))
+                    for e in lib.entries:
+                        e.uses+=int(e.export()['q'] in used)
+                    lib.harvest(cert,self.statement['term'][:2000])
+                    d['lemmas']=lib.export()
+                    LM.check_store(d['lemmas'])
                 replay.trim(T)
                 d['templates']=T.export()
                 replay.check_store(d['templates'])

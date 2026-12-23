@@ -377,9 +377,9 @@ def collect(steps):
 class Repairer:
     """Proves single steps with the prover's search and splices them into a proof."""
 
-    def __init__(self, work, allocator=None, library=None, seed=0):
+    def __init__(self, work, allocator=None, library=None, seed=0, lemmas=None):
         self.left = work
-        self.allocator, self.library, self.seed = allocator, library, seed
+        self.allocator, self.library, self.seed, self.lemmas = allocator, library, seed, lemmas
         self.rounds = 0
         self.spent = 0
         self.failed = set()
@@ -396,6 +396,7 @@ class Repairer:
         budget = max(1, self.left//4) if self.left > 4000 else self.left
         p = P.Prover(allocator=self.allocator, rng=__import__('random').Random(self.seed+self.rounds), work=budget)
         p.library = self.library
+        p.lemmas = self.lemmas
         p.b.fresh_count = 1000*self.rounds
         given, phi = seq
         try:
@@ -535,7 +536,7 @@ def climb(fixer, steps, target, holes, events, label, height):
 
 
 def replay(term, templates, check, work, params=None, allocator=None, library=None, repair=True, rounds=8,
-           seed=0, candidates=3, height=6):
+           seed=0, candidates=3, height=6, lemmas=None):
     """Prove a claim from its templates. check(proof) is the boundary's report.
 
     Each template's proof is checked once; one that checks is the answer. Otherwise, with repair, holes and rejected
@@ -573,7 +574,7 @@ def replay(term, templates, check, work, params=None, allocator=None, library=No
     if not repair or not states:
         return out
     states.sort(key=lambda t: -t['proved'])
-    fixer = Repairer(work-out['work'], allocator, library, seed)
+    fixer = Repairer(work-out['work'], allocator, library, seed, lemmas)
 
     def advance(st, h):
         """'ok', 'stuck' (no repair within height h) or 'dead' (out of checks or nothing left to repair)."""

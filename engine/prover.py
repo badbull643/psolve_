@@ -33,6 +33,9 @@ def ge(p):
     return S.atom('ge', p)
 
 
+ge_ = ge
+
+
 def T(p):
     return S.show_poly(p)
 
@@ -124,11 +127,90 @@ class Prover:
             tw = self.termwise(q, given, signs, high)
             if tw is not None:
                 return b.emit(given, phi, 'combine', use={'ge': tw+use_extra})
+        if getattr(self, 'lemmas', None) is not None and self.lemmas.entries:
+            got = self.by_lemma(given, p, signs)
+            if got is not None:
+                return got
         if self.allocator is not None:
             got = self.amgm(given, p, signs)
             if got is not None:
                 return got
         return None
+
+    def by_lemma(self, given, p, signs, beam=8):
+        """p >= 0 as a sum of positive multiples of instances of learned lemmas (engine/lemmas.py), plus what is left
+        evidently nonnegative or a sum of squares. Instances are taken greedily, each one removing a term that stops
+        the rest from being evidently nonnegative, at most one more than there are such terms (and 8), keeping the
+        `beam` most promising partial sums."""
+        import lemmas as L
+        names = sorted(S.variables(p))
+        if not names:
+            return None
+
+        def rest_ok(r):
+            if S.evidently(r, signs) is None:
+                return {}
+            sq = W.gram_squares(r, sorted(S.variables(r))) if S.variables(r) else None
+            return {'squares': sq} if sq is not None else None
+
+        def wrong(r):
+            """The terms that stop r from being evidently nonnegative."""
+            return {m: c for m, c in r.items() if c < 0 or any(k % 2 and x not in signs for x, k in m)}
+
+        def bad(r):
+            w = wrong(r)
+            return len(w), sum(abs(c) for c in w.values())
+        pool = []
+        for li, lem in enumerate(self.lemmas.entries):
+            for values, q in L.instances(lem, names, self.b.meter):
+                self.spend(1)
+                pool.append((li, values, q))
+        # Instances only add their constants: with none below zero, a sum whose constant is negative is a dead end.
+        can_raise = any(q.get((), 0) < 0 for _, _, q in pool)
+        frontier = [(p, [])]
+        for _ in range(min(8, len(wrong(p))+1)):
+            nxt = []
+            for r, uses in frontier:
+                w = wrong(r)
+                for li, values, q in pool:
+                    lams = [w[m]/c for m, c in q.items() if m in w and w[m]/c > 0]
+                    if not lams:
+                        continue
+                    for lam in ([Fraction(1)]+sorted(set(lams)))[:4]:
+                        self.spend(1+len(r))
+                        r2 = S.add(r, q, -lam)
+                        step = uses+[(li, values, q, lam)]
+                        extra = rest_ok(r2)
+                        if extra is not None:
+                            return self.emit_lemmas(given, p, step, extra)
+                        if bad(r2) < bad(r) and (can_raise or r2.get((), 0) >= 0):
+                            nxt.append((r2, step))
+            nxt.sort(key=lambda t: bad(t[0]))
+            frontier = nxt[:beam]
+            if not frontier:
+                break
+        return None
+
+    def emit_lemmas(self, given, p, uses, extra):
+        """Copy each lemma's proof in once, instantiate it, and combine."""
+        b = self.b
+        cache = self.__dict__.setdefault('lemma_ids', {})
+        present = {st['id'] for st in b.out}
+        refs, ge = [], []
+        for li, values, q, lam in uses:
+            lem = self.lemmas.entries[li]
+            if cache.get(li) not in present:
+                cache[li] = self.splice(lem.steps)
+                present = {st['id'] for st in b.out}
+            cur, f = cache[li], lem.formula
+            for x in lem.names:
+                f = S.subst(f[4], x, values.get(x, S.var(x)), b.meter)
+                cur = b.emit([], f, 'instance', [cur], {'term': S.show_poly(values.get(x, S.var(x)))})
+            refs.append(cur)
+            ge.append([cur, str(lam)])
+            lem.uses += 1
+            self.log.append(('lemma', S.show_poly(lem.q)))
+        return b.emit(given, ge_(p), 'combine', refs, {'ge': ge, **extra})
 
     def termwise(self, q, given, signs, high):
         """Bound each negative term by the hypotheses x <= N (with x >= 0), as stepwrite.termwise does in a cell."""
@@ -776,9 +858,26 @@ def solve_exact(rows, rhs):
     return sol
 
 
-def approx_truth(f, env, reach=40):
-    """The value of a statement at a point, reading an unbounded quantifier over -reach..reach. Used only to guess
-    and to look for counterexamples; nothing here is a proof."""
+def nesting(f):
+    """How many unbounded quantifiers are nested in f, at most."""
+    k = f[0]
+    if k in S.QUANTS:
+        return (1 if (f[2] is None or f[3] is None) else 0)+nesting(f[4])
+    if k in ('and', 'or', 'implies', 'not'):
+        return max(nesting(g) for g in f[1:])
+    return 0
+
+
+POINTS = 8000
+
+
+def approx_truth(f, env, reach=None):
+    """The value of a statement at a point, reading an unbounded quantifier over -reach..reach (40, or less when
+    three or more are nested, so that at most about POINTS points are read). Used only to guess and to look for
+    counterexamples; nothing here is a proof."""
+    if reach is None:
+        d = nesting(f)
+        reach = 40 if d < 3 else max(1, int((POINTS**(1/d)-1)//2))
     k = f[0]
     if k in S.QUANTS and (f[2] is None or f[3] is None) and W.division(f) is None:
         x, lo, hi, body = f[1:]
@@ -828,7 +927,7 @@ def to_term(f):
     return None
 
 
-def prove_claim(term, params=None, allocator=None, work=10**6, seed=0, library=None):
+def prove_claim(term, params=None, allocator=None, work=10**6, seed=0, library=None, lemmas=None):
     """(proof, value, log) for a claim, trying the claim and then its negation; (None, None, log) if neither."""
     goal = S.translate(term, params or {})
     if goal is None:
@@ -836,6 +935,7 @@ def prove_claim(term, params=None, allocator=None, work=10**6, seed=0, library=N
     for target, value in ((goal, True), (('not', goal), False)):
         p = Prover(allocator=allocator, rng=random.Random(seed), work=work)
         p.library = library
+        p.lemmas = lemmas
         try:
             p.prove([], target)
             p.log.append(('work', work-p.work))
@@ -888,6 +988,10 @@ def route(ctx, cap):
     alloc = amgm.direct_allocations if amgm is not None and amgm.patterns is not None else None
     stored = campaign.state.get('prover', {}).get('library') if campaign is not None else None
     library = Library.load(stored) if campaign is not None else None
+    lemmas = None
+    if campaign is not None and campaign.state.get('prover', {}).get('lemmas'):
+        import lemmas as LM
+        lemmas = LM.Library.load(campaign.state['prover']['lemmas'])
     paid, reports, avoid = 0, [], set()
     templates = campaign.state.get('prover', {}).get('templates') if campaign is not None else None
     replayed = None
@@ -896,7 +1000,7 @@ def route(ctx, cap):
         import replay
         T = replay.Templates(templates)
         got = replay.replay(mission['term'], T, boundary.check, cap//2, mission.get('parameters', {}),
-                            allocator=alloc, library=library)      # half the budget: the search keeps the rest
+                            allocator=alloc, library=library, lemmas=lemmas)   # half: the search keeps the rest
         paid += got['work']+got['checks']
         replayed = dict(source=got['source'], checks=got['checks'], tried=got['tried'],
                         events=[list(map(str, e)) for e in got['events']][:20])
@@ -914,6 +1018,7 @@ def route(ctx, cap):
             p = Prover(allocator=alloc, rng=random.Random(attempt), work=left)
             p.avoid = avoid
             p.library = library
+            p.lemmas = lemmas
             try:
                 p.prove([], target)
                 found = (dict(kind=S.KIND, steps=p.b.out), value, p)
@@ -938,6 +1043,7 @@ def route(ctx, cap):
             return dict(status='candidate', answer=value, kind='computed', paid=min(paid, cap),
                         evidence=dict(certificate=proof, proof_steps=len(proof['steps']), log=p.log[:20],
                                       reports=reports, witnesses=learned[:40], replay=replayed,
+                                      lemmas_used=sorted({d for k, d in p.log if k == 'lemma'}),
                                       predicted=sum(k == 'predicted' for k, _ in p.log)))
         reports.append({k: reply.get(k) for k in ('step', 'rule', 'why', 'witness')})
         failed = next((st for st in proof['steps'] if st['id'] == reply.get('step')), None)
