@@ -836,8 +836,19 @@ def attempt(ctx, cap):
         import claim_menu
         off = claim_menu.reader(state)
     substitutes = settle_substitutes(campaign, off, ctx.get('boundary'))
+    amgm = None
+    if campaign is not None and 'amgm' not in substitutes:
+        import claim_amgm
+        amgm = claim_amgm.learner(campaign.state, ctx.get('boundary'))
+        if amgm is not None:
+            substitutes['amgm'] = amgm
     SUBSTITUTE.update(substitutes)
     try:
+        proof = direct_attempt(ctx,m,amgm)
+        if proof is not None:
+            ev.update(certificate=proof,proof_steps=len(proof['steps']),direct=True)
+            out.update(status='candidate',answer=True,kind='computed')
+            return dict(out,paid=m.paid)
         value,tree = search(ctx['task'],m,ev,policy,fallback=fallback,deep=deep,off=off)
         ev.update(cells=tree.count(0),certificate=dict(kind=KIND,tree=tree))
         out.update(status='candidate',answer=value,kind='computed')
@@ -846,7 +857,10 @@ def attempt(ctx, cap):
         out['reason'] = 'claim budget' if isinstance(err,Exhausted) else str(err)[:120] or 'declined'
     finally:
         SUBSTITUTE.clear()
-    asked = {slot:sub.found for slot,sub in substitutes.items() if hasattr(sub,'ask') or sub.audit is not None}
+    if amgm is not None:
+        ev['amgm'] = amgm.evidence()
+    asked = {slot:sub.found for slot,sub in substitutes.items()
+             if slot != 'amgm' and (hasattr(sub,'ask') or sub.audit is not None)}
     if asked:
         import claim_settle
         ev['settle'] = {slot:[claim_settle.encode(*x) for x in claim_settle.unique(found)][:claim_settle.EVIDENCE]
@@ -855,6 +869,22 @@ def attempt(ctx, cap):
         ev['settle_audit'] = {slot:dict(checked=len(sub.found),wrong=sum(not y for _,_,y in sub.found))
                               for slot,sub in substitutes.items() if not hasattr(sub,'ask') and sub.audit is not None}
     return dict(out,paid=m.paid)
+
+
+def direct_attempt(ctx, m, amgm):
+    """Before searching for a cover: a direct step proof in the claim's own variables (stepwrite.direct), when the
+    hub has learned AM-GM patterns or ctx asks for steps. Charged by the size of the claim and the patterns."""
+    mission = ctx.get('mission')
+    if not mission or not (ctx.get('steps') or (amgm is not None and amgm.patterns is not None)):
+        return None
+    import stepwrite
+    m.pay('claim_direct',1+len(mission['term'])+(0 if amgm is None or amgm.patterns is None
+                                                 else 8*len(amgm.patterns.patterns)))
+    alloc = amgm.direct_allocations if amgm is not None and amgm.patterns is not None else None
+    try:
+        return stepwrite.direct(mission['term'],mission.get('parameters',{}),alloc)
+    except Exception:
+        return None
 
 
 def stepped(ctx, ev, tree, value):

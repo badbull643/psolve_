@@ -982,3 +982,95 @@ def write(term, params, tree, value):
     except (Unsupported, S.Bad, StopIteration) as e:
         return None, str(e) or type(e).__name__
     return dict(kind=S.KIND, steps=b.out), None
+
+
+# ---------------------------------------------------------------- direct proofs, without a cover
+
+def direct(term, params, allocator=None):
+    """A proof of 'for all x in their ranges, p >= 0' in the original variables, with no cover: p is evidently
+    nonnegative, a sum of squares, or AM-GM steps (from the allocator) plus something evidently nonnegative.
+    A variable whose range starts at or above 0 is known nonnegative; any other variable may only appear with even
+    exponents where AM-GM needs it. Returns the proof or None."""
+    goal = S.translate(term, params)
+    if goal is None or goal[0] != 'forall':
+        return None
+    n = leading(term)
+    kind, levels, body = peel(goal, n)
+    if body[0] != 'ge':
+        return None
+    names = [x for x, _, _ in levels]
+    b = Builder()
+    given = []
+    for x, lo, hi in levels:
+        given += S.bounds(x, lo, hi)
+    # x >= 0 from x - lo >= 0 when lo is a constant >= 0
+    lemmas, signs = [], []
+    for x, lo, hi in levels:
+        if lo is None:
+            continue
+        low = S.thaw(lo)
+        if set(low) <= {()} and low.get((), 0) >= 0:
+            fact = ge(S.var(x))
+            h = given.index(ge(S.add(S.var(x), low, -1)))
+            lemmas.append((fact, dict(given=list(given), use={'ge': [[f'h{h}', '1']]})))
+            signs.append(x)
+    G = given+[f for f, _ in lemmas]
+    p = S.thaw(body[1])
+    proof = None
+    if S.evidently(p, set(signs)) is None:
+        proof = b.emit(G, body, 'combine')
+    if proof is None:
+        sq = gram_squares(p, names)
+        if sq is not None:
+            proof = b.emit(G, body, 'combine', use={'squares': sq})
+    if proof is None and allocator is not None:
+        proof = direct_amgm(p, names, set(signs), allocator, b, G, body)
+    if proof is None:
+        return None
+    # discharge the sign facts, innermost last
+    for j in range(len(lemmas)-1, -1, -1):
+        fact, spec = lemmas[j]
+        ctx = given+[f for f, _ in lemmas[:j]]
+        sid = b.emit(ctx, fact, 'combine', use=spec['use'])
+        proof = b.emit(ctx, body, 'lemma', [sid, proof])
+    for idx in range(len(levels)-1, -1, -1):
+        x, lo, hi = levels[idx]
+        inner = goal
+        for _ in range(idx):
+            inner = inner[4]
+        outer = []
+        for y, l2, h2 in levels[:idx]:
+            outer += S.bounds(y, l2, h2)
+        proof = b.emit(outer, inner, 'generalize', [proof])
+    return dict(kind=S.KIND, steps=b.out)
+
+
+def direct_amgm(p, names, signs, allocator, b, G, body):
+    as_box = {}
+    for m, c in p.items():
+        d = dict(m)
+        as_box[tuple(d.get(x, 0) for x in names)] = int(c)
+    record = allocator(as_box, [None]*len(names))
+    if not record:
+        return None
+    facts, rest = [], dict(p)
+    for target, parts in record:
+        for i, x in enumerate(names):
+            if x not in signs and any(e[i] % 2 for e, _ in parts):
+                return None                       # AM-GM needs x >= 0 or even exponents
+        need_ = -Fraction(as_box[target])
+        den = 1
+        for e, w in parts:
+            den = den*(need_*w).denominator//gcd(den, (need_*w).denominator)
+        scale = need_*den
+        poly = {}
+        for e, w in parts:
+            poly = S.add(poly, {mono(names, e): scale*w})
+        poly = S.add(poly, {mono(names, target): scale}, -1)
+        sid = b.emit(G, ge(poly), 'amgm', use=dict(terms=[[str(w), T({mono(names, e): Fraction(1)})] for e, w in parts],
+                                                    target=T({mono(names, target): Fraction(1)}), scale=str(scale)))
+        facts.append([sid, str(Fraction(1, den))])
+        rest = S.add(rest, {mm: v/den for mm, v in poly.items()}, -1)
+    if S.evidently(rest, signs) is not None:
+        return None
+    return b.emit(G, body, 'combine', [f for f, _ in facts], use={'ge': facts})

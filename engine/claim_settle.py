@@ -365,6 +365,18 @@ def learn_patterns(witnesses, limit=PATTERN_LIMIT):
     return [r for r, _ in sorted(seen.items(), key=lambda x: (-x[1], x[0]))[:limit]]
 
 
+def scaled(patterns, factors=(2, 3)):
+    """Each pattern with its offsets multiplied by k: still a valid AM-GM step (the weights are unchanged and the
+    weighted offsets still sum to zero). Lets a pattern learned on cubes serve sixth powers."""
+    out = list(patterns)
+    for rows in patterns:
+        for k in factors:
+            r = tuple(sorted((tuple(k*x for x in d), w) for d, w in rows))
+            if r not in out:
+                out.append(r)
+    return out
+
+
 def shape_limits(polynomials):
     """The largest numbers of negative and positive terms among polynomials the boundary settled by AM-GM."""
     neg = max((sum(c < 0 for e, c in p.items() if any(e)) for p in polynomials), default=0)

@@ -115,6 +115,13 @@ Certificates can also be step proofs ([`docs/STEPS.md`](STEPS.md)). `claims.step
 for steps, and keeps the cover as the fallback that `entry.py` submits if the step proof is rejected. With learned AM-GM
 patterns as allocations, step proofs turned the thirteenth comparison's 40 claims into 41, as many as asking.
 
+In the hub, AM-GM is learned and proved through steps ([`engine/claim_amgm.py`](../engine/claim_amgm.py)). A hub
+state `claims.amgm` with learning on fills the AM-GM slot with learned patterns. Where they fail, the slot asks the
+boundary to `explain` the cell, if the polynomial is nonnegative at the cell's corners and within a per-job allowance.
+Upkeep learns patterns from the allocations. With patterns, the route first tries a direct step proof in the claim's
+own variables (`stepwrite.direct`); this proves claims such as a⁶ + b⁶ + c⁶ + 2 ≥ 3a²b²c² over all integers, which no
+cover can.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.

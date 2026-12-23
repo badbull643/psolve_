@@ -730,8 +730,11 @@ class Checker:
             need(bad is None, f'remainder {show_poly(rest)}: {bad}')
 
     def rule_amgm(self, G, phi, refs, use):
-        """sum w_i M_i - M >= 0 for monomials of nonnegative variables, weights >= 0 summing to 1 whose average
-        exponent is M's; scaled by a constant c >= 0."""
+        """sum w_i M_i - M >= 0 for monomials M_i, weights >= 0 summing to 1 whose average exponent is M's; scaled by a
+        constant c >= 0. Each variable must be known nonnegative, or have an even exponent in every M_i.
+
+        Why the second case is sound: then every M_i is nonnegative for any sign of the variables, so weighted AM-GM
+        gives sum w_i M_i >= prod M_i^w_i = prod |x|^(average exponent) = |M| >= M."""
         facts = self.facts(G, refs)
         signs = nonnegative_vars(facts)
         terms = use.get('terms', [])
@@ -740,12 +743,13 @@ class Checker:
         c = parse(use.get('scale', '1'), fractions=True)
         need(set(c) <= {()} and c.get((), 0) >= 0, 'scale must be a nonnegative constant')
         c = c.get((), Fraction(0))
-        total, avg, poly = Fraction(0), {}, {}
+        total, avg, poly, monos = Fraction(0), {}, {}, []
         for w, mtext in terms:
             w = parse(w, fractions=True)
             need(set(w) <= {()} and w.get((), 0) >= 0, 'weights must be nonnegative constants')
             w = w.get((), Fraction(0))
             m = monomial(mtext)
+            monos.append(dict(m))
             total += w
             for x, k in m:
                 avg[x] = avg.get(x, 0)+w*k
@@ -753,7 +757,8 @@ class Checker:
         need(total == 1, 'weights do not sum to one')
         need({x: v for x, v in avg.items() if v} == {x: Fraction(k) for x, k in target}, 'average exponent is not the target')
         for x in set(avg) | {x for x, _ in target}:
-            need(x in signs, f'{x} is not known to be nonnegative')
+            even = all(m.get(x, 0) % 2 == 0 for m in monos)
+            need(x in signs or even, f'{x} is not known to be nonnegative and has an odd exponent in a weighted term')
         poly = add(poly, {target: c}, -1)
         need(phi == atom('ge', poly), 'conclusion is not this AM-GM inequality')
 

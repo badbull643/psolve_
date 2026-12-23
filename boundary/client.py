@@ -46,6 +46,16 @@ class Boundary:
         reply = self._ask(op='settles', terms=[[list(e), c] for e, c in p.items()], sizes=list(sizes))
         return reply['yes'] if reply.get('status') == 'answered' else None
 
+    def explain(self, p, sizes):
+        """The boundary's reason for settling p on a cell: None, 'termwise', 'squares' or ('amgm', allocations);
+        'refused' when it has no questions left."""
+        reply = self._ask(op='explain', terms=[[list(e), c] for e, c in p.items()], sizes=list(sizes))
+        if reply.get('status') != 'answered':
+            return 'refused'
+        if reply.get('why') == 'amgm':
+            return ('amgm', reply['allocations'])
+        return reply.get('why')
+
     def check(self, proof):
         """Check a steps/v1 proof without submitting. The reply: ok and value, or the failing step, why, a witness."""
         return self._ask(op='check', proof=proof)

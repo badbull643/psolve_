@@ -40,6 +40,10 @@ def validate(d):
             import claim_settle
             claim_settle.check(d['settle'])
             d = {k:v for k,v in d.items() if k != 'settle'}
+        if type(d) is dict and 'amgm' in d:
+            import claim_amgm
+            claim_amgm.check(d['amgm'])
+            d = {k:v for k,v in d.items() if k != 'amgm'}
         if type(d) is dict and 'evolved' in d:
             import claim_strategy
             claim_strategy.check(d['evolved'])

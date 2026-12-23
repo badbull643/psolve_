@@ -156,6 +156,30 @@ class Session:
         self.questions += 1
         return self._record('settles', args, dict(status='answered', yes=box.settles(p, sizes)), 0)
 
+    def explain(self, terms, sizes):
+        """settles, with the boundary's reason: reason None (not settled), 'termwise', 'squares' or 'amgm' with the
+        allocations it used ([m, [[e, [numerator, denominator]], ...]] for each negative term t^m paid for). The same
+        limits, logging and pricing as settles."""
+        args = dict(terms=terms, sizes=sizes)
+        if self.questions >= self.max_questions:
+            return self._record('explain', args, dict(status='refused', reason='no questions left'), 0)
+        try:
+            p = {tuple(e): c for e, c in terms}
+            if len(p) != len(terms):
+                raise ValueError
+        except (TypeError, ValueError):
+            return self._record('explain', args, dict(status='refused', reason='malformed polynomial'), 0)
+        from . import box
+        self.questions += 1
+        try:
+            why = box.explain(p, sizes)
+        except Exception:
+            why = None
+        reply = dict(status='answered', why=why if why is None or type(why) is str else 'amgm')
+        if type(why) is tuple:
+            reply['allocations'] = why[1]
+        return self._record('explain', args, reply, 0)
+
     def check(self, proof):
         """Check a steps/v1 proof of this problem's claim without submitting an answer. The reply says whether every
         step checks and, if not, which step failed, why, and a witness point when the step is false. Counts as a

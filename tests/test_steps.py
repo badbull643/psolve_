@@ -105,9 +105,14 @@ class Kernel(unittest.TestCase):
         with self.assertRaises(S.Bad):        # weights must average to the target
             c.check(dict(id='n', given=G, show=['ge', 'a**2+b**2-2*a**2*b'], by='amgm',
                          use={'terms': [['1/2', 'a**2'], ['1/2', 'b**2']], 'target': 'a**2*b', 'scale': '2'}))
-        with self.assertRaises(S.Bad):        # and the variables must be known nonnegative
-            c.check(dict(id='o', show=['ge', 'a**2+b**2-2*a*b'], by='amgm',
-                         use={'terms': [['1/2', 'a**2'], ['1/2', 'b**2']], 'target': 'a*b', 'scale': '2'}))
+        # Without signs: fine when every weighted term has even exponents (a**2 + b**2 >= 2|ab| >= 2ab) ...
+        c.check(dict(id='o', show=['ge', 'a**2+b**2-2*a*b'], by='amgm',
+                     use={'terms': [['1/2', 'a**2'], ['1/2', 'b**2']], 'target': 'a*b', 'scale': '2'}))
+        with self.assertRaises(S.Bad):        # ... but an odd exponent needs the variable known nonnegative
+            c.check(dict(id='p', show=['ge', 'a**3+a*b**2-2*a**2*b'], by='amgm',
+                         use={'terms': [['1/2', 'a**3'], ['1/2', 'a*b**2']], 'target': 'a**2*b', 'scale': '2'}))
+        c.check(dict(id='q', given=[['ge', 'a']], show=['ge', 'a**3+a*b**2-2*a**2*b'], by='amgm',
+                     use={'terms': [['1/2', 'a**3'], ['1/2', 'a*b**2']], 'target': 'a**2*b', 'scale': '2'}))
 
 
 class Converter(unittest.TestCase):
@@ -225,3 +230,72 @@ class EngineWriter(unittest.TestCase):
         self.assertEqual(reply['step_report']['step'], first['id'])
         self.assertEqual(s.submit(True, proof)['status'], 'pass')
         self.assertEqual(s.status()['questions'], 2)
+
+
+class AmgmInTheHub(unittest.TestCase):
+    """AM-GM patterns learned from the boundary's reasons, used through step proofs (engine/claim_amgm.py)."""
+
+    SIXTH = 'forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),a**6+b**6+c**6+2>=3*a*a*b*b*c*c)))'
+
+    def test_even_exponents_need_no_sign(self):
+        body = ['ge', 'a**6+b**6+c**6-3*a**2*b**2*c**2']
+        step = dict(id='m', show=body, by='amgm', use={'terms': [['1/3', 'a**6'], ['1/3', 'b**6'], ['1/3', 'c**6']],
+                                                       'target': 'a**2*b**2*c**2', 'scale': '3'})
+        c = S.Checker()
+        c._given = []
+        c.check(step)
+        odd = dict(id='n', show=['ge', 'a**3+b**3+c**3-3*a*b*c'], by='amgm',
+                   use={'terms': [['1/3', 'a**3'], ['1/3', 'b**3'], ['1/3', 'c**3']], 'target': 'a*b*c', 'scale': '3'})
+        with self.assertRaises(S.Bad):        # false for negative values, so it must be refused
+            c.check(odd)
+
+    def test_direct_proofs_from_a_rescaled_pattern(self):
+        from fractions import Fraction
+        import claim_settle
+        import stepwrite
+        third = Fraction(1, 3)
+        cubes = ((((2, -1, -1), third), ((-1, 2, -1), third), ((-1, -1, 2), third)),)
+        p = claim_settle.Patterns(claim_settle.scaled(cubes))
+        proof = stepwrite.direct(self.SIXTH, {}, p.allocations)
+        self.assertEqual(S.check(M(self.SIXTH), proof), dict(ok=True, value=True, steps=5))
+        false = 'forall(x,integers(None,None),forall(y,integers(None,None),forall(z,integers(None,None),x**3+y**3+z**3>=3*x*y*z)))'
+        self.assertIsNone(stepwrite.direct(false, {}, p.allocations))
+
+    def test_state_is_validated(self):
+        import claim_amgm
+        d = claim_amgm.initial()
+        claim_amgm.check(d)
+        d['patterns'] = [[[[1, -1], [1, 2]], [[0, 0], [1, 2]]]]          # weighted offsets do not cancel
+        with self.assertRaises(ValueError):
+            claim_amgm.check(d)
+
+    def test_the_hub_learns_a_pattern_and_proves_directly(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import claim_amgm
+        import claim_policy
+        import questions_worker as qw
+        cubes = 'forall(x,integers(0,None),forall(y,integers(0,None),forall(z,integers(0,None),x**3+y**3+z**3>=3*x*y*z)))'
+        with TemporaryDirectory() as d:
+            db, path = Path(d)/'s.db', Path(d)/'m.json'
+            with qw.Session(db) as s:
+                with s.db:
+                    s.db.execute('BEGIN IMMEDIATE')
+                    revision, state, digest = s.read()
+                    state.setdefault('claims', claim_policy.initial())['amgm'] = claim_amgm.initial(True)
+                    s.save_live(revision, state, digest)
+            rows = []
+            for term in (cubes, self.SIXTH):
+                path.write_text(json.dumps(mission(term)))
+                with qw.Session(db) as s:
+                    r = s.process(path, 1_000_000, mode='hub', research=4_000_000, details=True)
+                rows.append((r, next(x for x in r['report']['routes'] if x['name'] == 'claims')))
+            with qw.Session(db) as s:
+                learned = s.read()[1]['claims']['amgm']
+        self.assertEqual(rows[0][0]['status'], 'solved')
+        self.assertTrue(learned['patterns'])
+        r, claims_row = rows[1]
+        self.assertEqual((r['status'], r['answer']), ('solved', True))
+        self.assertTrue(claims_row['evidence'].get('direct'))
+        self.assertEqual(claims_row.get('basis'), 'certificate')

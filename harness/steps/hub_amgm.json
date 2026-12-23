@@ -1,0 +1,1122 @@
+[
+ {
+  "seed": 4,
+  "learn": false,
+  "rows": [
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+2>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 135636
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+1>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 57280
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201561
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59875
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 54134
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*b+b*b*c+c*c*a)+0>=3*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 52928
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+3>=3*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201559
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),2*(3*a**4+b**4)+0>=8*a**3*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37934
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 64503
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+1>=2*(a*a*b+b*b*c+c*c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 54007
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(5*a**6+b**6)+0>=6*a**5*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37828
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+1>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59907
+   }
+  ],
+  "patterns": null,
+  "witnesses": null
+ },
+ {
+  "seed": 4,
+  "learn": true,
+  "rows": [
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+2>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 14,
+    "solve": 135636
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+1>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 50901
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 24,
+    "solve": 201561
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+3>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 51422
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 6,
+    "solve": 56443
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*b+b*b*c+c*c*a)+0>=3*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 11,
+    "direct": false,
+    "asked": 2,
+    "solve": 50864
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+3>=3*a*a*b*b*c*c)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 5,
+    "direct": true,
+    "asked": 0,
+    "solve": 574
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),2*(3*a**4+b**4)+0>=8*a**3*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 10,
+    "direct": false,
+    "asked": 2,
+    "solve": 37657
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 877
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**3+b**3+c**3)+1>=2*(a*a*b+b*b*c+c*c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 51096
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(5*a**6+b**6)+0>=6*a**5*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": false,
+    "asked": 2,
+    "solve": 37547
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+1>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 723
+   }
+  ],
+  "patterns": 22,
+  "witnesses": 14
+ },
+ {
+  "seed": 5,
+  "learn": false,
+  "rows": [
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**5+b**5+c**5)+3>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 143676
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 55006
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(4*a**5+b**5)+2>=15*a**4*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37704
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 55006
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),4*(a**3+b**3+c**3)+1>=4*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 52263
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(5*a**6+b**6)+5>=6*a**5*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37840
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 64503
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+0>=3*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201561
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59875
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*((a+b)*(b+c)*(c+a))+6>=2*(8*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 51710
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+3>=6*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201559
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+1>=3*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 57280
+   }
+  ],
+  "patterns": null,
+  "witnesses": null
+ },
+ {
+  "seed": 5,
+  "learn": true,
+  "rows": [
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**5+b**5+c**5)+3>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 1,
+    "solve": 50664
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 14,
+    "solve": 135844
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),3*(4*a**5+b**5)+2>=15*a**4*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": false,
+    "asked": 2,
+    "solve": 37420
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+1>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 6,
+    "solve": 58238
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),4*(a**3+b**3+c**3)+1>=4*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 14,
+    "direct": false,
+    "asked": 2,
+    "solve": 49500
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(5*a**6+b**6)+5>=6*a**5*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": false,
+    "asked": 2,
+    "solve": 37475
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 853
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),1*(a**6+b**6+c**6)+0>=3*a*a*b*b*c*c)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 5,
+    "direct": true,
+    "asked": 0,
+    "solve": 592
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=2*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 855
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*((a+b)*(b+c)*(c+a))+6>=2*(8*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 35,
+    "direct": false,
+    "asked": 6,
+    "solve": 52945
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+3>=6*a*a*b*b*c*c)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 5,
+    "direct": true,
+    "asked": 0,
+    "solve": 590
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+1>=3*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 639
+   }
+  ],
+  "patterns": 11,
+  "witnesses": 8
+ },
+ {
+  "seed": 6,
+  "learn": false,
+  "rows": [
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 135634
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 54134
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201561
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59842
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+3>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 57280
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+5>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 64507
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*((a+b)*(b+c)*(c+a))+2>=4*(8*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 51148
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+3>=3*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 57278
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+0>=6*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201559
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+6>=4*(a*a*b+b*b*c+c*c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 54007
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),2*(2*a**3+b**3)+2>=6*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37495
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(2*a**3+b**3)+5>=3*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37691
+   }
+  ],
+  "patterns": null,
+  "witnesses": null
+ },
+ {
+  "seed": 6,
+  "learn": true,
+  "rows": [
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 14,
+    "solve": 135634
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 6,
+    "solve": 56286
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+2>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 24,
+    "solve": 201561
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+0>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 51380
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+3>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 51045
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+5>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 825
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*((a+b)*(b+c)*(c+a))+2>=4*(8*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 31,
+    "direct": false,
+    "asked": 6,
+    "solve": 51487
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),3*(a**5+b**5+c**5)+3>=3*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 653
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),2*(a**6+b**6+c**6)+0>=6*a*a*b*b*c*c)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 5,
+    "direct": true,
+    "asked": 0,
+    "solve": 606
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),4*(a**3+b**3+c**3)+6>=4*(a*a*b+b*b*c+c*c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 2,
+    "solve": 51087
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),2*(2*a**3+b**3)+2>=6*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": false,
+    "asked": 2,
+    "solve": 37519
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),1*(2*a**3+b**3)+5>=3*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": true,
+    "asked": 0,
+    "solve": 524
+   }
+  ],
+  "patterns": 21,
+  "witnesses": 12
+ },
+ {
+  "seed": 7,
+  "learn": false,
+  "rows": [
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 143506
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+1>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201561
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(4*a**5+b**5)+3>=5*a**4*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37702
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=4*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59875
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 54134
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 55006
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 64505
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+0>=9*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 37684
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+0>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 201561
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a*a*b+b*b*c+c*c*a)+5>=2*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 53828
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+0>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 59890
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),4*(a**3+b**3+c**3)+0>=4*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": null,
+    "direct": false,
+    "asked": 0,
+    "solve": 52246
+   }
+  ],
+  "patterns": null,
+  "witnesses": null
+ },
+ {
+  "seed": 7,
+  "learn": true,
+  "rows": [
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**5+b**5+c**5)+0>=2*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 1,
+    "solve": 50650
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+1>=9*a*a*b*b*c*c)))",
+    "status": "unsolved",
+    "right": false,
+    "basis": null,
+    "steps": null,
+    "direct": false,
+    "asked": 23,
+    "solve": 201561
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),1*(4*a**5+b**5)+3>=5*a**4*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 8,
+    "direct": false,
+    "asked": 1,
+    "solve": 37308
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),2*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=4*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": false,
+    "asked": 1,
+    "solve": 51100
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(0,None),forall(b,integers(0,None),forall(c,integers(0,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 19,
+    "solve": 128482
+   },
+   {
+    "family": "schur2",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a*a*(a-b)*(a-c)+b*b*(b-a)*(b-c)+c*c*(c-a)*(c-b))+4>=0)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 40,
+    "direct": false,
+    "asked": 6,
+    "solve": 58262
+   },
+   {
+    "family": "muir3",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),3*(a**4*b+a**4*c+b**4*a+b**4*c+c**4*a+c**4*b)+1>=6*a*b*c*(a*b+b*c+c*a))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 839
+   },
+   {
+    "family": "amgm",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),3*(2*a**3+b**3)+0>=9*a**2*b))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 9,
+    "direct": false,
+    "asked": 2,
+    "solve": 37551
+   },
+   {
+    "family": "amgm3z",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),forall(c,integers(None,None),3*(a**6+b**6+c**6)+0>=9*a*a*b*b*c*c)))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 5,
+    "direct": true,
+    "asked": 0,
+    "solve": 600
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),2*(a*a*b+b*b*c+c*c*a)+5>=2*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 14,
+    "direct": false,
+    "asked": 2,
+    "solve": 51184
+   },
+   {
+    "family": "muirhead5",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),1*(a**5+b**5+c**5)+0>=1*a*b*c*(a*a+b*b+c*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 13,
+    "direct": true,
+    "asked": 0,
+    "solve": 685
+   },
+   {
+    "family": "three",
+    "term": "forall(a,integers(1,None),forall(b,integers(1,None),forall(c,integers(1,None),4*(a**3+b**3+c**3)+0>=4*(3*a*b*c))))",
+    "status": "solved",
+    "right": true,
+    "basis": "certificate",
+    "steps": 14,
+    "direct": false,
+    "asked": 2,
+    "solve": 49637
+   }
+  ],
+  "patterns": 18,
+  "witnesses": 10
+ }
+]

@@ -61,8 +61,9 @@ nonnegative. The combination gives each hypothesis h ≥ 0 a multiplier m ≥ 0,
 and any number of terms λ·s² with λ ≥ 0. A multiplier or remainder is evidently nonnegative when every coefficient is
 nonnegative and every variable with an odd exponent has a hypothesis v ≥ 0. Coefficients may be fractions. This one
 rule covers the boundary's termwise bounds, sums of squares and hypothesis subtraction once the engine supplies the
-multipliers. `amgm` gives Σ wᵢ·Mᵢ − M ≥ 0 for monomials of nonnegative variables when the weights are nonnegative,
-sum to one and average the exponents to M's. `congruence` gives p ≠ 0 when every non-constant coefficient is divisible
+multipliers. `amgm` gives Σ wᵢ·Mᵢ − M ≥ 0 when the weights are nonnegative, sum to one and average the exponents to M's, and
+each variable is known nonnegative or has an even exponent in every Mᵢ (then every Mᵢ ≥ 0 whatever the signs, and
+AM-GM gives Σ wᵢ·Mᵢ ≥ |M| ≥ M). `congruence` gives p ≠ 0 when every non-constant coefficient is divisible
 by k and the constant is not. `compute` checks a statement with no free variables, or one over finite ranges, by
 evaluation within a work limit.
 
@@ -100,5 +101,8 @@ lemmas, so a failed proof still returns what it established.
 5. **Done:** the failure channel. A rejected step proof returns `step_report` (step, rule, reason, witness, how many
    steps checked) with the submission, and the `check` question checks a proof without submitting
    (`Session.check`, `Boundary.check`).
-6. Next: the hub learning patterns from the boundary's reasons and proving with them through steps; then learned
-   certificate generators that can be wrong, repaired from the failing step and its witness.
+6. **Done:** the hub learns AM-GM patterns from the boundary's reasons (the `explain` question) and proves with them
+   through steps ([`engine/claim_amgm.py`](../engine/claim_amgm.py)), including direct proofs in the claim's own
+   variables (`stepwrite.direct`) that no cover can give. On four streams of 12 claims it solved 45 against 40
+   ([results](../harness/steps/README.md#am-gm-learned-in-the-hub-proved-through-steps)).
+7. Next: learned certificate generators that can be wrong, repaired from the failing step and its witness.

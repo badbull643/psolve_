@@ -39,6 +39,8 @@ def main():
             reply = s.submit(req.get('answer'), req.get('certificate'))
         elif op == 'settles':
             reply = s.settles(req.get('terms'), req.get('sizes'))
+        elif op == 'explain':
+            reply = s.explain(req.get('terms'), req.get('sizes'))
         elif op == 'check':
             reply = s.check(req.get('proof'))
         elif op == 'status':

@@ -207,6 +207,17 @@ class Session(rc_worker.Session):
                     spent+=cost
                     rc_worker.charge(study,'settle_'+slot,dict(work=cost,ledger={'settle_learn':cost}))
             claim_settle.check(s)
+        got=row.get('evidence',{}).get('amgm')
+        a=d.get('amgm') if d else None
+        if got and a is not None and got['witnesses']:
+            import claim_amgm
+            claim_amgm.merge(a,got['witnesses'],got['settled'])
+            cost=claim_amgm.relearn_cost(a)
+            if spent+cost<=remaining and claim_amgm.relearn(a) is not None:
+                spent+=cost
+                rc_worker.charge(study,'amgm_patterns',dict(work=cost,ledger={'amgm_learn':cost},
+                                                            patterns=len(a['patterns'])))
+            claim_amgm.check(a)
         menu=d.get('menu') if d else None
         pool=[x['term'] for x in d.get('evolved',{}).get('pool',[])] if d else []
         if menu and menu['learn'] and pool and spent+claim_menu.step_cost(pool)<=remaining:
