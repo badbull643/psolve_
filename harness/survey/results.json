@@ -1,0 +1,2958 @@
+[
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "BMO23-4 largest n<=200 with 1+n2^n square",
+  "term": "maximum(n,integers(1,N),n,exists(x,integers(1,1+n*2**n),x*x==1+n*2**n))",
+  "params": {
+   "N": 200
+  },
+  "reference": 3,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "shape: unsupported scalar exists; portfolio: no applicable procedure completed; small-cases: N: 5 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar exists",
+    "paid": 22,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 699807,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "N: 5 small cases (last: too_costly)",
+    "paid": 37489,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 262428,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.7807230949401855
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "sum of primes < 200",
+  "term": "total(p,integers(2,N),p,forall(d,integers(2,p-1),p%d!=0))",
+  "params": {
+   "N": 200
+  },
+  "reference": 4227,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 4227,
+  "paid": 47277,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 22,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 47077,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.12925362586975098
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "least n: n^2+n+41 composite",
+  "term": "minimum(n,integers(1,None),n,exists(d,integers(2,n*n+n+c-1),(n*n+n+c)%d==0))",
+  "params": {
+   "c": 41
+  },
+  "reference": 40,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 40,
+  "paid": 436684,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 436384,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.3493163585662842
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "largest n with n+10 | n^3+100 (AIME86)",
+  "term": "maximum(n,integers(1,N),n,(n**3+100)%(n+10)==0)",
+  "params": {
+   "N": 2000
+  },
+  "reference": 890,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 890,
+  "paid": 118171,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 117998,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.1924581527709961
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "last 3 digits of 7^999",
+  "term": "(7**e)%1000",
+  "params": {
+   "e": 999
+  },
+  "reference": 143,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 66,
+  "reason": "no route accepts term/mod",
+  "routes": [],
+  "right": false,
+  "seconds": 0.055535316467285156
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "coprime pairs a,b<=30",
+  "term": "count(t,tuples(integers(1,n),integers(1,n)),forall(d,integers(2,n),(t[0]%d!=0) or (t[1]%d!=0)))",
+  "params": {
+   "n": 30
+  },
+  "reference": 555,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 555,
+  "paid": 258770,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 6,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 258481,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.20733141899108887
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "Pythagorean triples c<=60",
+  "term": "count(t,tuples(integers(1,n),integers(1,n),integers(1,n)),(t[0]<t[1]) and (t[0]*t[0]+t[1]*t[1]==t[2]*t[2]))",
+  "params": {
+   "n": 60
+  },
+  "reference": 26,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "meta: finite alphabet needed; portfolio: no applicable procedure completed; small-cases: n: 6 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "finite alphabet needed",
+    "paid": 3,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 750048,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: 6 small cases (last: too_costly)",
+    "paid": 31195,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 218371,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.6431832313537598
+ },
+ {
+  "part": "probe",
+  "area": "number theory",
+  "name": "sum floor(sqrt i), i<=500",
+  "term": "total(i,integers(1,n),maximum(k,integers(0,i),k,k*k<=i))",
+  "params": {
+   "n": 500
+  },
+  "reference": 7227,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "shape: unsupported scalar maximum; portfolio: no applicable procedure completed; small-cases: n: no description found",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar maximum",
+    "paid": 23,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 750098,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: no description found",
+    "paid": 249711,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.6191489696502686
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "4-queens style: 7 queens",
+  "term": "count(p,permutations(integers(1,n)),forall(i,integers(0,n-1),forall(j,integers(0,n-1),(i>=j) or (abs(p[i]-p[j])!=j-i))))",
+  "params": {
+   "n": 7
+  },
+  "reference": 40,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 40,
+  "paid": 53776,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 53440,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.09256219863891602
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "alternating permutations n=9",
+  "term": "count(p,permutations(integers(1,n)),forall(i,integers(0,n-2),((i%2==0) and (p[i]<p[i+1])) or ((i%2==1) and (p[i]>p[i+1]))))",
+  "params": {
+   "n": 9
+  },
+  "reference": 7936,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 7936,
+  "paid": 69100,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 68705,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.09400081634521484
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "binary strings no 111, n=30",
+  "term": "count(s,sequences(integers(0,1),n),forall(i,integers(0,n-3),s[i]+s[i+1]+s[i+2]<3))",
+  "params": {
+   "n": 30
+  },
+  "reference": 98950096,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 98950096,
+  "paid": 11220,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 4,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 10919,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06910347938537598
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "largest sum-free subset of 1..14",
+  "term": "maximum(S,subsets(integers(1,n)),card(S),forall(a,S,forall(b,S,not member(a+b,S))))",
+  "params": {
+   "n": 14
+  },
+  "reference": 7,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 7,
+  "paid": 331690,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "nonlocal predicate",
+    "paid": 4,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 331481,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.14292335510253906
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "largest 3-AP-free subset of 1..14",
+  "term": "maximum(S,subsets(integers(1,n)),card(S),forall(a,S,forall(b,S,(a>=b) or (not member(2*b-a,S)))))",
+  "params": {
+   "n": 14
+  },
+  "reference": 8,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 8,
+  "paid": 566588,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "nonlocal predicate",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 566322,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.20446443557739258
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "subsets of 1..16 with sum div by 5",
+  "term": "count(S,subsets(integers(1,n)),total(a,S,a)%5==0)",
+  "params": {
+   "n": 16
+  },
+  "reference": 13112,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 13112,
+  "paid": 8465,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 8299,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07179808616638184
+ },
+ {
+  "part": "probe",
+  "area": "combinatorics",
+  "name": "partitions of 25 into 4 ordered parts",
+  "term": "count(t,tuples(integers(1,s),integers(1,s),integers(1,s),integers(1,s)),t[0]+t[1]+t[2]+t[3]==s)",
+  "params": {
+   "s": 25
+  },
+  "reference": 2024,
+  "status": "solved",
+  "solved_by": "obligations",
+  "answer": 2024,
+  "paid": 793840,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "wide alphabet factor",
+    "paid": 21,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "projection exceeds solve cap",
+    "paid": 73,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 750048,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "s: 4 small cases (last: too_costly)",
+    "paid": 31193,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "candidate",
+    "reason": null,
+    "paid": 12198,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.48726677894592285
+ },
+ {
+  "part": "probe",
+  "area": "optimisation",
+  "name": "BMO23-5 cycle, n=14",
+  "term": "minimum(s,sequences(integers(0,1),n),total(i,integers(0,n-1),if_((s[i]==1) and (s[(i+1)%n]==1),1,0)+if_((s[i]==0) and (s[(i+2)%n]==0),1,0)))",
+  "params": {
+   "n": 14
+  },
+  "reference": 4,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "represent: unsupported factor; meta: unsupported factor; portfolio: no applicable procedure completed; small-cases: n: 6 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 6,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 699660,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: 6 small cases (last: too_costly)",
+    "paid": 37481,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 262372,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.6925055980682373
+ },
+ {
+  "part": "probe",
+  "area": "optimisation",
+  "name": "BMO23-5 cycle, n=1000 (original)",
+  "term": "minimum(s,sequences(integers(0,1),n),total(i,integers(0,n-1),if_((s[i]==1) and (s[(i+1)%n]==1),1,0)+if_((s[i]==0) and (s[(i+2)%n]==0),1,0)))",
+  "params": {
+   "n": 1000
+  },
+  "reference": 250,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "represent: sequence size; meta: sequence size; portfolio: no applicable procedure completed; small-cases: n: 6 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "sequence size",
+    "paid": 1,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "sequence size",
+    "paid": 2,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 699665,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: 6 small cases (last: too_costly)",
+    "paid": 37482,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 262374,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.7114675045013428
+ },
+ {
+  "part": "probe",
+  "area": "optimisation",
+  "name": "max of x(20-x)y(15-y)",
+  "term": "maximum(t,tuples(integers(0,20),integers(0,15)),t[0]*(20-t[0])*t[1]*(15-t[1]))",
+  "params": {},
+  "reference": 5600,
+  "status": "solved",
+  "solved_by": "represent",
+  "answer": 5600,
+  "paid": 13395,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "candidate",
+    "reason": null,
+    "paid": 13143,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06358647346496582
+ },
+ {
+  "part": "probe",
+  "area": "optimisation",
+  "name": "min |a^2-2b^2-7c| 1..15",
+  "term": "minimum(t,tuples(integers(1,15),integers(1,15),integers(1,15)),abs(t[0]*t[0]-2*t[1]*t[1]-7*t[2]))",
+  "params": {},
+  "reference": 0,
+  "status": "solved",
+  "solved_by": "meta",
+  "answer": 0,
+  "paid": 323220,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "no interchangeable values",
+    "paid": 162076,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "candidate",
+    "reason": null,
+    "paid": 160827,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.23467087745666504
+ },
+ {
+  "part": "probe",
+  "area": "optimisation",
+  "name": "knapsack 12 items",
+  "term": "maximum(S,subsets(integers(1,12)),total(a,S,a*a%17),total(a,S,a)<=30)",
+  "params": {},
+  "reference": 66,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 66,
+  "paid": 47306,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 47099,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.08029675483703613
+ },
+ {
+  "part": "probe",
+  "area": "universal claims",
+  "name": "n^3-n div by 6, n<=10^6",
+  "term": "forall(n,integers(1,N),(n**3-n)%6==0)",
+  "params": {
+   "N": 1000000
+  },
+  "reference": true,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": true,
+  "paid": 399,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 251,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0513310432434082
+ },
+ {
+  "part": "probe",
+  "area": "universal claims",
+  "name": "n^3-n div by 6, all n (infinite)",
+  "term": "forall(n,integers(1,None),(n**3-n)%6==0)",
+  "params": {},
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 4431,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 4296,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06809282302856445
+ },
+ {
+  "part": "probe",
+  "area": "universal claims",
+  "name": "Fermat 11: n^11=n mod 11, n<=10^5",
+  "term": "forall(n,integers(1,N),(n**11-n)%11==0)",
+  "params": {
+   "N": 100000
+  },
+  "reference": true,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": true,
+  "paid": 2189,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 2043,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05887579917907715
+ },
+ {
+  "part": "probe",
+  "area": "universal claims",
+  "name": "AM-GM ints <=200",
+  "term": "forall(a,integers(1,n),forall(b,integers(1,n),(a+b)*(a+b)>=4*a*b))",
+  "params": {
+   "n": 200
+  },
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 25502,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 25283,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07933688163757324
+ },
+ {
+  "part": "probe",
+  "area": "universal claims",
+  "name": "two squares never 3 mod 4",
+  "term": "forall(a,integers(0,n),forall(b,integers(0,n),(a*a+b*b)%4!=3))",
+  "params": {
+   "n": 300
+  },
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 22460,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 22253,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07939338684082031
+ },
+ {
+  "part": "probe",
+  "area": "existence",
+  "name": "x^2-61y^2=1 with y<=250000",
+  "term": "exists(x,integers(2,2000000000),exists(y,integers(1,250000000),x*x-61*y*y==1))",
+  "params": {},
+  "reference": true,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "cp70-hypersection: bounded; claims: claim budget; shape: budget spent; portfolio: budget spent",
+  "routes": [
+   {
+    "name": "cp70-hypersection",
+    "status": "no_candidate",
+    "reason": "bounded",
+    "paid": 949809,
+    "check": null
+   },
+   {
+    "name": "claims",
+    "status": "no_candidate",
+    "reason": "claim budget",
+    "paid": 50000,
+    "check": null
+   },
+   {
+    "name": "shape",
+    "status": "skipped",
+    "reason": "budget spent",
+    "paid": null,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "skipped",
+    "reason": "budget spent",
+    "paid": null,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.5371923446655273
+ },
+ {
+  "part": "probe",
+  "area": "existence",
+  "name": "some n<=100: n, n+2, n+6 prime, n>50",
+  "term": "exists(n,integers(51,100),forall(d,integers(2,9),(n%d!=0) and ((n+2)%d!=0) and ((n+6)%d!=0)))",
+  "params": {},
+  "reference": false,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": false,
+  "paid": 3682,
+  "reason": null,
+  "routes": [
+   {
+    "name": "cp70-hypersection",
+    "status": "not_applicable",
+    "reason": "unsupported constraint",
+    "paid": 248,
+    "check": null
+   },
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 22,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 3137,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06357336044311523
+ },
+ {
+  "part": "probe",
+  "area": "sums",
+  "name": "sum i*(i mod 7), i<=10^6",
+  "term": "total(i,integers(1,n),i*(i%7))",
+  "params": {
+   "n": 1000000
+  },
+  "reference": 1500000499999,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 1500000499999,
+  "paid": 276,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 157,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.059641361236572266
+ },
+ {
+  "part": "probe",
+  "area": "sums",
+  "name": "sum floor(i^2/11), i<=10^5",
+  "term": "total(i,integers(1,n),(i*i)//11)",
+  "params": {
+   "n": 100000
+  },
+  "reference": 30303484813636,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 30303484813636,
+  "paid": 490,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 371,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055298805236816406
+ },
+ {
+  "part": "probe",
+  "area": "sums",
+  "name": "sum floor(5000/i)",
+  "term": "total(i,integers(1,n),n//i)",
+  "params": {
+   "n": 5000
+  },
+  "reference": 43376,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 43376,
+  "paid": 6108,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 6003,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06761503219604492
+ },
+ {
+  "part": "probe",
+  "area": "set answers",
+  "name": "number of distinct squares mod 97",
+  "term": "card(image(x,integers(0,96),(x*x)%97))",
+  "params": {},
+  "reference": 49,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 107,
+  "reason": "no route accepts term/card",
+  "routes": [],
+  "right": false,
+  "seconds": 0.05499434471130371
+ },
+ {
+  "part": "probe",
+  "area": "set answers",
+  "name": "all n<=20 with 2^n>n^3",
+  "term": "setof(n,integers(1,20),2**n>n**3)",
+  "params": {},
+  "reference": [
+   1,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 133,
+  "reason": "shape: need finite fold",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "need finite fold",
+    "paid": 18,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.06352639198303223
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-00",
+  "term": "count(S, subsets(integers(1, n)), (total(a, S, a) % m == r))",
+  "params": {
+   "n": 23,
+   "m": 2,
+   "r": 0
+  },
+  "reference": 4194304,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 4194304,
+  "paid": 22540,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 22348,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07050490379333496
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-01",
+  "term": "count(S, subsets(integers(1, n)), (count(a, S, a % two == 0) == count(a, S, a % two == 1)))",
+  "params": {
+   "n": 23,
+   "two": 2
+  },
+  "reference": 1352078,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 1352078,
+  "paid": 16529,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 16285,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06853485107421875
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-02",
+  "term": "count(S, subsets(integers(1, n)), (total(a, S, a) % m == r))",
+  "params": {
+   "n": 24,
+   "m": 5,
+   "r": 0
+  },
+  "reference": 3355456,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 3355456,
+  "paid": 25355,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 25163,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0664522647857666
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-03",
+  "term": "count(S, subsets(integers(1, n)), (forall(a, S, not member(a + d, S))) and (count(a, S, a % two == 0) == count(a, S, a % two == 1)))",
+  "params": {
+   "n": 29,
+   "d": 1,
+   "two": 2
+  },
+  "reference": 145043,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 145043,
+  "paid": 43093,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 42751,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07913899421691895
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-04",
+  "term": "count(S, subsets(integers(1, n)), (count(a, S, a % two == 0) == count(a, S, a % two == 1)))",
+  "params": {
+   "n": 21,
+   "two": 2
+  },
+  "reference": 352716,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 352716,
+  "paid": 13101,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 12857,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05946493148803711
+ },
+ {
+  "part": "stage 1",
+  "area": "subsets",
+  "name": "subsets-05",
+  "term": "count(S, subsets(integers(1, n)), (total(a, S, a) % m == r))",
+  "params": {
+   "n": 28,
+   "m": 5,
+   "r": 1
+  },
+  "reference": 53687104,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 53687104,
+  "paid": 38993,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 38803,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.08347630500793457
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-00",
+  "term": "minimum(n, integers(1, None), n, (n * n + a * n + b) % m == 0)",
+  "params": {
+   "a": 7,
+   "b": 48,
+   "m": 436
+  },
+  "reference": 92,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 92,
+  "paid": 2542,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 2307,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.04786539077758789
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-01",
+  "term": "minimum(n, integers(1, None), n, (n * (n + 1) // two) % m == 0)",
+  "params": {
+   "m": 157,
+   "two": 2
+  },
+  "reference": 156,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 156,
+  "paid": 3417,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 3212,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055429697036743164
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-02",
+  "term": "minimum(n, integers(1, None), n, (n * n + a * n + b) % m == 0)",
+  "params": {
+   "a": 8,
+   "b": 33,
+   "m": 91
+  },
+  "reference": 12,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 12,
+  "paid": 782,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 547,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06369829177856445
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-03",
+  "term": "minimum(n, integers(1, None), n, (b ** n) % m == 1)",
+  "params": {
+   "b": 5,
+   "m": 237
+  },
+  "reference": 78,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 78,
+  "paid": 1383,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 1214,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055567264556884766
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-04",
+  "term": "minimum(n, integers(1, None), n, (b ** n) % m == 1)",
+  "params": {
+   "b": 11,
+   "m": 235
+  },
+  "reference": 46,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 46,
+  "paid": 967,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 798,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055544137954711914
+ },
+ {
+  "part": "stage 1",
+  "area": "smallest",
+  "name": "smallest-05",
+  "term": "minimum(n, integers(1, None), n, (n * n + a * n + b) % m == 0)",
+  "params": {
+   "a": 7,
+   "b": 7,
+   "m": 421
+  },
+  "reference": 76,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 76,
+  "paid": 2188,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 1955,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.059485435485839844
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-00",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1)))",
+  "params": {
+   "q": 2,
+   "n": 15,
+   "L": 2,
+   "w0": 1,
+   "w1": 0
+  },
+  "reference": 16,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 16,
+  "paid": 2656,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 2311,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06290054321289062
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-01",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - r), exists(j, integers(1, r - 1), s[i + j] != s[i])))",
+  "params": {
+   "q": 3,
+   "n": 28,
+   "r": 2
+  },
+  "reference": 402653184,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 402653184,
+  "paid": 10913,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 10572,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06388545036315918
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-02",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1 and s[i + 2] == w2)))",
+  "params": {
+   "q": 2,
+   "n": 26,
+   "L": 3,
+   "w0": 0,
+   "w1": 0,
+   "w2": 0
+  },
+  "reference": 8646064,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 8646064,
+  "paid": 8595,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 8171,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0667123794555664
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-03",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1 and s[i + 2] == w2)))",
+  "params": {
+   "q": 3,
+   "n": 16,
+   "L": 3,
+   "w0": 0,
+   "w1": 0,
+   "w2": 1
+  },
+  "reference": 24366645,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 24366645,
+  "paid": 11394,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 10970,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06325650215148926
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-04",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1)))",
+  "params": {
+   "q": 2,
+   "n": 22,
+   "L": 2,
+   "w0": 0,
+   "w1": 0
+  },
+  "reference": 46368,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 46368,
+  "paid": 4014,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 3669,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0725560188293457
+ },
+ {
+  "part": "stage 1",
+  "area": "strings",
+  "name": "strings-05",
+  "term": "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1)))",
+  "params": {
+   "q": 2,
+   "n": 26,
+   "L": 2,
+   "w0": 0,
+   "w1": 1
+  },
+  "reference": 27,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 27,
+  "paid": 4878,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 8,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 4533,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05964517593383789
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-00",
+  "term": "count(x, integers(1, N), (x % a == 0) or (x % b == 0))",
+  "params": {
+   "N": 91899,
+   "a": 23,
+   "b": 29
+  },
+  "reference": 7026,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 7026,
+  "paid": 10310,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 10121,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06310653686523438
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-01",
+  "term": "total(x, integers(1, N), x // k)",
+  "params": {
+   "N": 140207,
+   "k": 17
+  },
+  "reference": 578114700,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 578114700,
+  "paid": 388,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 273,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05147576332092285
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-02",
+  "term": "total(x, integers(1, N), x // k)",
+  "params": {
+   "N": 92120,
+   "k": 6
+  },
+  "reference": 707143827,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 707143827,
+  "paid": 234,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 119,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05585479736328125
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-03",
+  "term": "count(x, integers(1, N), (x % a == 0) or (x % b == 0))",
+  "params": {
+   "N": 132638,
+   "a": 28,
+   "b": 12
+  },
+  "reference": 14211,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 14211,
+  "paid": 5715,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 5526,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06357955932617188
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-04",
+  "term": "count(x, integers(1, N), (x * x) % m == r)",
+  "params": {
+   "N": 126597,
+   "m": 27,
+   "r": 16
+  },
+  "reference": 9377,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 9377,
+  "paid": 574,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 419,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055353403091430664
+ },
+ {
+  "part": "stage 1",
+  "area": "arithmetic",
+  "name": "arithmetic-05",
+  "term": "total(x, integers(1, N), x % m)",
+  "params": {
+   "N": 92308,
+   "m": 8
+  },
+  "reference": 323074,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 323074,
+  "paid": 214,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 99,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06338763236999512
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-00",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(0, n - 2), abs(p[i] - p[i + 1]) != 1))",
+  "params": {
+   "n": 10
+  },
+  "reference": 479306,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 479306,
+  "paid": 193705,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 193460,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.14347171783447266
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-01",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(0, n - 2), abs(p[i] - p[i + 1]) != 1))",
+  "params": {
+   "n": 8
+  },
+  "reference": 5242,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 5242,
+  "paid": 33515,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 33270,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06783223152160645
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-02",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(0, n - 2), abs(p[i] - p[i + 1]) != 1))",
+  "params": {
+   "n": 12
+  },
+  "reference": 63779034,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "portfolio: no applicable procedure completed; small-cases: n: 5 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 899780,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: 5 small cases (last: too_costly)",
+    "paid": 12496,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 87479,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.46505093574523926
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-03",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(0, n - 2), abs(p[i] - p[i + 1]) != 1))",
+  "params": {
+   "n": 12
+  },
+  "reference": 63779034,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "portfolio: no applicable procedure completed; small-cases: n: 5 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 899780,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "n: 5 small cases (last: too_costly)",
+    "paid": 12496,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 87479,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.5033676624298096
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-04",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(0, n - 2), abs(p[i] - p[i + 1]) != 1))",
+  "params": {
+   "n": 9
+  },
+  "reference": 47622,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 47622,
+  "paid": 80493,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 80248,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.10530400276184082
+ },
+ {
+  "part": "stage 1",
+  "area": "permutations",
+  "name": "permutations-05",
+  "term": "count(p, permutations(integers(1, n)), forall(i, integers(1, n), (p[i - 1] != i) and (p[i - 1] != i + d)))",
+  "params": {
+   "n": 10,
+   "d": 3
+  },
+  "reference": 605735,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 605735,
+  "paid": 41890,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 41614,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.07487273216247559
+ },
+ {
+  "part": "new",
+  "area": "colourings",
+  "name": "proper 3-colourings of a 10-cycle",
+  "term": "count(s,sequences(integers(0,2),n),forall(i,integers(0,n-1),s[i]!=s[(i+1)%n]))",
+  "params": {
+   "n": 10
+  },
+  "reference": 1026,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 1026,
+  "paid": 4030,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 3777,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.055219411849975586
+ },
+ {
+  "part": "new",
+  "area": "colourings",
+  "name": "proper 4-colourings of a 6-cycle",
+  "term": "count(s,sequences(integers(0,3),n),forall(i,integers(0,n-1),s[i]!=s[(i+1)%n]))",
+  "params": {
+   "n": 6
+  },
+  "reference": 732,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 732,
+  "paid": 4221,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 4,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 3964,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06352829933166504
+ },
+ {
+  "part": "new",
+  "area": "tilings",
+  "name": "subsets of 1..20 with no two consecutive",
+  "term": "count(S,subsets(integers(1,n)),forall(a,S,not member(a+1,S)))",
+  "params": {
+   "n": 20
+  },
+  "reference": 17711,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 17711,
+  "paid": 2426,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 2263,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06738734245300293
+ },
+ {
+  "part": "new",
+  "area": "tilings",
+  "name": "binary strings of length 18 with no 00",
+  "term": "count(s,sequences(integers(0,1),n),forall(i,integers(0,n-2),s[i]+s[i+1]>0))",
+  "params": {
+   "n": 18
+  },
+  "reference": 6765,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 6765,
+  "paid": 3101,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 4,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "unsupported factor",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 2850,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05511879920959473
+ },
+ {
+  "part": "new",
+  "area": "digits",
+  "name": "numbers 1..9999 with digit sum 20",
+  "term": "count(i,integers(1,n),total(k,integers(0,3),(i//10**k)%10)==20)",
+  "params": {
+   "n": 9999
+  },
+  "reference": 633,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 633,
+  "paid": 660611,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar total",
+    "paid": 23,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 660387,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.38747310638427734
+ },
+ {
+  "part": "new",
+  "area": "digits",
+  "name": "sum of digit sums of 1..5000",
+  "term": "total(i,integers(1,n),total(k,integers(0,3),(i//10**k)%10))",
+  "params": {
+   "n": 5000
+  },
+  "reference": 77505,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 77505,
+  "paid": 320623,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar total",
+    "paid": 23,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 320412,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.23584723472595215
+ },
+ {
+  "part": "new",
+  "area": "digits",
+  "name": "5-digit strings with strictly increasing digits",
+  "term": "count(t,tuples(integers(0,9),integers(0,9),integers(0,9),integers(0,9),integers(0,9)),(t[0]<t[1]) and (t[1]<t[2]) and (t[2]<t[3]) and (t[3]<t[4]))",
+  "params": {},
+  "reference": 252,
+  "status": "solved",
+  "solved_by": "meta",
+  "answer": 252,
+  "paid": 17146,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "no interchangeable values",
+    "paid": 7681,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "candidate",
+    "reason": null,
+    "paid": 9058,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06726193428039551
+ },
+ {
+  "part": "new",
+  "area": "divisors",
+  "name": "number of divisors of 5040",
+  "term": "count(d,integers(1,N),N%d==0)",
+  "params": {
+   "N": 5040
+  },
+  "reference": 60,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 60,
+  "paid": 8636,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 8521,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0675649642944336
+ },
+ {
+  "part": "new",
+  "area": "divisors",
+  "name": "sum of divisors of 720",
+  "term": "total(d,integers(1,N),if_(N%d==0,d,0))",
+  "params": {
+   "N": 720
+  },
+  "reference": 2418,
+  "status": "solved",
+  "solved_by": "shape",
+  "answer": 2418,
+  "paid": 4279,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "candidate",
+    "reason": null,
+    "paid": 4131,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0678703784942627
+ },
+ {
+  "part": "new",
+  "area": "divisors",
+  "name": "largest prime factor of 13195",
+  "term": "maximum(p,integers(2,N),p,(N%p==0) and forall(d,integers(2,p-1),p%d!=0))",
+  "params": {
+   "N": 13195
+  },
+  "reference": 29,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "shape: unsupported scalar forall; portfolio: no applicable procedure completed; small-cases: N: no description found",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 323,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 699611,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "N: no description found",
+    "paid": 299833,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.5871803760528564
+ },
+ {
+  "part": "new",
+  "area": "primes",
+  "name": "primes up to 1000",
+  "term": "count(p,integers(2,N),forall(d,integers(2,p-1),p%d!=0))",
+  "params": {
+   "N": 1000
+  },
+  "reference": 168,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "shape: unsupported scalar forall; portfolio: no applicable procedure completed; small-cases: N: no description found",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 22,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 750104,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "N: no description found",
+    "paid": 249703,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.6511461734771729
+ },
+ {
+  "part": "new",
+  "area": "primes",
+  "name": "twin prime pairs below 500",
+  "term": "count(p,integers(2,N),forall(d,integers(2,p-1),p%d!=0) and forall(d,integers(2,p+1),(p+2)%d!=0))",
+  "params": {
+   "N": 500
+  },
+  "reference": 24,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 24,
+  "paid": 342687,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 23,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 342372,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.23139548301696777
+ },
+ {
+  "part": "new",
+  "area": "modular",
+  "name": "order of 2 modulo 101",
+  "term": "minimum(n,integers(1,None),n,(2**n)%101==1)",
+  "params": {},
+  "reference": 100,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 100,
+  "paid": 1621,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 1478,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.059771060943603516
+ },
+ {
+  "part": "new",
+  "area": "modular",
+  "name": "smallest x with x=2 mod 3, 3 mod 5, 2 mod 7",
+  "term": "minimum(x,integers(0,None),x,(x%3==2) and (x%5==3) and (x%7==2))",
+  "params": {},
+  "reference": 23,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 23,
+  "paid": 830,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "coefficient limit",
+    "paid": 20,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 603,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.05497574806213379
+ },
+ {
+  "part": "new",
+  "area": "modular",
+  "name": "last two digits of 3^2026",
+  "term": "(3**e)%100",
+  "params": {
+   "e": 2026
+  },
+  "reference": 29,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 66,
+  "reason": "no route accepts term/mod",
+  "routes": [],
+  "right": false,
+  "seconds": 0.0554502010345459
+ },
+ {
+  "part": "new",
+  "area": "diophantine",
+  "name": "solutions of 3x+5y=200 in positive integers",
+  "term": "count(t,tuples(integers(1,n),integers(1,n)),3*t[0]+5*t[1]==200)",
+  "params": {
+   "n": 100
+  },
+  "reference": 13,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 13,
+  "paid": 230968,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "finite alphabet needed",
+    "paid": 3,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 230746,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.18349242210388184
+ },
+ {
+  "part": "new",
+  "area": "diophantine",
+  "name": "ways to make 100 from coins 5, 10, 25",
+  "term": "count(t,tuples(integers(0,20),integers(0,10),integers(0,4)),5*t[0]+10*t[1]+25*t[2]==100)",
+  "params": {},
+  "reference": 29,
+  "status": "solved",
+  "solved_by": "represent",
+  "answer": 29,
+  "paid": 59253,
+  "reason": null,
+  "routes": [
+   {
+    "name": "represent",
+    "status": "candidate",
+    "reason": null,
+    "paid": 58974,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.08393120765686035
+ },
+ {
+  "part": "new",
+  "area": "diophantine",
+  "name": "x^2-2y^2=7 has a solution with y<=100",
+  "term": "exists(x,integers(1,1000),exists(y,integers(1,100),x*x-2*y*y==7))",
+  "params": {},
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 950082,
+  "reason": null,
+  "routes": [
+   {
+    "name": "cp70-hypersection",
+    "status": "no_candidate",
+    "reason": "bounded",
+    "paid": 949809,
+    "check": null
+   },
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 82,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.5114026069641113
+ },
+ {
+  "part": "new",
+  "area": "permutations",
+  "name": "derangements of 8",
+  "term": "count(p,permutations(integers(1,n)),forall(i,integers(0,n-1),p[i]!=i+1))",
+  "params": {
+   "n": 8
+  },
+  "reference": 14833,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 14833,
+  "paid": 7354,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 7153,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.06357383728027344
+ },
+ {
+  "part": "new",
+  "area": "permutations",
+  "name": "permutations of 7 with exactly one fixed point",
+  "term": "count(p,permutations(integers(1,n)),count(i,integers(0,n-1),p[i]==i+1)==1)",
+  "params": {
+   "n": 7
+  },
+  "reference": 1855,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 1855,
+  "paid": 570301,
+  "reason": null,
+  "routes": [
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 570085,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.3908689022064209
+ },
+ {
+  "part": "new",
+  "area": "lattice",
+  "name": "lattice points in a disc of radius 30",
+  "term": "count(t,tuples(integers(-r,r),integers(-r,r)),t[0]*t[0]+t[1]*t[1]<=r*r)",
+  "params": {
+   "r": 30
+  },
+  "reference": 2821,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": 2821,
+  "paid": 120084,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "finite alphabet needed",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 119782,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.1432793140411377
+ },
+ {
+  "part": "new",
+  "area": "optimisation",
+  "name": "minimum of a quadratic over a grid",
+  "term": "minimum(t,tuples(integers(-20,20),integers(-20,20)),t[0]*t[0]+t[0]*t[1]+t[1]*t[1]-7*t[0]-11*t[1])",
+  "params": {},
+  "reference": -31,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": -31,
+  "paid": 97015,
+  "reason": null,
+  "routes": [
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "finite alphabet needed",
+    "paid": 5,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 96614,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.1560211181640625
+ },
+ {
+  "part": "new",
+  "area": "optimisation",
+  "name": "largest product of three parts summing to 31",
+  "term": "maximum(t,tuples(integers(1,s),integers(1,s),integers(1,s)),t[0]*t[1]*t[2],t[0]+t[1]+t[2]==s)",
+  "params": {
+   "s": 31
+  },
+  "reference": 1100,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 1000000,
+  "reason": "represent: wide alphabet factor; meta: meta budget; portfolio: no applicable procedure completed; small-cases: s: 5 small cases (last: too_costly); obligations: obligation budget",
+  "routes": [
+   {
+    "name": "represent",
+    "status": "no_candidate",
+    "reason": "wide alphabet factor",
+    "paid": 24,
+    "check": null
+   },
+   {
+    "name": "meta",
+    "status": "no_candidate",
+    "reason": "meta budget",
+    "paid": 333215,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 466501,
+    "check": null
+   },
+   {
+    "name": "small-cases",
+    "status": "no_candidate",
+    "reason": "s: 5 small cases (last: too_costly)",
+    "paid": 24991,
+    "check": null
+   },
+   {
+    "name": "obligations",
+    "status": "no_candidate",
+    "reason": "obligation budget",
+    "paid": 174938,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.5996754169464111
+ },
+ {
+  "part": "new",
+  "area": "universal claims",
+  "name": "n^5-n divisible by 30 for all n",
+  "term": "forall(n,integers(None,None),(n**5-n)%30==0)",
+  "params": {},
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 10868,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 10735,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.0677652359008789
+ },
+ {
+  "part": "new",
+  "area": "universal claims",
+  "name": "a^4+b^4 >= a^3 b + a b^3 for all nonnegative",
+  "term": "forall(a,integers(0,None),forall(b,integers(0,None),a**4+b**4>=a**3*b+a*b**3))",
+  "params": {},
+  "reference": true,
+  "status": "solved",
+  "solved_by": "claims",
+  "answer": true,
+  "paid": 89749,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "candidate",
+    "reason": null,
+    "paid": 89496,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.15512681007385254
+ },
+ {
+  "part": "new",
+  "area": "universal claims",
+  "name": "3^n >= 2n+1 for n up to 60",
+  "term": "forall(n,integers(0,N),3**n>=2*n+1)",
+  "params": {
+   "N": 60
+  },
+  "reference": true,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": true,
+  "paid": 1400,
+  "reason": null,
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "power outside kernel",
+    "paid": 34,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 1218,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.08337521553039551
+ },
+ {
+  "part": "new",
+  "area": "false claims",
+  "name": "n^2+n+41 prime for all n<=100",
+  "term": "forall(n,integers(0,N),forall(d,integers(2,n*n+n+40),(n*n+n+41)%d!=0))",
+  "params": {
+   "N": 100
+  },
+  "reference": false,
+  "status": "solved",
+  "solved_by": "portfolio",
+  "answer": false,
+  "paid": 637182,
+  "reason": null,
+  "routes": [
+   {
+    "name": "claims",
+    "status": "no_candidate",
+    "reason": "claim budget",
+    "paid": 200000,
+    "check": null
+   },
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar forall",
+    "paid": 22,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "candidate",
+    "reason": null,
+    "paid": 436909,
+    "check": "pass"
+   }
+  ],
+  "right": true,
+  "seconds": 0.5011167526245117
+ },
+ {
+  "part": "new",
+  "area": "false claims",
+  "name": "every odd n<=200 is prime or a sum of a prime and twice a square",
+  "term": "forall(n,integers(1,N),(n%2==0) or exists(p,integers(2,n),forall(d,integers(2,p-1),p%d!=0) and exists(k,integers(0,n),p+2*k*k==n)) or (n==1))",
+  "params": {
+   "N": 200
+  },
+  "reference": true,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 751725,
+  "reason": "shape: unsupported scalar exists; portfolio: no applicable procedure completed",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "unsupported scalar exists",
+    "paid": 1259,
+    "check": null
+   },
+   {
+    "name": "portfolio",
+    "status": "no_candidate",
+    "reason": "no applicable procedure completed",
+    "paid": 750048,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.6087503433227539
+ },
+ {
+  "part": "new",
+  "area": "set answers",
+  "name": "all n<=60 with n^2+1 divisible by 5",
+  "term": "setof(n,integers(1,N),(n*n+1)%5==0)",
+  "params": {
+   "N": 60
+  },
+  "reference": [
+   2,
+   3,
+   7,
+   8,
+   12,
+   13,
+   17,
+   18,
+   22,
+   23,
+   27,
+   28,
+   32,
+   33,
+   37,
+   38,
+   42,
+   43,
+   47,
+   48,
+   52,
+   53,
+   57,
+   58
+  ],
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 164,
+  "reason": "shape: need finite fold",
+  "routes": [
+   {
+    "name": "shape",
+    "status": "no_candidate",
+    "reason": "need finite fold",
+    "paid": 18,
+    "check": null
+   }
+  ],
+  "right": false,
+  "seconds": 0.06508111953735352
+ },
+ {
+  "part": "new",
+  "area": "set answers",
+  "name": "distinct values of x^3 mod 19",
+  "term": "card(image(x,integers(0,18),(x**3)%19))",
+  "params": {},
+  "reference": 7,
+  "status": "unsolved",
+  "solved_by": null,
+  "answer": null,
+  "paid": 109,
+  "reason": "no route accepts term/card",
+  "routes": [],
+  "right": false,
+  "seconds": 0.05514955520629883
+ }
+]
