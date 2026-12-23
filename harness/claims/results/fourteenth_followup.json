@@ -1,0 +1,57 @@
+[
+ {
+  "arm": "recovered #1134389190, stopping early",
+  "slot": "gcd",
+  "verified": 90,
+  "wrong": 0,
+  "rejected": 0,
+  "work": 9388885,
+  "first_stage": 0,
+  "uses": 4149,
+  "stopped": 0
+ },
+ {
+  "arm": "recovered #1134389190, no evaluation charge",
+  "slot": "gcd",
+  "verified": 93,
+  "wrong": 0,
+  "rejected": 0,
+  "work": 9055552,
+  "first_stage": 0,
+  "uses": 4059,
+  "stopped": 0
+ },
+ {
+  "arm": "recovered #1420955450, stopping early",
+  "slot": "gcd",
+  "verified": 90,
+  "wrong": 0,
+  "rejected": 0,
+  "work": 9396879,
+  "first_stage": 0,
+  "uses": 4085,
+  "stopped": 0
+ },
+ {
+  "arm": "recovered #1420955450, no evaluation charge",
+  "slot": "gcd",
+  "verified": 93,
+  "wrong": 0,
+  "rejected": 0,
+  "work": 9055552,
+  "first_stage": 0,
+  "uses": 4059,
+  "stopped": 0
+ },
+ {
+  "arm": "termwise as written (el.TERMWISE)",
+  "slot": "termwise",
+  "verified": 91,
+  "wrong": 0,
+  "rejected": 0,
+  "work": 9236108,
+  "first_stage": 0,
+  "uses": 54449,
+  "stopped": 0
+ }
+]

@@ -562,6 +562,20 @@ def settles(p, sizes):
         return False
 
 
+def never_zero(p, sizes):
+    """Answer one question for a learner: is p = 0 false at every point of a cell with these sizes, by the
+    arguments above? Same input rules as settles; a polynomial outside the checker's limits gets False."""
+    try:
+        need(type(sizes) in (list, tuple) and 1 <= len(sizes) <= MAX_AXES, 'axes')
+        need(all(n is None or (type(n) is int and n >= 1) for n in sizes), 'sizes')
+        need(type(p) is dict and all(type(e) is tuple and len(e) == len(sizes) and all(type(k) is int and k >= 0
+                                                                                      for k in e)
+                                     and type(c) is int for e, c in p.items()), 'polynomial')
+        return Box(list(sizes), [MAX_WORK]).sign(tidy(p), '==') is False
+    except (Rejected, Varies):
+        return False
+
+
 def explain(p, sizes):
     """settles, with the reason: None, 'termwise', 'squares' or ('amgm', allocations). An allocation is
     [m, [[e, [numerator, denominator]], ...]]: the negative term t^m paid for by the weighted terms t^e."""

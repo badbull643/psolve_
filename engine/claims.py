@@ -242,6 +242,9 @@ class Cell:
         if g and c%g and 'gcd' not in OFF:
             fired('gcd')
             return False
+        if 'gcd' in OFF and 'gcd' in SUBSTITUTE and SUBSTITUTE['gcd'](d,self.sizes,self.m):
+            fired('substitute gcd')
+            return False
         if not g or self.positive(self.join(d,one,-1)) or self.positive(self.join(self.negate(d),one,-1)):
             return False
         raise Question('equation',d)

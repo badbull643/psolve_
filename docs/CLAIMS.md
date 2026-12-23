@@ -99,6 +99,17 @@ the boundary searches for its own allocation and may not find the engine's, and 
 certificates also drops patterns the engine needs. Letting a certificate carry the allocation, for the boundary to check
 rather than search for, is the fix this points to.
 
+The [fourteenth comparison](../harness/claims/RESULTS14.md) went further: it rebuilt pieces from a generic elementary
+language ([`engine/elementary.py`](../engine/elementary.py)) that names no bound, point or divisibility argument. With
+termwise switched off, every search method found "every coefficient is positive", 4 nodes, which proves as many test
+claims as the engine's copy (93; 66 without it). With gcd switched off, a learner of conjunctions under a binder, with
+counterexample-guided refinement and counterexamples the engine makes itself ([`engine/recover.py`](../engine/recover.py)),
+found the gcd argument: for some k, every non-constant coefficient is divisible by k and some coefficient is not. It
+proves 84 against 93, because trying every k is charged for; stopping folds early it proves 90, and uncharged, like the
+copy, 93. Fair enumeration and plain bottom-up search could not reach it, and guided search on the boundary's answers
+alone produced the only rejected certificates. A recovered program runs in a switched-off slot through
+`recover.ProgramTest`.
+
 ## Order and budget
 
 The route runs only in the hub, on nested claims and on ranges without an end. It gets at most a quarter of the remaining budget, capped at 200,000 units. CP70 keeps the first turn on finite existential claims because it learns from them. It cannot refute a claim, so an eighth of the budget (at most 50,000) is held back for a refutation. `--no-hub`, `--legacy` and the earlier worker modes are unchanged.
