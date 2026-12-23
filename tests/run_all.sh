@@ -48,3 +48,4 @@ python3 -m unittest -v tests.test_box
 python3 -m unittest -v tests.test_supplied
 python3 -m unittest -v tests.test_recover
 python3 -m unittest -v tests.test_steps
+python3 -m unittest -v tests.test_prover

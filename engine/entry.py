@@ -67,6 +67,13 @@ ROUTES = [
 BUDGET_RULE = 'each applicable route, in the engine state\'s route_order, may use everything left; stop at the first passing answer'
 
 
+def needs_prover(mission):
+    """A claim the cover search cannot state: after its leading run of one quantifier, another quantifier remains
+    (other than those a division introduces)."""
+    import prover
+    return prover.mixed(mission)
+
+
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
@@ -119,6 +126,15 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
                 applicable.insert(1, dict(name='claims', run=claims.last_look))
             else:
                 applicable.insert(0, dict(name='claims', run=claims.route))
+        # Claims in the step language that no cover can state go to the step prover (prover.py).
+        if task.op in ('term/forall', 'term/exists') and needs_prover(mission):
+            import prover
+            applicable.insert(0, dict(name='prover', run=prover.route))
+        # Direct evaluation gets a first look (router.py). Controls without a campaign, and explicit experiments
+        # (an observation, memory or invention), are unchanged.
+        if observation is None and memory is None and not invent:
+            import router
+            router.register(applicable, task)
     if use_hub:
         import hub
         hub.register(task, applicable)
@@ -174,6 +190,9 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
                 report.update(status='wrong', answer=out['answer'])
             elif rec['check'] == 'undecided':
                 report.update(status='undecided', answer=out['answer'])
+            continue
+        if r['name'] == 'evaluate-first':
+            report['first_look'] = rec          # charged in the ledger; kept apart so routes lists the real routes
             continue
         report['routes'].append(rec)
     if report['status'] == 'unsolved':

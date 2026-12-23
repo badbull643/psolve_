@@ -1,0 +1,2071 @@
+{
+ "seed": 8287713793461637596,
+ "freeze": "7069c55f43a7d6f128487486c444bef79fc81ceec55686857ee8fcdfbcfeb40f",
+ "work": 1000000,
+ "train": [
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-2*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-6*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-0*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--8*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-4*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-8*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=b+4)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=b+2)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+0 and c>=b+0)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+1)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+5 and c>=b+5)))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+0))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-2))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-3))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+6))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+4))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+3))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-10*n+25))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+12*n+36))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+10*n+25))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+2*n+1))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-8*n+16))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+6*n+9))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+-3*y+z==-2)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+2*y+z==10)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-1*x+4*y+z==3)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),3*x+-3*y+z==1)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+0*y+z==4)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+0*y+z==-9)))",
+   "expected": true
+  }
+ ],
+ "test": [
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--66*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-74*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--88*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--90*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-70*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-104*y+x>=0))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+76 and c>=b+76)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+65 and c>=b+65)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+60)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+62 and c>=b+62)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+77 and c>=b+77)))",
+   "expected": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+45 and c>=b+45)))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-46))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+39))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+42))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-33))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-54))",
+   "expected": true
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+61))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+134*n+4489))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-96*n+2304))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-120*n+3600))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-56*n+784))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-92*n+2116))",
+   "expected": true
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-60*n+900))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),35*x+-13*y+z==82)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-34*x+-40*y+z==-145)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-47*x+-30*y+z==4)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-19*x+-22*y+z==-122)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),23*x+-25*y+z==25)))",
+   "expected": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-16*x+45*y+z==75)))",
+   "expected": true
+  }
+ ],
+ "training": [
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-2*y+x>=0))",
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 3,
+   "work": 55,
+   "predicted": false,
+   "witnesses": [
+    "1"
+   ]
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-6*y+x>=0))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 45,
+   "predicted": false,
+   "witnesses": [
+    "9"
+   ]
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-0*y+x>=0))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 51,
+   "predicted": false,
+   "witnesses": [
+    "0"
+   ]
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--8*y+x>=0))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 45,
+   "predicted": false,
+   "witnesses": [
+    "16"
+   ]
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-4*y+x>=0))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 53,
+   "predicted": false,
+   "witnesses": [
+    "4"
+   ]
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-8*y+x>=0))",
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 3,
+   "work": 45,
+   "predicted": true,
+   "witnesses": [
+    "16"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=b+4)))",
+   "seconds": 0.28,
+   "status": "verified",
+   "steps": 113,
+   "work": 116644,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + b**2 + 4"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=b+2)))",
+   "seconds": 0.31,
+   "status": "verified",
+   "steps": 113,
+   "work": 126120,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + b**2 + 2"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+3)))",
+   "seconds": 0.28,
+   "status": "verified",
+   "steps": 113,
+   "work": 121082,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + b**2 + 3"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+0 and c>=b+0)))",
+   "seconds": 0.37,
+   "status": "verified",
+   "steps": 113,
+   "work": 138644,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + b**2"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+1)))",
+   "seconds": 0.34,
+   "status": "verified",
+   "steps": 113,
+   "work": 131880,
+   "predicted": true,
+   "witnesses": [
+    "a**2 + b**2 + 1"
+   ]
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+5 and c>=b+5)))",
+   "seconds": 0.19,
+   "status": "verified",
+   "steps": 113,
+   "work": 112618,
+   "predicted": true,
+   "witnesses": [
+    "a**2 + b**2 + 5"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+0))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 437,
+   "predicted": false,
+   "witnesses": [
+    "a**2"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-2))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 433,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + 3"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-3))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 418,
+   "predicted": false,
+   "witnesses": [
+    "a**2"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+6))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 539,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + 6"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+4))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 469,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + 4"
+   ]
+  },
+  {
+   "family": "above_square",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+3))",
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3,
+   "work": 465,
+   "predicted": false,
+   "witnesses": [
+    "a**2 + 3"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-10*n+25))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 644,
+   "predicted": false,
+   "witnesses": [
+    "n - 5"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+12*n+36))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 644,
+   "predicted": false,
+   "witnesses": [
+    "-n - 6"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+10*n+25))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 644,
+   "predicted": false,
+   "witnesses": [
+    "-n - 5"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+2*n+1))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 656,
+   "predicted": false,
+   "witnesses": [
+    "n + 1"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-8*n+16))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 644,
+   "predicted": false,
+   "witnesses": [
+    "n - 4"
+   ]
+  },
+  {
+   "family": "shifted",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+6*n+9))",
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3,
+   "work": 656,
+   "predicted": false,
+   "witnesses": [
+    "n + 3"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+-3*y+z==-2)))",
+   "seconds": 0.08,
+   "status": "verified",
+   "steps": 4,
+   "work": 3705,
+   "predicted": false,
+   "witnesses": [
+    "2*x + 3*y - 2"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+2*y+z==10)))",
+   "seconds": 0.08,
+   "status": "verified",
+   "steps": 4,
+   "work": 3705,
+   "predicted": false,
+   "witnesses": [
+    "2*x - 2*y + 10"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-1*x+4*y+z==3)))",
+   "seconds": 0.08,
+   "status": "verified",
+   "steps": 4,
+   "work": 3705,
+   "predicted": false,
+   "witnesses": [
+    "x - 4*y + 3"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),3*x+-3*y+z==1)))",
+   "seconds": 0.08,
+   "status": "verified",
+   "steps": 4,
+   "work": 3705,
+   "predicted": true,
+   "witnesses": [
+    "-3*x + 3*y + 1"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+0*y+z==4)))",
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 4,
+   "work": 621,
+   "predicted": false,
+   "witnesses": [
+    "2*x + 4"
+   ]
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+0*y+z==-9)))",
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 4,
+   "work": 621,
+   "predicted": false,
+   "witnesses": [
+    "3*x - 9"
+   ]
+  }
+ ],
+ "learned": {
+  "('exists', 'v0', None, None, ('forall', 'v1', None, None, ('ge', ((('v0', 1),), (('v1', 1),), (('v1', 2),)))))": 5,
+  "('exists', 'v0', None, None, ('forall', 'v1', None, None, ('ge', ((('v0', 1),), (('v1', 2),)))))": 1,
+  "('exists', 'v2', None, None, ('and', ('ge', ((), (('v0', 1),), (('v2', 1),))), ('ge', ((), (('v1', 1),), (('v2', 1),)))))": 5,
+  "('exists', 'v2', None, None, ('and', ('ge', ((('v0', 1),), (('v2', 1),))), ('ge', ((('v1', 1),), (('v2', 1),)))))": 1,
+  "('exists', 'v1', None, None, ('ge', ((('v0', 2),), (('v1', 1),))))": 1,
+  "('exists', 'v1', None, None, ('ge', ((), (('v0', 2),), (('v1', 1),))))": 5,
+  "('exists', 'v1', None, None, ('eq', ((), (('v1', 2),), (('v0', 1),), (('v0', 2),))))": 6,
+  "('exists', 'v2', None, None, ('eq', ((), (('v0', 1),), (('v1', 1),), (('v2', 1),))))": 4,
+  "('exists', 'v1', None, None, ('eq', ((), (('v0', 1),), (('v1', 1),))))": 2
+ },
+ "library": {
+  "('exists', 'v0', None, None, ('forall', 'v1', None, None, ('ge', ((('v0', 1),), (('v1', 1),), (('v1', 2),)))))": [
+   [
+    [
+     "1",
+     "-2",
+     "1"
+    ],
+    [
+     [
+      [],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "1",
+     "-6",
+     "1"
+    ],
+    [
+     [
+      [],
+      "9"
+     ]
+    ]
+   ],
+   [
+    [
+     "1",
+     "8",
+     "1"
+    ],
+    [
+     [
+      [],
+      "16"
+     ]
+    ]
+   ],
+   [
+    [
+     "1",
+     "-4",
+     "1"
+    ],
+    [
+     [
+      [],
+      "4"
+     ]
+    ]
+   ],
+   [
+    [
+     "1",
+     "-8",
+     "1"
+    ],
+    [
+     [
+      [],
+      "16"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v0', None, None, ('forall', 'v1', None, None, ('ge', ((('v0', 1),), (('v1', 2),)))))": [
+   [
+    [
+     "1",
+     "1"
+    ],
+    []
+   ]
+  ],
+  "('exists', 'v2', None, None, ('and', ('ge', ((), (('v0', 1),), (('v2', 1),))), ('ge', ((), (('v1', 1),), (('v2', 1),)))))": [
+   [
+    [
+     "-4",
+     "-1",
+     "1",
+     "-4",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [],
+      "4"
+     ]
+    ]
+   ],
+   [
+    [
+     "-2",
+     "-1",
+     "1",
+     "-2",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [],
+      "2"
+     ]
+    ]
+   ],
+   [
+    [
+     "-3",
+     "-1",
+     "1",
+     "-3",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [],
+      "3"
+     ]
+    ]
+   ],
+   [
+    [
+     "-1",
+     "-1",
+     "1",
+     "-1",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "1"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "-5",
+     "-1",
+     "1",
+     "-5",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "5"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v2', None, None, ('and', ('ge', ((('v0', 1),), (('v2', 1),))), ('ge', ((('v1', 1),), (('v2', 1),)))))": [
+   [
+    [
+     "-1",
+     "1",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v1', None, None, ('ge', ((('v0', 2),), (('v1', 1),))))": [
+   [
+    [
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v1', None, None, ('ge', ((), (('v0', 2),), (('v1', 1),))))": [
+   [
+    [
+     "2",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "3"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "3",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "-6",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "6"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "-4",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "4"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "-3",
+     "-1",
+     "1"
+    ],
+    [
+     [
+      [],
+      "3"
+     ],
+     [
+      [
+       [
+        "v0",
+        2
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v1', None, None, ('eq', ((), (('v1', 2),), (('v0', 1),), (('v0', 2),))))": [
+   [
+    [
+     "25",
+     "-1",
+     "-10",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-5"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "36",
+     "-1",
+     "12",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-6"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "-1"
+     ]
+    ]
+   ],
+   [
+    [
+     "25",
+     "-1",
+     "10",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-5"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "-1"
+     ]
+    ]
+   ],
+   [
+    [
+     "1",
+     "-1",
+     "2",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "1"
+     ],
+     [
+      [],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "16",
+     "-1",
+     "-8",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-4"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "1"
+     ]
+    ]
+   ],
+   [
+    [
+     "9",
+     "-1",
+     "6",
+     "1"
+    ],
+    [
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "1"
+     ],
+     [
+      [],
+      "3"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v2', None, None, ('eq', ((), (('v0', 1),), (('v1', 1),), (('v2', 1),))))": [
+   [
+    [
+     "2",
+     "-2",
+     "-3",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-2"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "2"
+     ],
+     [
+      [
+       [
+        "v1",
+        1
+       ]
+      ],
+      "3"
+     ]
+    ]
+   ],
+   [
+    [
+     "-10",
+     "-2",
+     "2",
+     "1"
+    ],
+    [
+     [
+      [],
+      "10"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "2"
+     ],
+     [
+      [
+       [
+        "v1",
+        1
+       ]
+      ],
+      "-2"
+     ]
+    ]
+   ],
+   [
+    [
+     "-3",
+     "-1",
+     "4",
+     "1"
+    ],
+    [
+     [
+      [],
+      "3"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "1"
+     ],
+     [
+      [
+       [
+        "v1",
+        1
+       ]
+      ],
+      "-4"
+     ]
+    ]
+   ],
+   [
+    [
+     "-1",
+     "3",
+     "-3",
+     "1"
+    ],
+    [
+     [
+      [],
+      "1"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "-3"
+     ],
+     [
+      [
+       [
+        "v1",
+        1
+       ]
+      ],
+      "3"
+     ]
+    ]
+   ]
+  ],
+  "('exists', 'v1', None, None, ('eq', ((), (('v0', 1),), (('v1', 1),))))": [
+   [
+    [
+     "-4",
+     "-2",
+     "1"
+    ],
+    [
+     [
+      [],
+      "4"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "2"
+     ]
+    ]
+   ],
+   [
+    [
+     "9",
+     "-3",
+     "1"
+    ],
+    [
+     [
+      [],
+      "-9"
+     ],
+     [
+      [
+       [
+        "v0",
+        1
+       ]
+      ],
+      "3"
+     ]
+    ]
+   ]
+  ]
+ },
+ "arms": {
+  "no library": [
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--66*y+x>=0))",
+    "seconds": 0.0,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-74*y+x>=0))",
+    "seconds": 0.09,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--88*y+x>=0))",
+    "seconds": 0.0,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--90*y+x>=0))",
+    "seconds": 0.0,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-70*y+x>=0))",
+    "seconds": 0.09,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-104*y+x>=0))",
+    "seconds": 0.09,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+76 and c>=b+76)))",
+    "seconds": 6.64,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+65 and c>=b+65)))",
+    "seconds": 7.54,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+60)))",
+    "seconds": 7.54,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+62 and c>=b+62)))",
+    "seconds": 6.93,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+77 and c>=b+77)))",
+    "seconds": 7.86,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+45 and c>=b+45)))",
+    "seconds": 6.29,
+    "status": "open",
+    "reason": "no counterexample found"
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-46))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+39))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 39"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+42))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 42"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-33))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-54))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+61))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 61"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+134*n+4489))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "-n - 67"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-96*n+2304))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 48"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-120*n+3600))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 60"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-56*n+784))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 28"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-92*n+2116))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 46"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-60*n+900))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 30"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),35*x+-13*y+z==82)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "-35*x + 13*y + 82"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-34*x+-40*y+z==-145)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "34*x + 40*y - 145"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-47*x+-30*y+z==4)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "47*x + 30*y + 4"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-19*x+-22*y+z==-122)))",
+    "seconds": 0.04,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "19*x + 22*y - 122"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),23*x+-25*y+z==25)))",
+    "seconds": 0.08,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "-23*x + 25*y + 25"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-16*x+45*y+z==75)))",
+    "seconds": 0.05,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": false,
+    "witnesses": [
+     "16*x - 45*y + 75"
+    ]
+   }
+  ],
+  "learned library": [
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--66*y+x>=0))",
+    "seconds": 0.0,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "1089"
+    ]
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-74*y+x>=0))",
+    "seconds": 0.08,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "1369"
+    ]
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--88*y+x>=0))",
+    "seconds": 0.0,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "1936"
+    ]
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--90*y+x>=0))",
+    "seconds": 0.0,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "2025"
+    ]
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-70*y+x>=0))",
+    "seconds": 0.08,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "1225"
+    ]
+   },
+   {
+    "family": "square_floor",
+    "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-104*y+x>=0))",
+    "seconds": 0.08,
+    "status": "verified",
+    "steps": 3,
+    "work": 45,
+    "predicted": true,
+    "witnesses": [
+     "2704"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+76 and c>=b+76)))",
+    "seconds": 0.13,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 76"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+65 and c>=b+65)))",
+    "seconds": 0.13,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 65"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+60)))",
+    "seconds": 0.13,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 60"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+62 and c>=b+62)))",
+    "seconds": 0.13,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 62"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+77 and c>=b+77)))",
+    "seconds": 0.13,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 77"
+    ]
+   },
+   {
+    "family": "dominate",
+    "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+45 and c>=b+45)))",
+    "seconds": 0.12,
+    "status": "verified",
+    "steps": 113,
+    "work": 105625,
+    "predicted": true,
+    "witnesses": [
+     "a**2 + b**2 + 45"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-46))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+39))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 39"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+42))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 42"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-33))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+-54))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 1427,
+    "predicted": false,
+    "witnesses": [
+     "a**2"
+    ]
+   },
+   {
+    "family": "above_square",
+    "term": "forall(a,integers(None,None),exists(b,integers(None,None),b>=a*a+61))",
+    "seconds": 0.01,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "a**2 + 61"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+134*n+4489))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "-n - 67"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-96*n+2304))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 48"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-120*n+3600))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 60"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-56*n+784))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 28"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-92*n+2116))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 46"
+    ]
+   },
+   {
+    "family": "shifted",
+    "term": "forall(n,integers(None,None),exists(m,integers(None,None),m*m==n*n+-60*n+900))",
+    "seconds": 0.02,
+    "status": "verified",
+    "steps": 3,
+    "work": 620,
+    "predicted": false,
+    "witnesses": [
+     "n - 30"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),35*x+-13*y+z==82)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "-35*x + 13*y + 82"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-34*x+-40*y+z==-145)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "34*x + 40*y - 145"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-47*x+-30*y+z==4)))",
+    "seconds": 0.03,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "47*x + 30*y + 4"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-19*x+-22*y+z==-122)))",
+    "seconds": 0.04,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "19*x + 22*y - 122"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),23*x+-25*y+z==25)))",
+    "seconds": 0.08,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "-23*x + 25*y + 25"
+    ]
+   },
+   {
+    "family": "cancel",
+    "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-16*x+45*y+z==75)))",
+    "seconds": 0.05,
+    "status": "verified",
+    "steps": 4,
+    "work": 3705,
+    "predicted": true,
+    "witnesses": [
+     "16*x - 45*y + 75"
+    ]
+   }
+  ]
+ }
+}

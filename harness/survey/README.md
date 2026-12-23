@@ -45,3 +45,20 @@ It is not reached for three reasons, all in routing:
   inclusion-exclusion or a recurrence for the permutations, continued fractions for Pell, a residue argument for BMO Q4.
 - The survey leans towards small constants. Contest problems usually state large ones, where direct evaluation fails
   and representation decides. The routing fix is cheap; the representation work is where the long-term gain is.
+
+## After the router
+
+[`engine/router.py`](../../engine/router.py) gives the engine's own evaluator a first look at every problem that is
+not a claim, with 5,000 units, before any other route; claims stay with the routes that prove them. A failed first look
+is kept apart from the routes in `report['first_look']` and charged as `route/evaluate-first`. The router runs only in
+campaign runs (the default solver and the hub), not in the controls or in explicit experiments.
+[Results](results_router.json).
+
+**80 of 92 solved, none wrong, none lost.** Probe 26 of 32, stage 1 28 of 30, new 26 of 30. The six gains are all
+answered on the first look for at most 1,300 units: the last digits of 7^999 and 3^2026, the number of distinct squares
+mod 97, the distinct values of x³ mod 19, and the two set answers.
+
+A last turn with whatever budget was left was tried and dropped. At 1,000,000 units the other routes leave too little
+for the costly evaluations (146,647 to 9.5 million units), and running it before routes the campaign adds later lost one
+problem. Those seven, and the five structural ones, need representations that make them cheap, not routing.
+

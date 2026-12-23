@@ -91,6 +91,11 @@ class Session(rc_worker.Session):
         if 'claims' in row[1]:
             import claim_policy
             claim_policy.validate(row[1]['claims'])
+        if 'prover' in row[1]:
+            import prover
+            if type(row[1]['prover']) is not dict or set(row[1]['prover']) != {'library'}:
+                raise ValueError('invalid prover state')
+            prover.check_library(row[1]['prover']['library'])
         return row
 
     def status(self,history=0):
@@ -152,6 +157,19 @@ class Session(rc_worker.Session):
                 remaining-=result['work']
             if not bad and any(r['name']=='claims' and r['status']!='skipped' for r in report['routes']):
                 remaining-=self.upkeep(state,report,study,remaining)
+            row=next((r for r in report['routes'] if r['name']=='prover'),None)
+            if not bad and row and row.get('check')=='pass' and row.get('evidence',{}).get('witnesses'):
+                # Witnesses of a checked proof teach the prover's template library (prover.Library).
+                import prover
+                d=state.setdefault('prover',dict(library={}))
+                library=prover.Library.load(d['library'])
+                for rec in row['evidence']['witnesses']:
+                    library.merge(rec)
+                d['library']=library.export()
+                prover.check_library(d['library'])
+                cost=min(remaining,1+8*len(row['evidence']['witnesses']))
+                rc_worker.charge(study,'prover_library',dict(work=cost,ledger={'prover_learn':cost}))
+                remaining-=cost
             mode='recursive'
         if mode in graph.MODES and not bad:
             row=next((r for r in report['routes'] if r['name']=='shape'), {})

@@ -105,4 +105,14 @@ lemmas, so a failed proof still returns what it established.
    through steps ([`engine/claim_amgm.py`](../engine/claim_amgm.py)), including direct proofs in the claim's own
    variables (`stepwrite.direct`) that no cover can give. On four streams of 12 claims it solved 45 against 40
    ([results](../harness/steps/README.md#am-gm-learned-in-the-hub-proved-through-steps)).
-7. Next: learned certificate generators that can be wrong, repaired from the failing step and its witness.
+7. **Done:** a goal-directed step prover ([`engine/prover.py`](../engine/prover.py)) for claims that mix quantifiers,
+   which no cover can certify. Its witness tactics can be wrong: candidates are guessed (solved from an equation, fitted
+   to small cases, predicted, or enumerated), refuted on samples and a grid of large values, and each proof is checked
+   with the `check` question before it is submitted. A witness step the boundary rejects is avoided on the next
+   attempt. Witnesses are learned as templates in the claim's numbers, kept in the hub's state (`prover.library`).
+   Frozen run: 25 of 25 mixed claims, and 30 of 30 large-number claims with the learned library against 18 of 30
+   without ([results](../harness/bench/RESULTS.md)). A first look by direct evaluation now runs before every other
+   route ([`engine/router.py`](../engine/router.py)); with it the failure survey solves 80 of 92 instead of 74
+   ([survey](../harness/survey/README.md#after-the-router)).
+8. Next: repair inside a proof from the failing step and its witness, rather than a new attempt; and tactics mined
+   from checked proofs beyond witnesses.

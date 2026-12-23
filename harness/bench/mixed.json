@@ -1,0 +1,206 @@
+{
+ "seed": 8287713793461637596,
+ "freeze": "7069c55f43a7d6f128487486c444bef79fc81ceec55686857ee8fcdfbcfeb40f",
+ "rows": [
+  {
+   "family": "above",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b*b>4*a+4))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "above",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b*b>5*a+1))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "above",
+   "term": "forall(a,integers(None,None),exists(b,integers(None,None),b*b>2*a+3))",
+   "expected": true,
+   "seconds": 0.03,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "divisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*(n+1)*(2*n+1)==6*k))",
+   "expected": true,
+   "seconds": 0.09,
+   "status": "verified",
+   "steps": 20
+  },
+  {
+   "family": "divisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n**5-n==30*k))",
+   "expected": true,
+   "seconds": 0.38,
+   "status": "verified",
+   "steps": 92
+  },
+  {
+   "family": "divisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n**3-n==6*k))",
+   "expected": true,
+   "seconds": 0.09,
+   "status": "verified",
+   "steps": 20
+  },
+  {
+   "family": "indivisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n**2+1==2*k))",
+   "expected": false,
+   "seconds": 0.14,
+   "status": "verified",
+   "steps": 11
+  },
+  {
+   "family": "indivisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n==2*k))",
+   "expected": false,
+   "seconds": 0.25,
+   "status": "verified",
+   "steps": 11
+  },
+  {
+   "family": "indivisible",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*(n+1)==3*k))",
+   "expected": false,
+   "seconds": 0.3,
+   "status": "verified",
+   "steps": 11
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-0*y+x>=0))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-8*y+x>=0))",
+   "expected": true,
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--4*y+x>=0))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 3
+  },
+  {
+   "family": "bigger",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m>n and m%2==0))",
+   "expected": true,
+   "seconds": 0.04,
+   "status": "verified",
+   "steps": 19
+  },
+  {
+   "family": "bigger",
+   "term": "forall(n,integers(None,None),exists(m,integers(None,None),m>n and m%2==1))",
+   "expected": true,
+   "seconds": 0.05,
+   "status": "verified",
+   "steps": 36
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+0 and c>=b+0)))",
+   "expected": true,
+   "seconds": 0.34,
+   "status": "verified",
+   "steps": 113
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+2)))",
+   "expected": true,
+   "seconds": 0.24,
+   "status": "verified",
+   "steps": 69
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+0)))",
+   "expected": true,
+   "seconds": 0.29,
+   "status": "verified",
+   "steps": 69
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),0*x+-2*y+z==-9)))",
+   "expected": true,
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 4
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),0*x+-3*y+z==0)))",
+   "expected": true,
+   "seconds": 0.02,
+   "status": "verified",
+   "steps": 4
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),2*x+4*y+z==2)))",
+   "expected": true,
+   "seconds": 0.1,
+   "status": "verified",
+   "steps": 4
+  },
+  {
+   "family": "difference",
+   "term": "forall(n,integers(None,None),exists(a,integers(None,None),exists(b,integers(None,None),a*a-b*b==n)))",
+   "expected": false,
+   "seconds": 24.58,
+   "status": "verified",
+   "steps": 158
+  },
+  {
+   "family": "halves",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n==2*k or n==2*k+1))",
+   "expected": true,
+   "seconds": 0.12,
+   "status": "verified",
+   "steps": 8
+  },
+  {
+   "family": "no_root",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=12+0*y))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 61
+  },
+  {
+   "family": "no_root",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=2+0*y))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 41
+  },
+  {
+   "family": "no_root",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=5+0*y))",
+   "expected": true,
+   "seconds": 0.01,
+   "status": "verified",
+   "steps": 41
+  }
+ ]
+}
