@@ -112,9 +112,111 @@ class Engine(unittest.TestCase):
                 library = s.read()[1]['prover']['library']
         self.assertEqual((last['status'], last['answer']), ('solved', True))
         row = next(x for x in last['report']['routes'] if x['name'] == 'prover')
-        self.assertEqual(row['evidence']['predicted'], 1)
+        # The witness library learns from every proof; at c = 40 the learned proof template already writes the
+        # proof (with the witness 1600) before any search, so the library's prediction is not needed.
+        self.assertEqual(row['evidence']['replay']['source'], 'template')
         self.assertTrue(library)
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+import replay  # noqa: E402
+
+
+def dominate(s, t):
+    return (f'forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),'
+            f'c>=a+{s} and c>=b+{t})))')
+
+
+def check_of(term, count=None):
+    def check(proof):
+        if count is not None:
+            count.append(1)
+        return K.check(dict(term=term, parameters={}), proof)
+    return check
+
+
+class Templates(unittest.TestCase):
+    def test_a_proof_survives_renaming_and_the_round_trip(self):
+        term = 'forall(n,integers(None,None),exists(k,integers(None,None),(n+5)**3-(n+5)==6*k))'
+        proof = prover.prove_claim(term)[0]
+        c = replay.canonical(proof, replay.names_of(prover.S.translate(term)))
+        self.assertTrue(K.check(dict(term=term, parameters={}), c)['ok'])
+        skeleton, slots = replay.split(c)
+        again, holes = replay.build(replay.tuple_of(json.loads(json.dumps(skeleton))), slots)
+        self.assertEqual(holes, {})
+        self.assertTrue(K.check(dict(term=term, parameters={}), again)['ok'])
+
+    def test_a_template_writes_a_proof_with_no_search(self):
+        T = replay.Templates()
+        for c in (2, -3, 4):
+            term = f'exists(x,integers(None,None),forall(y,integers(None,None),y*y-{2*c}*y+x>=0))'
+            T.learn(term, prover.prove_claim(term)[0])
+        term = 'exists(x,integers(None,None),forall(y,integers(None,None),y*y-120*y+x>=0))'
+        got = replay.replay(term, T, check_of(term), 10**5)
+        self.assertEqual((got['source'], got['value'], got['checks']), ('template', True, 1))
+        self.assertLess(got['work'], 100)
+
+    def test_a_rejected_step_is_repaired_and_the_rest_kept(self):
+        T = replay.Templates()
+        for s, t in ((4, 2), (5, 3), (6, 1)):
+            T.learn(dominate(s, t), prover.prove_claim(dominate(s, t))[0])
+        term = dominate(60, 25)
+        self.assertIsNone(prover.prove_claim(term, work=200_000)[0])     # out of the search's reach
+        got = replay.replay(term, T, check_of(term), 200_000)
+        self.assertEqual(got['value'], True)
+        self.assertIn(got['source'], ('template', 'repaired'))
+        self.assertLess(got['work'], 20_000)
+        self.assertTrue(K.check(dict(term=term, parameters={}), got['proof'])['ok'])
+
+    def test_repair_starts_at_the_failing_step(self):
+        term = 'forall(n,integers(None,None),exists(k,integers(None,None),n*n+15*n==2*k))'
+        proof = replay.canonical(prover.prove_claim(term)[0])
+        bad = json.loads(json.dumps(proof))
+        target = next(st for st in bad['steps'] if st['by'] == 'witness')
+        target['use']['term'] = '7'
+        r = K.check(dict(term=term, parameters={}), bad)
+        self.assertEqual(r['step'], target['id'])
+        fixer = replay.Repairer(10**5)
+        fixed = fixer.reprove(bad['steps'], target['id'])
+        self.assertTrue(K.check(dict(term=term, parameters={}), dict(kind='steps/v1', steps=fixed))['ok'])
+        kept = [st for st in bad['steps'] if st['id'] != target['id'] and st in fixed]
+        self.assertTrue(kept)
+
+    def test_premise_statements_follow_from_the_claim(self):
+        term = 'forall(n,integers(None,None),exists(k,integers(None,None),n*n+15*n==2*k))'
+        proof = replay.canonical(prover.prove_claim(term)[0])
+        broken = json.loads(json.dumps(proof))
+        for st in broken['steps'][:-1]:
+            st['show'] = ['true']                 # every statement but the claim's is lost
+        replay.derive(broken['steps'], {})
+        self.assertEqual([st['show'] for st in broken['steps'] if st['by'] != 'compute'],
+                         [st['show'] for st in proof['steps'] if st['by'] != 'compute'])
+
+    def test_stored_templates_are_validated(self):
+        T = replay.Templates()
+        term = 'forall(x,integers(None,None),exists(y,integers(None,None),x+y==3))'
+        T.learn(term, prover.prove_claim(term)[0])
+        replay.check_store(T.export())
+        bad = T.export()
+        next(iter(bad.values()))[0]['rows'] = 'x'
+        with self.assertRaises(ValueError):
+            replay.check_store(bad)
+
+    def test_the_hub_learns_proof_templates(self):
+        with TemporaryDirectory() as d:
+            db, path = Path(d)/'s.db', Path(d)/'m.json'
+            for c in (3, -4, 5):
+                path.write_text(json.dumps(mission(
+                    f'forall(n,integers(None,None),exists(k,integers(None,None),n*n+{2*c+1}*n==2*k))')))
+                with worker.Session(db) as s:
+                    last = s.process(path, 1_000_000, mode='hub', research=4_000_000, details=True)
+            with worker.Session(db) as s:
+                stored = s.read()[1]['prover']['templates']
+        self.assertEqual((last['status'], last['answer']), ('solved', True))
+        row = next(x for x in last['report']['routes'] if x['name'] == 'prover')
+        self.assertEqual(row['evidence']['replay']['source'], 'template')
+        self.assertNotIn('steps_proof', row)
+        self.assertEqual(sum(len(t['rows']) for ts in stored.values() for t in ts), 3)

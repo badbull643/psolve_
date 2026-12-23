@@ -1,0 +1,8289 @@
+{
+ "seed": 1968041100421949030,
+ "freeze": "c1f0b8f6940165c2750aaaa18fa3364a797557f8c8c3deeedf0fd14b3af4e434",
+ "work": 1000000,
+ "train": 6,
+ "test": 4,
+ "rounds": 3,
+ "training": [
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-2*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--10*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--4*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-4*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--8*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "square_floor",
+   "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-10*y+x>=0))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+6 and c>=b+4)))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=b+3)))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+2 and c>=b+2)))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+3 and c>=b+1)))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+1 and c>=b+4)))",
+   "verified": true
+  },
+  {
+   "family": "dominate",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+4 and c>=b+5)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+2 and c>=b+2)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+6 and c>=b+5)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+2 and c>=b+4)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+3 and c>=b+2)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+3 and c>=b+5)))",
+   "verified": true
+  },
+  {
+   "family": "dominate_square",
+   "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+4 and c>=b+4)))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+5)**3-(n+5)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-5)**3-(n+-5)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+6)**3-(n+6)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+3)**3-(n+3)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+4)**3-(n+4)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "shifted_cube",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-1)**3-(n+-1)==6*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-5*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-1*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+3*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-9*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-7*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "even_product",
+   "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+7*n==2*k))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=-6+0*y))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=-5+0*y))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=7+0*y))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=-2+0*y))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=11+0*y))",
+   "verified": true
+  },
+  {
+   "family": "no_square",
+   "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=2+0*y))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-4*x+4*y+z==-4)))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-2*x+2*y+z==-5)))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-1*x+3*y+z==7)))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),3*x+-3*y+z==-4)))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),4*x+-3*y+z==-7)))",
+   "verified": true
+  },
+  {
+   "family": "cancel",
+   "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),0*x+-2*y+z==4)))",
+   "verified": true
+  }
+ ],
+ "templates": {
+  "('exists', 'v0', None, None, ('forall', 'v1', None, None, ('ge', ((('v0', 1),), (('v1', 1),), (('v1', 2),)))))": [
+   6
+  ],
+  "('forall', 'v0', None, None, ('forall', 'v1', None, None, ('exists', 'v2', None, None, ('and', ('ge', ((), (('v0', 1),), (('v2', 1),))), ('ge', ((), (('v1', 1),), (('v2', 1),)))))))": [
+   3,
+   2,
+   1
+  ],
+  "('forall', 'v0', None, None, ('forall', 'v1', None, None, ('exists', 'v2', None, None, ('and', ('ge', ((), (('v0', 2),), (('v2', 1),))), ('ge', ((), (('v1', 1),), (('v2', 1),)))))))": [
+   2,
+   2,
+   2
+  ],
+  "('forall', 'v0', None, None, ('exists', 'v1', None, None, ('eq', ((), (('v1', 1),), (('v0', 1),), (('v0', 2),), (('v0', 3),)))))": [
+   4,
+   1
+  ],
+  "('forall', 'v0', None, None, ('exists', 'v1', None, None, ('eq', ((('v1', 1),), (('v0', 1),), (('v0', 2),), (('v0', 3),)))))": [
+   1
+  ],
+  "('forall', 'v0', None, None, ('exists', 'v1', None, None, ('eq', ((('v1', 1),), (('v0', 1),), (('v0', 2),)))))": [
+   5,
+   1
+  ],
+  "('forall', 'v0', None, None, ('exists', 'v1', None, None, ('ne', ((), (('v0', 2),)))))": [
+   3,
+   2,
+   1
+  ],
+  "('forall', 'v0', None, None, ('forall', 'v1', None, None, ('exists', 'v2', None, None, ('eq', ((), (('v0', 1),), (('v1', 1),), (('v2', 1),))))))": [
+   5
+  ],
+  "('forall', 'v0', None, None, ('forall', 'v1', None, None, ('exists', 'v2', None, None, ('eq', ((), (('v1', 1),), (('v2', 1),))))))": [
+   1
+  ]
+ },
+ "arms": {
+  "search": {
+   "summary": {
+    "verified": 60,
+    "wrong": 0,
+    "claims": 84,
+    "work": 24193527,
+    "median_work": 4321.0,
+    "checks": 60,
+    "rejected_checks": 0,
+    "by_source": {
+     "template": 0,
+     "repaired": 0,
+     "search": 60,
+     "null": 24
+    }
+   },
+   "rounds": [
+    {
+     "verified": 20,
+     "wrong": 0,
+     "claims": 28,
+     "work": 8064476,
+     "median_work": 4321.0,
+     "checks": 20,
+     "rejected_checks": 0,
+     "by_source": {
+      "template": 0,
+      "repaired": 0,
+      "search": 20,
+      "null": 8
+     }
+    },
+    {
+     "verified": 20,
+     "wrong": 0,
+     "claims": 28,
+     "work": 8064509,
+     "median_work": 4321.0,
+     "checks": 20,
+     "rejected_checks": 0,
+     "by_source": {
+      "template": 0,
+      "repaired": 0,
+      "search": 20,
+      "null": 8
+     }
+    },
+    {
+     "verified": 20,
+     "wrong": 0,
+     "claims": 28,
+     "work": 8064542,
+     "median_work": 4321.0,
+     "checks": 20,
+     "rejected_checks": 0,
+     "by_source": {
+      "template": 0,
+      "repaired": 0,
+      "search": 20,
+      "null": 8
+     }
+    }
+   ],
+   "rows": [
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+49 and c>=b+22)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.74
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=346+0*y))",
+     "expected": true,
+     "round": 1,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=91+0*y))",
+     "expected": true,
+     "round": 1,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-21*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.08
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--70*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+89*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.05
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-53*x+-18*y+z==-116)))",
+     "expected": true,
+     "round": 1,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.03
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+43*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.05
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+56 and c>=b+75)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.17
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+24 and c>=b+62)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.36
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+33 and c>=b+46)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.74
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-27)**3-(n+-27)==6*k))",
+     "expected": true,
+     "round": 1,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.09
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=42+0*y))",
+     "expected": true,
+     "round": 1,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--92*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-35*x+-32*y+z==-179)))",
+     "expected": true,
+     "round": 1,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.04
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),19*x+-31*y+z==169)))",
+     "expected": true,
+     "round": 1,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.04
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),49*x+23*y+z==-25)))",
+     "expected": true,
+     "round": 1,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.04
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+78 and c>=b+73)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 8.02
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=306+0*y))",
+     "expected": true,
+     "round": 1,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+78 and c>=b+64)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.56
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--116*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--84*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+36)**3-(n+36)==6*k))",
+     "expected": true,
+     "round": 1,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.07
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-50)**3-(n+-50)==6*k))",
+     "expected": true,
+     "round": 1,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.07
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-31)**3-(n+-31)==6*k))",
+     "expected": true,
+     "round": 1,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+71 and c>=b+61)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.14
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+32 and c>=b+31)))",
+     "expected": true,
+     "round": 1,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.8
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-109*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.03
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-37*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.09
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+41 and c>=b+57)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 8.03
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+42 and c>=b+78)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.33
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=54+0*y))",
+     "expected": true,
+     "round": 2,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-13)**3-(n+-13)==6*k))",
+     "expected": true,
+     "round": 2,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.08
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+46)**3-(n+46)==6*k))",
+     "expected": true,
+     "round": 2,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.07
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=291+0*y))",
+     "expected": true,
+     "round": 2,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+40 and c>=b+32)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.49
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-15)**3-(n+-15)==6*k))",
+     "expected": true,
+     "round": 2,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+115*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.03
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+51 and c>=b+26)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--44*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-78*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=231+0*y))",
+     "expected": true,
+     "round": 2,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+23*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.08
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-32)**3-(n+-32)==6*k))",
+     "expected": true,
+     "round": 2,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.09
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),12*x+31*y+z==-161)))",
+     "expected": true,
+     "round": 2,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.04
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-10*x+17*y+z==118)))",
+     "expected": true,
+     "round": 2,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+69 and c>=b+58)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.88
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--46*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-26*x+13*y+z==31)))",
+     "expected": true,
+     "round": 2,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.1
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+42*y+z==36)))",
+     "expected": true,
+     "round": 2,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.08
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-24*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.09
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+59 and c>=b+31)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.95
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+80 and c>=b+23)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 8.03
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+55*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.06
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+66 and c>=b+52)))",
+     "expected": true,
+     "round": 2,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 8.12
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=119+0*y))",
+     "expected": true,
+     "round": 2,
+     "work": 6236,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+55 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.03
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+54 and c>=b+37)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 6.69
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+28 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-86*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.08
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--40*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-39*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.07
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),38*x+43*y+z==-31)))",
+     "expected": true,
+     "round": 3,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.03
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),54*x+4*y+z==78)))",
+     "expected": true,
+     "round": 3,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.04
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),43*x+3*y+z==-149)))",
+     "expected": true,
+     "round": 3,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.03
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-40)**3-(n+-40)==6*k))",
+     "expected": true,
+     "round": 3,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+22 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 5.9
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=79+0*y))",
+     "expected": true,
+     "round": 3,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=338+0*y))",
+     "expected": true,
+     "round": 3,
+     "work": 6236,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+19)**3-(n+19)==6*k))",
+     "expected": true,
+     "round": 3,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.09
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.5
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+17*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+68 and c>=b+59)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.58
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=259+0*y))",
+     "expected": true,
+     "round": 3,
+     "work": 6203,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 31,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-66*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.09
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-29)**3-(n+-29)==6*k))",
+     "expected": true,
+     "round": 3,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.08
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+39 and c>=b+20)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 7.44
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+64 and c>=b+78)))",
+     "expected": true,
+     "round": 3,
+     "work": 1000000,
+     "source": null,
+     "events": [],
+     "verified": false,
+     "wrong": false,
+     "checks": 0,
+     "steps": 0,
+     "seconds": 8.09
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-60*x+47*y+z==60)))",
+     "expected": true,
+     "round": 3,
+     "work": 3705,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.06
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-30)**3-(n+-30)==6*k))",
+     "expected": true,
+     "round": 3,
+     "work": 4321,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.08
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=203+0*y))",
+     "expected": true,
+     "round": 3,
+     "work": 6236,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+77*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.04
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-41*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "work": 1845,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.08
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--30*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "work": 45,
+     "source": "search",
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.03
+    }
+   ]
+  },
+  "retry": {
+   "summary": {
+    "verified": 65,
+    "wrong": 0,
+    "claims": 84,
+    "work": 19092668,
+    "median_work": 148.5,
+    "checks": 140,
+    "rejected_checks": 75,
+    "by_source": {
+     "template": 47,
+     "repaired": 0,
+     "search": 18,
+     "null": 19
+    }
+   },
+   "rounds": [
+    {
+     "verified": 21,
+     "wrong": 0,
+     "claims": 28,
+     "work": 7037077,
+     "median_work": 2277.0,
+     "checks": 49,
+     "rejected_checks": 28,
+     "by_source": {
+      "template": 14,
+      "repaired": 0,
+      "search": 7,
+      "null": 7
+     }
+    },
+    {
+     "verified": 23,
+     "wrong": 0,
+     "claims": 28,
+     "work": 5024717,
+     "median_work": 30.0,
+     "checks": 43,
+     "rejected_checks": 20,
+     "by_source": {
+      "template": 18,
+      "repaired": 0,
+      "search": 5,
+      "null": 5
+     }
+    },
+    {
+     "verified": 21,
+     "wrong": 0,
+     "claims": 28,
+     "work": 7030874,
+     "median_work": 149.0,
+     "checks": 48,
+     "rejected_checks": 27,
+     "by_source": {
+      "template": 15,
+      "repaired": 0,
+      "search": 6,
+      "null": 7
+     }
+    }
+   ],
+   "rows": [
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+49 and c>=b+22)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.4
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=346+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 6352,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 347: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=91+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 6351,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 92: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.03
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-21*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--70*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+89*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-53*x+-18*y+z==-116)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+43*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+56 and c>=b+75)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -20: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 7.11
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+24 and c>=b+62)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -39: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 6.82
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+33 and c>=b+46)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -14: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 6.88
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-27)**3-(n+-27)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.12
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=42+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 148,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 43: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--92*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-35*x+-32*y+z==-179)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),19*x+-31*y+z==169)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),49*x+23*y+z==-25)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+78 and c>=b+73)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.8
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=306+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 6352,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 307: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+78 and c>=b+64)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--116*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--84*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+36)**3-(n+36)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 4407,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-50)**3-(n+-50)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 4407,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-31)**3-(n+-31)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+71 and c>=b+61)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 8.07
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+32 and c>=b+31)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.57
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-109*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-37*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+41 and c>=b+57)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.14
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+42 and c>=b+78)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -37: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 6.95
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=54+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "search",
+     "work": 6351,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 55: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-13)**3-(n+-13)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "search",
+     "work": 4405,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.13
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+46)**3-(n+46)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "search",
+     "work": 4407,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.12
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=291+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 292: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+40 and c>=b+32)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.88
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-15)**3-(n+-15)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "search",
+     "work": 4405,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.12
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+115*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+51 and c>=b+26)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--44*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-78*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=231+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 232: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+23*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-32)**3-(n+-32)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),12*x+31*y+z==-161)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-10*x+17*y+z==118)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+69 and c>=b+58)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--46*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-26*x+13*y+z==31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+42*y+z==36)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-24*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+59 and c>=b+31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+80 and c>=b+23)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.74
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+55*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+66 and c>=b+52)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.66
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=119+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 120: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+55 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -2: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 7.11
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+54 and c>=b+37)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+28 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -29: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 6.98
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-86*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--40*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-39*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),38*x+43*y+z==-31)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),54*x+4*y+z==78)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),43*x+3*y+z==-149)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-40)**3-(n+-40)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 4407,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+22 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -15: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 6.53
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=79+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 6351,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 80: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=338+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 339: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+19)**3-(n+19)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.14
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+17*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+68 and c>=b+59)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 8.09
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=259+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 6352,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 260: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-66*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-29)**3-(n+-29)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.09
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+39 and c>=b+20)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 7.31
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+64 and c>=b+78)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 2,
+     "steps": 0,
+     "seconds": 8.09
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-60*x+47*y+z==60)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-30)**3-(n+-30)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "search",
+     "work": 4406,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=203+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 204: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+77*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-41*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--30*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    }
+   ]
+  },
+  "repair": {
+   "summary": {
+    "verified": 76,
+    "wrong": 0,
+    "claims": 84,
+    "work": 8152190,
+    "median_work": 148.5,
+    "checks": 222,
+    "rejected_checks": 146,
+    "by_source": {
+     "template": 47,
+     "repaired": 29,
+     "search": 0,
+     "null": 8
+    }
+   },
+   "rounds": [
+    {
+     "verified": 25,
+     "wrong": 0,
+     "claims": 28,
+     "work": 3068544,
+     "median_work": 328.0,
+     "checks": 78,
+     "rejected_checks": 53,
+     "by_source": {
+      "template": 14,
+      "repaired": 11,
+      "search": 0,
+      "null": 3
+     }
+    },
+    {
+     "verified": 26,
+     "wrong": 0,
+     "claims": 28,
+     "work": 2021011,
+     "median_work": 30.0,
+     "checks": 66,
+     "rejected_checks": 40,
+     "by_source": {
+      "template": 18,
+      "repaired": 8,
+      "search": 0,
+      "null": 2
+     }
+    },
+    {
+     "verified": 25,
+     "wrong": 0,
+     "claims": 28,
+     "work": 3062635,
+     "median_work": 149.0,
+     "checks": 78,
+     "rejected_checks": 53,
+     "by_source": {
+      "template": 15,
+      "repaired": 10,
+      "search": 0,
+      "null": 3
+     }
+    }
+   ],
+   "rows": [
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+49 and c>=b+22)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 513,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder -975*b**2 - 325*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.06
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=346+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 23685,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 347: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.08
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=91+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 23684,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 92: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.08
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-21*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--70*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+89*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-53*x+-18*y+z==-116)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+43*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+56 and c>=b+75)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -20: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 15.66
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+24 and c>=b+62)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -39: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 14.9
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+33 and c>=b+46)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -14: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 14.14
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-27)**3-(n+-27)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=42+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 148,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 43: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--92*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-35*x+-32*y+z==-179)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),19*x+-31*y+z==169)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),49*x+23*y+z==-25)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+78 and c>=b+73)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 514,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-3/2)*b**2 - 6*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.07
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=306+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 6007,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 307: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s2",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+78 and c>=b+64)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--116*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--84*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+36)**3-(n+36)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3181,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-50)**3-(n+-50)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3181,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-31)**3-(n+-31)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+71 and c>=b+61)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 515,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-63/2)*b**2 - 36*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+32 and c>=b+31)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 508,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 69,
+     "seconds": 0.05
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-109*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-37*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+41 and c>=b+57)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight"
+      ],
+      [
+       "repair",
+       "s66",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 17.19
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+42 and c>=b+78)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -37: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 14.71
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=54+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 6006,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 55: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s2",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 3,
+     "steps": 31,
+     "seconds": 0.02
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-13)**3-(n+-13)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 3179,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+46)**3-(n+46)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 3181,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=291+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 292: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+40 and c>=b+32)))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 513,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-105/8)*b**2 - 21*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.06
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-15)**3-(n+-15)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 3179,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+115*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+51 and c>=b+26)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--44*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-78*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=231+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 232: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+23*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-32)**3-(n+-32)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.09
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),12*x+31*y+z==-161)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-10*x+17*y+z==118)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+69 and c>=b+58)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.02
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--46*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-26*x+13*y+z==31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+42*y+z==36)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-24*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+59 and c>=b+31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+80 and c>=b+23)))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 515,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder -10395*b**2 - 1540*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.05
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+55*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+66 and c>=b+52)))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 515,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-429/4)*b**2 - 78*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.05
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=119+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 120: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+55 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 456,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -2: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s46",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 6,
+     "seconds": 0.04
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+54 and c>=b+37)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.02
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+28 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -29: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.06
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-86*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--40*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-39*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),38*x+43*y+z==-31)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),54*x+4*y+z==78)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),43*x+3*y+z==-149)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-40)**3-(n+-40)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 3181,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+22 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -15: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.61
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=79+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 23684,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 80: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.08
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=338+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 339: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.02
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+19)**3-(n+19)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.12
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 515,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-5313/8)*b**2 - 253*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.07
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+17*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+68 and c>=b+59)))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 514,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder -21*b**2 - 28*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.07
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=259+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 23685,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 260: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.08
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-66*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-29)**3-(n+-29)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.1
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+39 and c>=b+20)))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 514,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder -306*b**2 - 153*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.07
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+64 and c>=b+78)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight"
+      ],
+      [
+       "repair",
+       "s66",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s67",
+       "False"
+      ],
+      [
+       "repair",
+       "s68",
+       "False"
+      ],
+      [
+       "repair",
+       "s69",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 16.2
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-60*x+47*y+z==60)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-30)**3-(n+-30)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.08
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=203+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 149,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 204: negative coefficient on 1",
+       "0"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 2,
+     "steps": 41,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+77*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-41*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--30*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    }
+   ]
+  },
+  "learn": {
+   "summary": {
+    "verified": 76,
+    "wrong": 0,
+    "claims": 84,
+    "work": 8084180,
+    "median_work": 84.0,
+    "checks": 142,
+    "rejected_checks": 66,
+    "by_source": {
+     "template": 66,
+     "repaired": 10,
+     "search": 0,
+     "null": 8
+    }
+   },
+   "rounds": [
+    {
+     "verified": 25,
+     "wrong": 0,
+     "claims": 28,
+     "work": 3067176,
+     "median_work": 85.0,
+     "checks": 67,
+     "rejected_checks": 42,
+     "by_source": {
+      "template": 17,
+      "repaired": 8,
+      "search": 0,
+      "null": 3
+     }
+    },
+    {
+     "verified": 26,
+     "wrong": 0,
+     "claims": 28,
+     "work": 2013373,
+     "median_work": 30.0,
+     "checks": 37,
+     "rejected_checks": 11,
+     "by_source": {
+      "template": 25,
+      "repaired": 1,
+      "search": 0,
+      "null": 2
+     }
+    },
+    {
+     "verified": 25,
+     "wrong": 0,
+     "claims": 28,
+     "work": 3003631,
+     "median_work": 84.5,
+     "checks": 38,
+     "rejected_checks": 13,
+     "by_source": {
+      "template": 24,
+      "repaired": 1,
+      "search": 0,
+      "null": 3
+     }
+    }
+   ],
+   "rows": [
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+49 and c>=b+22)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 513,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder -975*b**2 - 325*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.08
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=346+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 23685,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 347: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=91+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 23684,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 92: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s6",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s6",
+       "True"
+      ],
+      [
+       "rejected",
+       "s11",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s19",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s19",
+       "True"
+      ],
+      [
+       "rejected",
+       "s24",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s24",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 97,
+     "seconds": 0.1
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-21*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--70*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+89*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-53*x+-18*y+z==-116)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+43*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+56 and c>=b+75)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -20: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 14.85
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+24 and c>=b+62)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -39: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.81
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+33 and c>=b+46)))",
+     "expected": true,
+     "round": 1,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -14: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 14.62
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-27)**3-(n+-27)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3180,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=42+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 331,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 97,
+     "seconds": 0.07
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--92*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-35*x+-32*y+z==-179)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),19*x+-31*y+z==169)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),49*x+23*y+z==-25)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+78 and c>=b+73)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 514,
+     "events": [
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-3/2)*b**2 - 6*b: negative coefficient on b"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=306+0*y))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 10583,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 307: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s1",
+       "True"
+      ],
+      [
+       "rejected",
+       "s85",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s85",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 5,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+78 and c>=b+64)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--116*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--84*y+x>=0))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+36)**3-(n+36)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 3181,
+     "events": [
+      [
+       "rejected",
+       "s4",
+       "compute",
+       "the statement is false",
+       "0"
+      ],
+      [
+       "repair",
+       "s5",
+       "True"
+      ],
+      [
+       "rejected",
+       "s7",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s8",
+       "True"
+      ],
+      [
+       "rejected",
+       "s10",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s11",
+       "True"
+      ],
+      [
+       "rejected",
+       "s13",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s14",
+       "True"
+      ],
+      [
+       "rejected",
+       "s16",
+       "compute",
+       "the statement is false"
+      ],
+      [
+       "repair",
+       "s17",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 6,
+     "steps": 20,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-50)**3-(n+-50)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.05
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-31)**3-(n+-31)==6*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.04
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+71 and c>=b+61)))",
+     "expected": true,
+     "round": 1,
+     "source": "repaired",
+     "work": 799,
+     "events": [
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "remainder (-11720786/444489525)*b**2 + (74536/113535)*b + (-9/29): negative coef",
+       "0"
+      ],
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s65",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+32 and c>=b+31)))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 288,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.09
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-109*n==2*k))",
+     "expected": true,
+     "round": 1,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-37*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+41 and c>=b+57)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "unsupported polynomial syntax",
+       "0"
+      ],
+      [
+       "repair",
+       "s66",
+       "False"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 4,
+     "steps": 0,
+     "seconds": 17.63
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+42 and c>=b+78)))",
+     "expected": true,
+     "round": 2,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -37: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.58
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=54+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "repaired",
+     "work": 10580,
+     "events": [
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "remainder x**2 - 55: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "congruence",
+       "the constant is divisible by k",
+       "0"
+      ],
+      [
+       "repair",
+       "s1",
+       "True"
+      ],
+      [
+       "rejected",
+       "s85",
+       "congruence",
+       "the constant is divisible by k"
+      ],
+      [
+       "repair",
+       "s85",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 5,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-13)**3-(n+-13)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 84,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.04
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+46)**3-(n+46)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.05
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=291+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+40 and c>=b+32)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 288,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-15)**3-(n+-15)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 84,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.05
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+115*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+51 and c>=b+26)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--44*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-78*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=231+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+23*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-32)**3-(n+-32)==6*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.05
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),12*x+31*y+z==-161)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-10*x+17*y+z==118)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+69 and c>=b+58)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--46*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-26*x+13*y+z==31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-3*x+42*y+z==36)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-24*y+x>=0))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+59 and c>=b+31)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+80 and c>=b+23)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 289,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.09
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+55*n==2*k))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+66 and c>=b+52)))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 289,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=119+0*y))",
+     "expected": true,
+     "round": 2,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+55 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": "repaired",
+     "work": 456,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -2: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s46",
+       "True"
+      ]
+     ],
+     "verified": true,
+     "wrong": false,
+     "checks": 4,
+     "steps": 6,
+     "seconds": 0.05
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+54 and c>=b+37)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 24,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 6,
+     "seconds": 0.03
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+28 and c>=b+56)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -29: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.72
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-86*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--40*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-39*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),38*x+43*y+z==-31)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.01
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),54*x+4*y+z==78)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),43*x+3*y+z==-149)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.01
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-40)**3-(n+-40)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.06
+    },
+    {
+     "family": "dominate_square",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a*a+22 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s2",
+       "combine",
+       "remainder -15: negative coefficient on 1",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "rejected",
+       "s46",
+       "instance",
+       "conclusion is not the instance",
+       "0"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s48",
+       "False"
+      ],
+      [
+       "repair",
+       "s49",
+       "False"
+      ],
+      [
+       "repair",
+       "s50",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 3,
+     "steps": 0,
+     "seconds": 13.18
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=79+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 429,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.13
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=338+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.1
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+19)**3-(n+19)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 84,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.05
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+60 and c>=b+36)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 289,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.08
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+17*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+68 and c>=b+59)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 288,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=259+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.11
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y-66*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.01
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-29)**3-(n+-29)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.06
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+39 and c>=b+20)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 289,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 69,
+     "seconds": 0.1
+    },
+    {
+     "family": "dominate",
+     "term": "forall(a,integers(None,None),forall(b,integers(None,None),exists(c,integers(None,None),c>=a+64 and c>=b+78)))",
+     "expected": true,
+     "round": 3,
+     "source": null,
+     "work": 1000000,
+     "events": [
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "rejected",
+       "s29",
+       "combine",
+       "remainder u1x**2 - u1x: negative coefficient on u1x",
+       "0"
+      ],
+      [
+       "rejected",
+       "s1",
+       "combine",
+       "a square needs a nonnegative constant weight",
+       "0"
+      ],
+      [
+       "repair",
+       "s66",
+       "False"
+      ],
+      [
+       "repair",
+       "s29",
+       "True"
+      ],
+      [
+       "rejected",
+       "s65",
+       "combine",
+       "a square needs a nonnegative constant weight"
+      ],
+      [
+       "repair",
+       "s47",
+       "False"
+      ],
+      [
+       "repair",
+       "s67",
+       "False"
+      ],
+      [
+       "repair",
+       "s68",
+       "False"
+      ],
+      [
+       "repair",
+       "s69",
+       "False"
+      ]
+     ],
+     "verified": false,
+     "wrong": false,
+     "checks": 4,
+     "steps": 0,
+     "seconds": 17.77
+    },
+    {
+     "family": "cancel",
+     "term": "forall(x,integers(None,None),forall(y,integers(None,None),exists(z,integers(None,None),-60*x+47*y+z==60)))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 15,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 4,
+     "seconds": 0.0
+    },
+    {
+     "family": "shifted_cube",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),(n+-30)**3-(n+-30)==6*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 85,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 20,
+     "seconds": 0.04
+    },
+    {
+     "family": "no_square",
+     "term": "forall(x,integers(None,None),exists(y,integers(None,None),x*x!=203+0*y))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 431,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 125,
+     "seconds": 0.09
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+77*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "even_product",
+     "term": "forall(n,integers(None,None),exists(k,integers(None,None),n*n+-41*n==2*k))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 30,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 8,
+     "seconds": 0.01
+    },
+    {
+     "family": "square_floor",
+     "term": "exists(x,integers(None,None),forall(y,integers(None,None),y*y--30*y+x>=0))",
+     "expected": true,
+     "round": 3,
+     "source": "template",
+     "work": 11,
+     "events": [],
+     "verified": true,
+     "wrong": false,
+     "checks": 1,
+     "steps": 3,
+     "seconds": 0.0
+    }
+   ]
+  }
+ }
+}

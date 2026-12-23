@@ -114,5 +114,13 @@ lemmas, so a failed proof still returns what it established.
    without ([results](../harness/bench/RESULTS.md)). A first look by direct evaluation now runs before every other
    route ([`engine/router.py`](../engine/router.py)); with it the failure survey solves 80 of 92 instead of 74
    ([survey](../harness/survey/README.md#after-the-router)).
-8. Next: repair inside a proof from the failing step and its witness, rather than a new attempt; and tactics mined
-   from checked proofs beyond witnesses.
+8. **Done:** whole checked proofs are learned as templates in the claim's numbers and replayed with no search; a
+   step the boundary rejects is proved again on its own, or the nearest step above it with a known statement, and the
+   steps that checked are kept ([`engine/replay.py`](../engine/replay.py)). Statements are derived top-down from the
+   claim; justifications are refitted from their own step; repaired proofs become new template rows. The prover route
+   tries templates first, with half its budget, and the hub stores them (`prover.templates`). Frozen run on 84
+   large-number claims: 76 verified against 60 for search and 65 for restarting the search after a rejection, and
+   rejected checks in the learning arm fell from 42 to 13 over three rounds
+   ([results](../harness/bench/RESULTS_REPAIR.md)).
+9. Next: claims of new shapes, by templates that generalise across shapes (sub-proofs as lemmas), and fewer checks
+   through a cheaper engine-side estimate of which steps will fail.

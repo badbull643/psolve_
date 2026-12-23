@@ -178,6 +178,8 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
                     reply = boundary.submit(out['answer'], certificate=fallback)
                 rec['check'] = reply.get('status')
                 rec.update({k: reply[k] for k in ('basis', 'certificate_rejected', 'step_report') if k in reply})
+                if r['name'] == 'prover' and rec['check'] == 'pass' and isinstance(certificate, dict):
+                    rec['steps_proof'] = certificate      # for the hub's proof templates; taken out after upkeep
                 if rec['check'] == 'fail':
                     rejected.add(key)
             report['routes'].append(rec)

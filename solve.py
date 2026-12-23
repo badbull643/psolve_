@@ -59,6 +59,8 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
         report = entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
                            state=state, invent=invent, prior=prior, ablate=ablate, memory=memory,
                            representation=representation, observation=observation, policies=policies, use_hub=hub_trial, campaign=plan)
+        for r in report.get('routes', []):
+            r.pop('steps_proof', None)
         if plan is None:
             return report
         if report['status'] == 'unsolved' and report.get('root') in (

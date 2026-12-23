@@ -11,7 +11,9 @@ python3 harness/bench/mixed.py --seed 8287713793461637596 --out harness/bench/mi
 
 After the run, `engine/prover.py` gained the hub's storage of the library (`records`, `merge`, `check_library`, and
 the route reading the stored library), so its fingerprint is now `b36ad197…`. A rerun with that code on the same seed
-gave the same proofs, witnesses, verdicts and work for every claim; only the timings differed.
+gave the same proofs, witnesses, verdicts and work for every claim; only the timings differed. The prover then gained
+a substitution tactic and proof templates ([RESULTS_REPAIR.md](RESULTS_REPAIR.md)); a second rerun again gave the
+same results, and the mixed claims are still 25 of 25.
 
 ## Mixed claims
 

@@ -283,6 +283,13 @@ class Prover:
             except W.Unsupported:
                 pass
             raise Fail('a closed statement is false')
+        sub = substitution(given, phi)
+        if sub is not None:
+            # A hypothesis x = t: prove the statement with t in place of x (as a residue case does).
+            x, t = sub
+            moved = [g for g in b.subst_all(given, x, t) if g != ('eq', ())]
+            inner = self.prove(moved, S.subst(phi, x, t, b.meter), depth+1)
+            return b.emit(given, phi, 'substitute', [inner], {'var': x, 'term': T(t)})
         if k in S.ATOMS:
             sid = self.close_atom(given, phi)
             if sid is None:
@@ -390,7 +397,7 @@ class Prover:
     def samples(self, given, names, count=24, spread=6):
         """Points satisfying the atomic hypotheses, for the free variables."""
         signs, low, high = facts(given)
-        atoms = [g for g in given if g[0] in S.ATOMS]
+        atoms = [g for g in given if g[0] in S.ATOMS and S.free(g) <= set(names)]
         out, tries = [], 0
         while len(out) < count and tries < 40*count:
             tries += 1
@@ -409,7 +416,7 @@ class Prover:
 
     def grid(self, given, names, limit=1728):
         """Points on a fixed grid, with large values, that satisfy the atomic hypotheses."""
-        atoms = [g for g in given if g[0] in S.ATOMS]
+        atoms = [g for g in given if g[0] in S.ATOMS and S.free(g) <= set(names)]
         out = []
         for point in product(self.GRID, repeat=len(names)):
             env = {x: Fraction(v) for x, v in zip(names, point)}
@@ -707,6 +714,22 @@ class Prover:
 
 # ---------------------------------------------------------------- helpers
 
+def substitution(given, phi):
+    """(x, t) for a hypothesis x = t, with x free in the goal and absent from t, or None."""
+    free = S.free(phi)
+    for g in given:
+        if g[0] != 'eq':
+            continue
+        p = S.thaw(g[1])
+        for m, c in p.items():
+            if len(m) == 1 and m[0][1] == 1 and abs(c) == 1 and m[0][0] in free:
+                x = m[0][0]
+                rest = {n: v for n, v in p.items() if n != m}
+                if all(x not in dict(n) for n in rest):
+                    return x, {n: -v/c for n, v in rest.items()}
+    return None
+
+
 def conjuncts(f):
     return conjuncts(f[1])+conjuncts(f[2]) if f[0] == 'and' else [f]
 
@@ -866,6 +889,22 @@ def route(ctx, cap):
     stored = campaign.state.get('prover', {}).get('library') if campaign is not None else None
     library = Library.load(stored) if campaign is not None else None
     paid, reports, avoid = 0, [], set()
+    templates = campaign.state.get('prover', {}).get('templates') if campaign is not None else None
+    replayed = None
+    if templates and boundary is not None and hasattr(boundary, 'check'):
+        # A learned proof template first: written with no search, repaired by step where the boundary rejects it.
+        import replay
+        T = replay.Templates(templates)
+        got = replay.replay(mission['term'], T, boundary.check, cap//2, mission.get('parameters', {}),
+                            allocator=alloc, library=library)      # half the budget: the search keeps the rest
+        paid += got['work']+got['checks']
+        replayed = dict(source=got['source'], checks=got['checks'], tried=got['tried'],
+                        events=[list(map(str, e)) for e in got['events']][:20])
+        if got['proof'] is not None:
+            learned = library.records() if library is not None else []
+            return dict(status='candidate', answer=got['value'], kind='computed', paid=min(paid, cap),
+                        evidence=dict(certificate=got['proof'], proof_steps=len(got['proof']['steps']),
+                                      replay=replayed, witnesses=learned[:40], predicted=0))
     for attempt in range(ATTEMPTS):
         left = cap-paid
         if left <= 0:
@@ -898,7 +937,7 @@ def route(ctx, cap):
             learned = library.records() if library is not None else []
             return dict(status='candidate', answer=value, kind='computed', paid=min(paid, cap),
                         evidence=dict(certificate=proof, proof_steps=len(proof['steps']), log=p.log[:20],
-                                      reports=reports, witnesses=learned[:40],
+                                      reports=reports, witnesses=learned[:40], replay=replayed,
                                       predicted=sum(k == 'predicted' for k, _ in p.log)))
         reports.append({k: reply.get(k) for k in ('step', 'rule', 'why', 'witness')})
         failed = next((st for st in proof['steps'] if st['id'] == reply.get('step')), None)

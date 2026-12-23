@@ -93,9 +93,12 @@ class Session(rc_worker.Session):
             claim_policy.validate(row[1]['claims'])
         if 'prover' in row[1]:
             import prover
-            if type(row[1]['prover']) is not dict or set(row[1]['prover']) != {'library'}:
+            if type(row[1]['prover']) is not dict or not set(row[1]['prover']) <= {'library', 'templates'}:
                 raise ValueError('invalid prover state')
-            prover.check_library(row[1]['prover']['library'])
+            prover.check_library(row[1]['prover'].get('library', {}))
+            if 'templates' in row[1]['prover']:
+                import replay
+                replay.check_store(row[1]['prover']['templates'])
         return row
 
     def status(self,history=0):
@@ -162,13 +165,30 @@ class Session(rc_worker.Session):
                 # Witnesses of a checked proof teach the prover's template library (prover.Library).
                 import prover
                 d=state.setdefault('prover',dict(library={}))
-                library=prover.Library.load(d['library'])
+                library=prover.Library.load(d.get('library',{}))
                 for rec in row['evidence']['witnesses']:
                     library.merge(rec)
                 d['library']=library.export()
                 prover.check_library(d['library'])
                 cost=min(remaining,1+8*len(row['evidence']['witnesses']))
                 rc_worker.charge(study,'prover_library',dict(work=cost,ledger={'prover_learn':cost}))
+                remaining-=cost
+            if not bad and row and row['status']!='skipped' and 'evidence' in row:
+                # The proof becomes a template row (engine/replay.py), and the templates tried are scored.
+                import replay
+                d=state.setdefault('prover',dict(library={}))
+                T=replay.Templates(d.get('templates',{}))
+                ev=row['evidence']
+                if ev.get('replay'):
+                    T.feedback(self.statement['term'],[tuple(x) for x in ev['replay']['tried']],self.statement.get('parameters',{}))
+                cert=row.pop('steps_proof',None)
+                if row.get('check')=='pass' and isinstance(cert,dict) and cert.get('kind')=='steps/v1':
+                    T.learn(self.statement['term'],cert,self.statement.get('parameters',{}))
+                replay.trim(T)
+                d['templates']=T.export()
+                replay.check_store(d['templates'])
+                cost=min(remaining,1+len(json.dumps(cert))//400 if cert else 1)
+                rc_worker.charge(study,'prover_templates',dict(work=cost,ledger={'prover_templates':cost}))
                 remaining-=cost
             mode='recursive'
         if mode in graph.MODES and not bad:
@@ -197,6 +217,8 @@ class Session(rc_worker.Session):
                 if root and g.nodes[root]['state']=='answered':
                     study['question_covered']=g.nodes[root]['answer'].get('method')
         super().review(state,report,study,mode,remaining,bad)
+        for r in report.get('routes',[]):
+            r.pop('steps_proof',None)
 
     def upkeep(self,state,report,study,remaining):
         """Store the boundary's settle answers and learn tests from them; try one more removal from the menu.
