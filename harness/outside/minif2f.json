@@ -1,0 +1,437 @@
+{
+ "source": "github.com/openai/miniF2F lean/src/{test,valid}.lean",
+ "problems": [
+  {
+   "name": "numbertheory_4x3m7y3neq2003",
+   "split": "test",
+   "lean": "theorem numbertheory_4x3m7y3neq2003 (x y : ℤ) : 4 * x^3 - 7 * y^3 ≠ 2003",
+   "term": "forall(v_x,integers(None,None),forall(v_y,integers(None,None),((4 * v_x**3 - 7 * v_y**3) != (2003))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_1124",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_1124 (n : ℕ) (h₀ : n ≤ 9) (h₁ : 18∣374 * 10 + n) : n = 4",
+   "term": "forall(v_n,integers(0,None),not ((((v_n) <= (9))) and ((((374 * 10 + v_n)) % 18 == 0))) or (((v_n) == (4))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_299",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_299 : (1 * 3 * 5 * 7 * 9 * 11 * 13) % 10 = 5",
+   "term": "(((1 * 3 * 5 * 7 * 9 * 11 * 13) % 10) == (5))",
+   "expected": true
+  },
+  {
+   "name": "numbertheory_x5neqy2p4",
+   "split": "test",
+   "lean": "theorem numbertheory_x5neqy2p4 (x y : ℤ) : x^5 ≠ y^2 + 4",
+   "term": "forall(v_x,integers(None,None),forall(v_y,integers(None,None),((v_x**5) != (v_y**2 + 4))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_559",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_559 (x y : ℕ) (h₀ : x % 3 = 2) (h₁ : y % 5 = 4) (h₂ : x % 10 = y % 10) : 14 ≤ x",
+   "term": "forall(v_x,integers(0,None),forall(v_y,integers(0,None),not ((((v_x % 3) == (2))) and (((v_y % 5) == (4))) and (((v_x % 10) == (v_y % 10)))) or (((14) <= (v_x)))))",
+   "expected": true
+  },
+  {
+   "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+   "split": "test",
+   "lean": "theorem numbertheory_notequiv2i2jasqbsqdiv8 (a b : ℤ) : ¬ ((∃ i j, a = 2*i ∧ b=2*j) ↔ (∃ k, a^2 + b^2 = 8*k))",
+   "term": "forall(v_a,integers(None,None),forall(v_b,integers(None,None),not (((((exists(v_i,integers(None,None),exists(v_j,integers(None,None),(((v_a) == (2 * v_i))) and (((v_b) == (2 * v_j))))))) and ((exists(v_k,integers(None,None),((v_a**2 + v_b**2) == (8 * v_k))))) or not ((exists(v_i,integers(None,None),exists(v_j,integers(None,None),(((v_a) == (2 * v_i))) and (((v_b) == (2 * v_j))))))) and not ((exists(v_k,integers(None,None),((v_a**2 + v_b**2) == (8 * v_k))))))))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_345",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_345 : (2000 + 2001 + 2002 + 2003 + 2004 + 2005 + 2006) % 7 = 0",
+   "term": "(((2000 + 2001 + 2002 + 2003 + 2004 + 2005 + 2006) % 7) == (0))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_765",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_765 (x : ℤ) (h₀ : x < 0) (h₁ : (24 * x) % 1199 = 15) : x ≤ -449",
+   "term": "forall(v_x,integers(None,None),not ((((v_x) < (0))) and ((((24 * v_x) % 1199) == (15)))) or (((v_x) <= ((-449)))))",
+   "expected": true
+  },
+  {
+   "name": "aime_1987_p5",
+   "split": "test",
+   "lean": "theorem aime_1987_p5 (x y : ℤ) (h₀ : y^2 + 3 * (x^2 * y^2) = 30 * x^2 + 517): 3 * (x^2 * y^2) = 588",
+   "term": "forall(v_x,integers(None,None),forall(v_y,integers(None,None),not ((((v_y**2 + 3 * (v_x**2 * v_y**2)) == (30 * v_x**2 + 517)))) or (((3 * (v_x**2 * v_y**2)) == (588)))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_293",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_293 (n : ℕ) (h₀ : n ≤ 9) (h₁ : 11∣20 * 100 + 10 * n + 7) : n = 5",
+   "term": "forall(v_n,integers(0,None),not ((((v_n) <= (9))) and ((((20 * 100 + 10 * v_n + 7)) % 11 == 0))) or (((v_n) == (5))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_5",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_5 (n : ℕ) (h₀ : 10 ≤ n) (h₁ : ∃ x, x^2 = n) (h₂ : ∃ t, t^3 = n) : 64 ≤ n",
+   "term": "forall(v_n,integers(0,None),not ((((10) <= (v_n))) and (exists(v_x,integers(None,None),((v_x**2) == (v_n)))) and (exists(v_t,integers(None,None),((v_t**3) == (v_n))))) or (((64) <= (v_n))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_207",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_207 : 8 * 9^2 + 5 * 9 + 2 = 695",
+   "term": "((8 * 9**2 + 5 * 9 + 2) == (695))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_342",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_342 : 54 % 6 = 0",
+   "term": "((54 % 6) == (0))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_247",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_247 (n : ℕ) (h₀ : (3 * n) % 2 = 11) : n % 11 = 8",
+   "term": "forall(v_n,integers(0,None),not (((((3 * v_n) % 2) == (11)))) or (((v_n % 11) == (8))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_314",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_314 (r n : ℕ) (h₀ : r = 1342 % 13) (h₁ : 0 < n) (h₂ : 1342∣n) (h₃ : n % 13 < r) : 6710 ≤ n",
+   "term": "forall(v_r,integers(0,None),forall(v_n,integers(0,None),not ((((v_r) == (1342 % 13))) and (((0) < (v_n))) and ((((v_n)) % 1342 == 0)) and (((v_n % 13) < (v_r)))) or (((6710) <= (v_n)))))",
+   "expected": true
+  },
+  {
+   "name": "amc12b_2002_p7",
+   "split": "test",
+   "lean": "theorem amc12b_2002_p7 (a b c : ℕ) (h₀ : 0 < a ∧ 0 < b ∧ 0 < c) (h₁ : b = a + 1) (h₂ : c = b + 1) (h₃ : a * b * c = 8 * (a + b + c)) : a^2 + (b^2 + c^2) = 77",
+   "term": "forall(v_a,integers(0,None),forall(v_b,integers(0,None),forall(v_c,integers(0,None),not ((((((0) < (v_a))) and (((0) < (v_b)))) and (((0) < (v_c)))) and (((v_b) == (v_a + 1))) and (((v_c) == (v_b + 1))) and (((v_a * v_b * v_c) == (8 * (v_a + v_b + v_c))))) or (((v_a**2 + (v_b**2 + v_c**2)) == (77))))))",
+   "expected": true
+  },
+  {
+   "name": "amc12_2000_p12",
+   "split": "test",
+   "lean": "theorem amc12_2000_p12 (a m c : ℕ) (h₀ : a + m + c = 12) : a*m*c + a*m + m*c + a*c ≤ 112",
+   "term": "forall(v_a,integers(0,None),forall(v_m,integers(0,None),forall(v_c,integers(0,None),not ((((v_a + v_m + v_c) == (12)))) or (((v_a * v_m * v_c + v_a * v_m + v_m * v_c + v_a * v_c) <= (112))))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_34",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_34 (x: ℕ) (h₀ : x < 100) (h₁ : x*9 % 100 = 1) : x = 89",
+   "term": "forall(v_x,integers(0,None),not ((((v_x) < (100))) and (((v_x * 9 % 100) == (1)))) or (((v_x) == (89))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_99",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_99 (n : ℕ) (h₀ : (2 * n) % 47 = 15) : n % 47 = 31",
+   "term": "forall(v_n,integers(0,None),not (((((2 * v_n) % 47) == (15)))) or (((v_n % 47) == (31))))",
+   "expected": true
+  },
+  {
+   "name": "amc12a_2002_p6",
+   "split": "test",
+   "lean": "theorem amc12a_2002_p6 (n : ℕ) (h₀ : 0 < n) : ∃ m, (m > n ∧ ∃ p, m * p ≤ m + p)",
+   "term": "forall(v_n,integers(0,None),not ((((0) < (v_n)))) or (exists(v_m,integers(None,None),((((v_m) > (v_n))) and (exists(v_p,integers(None,None),((v_m * v_p) <= (v_m + v_p))))))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_551",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_551 : 1529 % 6 = 5",
+   "term": "((1529 % 6) == (5))",
+   "expected": true
+  },
+  {
+   "name": "mathd_algebra_304",
+   "split": "test",
+   "lean": "theorem mathd_algebra_304 : 91^2 = 8281",
+   "term": "((91**2) == (8281))",
+   "expected": true
+  },
+  {
+   "name": "amc12_2000_p1",
+   "split": "test",
+   "lean": "theorem amc12_2000_p1 (i m o : ℕ) (h₀ : i ≠ 0 ∧ m ≠ 0 ∧ o ≠ 0) (h₁ : i*m*o = 2001) : i+m+o ≤ 671",
+   "term": "forall(v_i,integers(0,None),forall(v_m,integers(0,None),forall(v_o,integers(0,None),not ((((((v_i) != (0))) and (((v_m) != (0)))) and (((v_o) != (0)))) and (((v_i * v_m * v_o) == (2001)))) or (((v_i + v_m + v_o) <= (671))))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_254",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_254 : (239 + 174 + 83) % 10 = 6",
+   "term": "(((239 + 174 + 83) % 10) == (6))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_85",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_85 : 1 * 3^3 + 2 * 3^2 + 2*3 + 2 = 53",
+   "term": "((1 * 3**3 + 2 * 3**2 + 2 * 3 + 2) == (53))",
+   "expected": true
+  },
+  {
+   "name": "amc12b_2002_p2",
+   "split": "test",
+   "lean": "theorem amc12b_2002_p2 (x : ℤ) (h₀ : x = 4) : (3 * x - 2) * (4 * x + 1) - (3 * x - 2) * (4 * x) + 1 = 11",
+   "term": "forall(v_x,integers(None,None),not ((((v_x) == (4)))) or ((((3 * v_x - 2) * (4 * v_x + 1) - (3 * v_x - 2) * (4 * v_x) + 1) == (11))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_517",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_517 : (121 * 122 * 123) % 4 = 2",
+   "term": "(((121 * 122 * 123) % 4) == (2))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_66",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_66 : 194 % 11 = 7",
+   "term": "((194 % 11) == (7))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_235",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_235 : (29 * 79 + 31 * 81) % 10 = 2",
+   "term": "(((29 * 79 + 31 * 81) % 10) == (2))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_234",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_234 (a b : ℕ) (h₀ : 1 ≤ a ∧ a ≤ 9 ∧ b ≤ 9) (h₁ : (10 * a + b)^3 = 912673) : a + b = 16",
+   "term": "forall(v_a,integers(0,None),forall(v_b,integers(0,None),not ((((((1) <= (v_a))) and (((v_a) <= (9)))) and (((v_b) <= (9)))) and ((((10 * v_a + v_b)**3) == (912673)))) or (((v_a + v_b) == (16)))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_541",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_541 (m n : ℕ) (h₀ : 1 < m) (h₁ : 1 < n) (h₂ : m * n = 2005) : m + n = 406",
+   "term": "forall(v_m,integers(0,None),forall(v_n,integers(0,None),not ((((1) < (v_m))) and (((1) < (v_n))) and (((v_m * v_n) == (2005)))) or (((v_m + v_n) == (406)))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_296",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_296 (n : ℕ) (h₀ : 2 ≤ n) (h₁ : ∃ x, x^3 = n) (h₂ : ∃ t, t^4 = n) : 4096 ≤ n",
+   "term": "forall(v_n,integers(0,None),not ((((2) <= (v_n))) and (exists(v_x,integers(None,None),((v_x**3) == (v_n)))) and (exists(v_t,integers(None,None),((v_t**4) == (v_n))))) or (((4096) <= (v_n))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_185",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_185 (n : ℕ) (h₀ : n % 5 = 3) : (2 * n) % 5 = 1",
+   "term": "forall(v_n,integers(0,None),not ((((v_n % 5) == (3)))) or ((((2 * v_n) % 5) == (1))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_582",
+   "split": "test",
+   "lean": "theorem mathd_numbertheory_582 (n : ℕ) (h₀ : 0 < n) (h₁ : 3∣n) : ((n + 4) + (n + 6) + (n + 8)) % 9 = 0",
+   "term": "forall(v_n,integers(0,None),not ((((0) < (v_n))) and ((((v_n)) % 3 == 0))) or (((((v_n + 4) + (v_n + 6) + (v_n + 8)) % 9) == (0))))",
+   "expected": true
+  },
+  {
+   "name": "amc12a_2015_p10",
+   "split": "valid",
+   "lean": "theorem amc12a_2015_p10 (x y : ℤ) (h₀ : 0 < y) (h₁ : y < x) (h₂ : x + y + (x * y) = 80) : x = 26",
+   "term": "forall(v_x,integers(None,None),forall(v_y,integers(None,None),not ((((0) < (v_y))) and (((v_y) < (v_x))) and (((v_x + v_y + (v_x * v_y)) == (80)))) or (((v_x) == (26)))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_33",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_33 (n : ℕ) (h₀ : n < 398) (h₁ : (n * 7) % 398 = 1) : n = 57",
+   "term": "forall(v_n,integers(0,None),not ((((v_n) < (398))) and ((((v_n * 7) % 398) == (1)))) or (((v_n) == (57))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_48",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_48 (b : ℕ) (h₀ : 0 < b) (h₁ : 3 * b^2 + 2 * b + 1 = 57) : b = 4",
+   "term": "forall(v_b,integers(0,None),not ((((0) < (v_b))) and (((3 * v_b**2 + 2 * v_b + 1) == (57)))) or (((v_b) == (4))))",
+   "expected": true
+  },
+  {
+   "name": "numbertheory_sqmod4in01d",
+   "split": "valid",
+   "lean": "theorem numbertheory_sqmod4in01d (a : ℤ) : (a^2 % 4) = 0 ∨ (a^2 % 4) = 1",
+   "term": "forall(v_a,integers(None,None),((((v_a**2 % 4)) == (0))) or ((((v_a**2 % 4)) == (1))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_132",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_132 : 2004 % 12 = 0",
+   "term": "((2004 % 12) == (0))",
+   "expected": true
+  },
+  {
+   "name": "induction_divisibility_3divnto3m2n",
+   "split": "valid",
+   "lean": "theorem induction_divisibility_3divnto3m2n (n : ℕ) : 3 ∣ n^3 + 2 * n",
+   "term": "forall(v_n,integers(0,None),(((v_n**3 + 2 * v_n)) % 3 == 0))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_200",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_200 : 139 % 11 = 7",
+   "term": "((139 % 11) == (7))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_335",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_335 (n : ℕ) (h₀ : n % 7 = 5) : (5 * n) % 7 = 4",
+   "term": "forall(v_n,integers(0,None),not ((((v_n % 7) == (5)))) or ((((5 * v_n) % 7) == (4))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_102",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_102 : (2^8) % 5 = 1",
+   "term": "(((2**8) % 5) == (1))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_81",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_81 : 71 % 3 = 2",
+   "term": "((71 % 3) == (2))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_640",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_640 : (91145 + 91146 + 91147 + 91148) % 4 = 2",
+   "term": "(((91145 + 91146 + 91147 + 91148) % 4) == (2))",
+   "expected": true
+  },
+  {
+   "name": "aime_1991_p1",
+   "split": "valid",
+   "lean": "theorem aime_1991_p1 (x y : ℕ) (h₀ : 0 < x ∧ 0 < y) (h₁ : x * y + (x + y) = 71) (h₂ : x^2 * y + x * y^2 = 880) : x^2 + y^2 = 146",
+   "term": "forall(v_x,integers(0,None),forall(v_y,integers(0,None),not (((((0) < (v_x))) and (((0) < (v_y)))) and (((v_x * v_y + (v_x + v_y)) == (71))) and (((v_x**2 * v_y + v_x * v_y**2) == (880)))) or (((v_x**2 + v_y**2) == (146)))))",
+   "expected": true
+  },
+  {
+   "name": "amc12_2001_p2",
+   "split": "valid",
+   "lean": "theorem amc12_2001_p2 (a b n : ℕ) (h₀ : 1 ≤ a ∧ a ≤ 9) (h₁ : 0 ≤ b ∧ b ≤ 9) (h₂ : n = 10 * a + b) (h₃ : n = a * b + a + b) : b = 9",
+   "term": "forall(v_a,integers(0,None),forall(v_b,integers(0,None),forall(v_n,integers(0,None),not (((((1) <= (v_a))) and (((v_a) <= (9)))) and ((((0) <= (v_b))) and (((v_b) <= (9)))) and (((v_n) == (10 * v_a + v_b))) and (((v_n) == (v_a * v_b + v_a + v_b)))) or (((v_b) == (9))))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_284",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_284 (a b : ℕ) (h₀ : 1 ≤ a ∧ a ≤ 9 ∧ b ≤ 9) (h₁ : 10 * a + b = 2 * (a + b)) : 10 * a + b = 18",
+   "term": "forall(v_a,integers(0,None),forall(v_b,integers(0,None),not ((((((1) <= (v_a))) and (((v_a) <= (9)))) and (((v_b) <= (9)))) and (((10 * v_a + v_b) == (2 * (v_a + v_b))))) or (((10 * v_a + v_b) == (18)))))",
+   "expected": true
+  },
+  {
+   "name": "numbertheory_sqmod3in01d",
+   "split": "valid",
+   "lean": "theorem numbertheory_sqmod3in01d (a : ℤ) : (a^2) % 3 = 0 ∨ (a^2) % 3 = 1",
+   "term": "forall(v_a,integers(None,None),((((v_a**2) % 3) == (0))) or ((((v_a**2) % 3) == (1))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_136",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_136 (n : ℕ) (h₀ : 123 * n + 17 = 39500) : n = 321",
+   "term": "forall(v_n,integers(0,None),not ((((123 * v_n + 17) == (39500)))) or (((v_n) == (321))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_458",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_458 (n : ℕ) (h₀ : n % 8 = 7) : n % 4 = 3",
+   "term": "forall(v_n,integers(0,None),not ((((v_n % 8) == (7)))) or (((v_n % 4) == (3))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_269",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_269 : (2005^2 + 2005^0 + 2005^0 + 2005^5) % 100 = 52",
+   "term": "(((2005**2 + 2005**0 + 2005**0 + 2005**5) % 100) == (52))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_101",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_101 : (17 * 18) % 4 = 2",
+   "term": "(((17 * 18) % 4) == (2))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_370",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_370 (n : ℕ) (h₀ : n % 7 = 3) : (2 * n + 1) % 7 = 0",
+   "term": "forall(v_n,integers(0,None),not ((((v_n % 7) == (3)))) or ((((2 * v_n + 1) % 7) == (0))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_30",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_30 : (33818^2 + 33819^2 + 33820^2 + 33821^2 + 33822^2) % 17 = 0",
+   "term": "(((33818**2 + 33819**2 + 33820**2 + 33821**2 + 33822**2) % 17) == (0))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_961",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_961 : 2003 % 11 = 1",
+   "term": "((2003 % 11) == (1))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_92",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_92 (n : ℕ) (h₀ : (5 * n) % 17 = 8) : n % 17 = 5",
+   "term": "forall(v_n,integers(0,None),not (((((5 * v_n) % 17) == (8)))) or (((v_n % 17) == (5))))",
+   "expected": true
+  },
+  {
+   "name": "mathd_numbertheory_412",
+   "split": "valid",
+   "lean": "theorem mathd_numbertheory_412 (x y : ℕ) (h₀ : x % 19 = 4) (h₁ : y % 19 = 7) : ((x + 1)^2 * (y + 5)^3) % 19 = 13",
+   "term": "forall(v_x,integers(0,None),forall(v_y,integers(0,None),not ((((v_x % 19) == (4))) and (((v_y % 19) == (7)))) or (((((v_x + 1)**2 * (v_y + 5)**3) % 19) == (13)))))",
+   "expected": true
+  }
+ ],
+ "skipped": {
+  "hypotheses with no variables": 255,
+  "/": 48,
+  "finset": 18,
+  "nat.": 34,
+  "natural subtraction": 7,
+  "exponent": 22,
+  "!": 6,
+  "unknown ℕ": 2,
+  "divisor": 2,
+  "unknown ℤ": 1,
+  "abs": 2,
+  "ℝ": 3,
+  "real": 4,
+  "gcd": 2,
+  "unknown irrational": 1,
+  "odd": 2,
+  "↑": 12,
+  "even": 1,
+  "modulus": 1,
+  "|": 2,
+  "int.": 2,
+  "set": 1,
+  "≡": 1,
+  "expected ,": 1
+ }
+}

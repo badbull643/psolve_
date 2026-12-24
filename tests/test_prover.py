@@ -273,3 +273,83 @@ class Lemmas(unittest.TestCase):
         row = next(x for x in last['report']['routes'] if x['name'] == 'prover')
         self.assertIn('a**2 - a', row['evidence']['lemmas_used'])
         self.assertIn('a**2 - a', [e['q'] for e in stored])
+
+
+import tactics as TT  # noqa: E402
+import learn as LN  # noqa: E402
+
+
+def kernel(term, proof):
+    return K.check(dict(term=term, parameters={}), proof)
+
+
+class Tactics(unittest.TestCase):
+    def test_programs_are_validated(self):
+        TT.check(TT.DEFAULT)
+        bad = json.loads(json.dumps(TT.DEFAULT))
+        bad['ge'].append({'move': 'witness'})                      # a move for another kind of goal
+        with self.assertRaises(ValueError):
+            TT.check(bad)
+
+    def test_a_pool_move_reaches_what_the_default_cannot(self):
+        term = ('forall(n,integers(0,None),not ((n <= 9) and ((3740 + n) % 18 == 0)) or (n == 4))')
+        self.assertIsNone(prover.prove_claim(term, work=50_000)[0])
+        prog = json.loads(json.dumps(TT.DEFAULT))
+        prog['or'].insert(0, {'move': 'decide'})
+        prog['eq'].insert(0, {'move': 'enumerate'})
+        proof, value, log = prover.prove_claim(term, work=50_000, program=TT.check(prog))
+        self.assertEqual(kernel(term, proof)['value'], True)
+
+    def test_a_guard_keeps_a_move_off_other_goals(self):
+        prog = json.loads(json.dumps(TT.DEFAULT))
+        prog['or'].insert(0, {'move': 'decide', 'when': {'max_vars': 0}})
+        term = 'forall(n,integers(0,None),not ((n <= 9) and ((3740 + n) % 18 == 0)) or (n == 4))'
+        self.assertIsNone(prover.prove_claim(term, work=50_000, program=TT.check(prog))[0])
+
+    def test_contradiction_from_two_equations(self):
+        term = 'forall(a,integers(None,None),forall(b,integers(None,None),not ((a == 2*b) and (a == 2*b + 1)) or (a == 7)))'
+        prog = json.loads(json.dumps(TT.DEFAULT))
+        prog['pre'].insert(0, {'move': 'contradiction'})
+        prog['or'].insert(0, {'move': 'decide'})
+        proof, value, log = prover.prove_claim(term, work=50_000, program=TT.check(prog))
+        self.assertEqual(kernel(term, proof)['value'], True)
+
+
+class Learning(unittest.TestCase):
+    PROBLEMS = [dict(term='forall(n,integers(0,None),not ((n <= 9) and ((3740 + n) % 18 == 0)) or (n == 4))',
+                     expected=True),
+                dict(term='forall(n,integers(0,None),not ((n % 5) == 3) or (((2*n) % 5) == 1))', expected=True),
+                dict(term='forall(x,integers(None,None),not (3*x + 2 == 11) or (x == 3))', expected=True)]
+
+    def test_learning_keeps_only_changes_that_help(self):
+        r = LN.learn(TT.DEFAULT, self.PROBLEMS, self.PROBLEMS[:1], kernel, rounds=12, seed=1, budget=20_000,
+                     seconds=2.0)
+        self.assertGreater(r['train'], r['history'][0]['train'])
+        self.assertTrue(all(h['kept'] for h in r['history'][1:] if h.get('kept')))
+        again = LN.evaluate(r['program'], self.PROBLEMS, kernel, 20_000, 2.0)
+        self.assertEqual(again['solved'], r['train'])
+        self.assertEqual(again['wrong'], 0)
+
+    def test_proposals_are_valid_programs(self):
+        import random
+        rng = random.Random(0)
+        for _ in range(200):
+            p, what = LN.propose(TT.DEFAULT, dict(failed={'or': 3}), LN.PROPOSER, rng)
+            if p is not None:
+                TT.check(p)
+
+    def test_online_promotes_after_wins_and_drops_after_a_loss(self):
+        d = LN.initial()
+        LN.online(d, dict(failed={'or': 5}))
+        self.assertIsNotNone(d['candidate'])
+        cand = d['candidate']['program']
+        win = dict(current=dict(ok=False, work=100), candidate=dict(ok=True, work=50, conclusive=True))
+        LN.online(d, win)
+        LN.online(d, win)
+        self.assertEqual(d['program'], cand)
+        LN.check_state(d)
+        before = d['program']
+        loss = dict(current=dict(ok=True, work=10), candidate=dict(ok=False, work=10, conclusive=True))
+        LN.online(d, loss)
+        self.assertEqual(d['program'], before)
+        self.assertTrue(any(h.startswith('dropped') for h in d['history']))

@@ -22,6 +22,7 @@ from itertools import product
 import random
 
 import steplang as S
+import tactics
 import stepwrite as W
 
 
@@ -78,8 +79,11 @@ def index_of(given, f):
 # ---------------------------------------------------------------- closing an atom from the hypotheses
 
 class Prover:
-    def __init__(self, b=None, allocator=None, rng=None, cover=True, depth=6, work=10**6):
+    def __init__(self, b=None, allocator=None, rng=None, cover=True, depth=6, work=10**6, program=None):
         self.b = b or W.Builder()
+        self.program = program or tactics.DEFAULT
+        self.trace = False
+        self.failed, self.used = {}, {}
         self.allocator = allocator
         self.rng = rng or random.Random(0)
         self.cover = cover
@@ -107,8 +111,8 @@ class Prover:
                 out.append((ge(S.var(x)), [[index_of(given, src), str(1/lin)]]))
         return out
 
-    def close_ge(self, given, p):
-        """A step proving p >= 0 from the hypotheses, or None."""
+    def close_ge(self, given, p, extras=True):
+        """A step proving p >= 0 from the hypotheses, or None. With extras, learned lemmas and AM-GM too."""
         b = self.b
         self.spend(1+len(p))
         signs, low, high = facts(given)
@@ -127,6 +131,8 @@ class Prover:
             tw = self.termwise(q, given, signs, high)
             if tw is not None:
                 return b.emit(given, phi, 'combine', use={'ge': tw+use_extra})
+        if not extras:
+            return None
         if getattr(self, 'lemmas', None) is not None and self.lemmas.entries:
             got = self.by_lemma(given, p, signs)
             if got is not None:
@@ -241,7 +247,7 @@ class Prover:
             del b.out[mark:]
         return sid
 
-    def close_atom(self, given, f):
+    def close_atom(self, given, f, cover=True):
         b = self.b
         k = f[0]
         if k == 'ge':
@@ -273,7 +279,7 @@ class Prover:
                 sid = self.close_ge(given, q)
                 if sid is not None:
                     return b.emit(given, f, 'apart', [sid])
-        if self.cover:
+        if self.cover and cover:
             return self.by_cover(given, f)
         return None
 
@@ -352,63 +358,473 @@ class Prover:
     # -- goals
 
     def prove(self, given, phi, depth=0):
-        """A step id proving given |- phi, or raise Fail."""
+        """A step id proving given |- phi, or raise Fail. The moves tried, and their order, are the program's
+        (tactics.py): 'pre' first, then the list for the goal's kind."""
         if depth > self.max_depth:
             raise Fail('too deep')
         self.spend(1)
-        b = self.b
         k = phi[0]
+        program = self.program
+        for kind in ('pre', k):
+            if kind not in program and kind != 'pre':
+                raise Fail(f'no tactic for {k}')
+            sid = self.run(program.get(kind, []), given, phi, depth)
+            if sid is not None:
+                return sid
+        self.failed[k] = self.failed.get(k, 0)+1          # what kind of goal the program could not prove
+        if k in S.ATOMS:
+            raise Fail(f'no argument for {S.text(phi)}')
+        raise Fail(f'no tactic for {k}')
+
+    def run(self, moves, given, phi, depth):
+        """The first move that proves the goal; a failed move's steps are taken back, and a committed move's
+        failure is the goal's."""
+        f = None
+        for m in moves:
+            if m.get('when'):
+                f = f or tactics.features(given, phi, S)
+                if not tactics.admits(m['when'], f):
+                    continue
+            fn = getattr(self, 'move_'+m['move'])
+            params = m.get('params', {})
+            if m.get('commit'):
+                sid = fn(given, phi, depth, **params)
+            else:
+                mark = len(self.b.out)
+                try:
+                    sid = fn(given, phi, depth, **params)
+                except Fail:
+                    del self.b.out[mark:]
+                    continue
+            if sid is not None:
+                self.used[m['move']] = self.used.get(m['move'], 0)+1
+                self.log.append(('move', m['move'])) if self.trace else None
+                return sid
+        return None
+
+    # -- moves: the primitives a program is made of
+
+    def move_closed(self, given, phi, depth):
         if not S.free(phi) and W.computable(phi):
             try:
                 if W.truth(phi, {}):
-                    return b.emit(given, phi, 'compute')
+                    return self.b.emit(given, phi, 'compute')
             except W.Unsupported:
                 pass
             raise Fail('a closed statement is false')
+        return None
+
+    def move_substitute_eq(self, given, phi, depth):
         sub = substitution(given, phi)
-        if sub is not None:
-            # A hypothesis x = t: prove the statement with t in place of x (as a residue case does).
-            x, t = sub
-            moved = [g for g in b.subst_all(given, x, t) if g != ('eq', ())]
-            inner = self.prove(moved, S.subst(phi, x, t, b.meter), depth+1)
-            return b.emit(given, phi, 'substitute', [inner], {'var': x, 'term': T(t)})
-        if k in S.ATOMS:
-            sid = self.close_atom(given, phi)
-            if sid is None:
-                sid = self.with_signs(given, phi, depth)
-            if sid is None:
-                raise Fail(f'no argument for {S.text(phi)}')
-            return sid
-        if k == 'true':
-            return b.emit(given, phi, 'compute')
-        if k == 'and':
-            x, y = self.prove(given, phi[1], depth+1), self.prove(given, phi[2], depth+1)
-            return b.emit(given, phi, 'and', [x, y])
-        if k == 'or':
-            for side, rule in ((phi[1], 'or_left'), (phi[2], 'or_right')):
-                mark = len(b.out)
+        if sub is None:
+            return None
+        # A hypothesis x = t: prove the statement with t in place of x (as a residue case does).
+        b = self.b
+        x, t = sub
+        moved = [g for g in b.subst_all(given, x, t) if g != ('eq', ())]
+        inner = self.prove(moved, S.subst(phi, x, t, b.meter), depth+1)
+        return b.emit(given, phi, 'substitute', [inner], {'var': x, 'term': T(t)})
+
+    def move_ge_direct(self, given, phi, depth):
+        return self.close_ge(given, S.thaw(phi[1]), extras=False)
+
+    def move_lemma(self, given, phi, depth):
+        if getattr(self, 'lemmas', None) is None or not self.lemmas.entries:
+            return None
+        signs, low, high = facts(given)
+        return self.by_lemma(given, S.thaw(phi[1]), signs)
+
+    def move_amgm(self, given, phi, depth):
+        if self.allocator is None:
+            return None
+        signs, low, high = facts(given)
+        return self.amgm(given, S.thaw(phi[1]), signs)
+
+    def move_eq_direct(self, given, phi, depth):
+        return self.close_atom(given, phi, cover=False)
+
+    move_ne_direct = move_eq_direct
+
+    def move_cover(self, given, phi, depth):
+        return self.by_cover(given, phi) if self.cover else None
+
+    def move_with_signs(self, given, phi, depth):
+        return self.with_signs(given, phi, depth)
+
+    def move_true(self, given, phi, depth):
+        return self.b.emit(given, phi, 'compute')
+
+    def move_and(self, given, phi, depth):
+        x, y = self.prove(given, phi[1], depth+1), self.prove(given, phi[2], depth+1)
+        return self.b.emit(given, phi, 'and', [x, y])
+
+    def move_or_left(self, given, phi, depth):
+        return self.b.emit(given, phi, 'or_left', [self.prove(given, phi[1], depth+1)])
+
+    def move_or_right(self, given, phi, depth):
+        return self.b.emit(given, phi, 'or_right', [self.prove(given, phi[2], depth+1)])
+
+    def move_intro(self, given, phi, depth):
+        inner = self.prove(given+[phi[1]], phi[2], depth+1)
+        return self.b.emit(given, phi, 'intro', [inner])
+
+    def move_refute(self, given, phi, depth):
+        return self.refute(given, phi[1], depth+1)
+
+    def move_division(self, given, phi, depth):
+        d = W.division(phi)
+        return self.division(given, phi, d, depth) if d is not None else None
+
+    def move_generalize(self, given, phi, depth):
+        x, lo, hi, body = phi[1:]
+        if any(x in S.free(g) for g in given):
+            raise Fail(f'{x} is not fresh')
+        inner = self.prove(given+S.bounds(x, lo, hi), body, depth+1)
+        return self.b.emit(given, phi, 'generalize', [inner])
+
+    def move_witness(self, given, phi, depth, sources=('solved', 'fit', 'library', 'polys')):
+        b = self.b
+        x, lo, hi, body = phi[1:]
+        for t in self.witness_terms(given, phi, tuple(sources)):
+            mark = len(b.out)
+            try:
+                inner = self.prove(given, S.subst(body, x, t, b.meter), depth+1)
+                ids = [self.prove(given, S.subst(bd, x, t, b.meter), depth+1) for bd in S.bounds(x, lo, hi)]
+                self.log.append(('witness', T(t)))
+                if getattr(self, 'library', None) is not None:
+                    predicted = self.library.predict(phi)
+                    if t in predicted:
+                        self.library.hits += 1
+                        self.log.append(('predicted', T(t)))
+                    self.library.record(phi, t)
+                return b.emit(given, phi, 'witness', [inner]+ids, {'term': T(t)})
+            except Fail:
+                del b.out[mark:]
+        return None
+
+    def move_residues(self, given, phi, depth, moduli=(2, 3, 4, 6), over='goal'):
+        """Split a variable by its residue: one of the goal's (over='goal'), or one that an equation hypothesis
+        mentions (over='hyps'; for a goal whose truth rests on the hypotheses)."""
+        if over == 'hyps':
+            names = sorted({x for g in given if g[0] == 'eq' for x in S.free(g)})
+            if not names:
+                return None
+            return self.split_residues(given, phi, depth, tuple(moduli), names=names)
+        return self.split_residues(given, phi, depth, tuple(moduli))
+
+    def move_sign_split(self, given, phi, depth, at=0):
+        """Cases x <= at - 1 and x >= at, on the first variable with an odd exponent (the kernel's split rule)."""
+        return self.split_at(given, phi, depth, at, odd_only=True)
+
+    def move_unit_split(self, given, phi, depth, at=1):
+        """Cases x <= at - 1 and x >= at, on the first variable of the goal."""
+        return self.split_at(given, phi, depth, at, odd_only=False)
+
+    # -- pool moves for hypotheses, bounded variables and contradictions (not in tactics.DEFAULT)
+
+    def move_contradiction(self, given, phi, depth):
+        """Any goal, when the hypotheses contradict each other: a closed false hypothesis, an equation whose
+        constant its other coefficients cannot divide, or two inequalities that sum to a negative constant."""
+        b = self.b
+        for i, g in enumerate(given):
+            if g[0] in S.ATOMS and not S.free(g):
                 try:
-                    return b.emit(given, phi, rule, [self.prove(given, side, depth+1)])
-                except Fail:
-                    del b.out[mark:]
-            raise Fail('neither side of a disjunction')
-        if k == 'implies':
-            inner = self.prove(given+[phi[1]], phi[2], depth+1)
-            return b.emit(given, phi, 'intro', [inner])
-        if k == 'not':
-            return self.refute(given, phi[1], depth+1)
-        if k == 'forall':
-            d = W.division(phi)
-            if d is not None:
-                return self.division(given, phi, d, depth)
-            x, lo, hi, body = phi[1:]
-            if any(x in S.free(g) for g in given):
-                raise Fail(f'{x} is not fresh')
-            inner = self.prove(given+S.bounds(x, lo, hi), body, depth+1)
-            return b.emit(given, phi, 'generalize', [inner])
-        if k == 'exists':
-            return self.exists(given, phi, depth)
-        raise Fail(f'no tactic for {k}')
+                    if not W.truth(g, {}):
+                        c = b.emit(given, ('not', g), 'compute')
+                        return b.emit(given, phi, 'absurd', [self.hyp(given, g), c])
+                except W.Unsupported:
+                    pass
+            if g[0] == 'eq':
+                q = S.thaw(g[1])
+                from math import gcd
+                rest = [int(c) for m, c in q.items() if m]
+                k = gcd(*rest) if rest else 0
+                if k >= 2 and int(q.get((), 0)) % k:
+                    ne = b.emit(given, S.atom('ne', q), 'congruence', use={'k': k})
+                    neg = b.emit(given, ('not', S.atom('eq', q)), 'negate', [ne])
+                    return b.emit(given, phi, 'absurd', [self.hyp(given, g), neg])
+        eqs = [(i, S.thaw(g[1])) for i, g in enumerate(given) if g[0] == 'eq']
+        for x in range(len(eqs)):
+            for y in range(x+1, len(eqs)):
+                for sgn in (1, -1):
+                    self.spend(1)
+                    i, p = eqs[x]
+                    j, q = eqs[y]
+                    d = S.add(p, q, -sgn)
+                    from math import gcd
+                    rest = [int(c) for m, c in d.items() if m and c.denominator == 1]
+                    if len(rest) != len([m for m in d if m]):
+                        continue
+                    k = gcd(*rest) if rest else 0
+                    c0 = d.get((), Fraction(0))
+                    if (k >= 2 and c0.denominator == 1 and int(c0) % k) or (not rest and c0):
+                        e = S.atom('eq', d)
+                        lam = '1' if S.thaw(e[1]) == d else '-1'
+                        mi, mj = (lam, str(-sgn*int(lam)))
+                        eid = b.emit(given, e, 'combine', use={'eq': [[f'h{i}', mi], [f'h{j}', mj]]})
+                        if not rest:
+                            c = b.emit(given, ('not', e), 'compute')
+                            return b.emit(given, phi, 'absurd', [eid, c])
+                        ne = b.emit(given, S.atom('ne', d), 'congruence', use={'k': k})
+                        neg = b.emit(given, ('not', e), 'negate', [ne])
+                        return b.emit(given, phi, 'absurd', [eid, neg])
+        ges = [(i, S.thaw(g[1])) for i, g in enumerate(given) if g[0] == 'ge']
+        for x in range(len(ges)):
+            for y in range(x, len(ges)):
+                self.spend(1)
+                i, p = ges[x]
+                j, q = ges[y]
+                tot = S.add(p, q)
+                if not set(tot) - {()} and tot.get((), 0) < 0:
+                    use = [[f'h{i}', str(-1/tot[()])], [f'h{j}', str(-1/tot[()])]] if i != j else \
+                        [[f'h{i}', str(-2/tot[()])]]
+                    f = b.emit(given, ('false',), 'combine', use={'ge': use})
+                    return b.emit(given, phi, 'absurd', [f, f])
+        return None
+
+    def hyp(self, given, g):
+        return self.b.emit(given, g, 'hyp')
+
+    def move_enumerate(self, given, phi, depth, width=12):
+        """A free variable of the goal bounded by constants in the hypotheses, at most width values: one case per
+        value, x = v, made by splits; in each the goal is proved with x = v (substitution does the rest)."""
+        if depth > self.max_depth-2:
+            return None
+        signs, low, high = facts(given)
+        for x in sorted(S.free(phi)):
+            if x in low and x in high:
+                lo, hi = -(-low[x]//1), high[x]//1
+                lo, hi = int(lo), int(hi)
+                if lo <= hi and hi-lo+1 <= width:
+                    # integer bounds x >= lo and lo... first, by division where a hypothesis has a coefficient
+                    derived = [self.bound(given, x, lo, 1), self.bound(given, x, hi, -1)]
+                    return self.with_facts(given, phi, [d for d in derived if d is not None],
+                                           lambda G: self.cases(G, phi, depth, x, lo, hi))
+        return None
+
+    def bound(self, given, x, v, sign):
+        """(fact, maker) for x >= v (sign 1) or x <= v (sign -1) when no hypothesis says it so: from a
+        hypothesis a*x + c >= 0 by the kernel's divide rule. None when a hypothesis already says it."""
+        X = S.var(x)
+        want = S.atom('ge', S.add(X, S.const(v), -1) if sign == 1 else S.add(S.const(v), X, -1))
+        if want in given:
+            return None
+        for i, g in enumerate(given):
+            if g[0] != 'ge':
+                continue
+            p = S.thaw(g[1])
+            a = p.get(((x, 1),))
+            if a is None or set(p) - {(), ((x, 1),)} or (a > 0) != (sign == 1):
+                continue
+            k = int(abs(a))
+            if a.denominator != 1 or k < 1:
+                continue
+            c = p.get((), Fraction(0))
+            if c.denominator != 1:
+                continue
+            got = S.atom('ge', {**({((x, 1),): Fraction(sign)}), **({(): Fraction(c.numerator//k)} if c.numerator//k else {})})
+            if got != want:
+                continue
+            return want, (lambda G, i=i, k=k, g=g: self.b.emit(G, want, 'divide', [self.hyp(G, g)], {'k': k}))
+        return None
+
+    def with_facts(self, given, phi, derived, inner):
+        """given |- phi from facts proved first (each with lemma), then inner(given + facts)."""
+        if not derived:
+            return inner(given)
+        (f, make), rest = derived[0], derived[1:]
+        fid = make(given)
+        sid = self.with_facts(given+[f], phi, rest, inner)
+        return self.b.emit(given, phi, 'lemma', [fid, sid])
+
+    def cases(self, given, phi, depth, x, v, hi):
+        """given (with v <= x <= hi among its bounds) |- phi, one case per value."""
+        b = self.b
+        X = S.var(x)
+        low = S.atom('ge', S.add(S.const(v), X, -1))           # x <= v
+        high = S.atom('ge', S.add(X, S.const(v+1), -1))       # x >= v + 1
+        G1 = given+[low]
+        ge_v = next((g for g in given if g == S.atom('ge', S.add(X, S.const(v), -1))), None)
+        lo_id = self.hyp(G1, low)
+        if ge_v is None:
+            # x >= v follows from the bounds: x >= lo with lo >= v... only the first case has it as a hypothesis
+            ge_v = S.atom('ge', S.add(X, S.const(v), -1))
+            ge_id = self.close_ge(G1, S.add(X, S.const(v), -1), extras=False)
+            if ge_id is None:
+                raise Fail('enumerate: lower bound not shown')
+        else:
+            ge_id = self.hyp(G1, ge_v)
+        eq = S.atom('eq', S.add(X, S.const(v), -1))
+        e = b.emit(G1, eq, 'equal', [ge_id, lo_id]) if S.thaw(eq[1]) == S.add(X, S.const(v), -1) else \
+            b.emit(G1, eq, 'equal', [lo_id, ge_id])
+        inner = self.prove(G1+[eq], phi, depth+1)
+        a = b.emit(G1, phi, 'lemma', [e, inner])
+        if v >= hi:
+            # x >= hi + 1 contradicts x <= hi
+            G2 = given+[high]
+            c = self.move_contradiction(G2, phi, depth)
+            if c is None:
+                raise Fail('enumerate: no contradiction above the range')
+        else:
+            c = self.cases(given+[high], phi, depth, x, v+1, hi)
+        return b.emit(given, phi, 'split', [a, c], {'poly': x, 'at': v})
+
+    def move_decide(self, given, phi, depth):
+        """not H or C, by cases on H: each atom of H is decided by splits; where one fails, not H follows (assume H
+        and reach a contradiction); where all hold, C is proved with them. A conjunct of H that is a remainder
+        statement (for all q, r in 0..k-1: p = k*q + r implies A) is decided by splitting p by its residue mod k."""
+        if phi[0] != 'or' or phi[1][0] != 'not' or depth > self.max_depth-2:
+            return None
+        H, C = phi[1][1], phi[2]
+        parts = conjuncts(H)
+        if not all(g[0] in S.ATOMS or remainder(g) is not None for g in parts):
+            return None
+        return self.decide(given, phi, H, parts, 0, depth)
+
+    def refute_H(self, given, phi, H, j, contra):
+        """given |- phi (= not H or C) from: assuming H, conjunct j of H and the facts in contra give false."""
+        b = self.b
+        G = given+[H]
+        hid = self.hyp(G, H)
+        cur, f = hid, H
+        while f[0] == 'and':                      # down to the j-th conjunct, as conjuncts() counts them
+            left = len(conjuncts(f[1]))
+            if j < left:
+                cur, f = b.emit(G, f[1], 'and_left', [cur]), f[1]
+            else:
+                cur, f, j = b.emit(G, f[2], 'and_right', [cur]), f[2], j-left
+        false = contra(G, cur, f)
+        nh = b.emit(given, ('not', H), 'not_intro', [false])
+        return b.emit(given, phi, 'or_left', [nh])
+
+    def decide(self, given, phi, H, parts, j, depth):
+        b = self.b
+        if j == len(parts):
+            return b.emit(given, phi, 'or_right', [self.prove(given, phi[2], depth+1)])
+        a = parts[j]
+        rem = remainder(a)
+        if rem is not None:
+            return self.decide_remainder(given, phi, H, parts, j, depth, rem)
+        p = S.thaw(a[1])
+        P_ = S.show_poly(p)
+
+        def false_ge(G, cid, f, neg):
+            # f is p >= 0 (cid), neg is -1 - p >= 0 (a hypothesis): their sum is -1 >= 0
+            return b.emit(G, ('false',), 'combine', [cid], {'ge': [[cid, '1'], [f'h{G.index(neg)}', '1']]})
+        if a[0] == 'ge':
+            neg = S.atom('ge', S.add(S.const(-1), p, -1))
+            x = self.refute_H(given+[neg], phi, H, j, lambda G, cid, f: false_ge(G, cid, f, neg))
+            y = self.decide(given+[a], phi, H, parts, j+1, depth)
+            return b.emit(given, phi, 'split', [x, y], {'poly': P_, 'at': -1})
+        # eq and ne: p <= -1, p = 0 (from p >= 0 and p <= 0), p >= 1
+        lowa = S.atom('ge', S.add(S.const(-1), p, -1))
+        mida = [S.atom('ge', p), S.atom('ge', {m: -c for m, c in p.items()})]
+        higha = S.atom('ge', S.add(p, S.const(1), -1))
+        eq, ne = S.atom('eq', p), S.atom('ne', p)
+
+        def with_fact(G, fact_id, fact, rest):
+            inner = rest(G+[fact])
+            return b.emit(G, phi, 'lemma', [fact_id, inner])
+
+        def eq_from(G):
+            u = self.hyp(G, mida[0])
+            v = self.hyp(G, mida[1])
+            return b.emit(G, eq, 'equal', [u, v]) if S.thaw(eq[1]) == p else b.emit(G, eq, 'equal', [v, u])
+
+        def contra_eq_side(G, cid, f, side):
+            # f is p = 0, side is -1 - p >= 0 or p - 1 >= 0
+            sign = '1' if side is lowa else '-1'
+            st = S.thaw(f[1])
+            mult = sign if st == p else ('-1' if sign == '1' else '1')
+            return b.emit(G, ('false',), 'combine', [cid], {'ge': [[f'h{G.index(side)}', '1']], 'eq': [[cid, mult]]})
+
+        def contra_ne(G, cid, f, eqid):
+            neg = b.emit(G, ('not', eq), 'negate', [cid])
+            return b.emit(G, ('false',), 'absurd', [eqid, neg])
+        if a[0] == 'eq':
+            G0 = given+[lowa]
+            x0 = self.refute_H(G0, phi, H, j, lambda G, cid, f: contra_eq_side(G, cid, f, lowa))
+            G1 = given+[mida[0]]
+            G11 = G1+[mida[1]]
+            e = eq_from(G11)
+            x1 = with_fact(G11, e, eq, lambda G: self.decide(G, phi, H, parts, j+1, depth))
+            G12 = G1+[higha]
+            x2 = self.refute_H(G12, phi, H, j, lambda G, cid, f: contra_eq_side(G, cid, f, higha))
+            inner = b.emit(G1, phi, 'split', [x1, x2], {'poly': P_, 'at': 0})
+            return b.emit(given, phi, 'split', [x0, inner], {'poly': P_, 'at': -1})
+        # ne
+        G0 = given+[lowa]
+        n0 = b.emit(G0, ne, 'apart', [self.hyp(G0, lowa)])
+        x0 = with_fact(G0, n0, ne, lambda G: self.decide(G, phi, H, parts, j+1, depth))
+        G1 = given+[mida[0]]
+        G11 = G1+[mida[1]]
+        e = eq_from(G11)
+        x1 = self.refute_H(G11, phi, H, j, lambda G, cid, f: contra_ne(G, cid, f, self.reuse(G, e, eq)))
+        G12 = G1+[higha]
+        n2 = b.emit(G12, ne, 'apart', [self.hyp(G12, higha)])
+        x2 = with_fact(G12, n2, ne, lambda G: self.decide(G, phi, H, parts, j+1, depth))
+        inner = b.emit(G1, phi, 'split', [x1, x2], {'poly': P_, 'at': 0})
+        return b.emit(given, phi, 'split', [x0, inner], {'poly': P_, 'at': -1})
+
+    def reuse(self, G, sid, f):
+        """A step id for f under G: sid when its hypotheses are among G (steps can be used under more)."""
+        return sid
+
+    def decide_remainder(self, given, phi, H, parts, j, depth, rem):
+        """Conjunct j of H is: for all q, r in 0..k-1: p = k*q + r implies A. Split p by its residue mod k, p = k*Q
+        + r; at q = Q and that r, the conjunct gives A with r a number."""
+        b = self.b
+        q, r, p, k, A = rem
+        Qn = b.fresh('q')
+        Q = S.var(Qn)
+        cases = []
+        for rv in range(k):
+            e = S.atom('eq', S.add(S.add(p, {((Qn, 1),): Fraction(k)}, -1), S.const(rv), -1))
+            G = given+[e]
+            Av = S.subst(S.subst(A, r, S.const(rv), b.meter), q, Q, b.meter)
+
+            def chain(Gh, cid, f, rv=rv, e=e, Av=Av):
+                """From the conjunct (cid): instances at Q and rv, applied to e, give Av."""
+                i1 = b.emit(Gh, S.subst(f[4], q, Q, b.meter), 'instance', [cid], {'term': Qn})
+                g = S.subst(f[4], q, Q, b.meter)
+                bounds = [b.emit(Gh, S.subst(bd, g[1], S.const(rv), b.meter), 'compute')
+                          for bd in S.bounds(g[1], g[2], g[3])]
+                body = S.subst(g[4], g[1], S.const(rv), b.meter)
+                i2 = b.emit(Gh, body, 'instance', [i1]+bounds, {'term': str(rv)})
+                ehyp = self.hyp(Gh, e) if body[1] == e else None
+                if body[0] != 'implies' or body[1] != e:
+                    raise Fail('remainder conjunct of another form')
+                return b.emit(Gh, body[2], 'apply', [i2, ehyp])
+            closed = not S.free(Av) and Av[0] in S.ATOMS
+            if closed and not W.truth(Av, {}):
+                def contra(Gh, cid, f, chain=chain, Av=Av):
+                    got = chain(Gh, cid, f)
+                    c = b.emit(Gh, ('not', Av), 'compute')
+                    return b.emit(Gh, ('false',), 'absurd', [got, c])
+                cases.append(self.refute_H(G, phi, H, j, contra))
+            elif closed:
+                cases.append(self.decide(G, phi, H, parts, j+1, depth))
+            else:
+                raise Fail('remainder conjunct does not close at a residue')
+        return b.emit(given, phi, 'residues', cases, {'poly': S.show_poly(p), 'k': k, 'name': Qn})
+
+    def split_at(self, given, phi, depth, at, odd_only):
+        if phi[0] not in S.ATOMS or depth > self.max_depth-2:
+            return None
+        p = S.thaw(phi[1])
+        names = sorted(S.variables(p))
+        if odd_only:
+            names = [x for x in names if any(dict(m).get(x, 0) % 2 for m in p)]
+        signs, low, high = facts(given)
+        for x in names:
+            if x in low and low[x] >= at or x in high and high[x] <= at-1:
+                continue                          # already on one side
+            lowh = S.atom('ge', S.add(S.const(at-1), S.var(x), -1))
+            highh = S.atom('ge', S.add(S.var(x), S.const(at), -1))
+            a = self.prove(given+[lowh], phi, depth+2)
+            c = self.prove(given+[highh], phi, depth+2)
+            return self.b.emit(given, phi, 'split', [a, c], {'poly': x, 'at': at-1})
+        return None
 
     def with_signs(self, given, phi, depth):
         """Add x >= 0 lemmas for variables bounded below by a constant >= 0, then try the atom again."""
@@ -585,13 +1001,15 @@ class Prover:
                         if count >= limit:
                             return
 
-    def witness_terms(self, given, phi):
+    def witness_terms(self, given, phi, sources=('solved', 'fit', 'library', 'polys')):
+        """Candidate witnesses, from each source in order: 'solved' (read off an equation), 'fit' (fitted to small
+        cases), 'library' (learned templates) and 'polys' (small polynomials that pass samples and the grid)."""
         x, lo, hi, body = phi[1:]
         names = sorted(S.free(phi))
         found = []
         library = getattr(self, 'library', None)
         t, den = self.solved(body, x)
-        if t is not None and t not in found:
+        if t is not None and t not in found and 'solved' in sources and sources[0] == 'solved':
             found.append(t)
         pts = self.samples(given, names, spread=4)
         data = []
@@ -602,19 +1020,30 @@ class Prover:
                 break
             data.append((env, vals))
         self.spend(1+len(pts)*20)
-        if data:
-            if all(d[1][0] == data[0][1][0] for d in data):
-                found.append(S.const(data[0][1][0]))
-            for degree in (1, 2, 3):
-                cand = self.fit(names, data, degree)
-                if cand is not None and cand not in found:
-                    found.append(cand)
-        # The library's predictions come after the prover's own data fit, which finds the smallest witnesses, so
-        # what it records stays canonical; they come before the costly enumeration.
-        if library is not None:
-            found += [t_ for t_ in library.predict(phi) if t_ not in found]
-        # Small polynomials that work at every sample point and then on the grid.
-        grid = self.grid(given, names)
+        grid = None
+        for source in sources:
+            if source == 'solved' and t is not None and t not in found:
+                found.append(t)
+            elif source == 'fit' and data:
+                if all(d[1][0] == data[0][1][0] for d in data):
+                    found.append(S.const(data[0][1][0]))
+                for degree in (1, 2, 3):
+                    cand = self.fit(names, data, degree)
+                    if cand is not None and cand not in found:
+                        found.append(cand)
+            elif source == 'library' and library is not None:
+                # The library's predictions come after the prover's own data fit, which finds the smallest
+                # witnesses, so what it records stays canonical; they come before the costly enumeration.
+                found += [t_ for t_ in library.predict(phi) if t_ not in found]
+            elif source == 'polys':
+                grid = self.grid(given, names)
+                self.polys(found, names, pts, grid, x, body)
+        if grid is None:
+            grid = self.grid(given, names)
+        return self.refine(found, grid, data, names, x, lo, hi, body)
+
+    def polys(self, found, names, pts, grid, x, body):
+        """Small polynomials that work at every sample point and then on the grid, added to found."""
         if pts:
             kept = 0
             for cand in self.small_polys(names):
@@ -633,6 +1062,8 @@ class Prover:
                             self.log.append(('refuted witness', T(cand)))
                 except W.Unsupported:
                     break
+
+    def refine(self, found, grid, data, names, x, lo, hi, body):
         # Check each candidate on the grid; a failure is a counterexample that refits it.
         good = []
         avoid = getattr(self, 'avoid', set())
@@ -658,30 +1089,10 @@ class Prover:
                     break
         return good
 
-    def exists(self, given, phi, depth):
-        b = self.b
-        x, lo, hi, body = phi[1:]
-        for t in self.witness_terms(given, phi):
-            mark = len(b.out)
-            try:
-                inner = self.prove(given, S.subst(body, x, t, b.meter), depth+1)
-                ids = [self.prove(given, S.subst(bd, x, t, b.meter), depth+1) for bd in S.bounds(x, lo, hi)]
-                self.log.append(('witness', T(t)))
-                if getattr(self, 'library', None) is not None:
-                    predicted = self.library.predict(phi)
-                    if t in predicted:
-                        self.library.hits += 1
-                        self.log.append(('predicted', T(t)))
-                    self.library.record(phi, t)
-                return b.emit(given, phi, 'witness', [inner]+ids, {'term': T(t)})
-            except Fail:
-                del b.out[mark:]
-        return self.split_residues(given, phi, depth)
-
-    def split_residues(self, given, phi, depth, moduli=(2, 3, 4, 6)):
+    def split_residues(self, given, phi, depth, moduli=(2, 3, 4, 6), names=None):
         """No single polynomial witness: split a free variable by its residue and look in each case. When an equation
         fixes the witness up to a denominator c, residues mod c come first."""
-        names = sorted(S.free(phi))
+        names = sorted(S.free(phi)) if names is None else names
         if phi[0] == 'exists':
             _, den = self.solved(phi[4], phi[1])
             if den and den >= 2:
@@ -812,6 +1223,31 @@ def substitution(given, phi):
     return None
 
 
+def remainder(g):
+    """(q, r, p, k, A) when g is: for all q, for all r in 0..k-1: p = k*q + r implies A (as % and // translate),
+    else None."""
+    if g[0] != 'forall' or g[2] is not None or g[3] is not None or g[4][0] != 'forall':
+        return None
+    q, inner = g[1], g[4]
+    r, lo, hi, body = inner[1:]
+    if lo != S.frozen(S.const(0)) or hi is None or body[0] != 'implies' or body[1][0] != 'eq':
+        return None
+    hv = S.thaw(hi)
+    if set(hv) - {()}:
+        return None
+    k = int(hv.get((), 0))+1
+    e = S.thaw(body[1][1])
+    # e is p - k*q - r, up to sign
+    for sign in (1, -1):
+        cand = {m: sign*c for m, c in e.items()}
+        if cand.get(((q, 1),)) == -k and cand.get(((r, 1),)) == -1:
+            p = {m: c for m, c in cand.items() if m not in (((q, 1),), ((r, 1),))}
+            if q in S.variables(p) or r in S.variables(p):
+                return None
+            return q, r, p, k, body[2]
+    return None
+
+
 def conjuncts(f):
     return conjuncts(f[1])+conjuncts(f[2]) if f[0] == 'and' else [f]
 
@@ -927,21 +1363,29 @@ def to_term(f):
     return None
 
 
-def prove_claim(term, params=None, allocator=None, work=10**6, seed=0, library=None, lemmas=None):
+def prove_claim(term, params=None, allocator=None, work=10**6, seed=0, library=None, lemmas=None, program=None):
     """(proof, value, log) for a claim, trying the claim and then its negation; (None, None, log) if neither."""
     goal = S.translate(term, params or {})
     if goal is None:
         return None, None, [('fail', 'outside the step language')]
+    failed, used = {}, {}
+
+    def stats(p):
+        for d, e in ((failed, p.failed), (used, p.used)):
+            for k, v in e.items():
+                d[k] = d.get(k, 0)+v
+        return ('stats', dict(failed=dict(failed), used=dict(used)))
     for target, value in ((goal, True), (('not', goal), False)):
-        p = Prover(allocator=allocator, rng=random.Random(seed), work=work)
+        p = Prover(allocator=allocator, rng=random.Random(seed), work=work, program=program)
         p.library = library
         p.lemmas = lemmas
         try:
             p.prove([], target)
+            p.log.append(stats(p))                       # before the last entry, which callers read
             p.log.append(('work', work-p.work))
             return dict(kind=S.KIND, steps=p.b.out), value, p.log
         except Fail as e:
-            last = p.log+[('fail', str(e))]
+            last = p.log+[stats(p), ('fail', str(e))]
     return None, None, last
 
 
@@ -1009,13 +1453,22 @@ def route(ctx, cap):
             return dict(status='candidate', answer=got['value'], kind='computed', paid=min(paid, cap),
                         evidence=dict(certificate=got['proof'], proof_steps=len(got['proof']['steps']),
                                       replay=replayed, witnesses=learned[:40], predicted=0))
+    # The tactic program the engine has learned (learn.py), and a candidate change on trial, if any.
+    methods = campaign.state.get('prover', {}).get('methods') if campaign is not None else None
+    program = methods['program'] if methods else None
+    candidate = methods.get('candidate') if methods else None
+    trying = candidate is not None and boundary is not None and hasattr(boundary, 'check')
+    full = cap
+    if trying:
+        cap = cap-cap//4                          # a quarter is kept for the candidate's attempt
+    failed_kinds = {}
     for attempt in range(ATTEMPTS):
         left = cap-paid
         if left <= 0:
             break
         found = None
         for target, value in ((goal, True), (('not', goal), False)):
-            p = Prover(allocator=alloc, rng=random.Random(attempt), work=left)
+            p = Prover(allocator=alloc, rng=random.Random(attempt), work=left, program=program)
             p.avoid = avoid
             p.library = library
             p.lemmas = lemmas
@@ -1028,6 +1481,8 @@ def route(ctx, cap):
             finally:
                 paid += left-max(p.work, 0)
                 left = cap-paid
+                for k, v in p.failed.items():
+                    failed_kinds[k] = failed_kinds.get(k, 0)+v
             if left <= 0:
                 break
         if found is None:
@@ -1040,18 +1495,66 @@ def route(ctx, cap):
         reply = boundary.check(proof)
         if reply.get('ok'):
             learned = library.records() if library is not None else []
-            return dict(status='candidate', answer=value, kind='computed', paid=min(paid, cap),
+            trial = try_candidate(candidate, goal, full, paid, boundary, alloc, library, lemmas, True, paid,
+                                  failed_kinds) if trying else dict(failed=failed_kinds)
+            return dict(status='candidate', answer=value, kind='computed', paid=min(paid+trial.get('paid', 0), full),
                         evidence=dict(certificate=proof, proof_steps=len(proof['steps']), log=p.log[:20],
                                       reports=reports, witnesses=learned[:40], replay=replayed,
                                       lemmas_used=sorted({d for k, d in p.log if k == 'lemma'}),
-                                      predicted=sum(k == 'predicted' for k, _ in p.log)))
+                                      predicted=sum(k == 'predicted' for k, _ in p.log),
+                                      methods_trial={k: v for k, v in trial.items() if k != 'proof'}))
         reports.append({k: reply.get(k) for k in ('step', 'rule', 'why', 'witness')})
         failed = next((st for st in proof['steps'] if st['id'] == reply.get('step')), None)
         if failed and failed.get('by') == 'witness':
             avoid.add(failed['use']['term'])
         if reply.get('status') == 'refused':
             break
-    return dict(status='no_candidate', reason='no checked proof', paid=min(paid, cap), evidence=dict(reports=reports))
+    trial = try_candidate(candidate, goal, full, paid, boundary, alloc, library, lemmas, False, paid, failed_kinds) \
+        if trying else dict(failed=failed_kinds)
+    if trial.get('proof') is not None:
+        # The current program found nothing checked; the candidate's checked proof is the answer.
+        proof, value = trial['proof'], trial['value']
+        return dict(status='candidate', answer=value, kind='computed', paid=min(paid+trial['paid'], full),
+                    evidence=dict(certificate=proof, proof_steps=len(proof['steps']), reports=reports,
+                                  replay=replayed, methods_trial={k: v for k, v in trial.items() if k != 'proof'}))
+    return dict(status='no_candidate', reason='no checked proof', paid=min(paid+trial.get('paid', 0), full),
+                evidence=dict(reports=reports, methods_trial={k: v for k, v in trial.items() if k != 'proof'}))
+
+
+def try_candidate(candidate, goal, full, paid, boundary, alloc, library, lemmas, current_ok, current_work,
+                  failed_kinds):
+    """One attempt with the candidate program, in the quarter of the budget kept for it, its proof checked by the
+    boundary. The result says whether it was proved, at what work, and whether the comparison with the current
+    program is conclusive: a loss counts only when the current program needed no more than the candidate had."""
+    budget = max(0, min(full-paid, full//4))
+    out = dict(failed=failed_kinds, current=dict(ok=current_ok, work=current_work), paid=0, proof=None)
+    if budget <= 0:
+        out['candidate'] = dict(ok=False, work=0, conclusive=False)
+        return out
+    got = None
+    used = 0
+    for target, value in ((goal, True), (('not', goal), False)):
+        p = Prover(allocator=alloc, rng=random.Random(0), work=budget-used, program=candidate['program'])
+        p.library, p.lemmas = library, lemmas
+        try:
+            p.prove([], target)
+            got = (dict(kind=S.KIND, steps=p.b.out), value)
+            used += (budget-used)-max(p.work, 0)
+            break
+        except Fail:
+            used += (budget-used)-max(p.work, 0)
+        if used >= budget:
+            break
+    ok = False
+    if got is not None:
+        used += 1+len(got[0]['steps'])
+        reply = boundary.check(got[0])
+        ok = bool(reply.get('ok'))
+        if ok and not current_ok:
+            out['proof'], out['value'] = got
+    out['paid'] = used
+    out['candidate'] = dict(ok=ok, work=used, conclusive=ok or (current_ok and current_work <= budget))
+    return out
 
 
 # ---------------------------------------------------------------- learned witness templates

@@ -128,6 +128,14 @@ lemmas, so a failed proof still returns what it established.
    lemmas (`prover.lemmas`), and with lemmas the prover route also follows the other routes on claims a cover can
    state. Frozen run on 39 claims of shapes not in training: 37 verified against 27 for search, and 39 when test
    proofs are harvested too ([results](../harness/bench/RESULTS_LEMMAS.md)).
-10. Next: lemmas beyond inequalities (equations, divisibility, there-exists statements); a library that orders and
-    prunes lemmas by use; and fewer boundary checks for templates, through an engine-side estimate of which steps
-    will fail.
+10. **Done:** methods as data. The prover's strategy is a tactic program ([`engine/tactics.py`](../engine/tactics.py));
+    the hand-written prover is the default program and reproduces every earlier frozen result. New primitives for
+    hypotheses, bounded variables and contradictions sit in a pool the default does not use. A learner
+    ([`engine/learn.py`](../engine/learn.py)) changes programs under a keep-only-if-better rule, steered by where
+    proofs fail. The proposer of changes is itself data, judged by the same rule. On 34 outside problems (miniF2F's
+    test split, translated by [`harness/outside/minif2f.py`](../harness/outside/minif2f.py)), the learned program
+    verified 18 against 13 for the default; my hand placement verified 20, and the meta level added nothing
+    ([results](../harness/bench/RESULTS_METHODS.md)). In the hub the program learns online: a candidate change is
+    tried beside the current program on each claim and promoted after two wins with no loss.
+11. Next: a proposer that connects the moves that succeed to the goals that fail; composite moves named from proofs;
+    moves built by the engine from kernel rules; lemmas beyond inequalities.

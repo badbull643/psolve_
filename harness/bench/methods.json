@@ -1,0 +1,3540 @@
+{
+ "seed": 2570708617591242461,
+ "freeze": "081fad8625f6164f49e98327f98874d9246c9d2e1bc539def618cbc0971b0718",
+ "budget": 50000,
+ "seconds": 3.0,
+ "rounds": 40,
+ "meta": {
+  "variants": 4,
+  "rounds": 12
+ },
+ "sizes": {
+  "train": 38,
+  "valid": 14,
+  "test_outside": 34,
+  "test_families": 11
+ },
+ "arms": {
+  "default": {
+   "program": {
+    "pre": [
+     {
+      "move": "closed",
+      "commit": true
+     },
+     {
+      "move": "substitute_eq",
+      "commit": true
+     }
+    ],
+    "ge": [
+     {
+      "move": "ge_direct"
+     },
+     {
+      "move": "lemma"
+     },
+     {
+      "move": "amgm"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "eq": [
+     {
+      "move": "eq_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "ne": [
+     {
+      "move": "ne_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "true": [
+     {
+      "move": "true"
+     }
+    ],
+    "and": [
+     {
+      "move": "and",
+      "commit": true
+     }
+    ],
+    "or": [
+     {
+      "move": "or_left"
+     },
+     {
+      "move": "or_right"
+     }
+    ],
+    "implies": [
+     {
+      "move": "intro",
+      "commit": true
+     }
+    ],
+    "not": [
+     {
+      "move": "refute",
+      "commit": true
+     }
+    ],
+    "forall": [
+     {
+      "move": "division",
+      "commit": true
+     },
+     {
+      "move": "generalize",
+      "commit": true
+     }
+    ],
+    "exists": [
+     {
+      "move": "witness",
+      "params": {
+       "sources": [
+        "solved",
+        "fit",
+        "library",
+        "polys"
+       ]
+      }
+     },
+     {
+      "move": "residues",
+      "commit": true,
+      "params": {
+       "moduli": [
+        2,
+        3,
+        4,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   "outside": {
+    "solved": 13,
+    "of": 34,
+    "work": 1065187,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "numbertheory_4x3m7y3neq2003",
+      "verified": true,
+      "work": 14571
+     },
+     {
+      "name": "mathd_numbertheory_1124",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_299",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "numbertheory_x5neqy2p4",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_559",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_345",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_765",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "aime_1987_p5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_293",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_207",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "mathd_numbertheory_342",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_247",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_314",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12b_2002_p7",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2000_p12",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_34",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_99",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12a_2002_p6",
+      "verified": true,
+      "work": 597
+     },
+     {
+      "name": "mathd_numbertheory_551",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_algebra_304",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12_2000_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_254",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_85",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12b_2002_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_517",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_66",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_235",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_234",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_541",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_296",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_185",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_582",
+      "verified": false,
+      "work": 50000
+     }
+    ]
+   },
+   "families": {
+    "solved": 8,
+    "of": 11,
+    "work": 208688,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 13695
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 7621
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 7707
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 12109
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6383
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4890
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 6274
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     }
+    ]
+   },
+   "train": {
+    "solved": 22,
+    "of": 38,
+    "work": 948436,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "amc12a_2015_p10",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_33",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_48",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod4in01d",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_132",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "induction_divisibility_3divnto3m2n",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_200",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_335",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_102",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_81",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_640",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "aime_1991_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2001_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_284",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod3in01d",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_136",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_458",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_269",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_101",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_370",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_30",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_961",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_92",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_412",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 19886
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6219
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 9157
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 34320
+     },
+     {
+      "name": "sextic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 19170
+     },
+     {
+      "name": "signed_sum",
+      "verified": true,
+      "work": 13780
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 30065
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 5896
+     }
+    ]
+   },
+   "valid": {
+    "solved": 11,
+    "of": 14,
+    "work": 206093,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 9837
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6221
+     },
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 13586
+     },
+     {
+      "name": "quartic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4118
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     }
+    ]
+   }
+  },
+  "hand": {
+   "program": {
+    "pre": [
+     {
+      "move": "contradiction"
+     },
+     {
+      "move": "residues",
+      "params": {
+       "moduli": [
+        2,
+        3,
+        4
+       ],
+       "over": "hyps"
+      },
+      "when": {
+       "closed": true
+      }
+     },
+     {
+      "move": "closed",
+      "commit": true
+     },
+     {
+      "move": "substitute_eq",
+      "commit": true
+     }
+    ],
+    "ge": [
+     {
+      "move": "enumerate"
+     },
+     {
+      "move": "ge_direct"
+     },
+     {
+      "move": "lemma"
+     },
+     {
+      "move": "amgm"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "eq": [
+     {
+      "move": "enumerate"
+     },
+     {
+      "move": "eq_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "ne": [
+     {
+      "move": "enumerate"
+     },
+     {
+      "move": "ne_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "true": [
+     {
+      "move": "true"
+     }
+    ],
+    "and": [
+     {
+      "move": "and",
+      "commit": true
+     }
+    ],
+    "or": [
+     {
+      "move": "decide"
+     },
+     {
+      "move": "enumerate"
+     },
+     {
+      "move": "or_left"
+     },
+     {
+      "move": "or_right"
+     }
+    ],
+    "implies": [
+     {
+      "move": "intro",
+      "commit": true
+     }
+    ],
+    "not": [
+     {
+      "move": "refute",
+      "commit": true
+     }
+    ],
+    "forall": [
+     {
+      "move": "division",
+      "commit": true
+     },
+     {
+      "move": "generalize",
+      "commit": true
+     }
+    ],
+    "exists": [
+     {
+      "move": "witness",
+      "params": {
+       "sources": [
+        "solved",
+        "fit",
+        "library",
+        "polys"
+       ]
+      }
+     },
+     {
+      "move": "residues",
+      "commit": true,
+      "params": {
+       "moduli": [
+        2,
+        3,
+        4,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   "outside": {
+    "solved": 20,
+    "of": 34,
+    "work": 734413,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "numbertheory_4x3m7y3neq2003",
+      "verified": true,
+      "work": 14571
+     },
+     {
+      "name": "mathd_numbertheory_1124",
+      "verified": true,
+      "work": 57
+     },
+     {
+      "name": "mathd_numbertheory_299",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "numbertheory_x5neqy2p4",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_559",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_345",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_765",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "aime_1987_p5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_293",
+      "verified": true,
+      "work": 171
+     },
+     {
+      "name": "mathd_numbertheory_5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_207",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "mathd_numbertheory_342",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_247",
+      "verified": true,
+      "work": 3
+     },
+     {
+      "name": "mathd_numbertheory_314",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12b_2002_p7",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2000_p12",
+      "verified": true,
+      "work": 18974
+     },
+     {
+      "name": "mathd_numbertheory_34",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_99",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12a_2002_p6",
+      "verified": true,
+      "work": 584
+     },
+     {
+      "name": "mathd_numbertheory_551",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_algebra_304",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12_2000_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_254",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_85",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12b_2002_p2",
+      "verified": true,
+      "work": 10
+     },
+     {
+      "name": "mathd_numbertheory_517",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_66",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_235",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_234",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_541",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_296",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_185",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "mathd_numbertheory_582",
+      "verified": true,
+      "work": 15
+     }
+    ]
+   },
+   "families": {
+    "solved": 8,
+    "of": 11,
+    "work": 208688,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 13695
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 7621
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 7707
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 12109
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6383
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4890
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 6274
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     }
+    ]
+   },
+   "train": {
+    "solved": 28,
+    "of": 38,
+    "work": 648765,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "amc12a_2015_p10",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_33",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_48",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod4in01d",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_132",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "induction_divisibility_3divnto3m2n",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_200",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_335",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "mathd_numbertheory_102",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_81",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_640",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "aime_1991_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2001_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_284",
+      "verified": true,
+      "work": 201
+     },
+     {
+      "name": "numbertheory_sqmod3in01d",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_136",
+      "verified": true,
+      "work": 76
+     },
+     {
+      "name": "mathd_numbertheory_458",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "mathd_numbertheory_269",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_101",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_370",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "mathd_numbertheory_30",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_961",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_92",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_412",
+      "verified": true,
+      "work": 25
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 19886
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6219
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 9157
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 34320
+     },
+     {
+      "name": "sextic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 19170
+     },
+     {
+      "name": "signed_sum",
+      "verified": true,
+      "work": 13780
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 30065
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 5896
+     }
+    ]
+   },
+   "valid": {
+    "solved": 11,
+    "of": 14,
+    "work": 206093,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 9837
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6221
+     },
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 13586
+     },
+     {
+      "name": "quartic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4118
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     }
+    ]
+   }
+  },
+  "learned": {
+   "program": {
+    "pre": [
+     {
+      "move": "closed",
+      "commit": true
+     },
+     {
+      "move": "substitute_eq",
+      "commit": true
+     }
+    ],
+    "ge": [
+     {
+      "move": "ge_direct"
+     },
+     {
+      "move": "lemma"
+     },
+     {
+      "move": "amgm"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "eq": [
+     {
+      "move": "eq_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "ne": [
+     {
+      "move": "ne_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "true": [
+     {
+      "move": "true"
+     }
+    ],
+    "and": [
+     {
+      "move": "and",
+      "commit": true
+     }
+    ],
+    "or": [
+     {
+      "move": "residues",
+      "params": {
+       "moduli": [
+        6
+       ],
+       "over": "goal"
+      }
+     },
+     {
+      "move": "decide"
+     },
+     {
+      "move": "or_left"
+     },
+     {
+      "move": "or_right"
+     }
+    ],
+    "implies": [
+     {
+      "move": "intro",
+      "commit": true
+     }
+    ],
+    "not": [
+     {
+      "move": "refute",
+      "commit": true
+     }
+    ],
+    "forall": [
+     {
+      "move": "division",
+      "commit": true
+     },
+     {
+      "move": "generalize",
+      "commit": true
+     }
+    ],
+    "exists": [
+     {
+      "move": "witness",
+      "params": {
+       "sources": [
+        "solved",
+        "fit",
+        "library",
+        "polys"
+       ]
+      }
+     },
+     {
+      "move": "residues",
+      "commit": true,
+      "params": {
+       "moduli": [
+        2,
+        3,
+        4,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   "outside": {
+    "solved": 18,
+    "of": 34,
+    "work": 876955,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "numbertheory_4x3m7y3neq2003",
+      "verified": true,
+      "work": 14571
+     },
+     {
+      "name": "mathd_numbertheory_1124",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_299",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "numbertheory_x5neqy2p4",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_559",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_345",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_765",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "aime_1987_p5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_293",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_207",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "mathd_numbertheory_342",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_247",
+      "verified": true,
+      "work": 26
+     },
+     {
+      "name": "mathd_numbertheory_314",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12b_2002_p7",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2000_p12",
+      "verified": true,
+      "work": 29071
+     },
+     {
+      "name": "mathd_numbertheory_34",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_99",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12a_2002_p6",
+      "verified": true,
+      "work": 32977
+     },
+     {
+      "name": "mathd_numbertheory_551",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_algebra_304",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12_2000_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_254",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_85",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12b_2002_p2",
+      "verified": true,
+      "work": 251
+     },
+     {
+      "name": "mathd_numbertheory_517",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_66",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_235",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_234",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_541",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_296",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_185",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_582",
+      "verified": true,
+      "work": 28
+     }
+    ]
+   },
+   "families": {
+    "solved": 8,
+    "of": 11,
+    "work": 208688,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 13695
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 7621
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 7707
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 12109
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6383
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4890
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 6274
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     }
+    ]
+   },
+   "train": {
+    "solved": 29,
+    "of": 38,
+    "work": 598671,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "amc12a_2015_p10",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_33",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_48",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod4in01d",
+      "verified": true,
+      "work": 44
+     },
+     {
+      "name": "mathd_numbertheory_132",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "induction_divisibility_3divnto3m2n",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_200",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_335",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_102",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_81",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_640",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "aime_1991_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2001_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_284",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod3in01d",
+      "verified": true,
+      "work": 46
+     },
+     {
+      "name": "mathd_numbertheory_136",
+      "verified": true,
+      "work": 88
+     },
+     {
+      "name": "mathd_numbertheory_458",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_269",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_101",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_370",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_30",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_961",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_92",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_412",
+      "verified": true,
+      "work": 21
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 19886
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6219
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 9157
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 34320
+     },
+     {
+      "name": "sextic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 19170
+     },
+     {
+      "name": "signed_sum",
+      "verified": true,
+      "work": 13780
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 30065
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 5896
+     }
+    ]
+   },
+   "valid": {
+    "solved": 11,
+    "of": 14,
+    "work": 206093,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 9837
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6221
+     },
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 13586
+     },
+     {
+      "name": "quartic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4118
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     }
+    ]
+   }
+  },
+  "meta": {
+   "program": {
+    "pre": [
+     {
+      "move": "closed",
+      "commit": true
+     },
+     {
+      "move": "substitute_eq",
+      "commit": true
+     }
+    ],
+    "ge": [
+     {
+      "move": "ge_direct"
+     },
+     {
+      "move": "lemma"
+     },
+     {
+      "move": "amgm"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "eq": [
+     {
+      "move": "eq_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "ne": [
+     {
+      "move": "ne_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "true": [
+     {
+      "move": "true"
+     }
+    ],
+    "and": [
+     {
+      "move": "and",
+      "commit": true
+     }
+    ],
+    "or": [
+     {
+      "move": "residues",
+      "params": {
+       "moduli": [
+        6
+       ],
+       "over": "goal"
+      }
+     },
+     {
+      "move": "decide"
+     },
+     {
+      "move": "or_left"
+     },
+     {
+      "move": "or_right"
+     }
+    ],
+    "implies": [
+     {
+      "move": "intro",
+      "commit": true
+     }
+    ],
+    "not": [
+     {
+      "move": "refute",
+      "commit": true
+     }
+    ],
+    "forall": [
+     {
+      "move": "division",
+      "commit": true
+     },
+     {
+      "move": "generalize",
+      "commit": true
+     }
+    ],
+    "exists": [
+     {
+      "move": "witness",
+      "params": {
+       "sources": [
+        "solved",
+        "fit",
+        "library",
+        "polys"
+       ]
+      }
+     },
+     {
+      "move": "residues",
+      "commit": true,
+      "params": {
+       "moduli": [
+        2,
+        3,
+        4,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   "outside": {
+    "solved": 18,
+    "of": 34,
+    "work": 876955,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "numbertheory_4x3m7y3neq2003",
+      "verified": true,
+      "work": 14571
+     },
+     {
+      "name": "mathd_numbertheory_1124",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_299",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "numbertheory_x5neqy2p4",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_559",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_345",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_765",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "aime_1987_p5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_293",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_207",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "mathd_numbertheory_342",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_247",
+      "verified": true,
+      "work": 26
+     },
+     {
+      "name": "mathd_numbertheory_314",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12b_2002_p7",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2000_p12",
+      "verified": true,
+      "work": 29071
+     },
+     {
+      "name": "mathd_numbertheory_34",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_99",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12a_2002_p6",
+      "verified": true,
+      "work": 32977
+     },
+     {
+      "name": "mathd_numbertheory_551",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_algebra_304",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12_2000_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_254",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_85",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12b_2002_p2",
+      "verified": true,
+      "work": 251
+     },
+     {
+      "name": "mathd_numbertheory_517",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_66",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_235",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_234",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_541",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_296",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_185",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_582",
+      "verified": true,
+      "work": 28
+     }
+    ]
+   },
+   "families": {
+    "solved": 8,
+    "of": 11,
+    "work": 208688,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 13695
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 7621
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 7707
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 12109
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6383
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4890
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 6274
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     }
+    ]
+   },
+   "train": {
+    "solved": 29,
+    "of": 38,
+    "work": 598671,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "amc12a_2015_p10",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_33",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_48",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod4in01d",
+      "verified": true,
+      "work": 44
+     },
+     {
+      "name": "mathd_numbertheory_132",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "induction_divisibility_3divnto3m2n",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_200",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_335",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_102",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_81",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_640",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "aime_1991_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2001_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_284",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod3in01d",
+      "verified": true,
+      "work": 46
+     },
+     {
+      "name": "mathd_numbertheory_136",
+      "verified": true,
+      "work": 88
+     },
+     {
+      "name": "mathd_numbertheory_458",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_269",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_101",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_370",
+      "verified": true,
+      "work": 12
+     },
+     {
+      "name": "mathd_numbertheory_30",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_961",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_92",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_412",
+      "verified": true,
+      "work": 21
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 19886
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6219
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 9157
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 34320
+     },
+     {
+      "name": "sextic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 19170
+     },
+     {
+      "name": "signed_sum",
+      "verified": true,
+      "work": 13780
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 30065
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 5896
+     }
+    ]
+   },
+   "valid": {
+    "solved": 11,
+    "of": 14,
+    "work": 206093,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 9837
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6221
+     },
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 13586
+     },
+     {
+      "name": "quartic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4118
+     },
+     {
+      "name": "shifted_cube",
+      "verified": true,
+      "work": 4321
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "even_product",
+      "verified": true,
+      "work": 1845
+     },
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     }
+    ]
+   }
+  },
+  "ablated": {
+   "program": {
+    "pre": [
+     {
+      "move": "closed",
+      "commit": true
+     }
+    ],
+    "ge": [
+     {
+      "move": "ge_direct"
+     },
+     {
+      "move": "lemma"
+     },
+     {
+      "move": "amgm"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "eq": [
+     {
+      "move": "eq_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "ne": [
+     {
+      "move": "ne_direct"
+     },
+     {
+      "move": "cover"
+     },
+     {
+      "move": "with_signs"
+     }
+    ],
+    "true": [
+     {
+      "move": "true"
+     }
+    ],
+    "and": [
+     {
+      "move": "and",
+      "commit": true
+     }
+    ],
+    "or": [
+     {
+      "move": "residues",
+      "params": {
+       "moduli": [
+        6
+       ],
+       "over": "goal"
+      }
+     },
+     {
+      "move": "decide"
+     },
+     {
+      "move": "or_left"
+     },
+     {
+      "move": "or_right"
+     }
+    ],
+    "implies": [
+     {
+      "move": "intro",
+      "commit": true
+     }
+    ],
+    "not": [
+     {
+      "move": "refute",
+      "commit": true
+     }
+    ],
+    "forall": [
+     {
+      "move": "division",
+      "commit": true
+     },
+     {
+      "move": "generalize",
+      "commit": true
+     }
+    ],
+    "exists": [
+     {
+      "move": "witness",
+      "params": {
+       "sources": [
+        "solved",
+        "fit",
+        "library",
+        "polys"
+       ]
+      }
+     }
+    ]
+   },
+   "outside": {
+    "solved": 15,
+    "of": 34,
+    "work": 993037,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "numbertheory_4x3m7y3neq2003",
+      "verified": true,
+      "work": 14571
+     },
+     {
+      "name": "mathd_numbertheory_1124",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_299",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "numbertheory_x5neqy2p4",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_559",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_notequiv2i2jasqbsqdiv8",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_345",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_765",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "aime_1987_p5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_293",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_5",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_207",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "mathd_numbertheory_342",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_247",
+      "verified": true,
+      "work": 26
+     },
+     {
+      "name": "mathd_numbertheory_314",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12b_2002_p7",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2000_p12",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_34",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_99",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12a_2002_p6",
+      "verified": true,
+      "work": 28170
+     },
+     {
+      "name": "mathd_numbertheory_551",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_algebra_304",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12_2000_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_254",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_85",
+      "verified": true,
+      "work": 1
+     },
+     {
+      "name": "amc12b_2002_p2",
+      "verified": true,
+      "work": 251
+     },
+     {
+      "name": "mathd_numbertheory_517",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_66",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_235",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_234",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_541",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_296",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_185",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_582",
+      "verified": false,
+      "work": 50000
+     }
+    ]
+   },
+   "families": {
+    "solved": 8,
+    "of": 11,
+    "work": 208688,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 13695
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 7621
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 7707
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 12109
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6383
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4890
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 6274
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     }
+    ]
+   },
+   "train": {
+    "solved": 23,
+    "of": 38,
+    "work": 892448,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "amc12a_2015_p10",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_33",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_48",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod4in01d",
+      "verified": true,
+      "work": 44
+     },
+     {
+      "name": "mathd_numbertheory_132",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "induction_divisibility_3divnto3m2n",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_200",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_335",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_102",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_81",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_640",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "aime_1991_p1",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "amc12_2001_p2",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_284",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "numbertheory_sqmod3in01d",
+      "verified": true,
+      "work": 46
+     },
+     {
+      "name": "mathd_numbertheory_136",
+      "verified": true,
+      "work": 88
+     },
+     {
+      "name": "mathd_numbertheory_458",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_269",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_101",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_370",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_30",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_961",
+      "verified": true,
+      "work": 2
+     },
+     {
+      "name": "mathd_numbertheory_92",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "mathd_numbertheory_412",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "sextic",
+      "verified": true,
+      "work": 19886
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6219
+     },
+     {
+      "name": "even_product",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "quartic",
+      "verified": true,
+      "work": 9157
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 34320
+     },
+     {
+      "name": "sextic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 19170
+     },
+     {
+      "name": "signed_sum",
+      "verified": true,
+      "work": 13780
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "dominate",
+      "verified": true,
+      "work": 30065
+     },
+     {
+      "name": "shifted_cube",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 5896
+     }
+    ]
+   },
+   "valid": {
+    "solved": 9,
+    "of": 14,
+    "work": 299927,
+    "rejected": 0,
+    "wrong": 0,
+    "rows": [
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     },
+     {
+      "name": "dominate_square",
+      "verified": true,
+      "work": 9837
+     },
+     {
+      "name": "square_floor",
+      "verified": true,
+      "work": 45
+     },
+     {
+      "name": "cancel",
+      "verified": true,
+      "work": 3705
+     },
+     {
+      "name": "signed_sum",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "two_sided",
+      "verified": true,
+      "work": 6221
+     },
+     {
+      "name": "sum_squares",
+      "verified": true,
+      "work": 9
+     },
+     {
+      "name": "tilted",
+      "verified": true,
+      "work": 13586
+     },
+     {
+      "name": "quartic",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "pair_bound",
+      "verified": true,
+      "work": 4118
+     },
+     {
+      "name": "shifted_cube",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "sum_squares",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "even_product",
+      "verified": false,
+      "work": 50000
+     },
+     {
+      "name": "no_square",
+      "verified": true,
+      "work": 6203
+     }
+    ]
+   }
+  }
+ },
+ "learned": {
+  "history": [
+   {
+    "round": 0,
+    "change": "start",
+    "train": 22,
+    "valid": 11,
+    "work": 948436
+   },
+   {
+    "round": 1,
+    "change": "insert {\"move\": \"decide\"} into or at 0",
+    "kept": true,
+    "train": 27,
+    "valid": 11,
+    "work": 698461
+   },
+   {
+    "round": 19,
+    "change": "insert {\"move\": \"residues\", \"params\": {\"moduli\": [6], \"over\": \"goal\"}} into or at 0",
+    "kept": true,
+    "train": 29,
+    "valid": 11,
+    "work": 598671
+   }
+  ],
+  "cost": {
+   "work": 29528094,
+   "evaluations": 44,
+   "checks": 1125
+  },
+  "seconds": 275
+ },
+ "meta_level": {
+  "proposer": {
+   "weights": {
+    "insert": 4,
+    "delete": 1,
+    "swap": 1,
+    "reparam": 2,
+    "reguard": 1
+   },
+   "targeted": 0.4,
+   "per_round": 1
+  },
+  "history": [
+   {
+    "change": "start",
+    "proposer": {
+     "weights": {
+      "insert": 4,
+      "delete": 1,
+      "swap": 1,
+      "reparam": 2,
+      "reguard": 1
+     },
+     "targeted": 0.7,
+     "per_round": 1
+    },
+    "gain": [
+     0.0,
+     0.0
+    ],
+    "work": 26398000
+   },
+   {
+    "change": "weight swap -> 2",
+    "kept": false,
+    "gain": [
+     0.0,
+     0.0
+    ],
+    "work": 26398000
+   },
+   {
+    "change": "weight swap -> 0.5",
+    "kept": false,
+    "gain": [
+     0.0,
+     0.0
+    ],
+    "work": 26398000
+   },
+   {
+    "change": "weight reguard -> 2",
+    "kept": false,
+    "gain": [
+     0.0,
+     0.0
+    ],
+    "work": 25948018
+   },
+   {
+    "change": "targeted -> 0.4",
+    "kept": true,
+    "gain": [
+     0.0,
+     2.5
+    ],
+    "work": 26011967
+   }
+  ],
+  "proposer_work": 131153985,
+  "learn_history": [
+   {
+    "round": 0,
+    "change": "start",
+    "train": 22,
+    "valid": 11,
+    "work": 948436
+   },
+   {
+    "round": 1,
+    "change": "insert {\"move\": \"decide\"} into or at 0",
+    "kept": true,
+    "train": 27,
+    "valid": 11,
+    "work": 698461
+   },
+   {
+    "round": 20,
+    "change": "insert {\"move\": \"residues\", \"params\": {\"moduli\": [6], \"over\": \"goal\"}} into or at 0",
+    "kept": true,
+    "train": 29,
+    "valid": 11,
+    "work": 598671
+   }
+  ],
+  "cost": {
+   "work": 29935840,
+   "evaluations": 44,
+   "checks": 1114
+  },
+  "seconds": 1151
+ },
+ "ablated": {
+  "start": {
+   "pre": [
+    {
+     "move": "closed",
+     "commit": true
+    }
+   ],
+   "ge": [
+    {
+     "move": "ge_direct"
+    },
+    {
+     "move": "lemma"
+    },
+    {
+     "move": "amgm"
+    },
+    {
+     "move": "cover"
+    },
+    {
+     "move": "with_signs"
+    }
+   ],
+   "eq": [
+    {
+     "move": "eq_direct"
+    },
+    {
+     "move": "cover"
+    },
+    {
+     "move": "with_signs"
+    }
+   ],
+   "ne": [
+    {
+     "move": "ne_direct"
+    },
+    {
+     "move": "cover"
+    },
+    {
+     "move": "with_signs"
+    }
+   ],
+   "true": [
+    {
+     "move": "true"
+    }
+   ],
+   "and": [
+    {
+     "move": "and",
+     "commit": true
+    }
+   ],
+   "or": [
+    {
+     "move": "or_left"
+    },
+    {
+     "move": "or_right"
+    }
+   ],
+   "implies": [
+    {
+     "move": "intro",
+     "commit": true
+    }
+   ],
+   "not": [
+    {
+     "move": "refute",
+     "commit": true
+    }
+   ],
+   "forall": [
+    {
+     "move": "division",
+     "commit": true
+    },
+    {
+     "move": "generalize",
+     "commit": true
+    }
+   ],
+   "exists": [
+    {
+     "move": "witness",
+     "params": {
+      "sources": [
+       "solved",
+       "fit",
+       "library",
+       "polys"
+      ]
+     }
+    }
+   ]
+  },
+  "history": [
+   {
+    "round": 0,
+    "change": "start",
+    "train": 20,
+    "valid": 9,
+    "work": 1042270
+   },
+   {
+    "round": 1,
+    "change": "insert {\"move\": \"decide\"} into or at 0",
+    "kept": true,
+    "train": 21,
+    "valid": 9,
+    "work": 992273
+   },
+   {
+    "round": 20,
+    "change": "insert {\"move\": \"residues\", \"params\": {\"moduli\": [6], \"over\": \"goal\"}} into or at 0",
+    "kept": true,
+    "train": 23,
+    "valid": 9,
+    "work": 892448
+   }
+  ],
+  "cost": {
+   "work": 41230289,
+   "evaluations": 44,
+   "checks": 884
+  },
+  "seconds": 280
+ }
+}

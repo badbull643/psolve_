@@ -93,7 +93,7 @@ class Session(rc_worker.Session):
             claim_policy.validate(row[1]['claims'])
         if 'prover' in row[1]:
             import prover
-            if type(row[1]['prover']) is not dict or not set(row[1]['prover']) <= {'library', 'templates', 'lemmas'}:
+            if type(row[1]['prover']) is not dict or not set(row[1]['prover']) <= {'library', 'templates', 'lemmas', 'methods'}:
                 raise ValueError('invalid prover state')
             prover.check_library(row[1]['prover'].get('library', {}))
             if 'templates' in row[1]['prover']:
@@ -102,6 +102,9 @@ class Session(rc_worker.Session):
             if 'lemmas' in row[1]['prover']:
                 import lemmas
                 lemmas.check_store(row[1]['prover']['lemmas'])
+            if 'methods' in row[1]['prover']:
+                import learn
+                learn.check_state(row[1]['prover']['methods'])
         return row
 
     def status(self,history=0):
@@ -175,6 +178,17 @@ class Session(rc_worker.Session):
                 prover.check_library(d['library'])
                 cost=min(remaining,1+8*len(row['evidence']['witnesses']))
                 rc_worker.charge(study,'prover_library',dict(work=cost,ledger={'prover_learn':cost}))
+                remaining-=cost
+            if not bad and row and isinstance(row.get('evidence'),dict) and 'methods_trial' in row['evidence']:
+                # The tactic program learns online (engine/learn.py): a candidate change on trial is promoted or
+                # dropped by its record, and a new one proposed where the program fails.
+                import learn
+                d=state.setdefault('prover',dict(library={}))
+                m=d.setdefault('methods',learn.initial())
+                events=learn.online(m,row['evidence']['methods_trial'])
+                learn.check_state(m)
+                cost=min(remaining,1+4*len(events))
+                rc_worker.charge(study,'prover_methods',dict(work=cost,ledger={'prover_methods':cost},events=events))
                 remaining-=cost
             if not bad and row and row['status']!='skipped' and 'evidence' in row:
                 # The proof becomes a template row (engine/replay.py), and the templates tried are scored.
