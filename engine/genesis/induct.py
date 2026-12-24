@@ -23,6 +23,9 @@ Certificate nodes:
     ('absurd', k)                         hypothesis k has different constructors on its two sides
     ('eqhyp', k, c)                       hypothesis k is eqn(s, t) = true: add s = t
     ('inst', i, binding, c)               add an instance of lemma i as a hypothesis
+    ('sinduct', var, m, qmap, cb, cs)     induction whose hypothesis holds for all values of the other free
+                                          variables (qmap renames each to its quantified name); steps use it as
+                                          ('qhyp', k)
 A step is (label, direction, path); label is ('def', name, i), ('lemma', i) or ('hyp', k); direction 'lr' or 'rl'.
 """
 import itertools
@@ -132,6 +135,9 @@ class Rules:
                 q = set(D.variables(l)) | set(D.variables(r))
                 self.add(('lemma', i), 'lr', l, r, q, 'ordered')
                 self.add(('lemma', i), 'rl', r, l, q, 'ordered')
+        for k, (s, t, q) in enumerate(prover.qh):
+            self.add(('qhyp', k), 'lr', s, t, set(q), 'ordered')
+            self.add(('qhyp', k), 'rl', t, s, set(q), 'ordered')
         for k, (s, t) in enumerate(hyps):
             if s == t:
                 continue
@@ -231,6 +237,10 @@ def stuck(t, th, out, pred):
     return out
 
 
+DEFAULT_STRATEGY = ('absurd', 'eqhyp', 'subst', 'cases', 'induct', 'invent', 'natcases', 'speculate')
+MOVES = DEFAULT_STRATEGY
+
+
 class Prover:
     def __init__(self, th, lemmas=None, max_work=2_000_000, speculate=True, step_limit=60_000, natural_cases=False):
         self.th = th
@@ -238,6 +248,11 @@ class Prover:
         self.natcase_depth = 3
         self.in_step = 0                          # inside the step of an induction
         self.deadline = None                      # wall-clock limit (time.time()), if any
+        self.calls = 0
+        self.strategy = DEFAULT_STRATEGY          # the order of moves: data (bwire.strategy), not code
+        self.qh = ()                              # quantified hypotheses (s, t, qvars) of strengthened induction
+        self.strong = False                       # try an induction hypothesis over the other variables
+        self.plain = False                        # after a failed step, try it as cases without the hypothesis
         self.order = Order(th)
         self.lemmas = list(lemmas or [])          # (lhs, rhs) statements, all variables universal
         self.certs = []                           # certificate of each lemma this prover proved, by index
@@ -256,6 +271,9 @@ class Prover:
         kw.setdefault('speculate', self.speculate)
         kw.setdefault('natural_cases', self.natural_cases)
         p = Prover(th, self.lemmas, **kw)
+        p.strategy = self.strategy
+        p.strong = self.strong
+        p.plain = self.plain
         p.certs = list(self.certs)
         p.inactive = set(self.inactive)
         return p
@@ -278,13 +296,18 @@ class Prover:
         return f'{base}{self.fresh_n}'
 
     def rules(self, hyps, forced=None):
-        k = (len(self.lemmas), tuple(hyps), tuple(sorted((forced or {}).items())))
+        k = (len(self.lemmas), tuple(hyps), tuple(sorted((forced or {}).items())), self.qh)
         r = self.rules_cache.get(k)
         if r is None:
             if len(self.rules_cache) > 16:
                 self.rules_cache = {kk: vv for kk, vv in self.rules_cache.items() if not kk[1]}
-            if hyps or forced:
-                r = Rules(self, list(hyps), forced, base=self.rules(()))
+            if hyps or forced or self.qh:
+                qh, self.qh = self.qh, ()
+                try:
+                    base = self.rules(())
+                finally:
+                    self.qh = qh
+                r = Rules(self, list(hyps), forced, base=base)
             else:
                 r = Rules(self, [])
             self.rules_cache[k] = r
@@ -315,10 +338,13 @@ class Prover:
     def prove(self, l, r, inductions=2, cases=4):
         """A certificate for the universal statement l = r, or None."""
         self.local = 0
+        qh, self.qh = self.qh, ()
         try:
             return self.attempt(l, r, (), None, inductions, cases, spec=self.speculate)
         except Budget:
             return None
+        finally:
+            self.qh = qh
 
     def settle(self, hyps, forced=None):
         """Rewrite each hypothesis with the others; returns (hyps, wrap) where wrap adds the hypnorm nodes."""
@@ -341,7 +367,15 @@ class Prover:
         return tuple(hyps), wrap
 
     def attempt(self, l, r, hyps, forced, ind, cases, spec, eqk=frozenset(), nc=None):
+        """Normalise, then try the strategy's moves in order. A move that commits (absurd, eqhyp, subst) ends the
+        attempt whatever its result; the others fall through to the next move when they fail."""
         nc = self.natcase_depth if nc is None else nc
+        self.calls += 1
+        if self.deadline is not None and self.calls % 32 == 0 and time.time() > self.deadline:
+            self.work = self.max_work+1           # out of time, even if no rewriting is happening
+            raise Budget
+        if self.work > self.max_work:
+            raise Budget
         R = self.rules(hyps, forced)
         nl, sl = R.nf(l)
         nr, sr = R.nf(r)
@@ -350,18 +384,38 @@ class Prover:
 
         def rw(c):
             return c if c is None or not (sl or sr) else ('rw', sl, sr, c)
-        l, r = nl, nr
+        st = dict(l=nl, r=nr, hyps=hyps, forced=forced, ind=ind, cases=cases, spec=spec, eqk=eqk, nc=nc)
+        for move in self.strategy:
+            done, c = getattr(self, 'move_'+move)(st)
+            if done:
+                return rw(c)
+        return None
+
+    # each move returns (committed, certificate or None)
+    def move_absurd(self, st):
         if self.natural_cases:
-            for k, h in enumerate(hyps):
+            for k, h in enumerate(st['hyps']):
                 if clash(*h):
-                    return rw(('absurd', k))
-            for k, (s, t) in enumerate(hyps):
-                if t == D.T and s[0] == 'eqn' and (s[1], s[2]) not in hyps and (s[2], s[1]) not in hyps \
-                        and s[1] != s[2]:
-                    nh, wrap = self.settle(hyps+((s[1], s[2]),))
-                    c = self.attempt(l, r, nh, None, ind, cases, spec, eqk | {len(hyps)}, nc)
-                    return rw(c and ('eqhyp', k, wrap(c)))
-        # a hypothesis var = term: substitute, generalising first what keeps var on both sides
+                    return True, ('absurd', k)
+        return False, None
+
+    def move_eqhyp(self, st):
+        if not self.natural_cases:
+            return False, None
+        l, r, hyps = st['l'], st['r'], st['hyps']
+        for k, (s, t) in enumerate(hyps):
+            if t == D.T and s[0] == 'eqn' and (s[1], s[2]) not in hyps and (s[2], s[1]) not in hyps \
+                    and s[1] != s[2]:
+                nh, wrap = self.settle(hyps+((s[1], s[2]),))
+                c = self.attempt(l, r, nh, None, st['ind'], st['cases'], st['spec'], st['eqk'] | {len(hyps)},
+                                 st['nc'])
+                return True, c and ('eqhyp', k, wrap(c))
+        return False, None
+
+    def move_subst(self, st):
+        """A hypothesis var = term from a split: substitute, generalising first what keeps var on both sides."""
+        l, r, hyps, eqk = st['l'], st['r'], st['hyps'], st['eqk']
+        ind, cases, spec, nc = st['ind'], st['cases'], st['spec'], st['nc']
         for k, (s, t) in enumerate(hyps):
             if k not in eqk:                        # only equations from a split, never an induction hypothesis
                 continue
@@ -371,9 +425,12 @@ class Prover:
                 if not occurs(a, b):
                     goal = (D.subst(l, {a[1]: b}), D.subst(r, {a[1]: b}))
                     nh = tuple((D.subst(x, {a[1]: b}), D.subst(y, {a[1]: b})) for x, y in hyps)
-                    nh, wrap = self.settle(nh)
-                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk - {k}, nc)
-                    return rw(c and ('subst', k, wrap(c)))
+
+                    def go():
+                        nh2, wrap = self.settle(nh)
+                        c = self.attempt(*goal, nh2, None, ind, cases, spec, eqk - {k}, nc)
+                        return c and ('subst', k, wrap(c))
+                    return True, self.with_qh(lambda x: D.subst(x, {a[1]: b}), go)
                 us = stuck(b, self.th, [], lambda u: occurs(a, u))
                 if us:
                     u = us[0]
@@ -381,54 +438,82 @@ class Prover:
                     gv = D.v(g)
                     goal = (replace(l, u, gv), replace(r, u, gv))
                     nh = tuple((replace(x, u, gv), replace(y, u, gv)) for x, y in hyps)
-                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk, nc)
-                    return rw(c and ('gen', u, g, c))
-        # split on a condition
+                    c = self.with_qh(lambda x: replace(x, u, gv),
+                                     lambda: self.attempt(*goal, nh, None, ind, cases, spec, eqk, nc))
+                    return True, c and ('gen', u, g, c)
+        return False, None
+
+    def move_cases(self, st):
+        l, r, hyps, eqk = st['l'], st['r'], st['hyps'], st['eqk']
         conds = conditions(l, [])+conditions(r, [])
-        if conds and cases > 0:
-            c0 = conds[0]
-            out = []
-            for val in (D.T, D.F):
-                if len(out) < (0 if val == D.T else 1):
-                    break
-                nh = hyps+((c0, val),)
-                ek = eqk
-                if val == D.T and c0[0] == 'eqn':
-                    ek = eqk | {len(nh)}
-                    nh = nh+((c0[1], c0[2]),)
-                nh, wrap = self.settle(nh)
-                c = self.attempt(l, r, nh, None, ind, cases-1, spec, ek, nc)
-                if c is None:
-                    break
-                out.append(wrap(c))
-            if len(out) == 2:
-                return rw(('cases', c0, out[0], out[1]))
-        # induction on a variable the hypotheses do not mention
-        fixed = set()
+        if not conds or st['cases'] <= 0:
+            return False, None
+        c0 = conds[0]
+        out = []
+        for val in (D.T, D.F):
+            nh = hyps+((c0, val),)
+            ek = eqk
+            if val == D.T and c0[0] == 'eqn':
+                ek = eqk | {len(nh)}
+                nh = nh+((c0[1], c0[2]),)
+            nh, wrap = self.settle(nh)
+            c = self.attempt(l, r, nh, None, st['ind'], st['cases']-1, st['spec'], ek, st['nc'])
+            if c is None:
+                break
+            out.append(wrap(c))
+        if len(out) == 2:
+            return True, ('cases', c0, out[0], out[1])
+        return False, None
+
+    def fixed(self, hyps):
+        out = set()
         for s, t in hyps:
-            fixed |= set(D.variables(s)) | set(D.variables(t))
-        free = [u for u in D.variables(l)+D.variables(r) if u not in fixed]
-        free = list(dict.fromkeys(free))
-        if ind > 0:
-            for u in free:
-                c = self.induct(l, r, u, hyps, ind, cases, spec)
-                if c is not None:
-                    return rw(c)
-        # a missing property, found from where the stuck goal stops being true (invent.py)
-        c = self.stuck_hook(l, r, hyps, ind, cases, eqk)
-        if c is not None:
-            return rw(c)
-        # cases on a natural that blocks a definition, when a hypothesis mentions it
-        if self.natural_cases and nc > 0:
-            c = self.natcases(l, r, hyps, fixed, ind, cases, spec, eqk, nc)
+            out |= set(D.variables(s)) | set(D.variables(t))
+        for s, t, q in self.qh:
+            out |= (set(D.variables(s)) | set(D.variables(t))) - set(q)
+        return out
+
+    def with_qh(self, f, fn):
+        """Run fn with the quantified hypotheses transformed by f (the same change made to goal and hypotheses)."""
+        saved = self.qh
+        self.qh = tuple((f(s), f(t), q) for s, t, q in saved)
+        try:
+            return fn()
+        finally:
+            self.qh = saved
+
+    def move_induct(self, st):
+        """Induction on a variable the hypotheses do not mention."""
+        l, r, hyps = st['l'], st['r'], st['hyps']
+        if st['ind'] <= 0:
+            return False, None
+        fixed = self.fixed(hyps)
+        free = list(dict.fromkeys(u for u in D.variables(l)+D.variables(r) if u not in fixed))
+        for u in free:
+            c = self.induct(l, r, u, hyps, st['ind'], st['cases'], st['spec'])
             if c is not None:
-                return rw(c)
-        # speculate a lemma: generalise what is not arithmetic, prove it on its own, keep it
-        if spec and ind > 0:
-            c = self.speculate_lemma(l, r, hyps, forced, ind, cases)
-            if c is not None:
-                return rw(c)
-        return None
+                return True, c
+        return False, None
+
+    def move_invent(self, st):
+        """A missing property, found from where the stuck goal stops being true (invent.py)."""
+        c = self.stuck_hook(st['l'], st['r'], st['hyps'], st['ind'], st['cases'], st['eqk'])
+        return (c is not None), c
+
+    def move_natcases(self, st):
+        """Cases on a natural that blocks a definition, when a split's hypotheses mention it."""
+        if not (self.natural_cases and st['nc'] > 0):
+            return False, None
+        c = self.natcases(st['l'], st['r'], st['hyps'], self.fixed(st['hyps']), st['ind'], st['cases'], st['spec'],
+                          st['eqk'], st['nc'])
+        return (c is not None), c
+
+    def move_speculate(self, st):
+        """Generalise what is not arithmetic, prove it on its own, keep it as a lemma."""
+        if not (st['spec'] and st['ind'] > 0):
+            return False, None
+        c = self.speculate_lemma(st['l'], st['r'], st['hyps'], st['forced'], st['ind'], st['cases'])
+        return (c is not None), c
 
     def stuck_hook(self, l, r, hyps, ind, cases, eqk):
         return None
@@ -488,16 +573,21 @@ class Prover:
             for val in (D.Z, D.S(D.v(m))):
                 bb = {var[1]: val}
                 nh = tuple((D.subst(x, bb), D.subst(y, bb)) for x, y in hy)
-                nh, wrap = self.settle(nh)
+
+                def go(nh=nh, bb=bb):
+                    nh2, wrap = self.settle(nh)
+                    c = self.attempt(D.subst(l2, bb), D.subst(r2, bb), nh2, None, ind, cases, spec, eqk, nc-1)
+                    return c and wrap(c)
+                f = (lambda x, bb=bb: D.subst(replace(x, b, var), bb)) if wrap_gen else (lambda x, bb=bb: D.subst(x, bb))
                 try:
-                    c = self.attempt(D.subst(l2, bb), D.subst(r2, bb), nh, None, ind, cases, spec, eqk, nc-1)
+                    c = self.with_qh(f, go)
                 except Budget:
                     if self.work > self.max_work:
                         raise
                     c = None
                 if c is None:
                     break
-                out.append(wrap(c))
+                out.append(c)
             if len(out) == 2:
                 c = ('natcases', var[1], m, out[0], out[1])
                 return ('gen', wrap_gen[0], wrap_gen[1], c) if wrap_gen else c
@@ -532,7 +622,44 @@ class Prover:
                 self.in_step -= 1
             if cs is not None:
                 return ('induct', u, m, cb, cs)
-        return None
+        # strengthened: the hypothesis holds for every value of the goal's other free variables
+        fixed = self.fixed(hyps)
+        others = [w for w in dict.fromkeys(D.variables(l)+D.variables(r)) if w != u and w not in fixed]
+        if not (self.strong and others):
+            return self.plain_cases(step, u, m, cb, hyps, ind, cases, spec, saved)
+        qmap = {w: self.fresh(w+'_q') for w in others}
+        b = {u: mv, **{w: D.v(q) for w, q in qmap.items()}}
+        qih = (D.subst(l, b), D.subst(r, b), tuple(qmap.values()))
+        self.local = saved
+        self.in_step += 1
+        saved_qh = self.qh
+        self.qh = saved_qh+(qih,)
+        try:
+            cs = self.attempt(*step, hyps, None, ind-1, cases, spec)
+        except Budget:
+            if self.work > self.max_work:
+                raise
+            cs = None
+        finally:
+            self.qh = saved_qh
+            self.in_step -= 1
+        if cs is not None:
+            return ('sinduct', u, m, qmap, cb, cs)
+        return self.plain_cases(step, u, m, cb, hyps, ind, cases, spec, saved)
+
+    def plain_cases(self, step, u, m, cb, hyps, ind, cases, spec, saved):
+        """The step without its hypothesis: cases Z and S(m), with m free for a nested induction. Used only after
+        every way of using the hypothesis failed."""
+        if not self.plain or ind <= 1:
+            return None
+        self.local = saved
+        try:
+            cs = self.attempt(*step, hyps, None, ind-1, cases, spec)
+        except Budget:
+            if self.work > self.max_work:
+                raise
+            cs = None
+        return ('natcases', u, m, cb, cs) if cs is not None else None
 
     def speculate_lemma(self, l, r, hyps, forced, ind, cases):
         names = {}
@@ -552,12 +679,15 @@ class Prover:
             return None
         saved = self.local
         self.local = 0
+        qh, self.qh = self.qh, ()
         try:
             c = self.attempt(gl, gr, (), None, min(ind, 2), cases, spec=False)
         except Budget:
             if self.work > self.max_work:
                 raise
             c = None
+        finally:
+            self.qh = qh
         self.local = saved
         if c is None:
             return None

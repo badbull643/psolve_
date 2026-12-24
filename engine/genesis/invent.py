@@ -42,6 +42,8 @@ class Inventor(I.Prover):
         self.inventing = False
         self.seen = set()
         self.record = dict(obstructions=0, proposed=[], kept=[], rejected=[])
+        self.uses = []                            # (predicate, subterm) for each kept property, across tasks
+        self.abstractions = []                    # abstract.py: one definition standing for several
 
     def child(self, th, **kw):
         for k in ('max_work', 'step_limit', 'speculate', 'natural_cases'):
@@ -50,14 +52,19 @@ class Inventor(I.Prover):
                      max_obstructions=self.max_obstructions, **kw)
         p.certs = list(self.certs)
         p.inactive = set(self.inactive)
+        p.strategy = self.strategy
+        p.strong = self.strong
+        p.plain = self.plain
+        p.uses = list(self.uses)
+        p.abstractions = list(self.abstractions)
         return p
 
     # ------------------------------------------------------------ obstruction
     def stuck_hook(self, l, r, hyps, ind, cases, eqk):
         if not self.invent or self.inventing:
             return None
-        if self.kind(l) == 'bool' or self.kind(r) == 'bool':
-            return None                           # the lemmas are built with ite, whose branches are naturals
+        if (self.kind(l) == 'bool' or self.kind(r) == 'bool') and r not in (D.T, D.F):
+            return None                           # a boolean goal is handled only against true or false
         key = (l, r, hyps)
         if key in self.seen:
             return None
@@ -128,9 +135,12 @@ class Inventor(I.Prover):
         x, y = D.v('x'), D.v('y')
         bools = (D.T, D.F)
         lib = [n for n in self.th.order if invented(n) and self.th.kinds.get(n) == 'bool']
+        first = [ab['name'] for ab in self.abstractions]
+        lib = [n for n in first if n in lib]+[n for n in lib if n not in first]
         lib1 = [n for n in lib if len(self.th.eqs[n][0][0]) == 2]
         lib2 = [n for n in lib if len(self.th.eqs[n][0][0]) == 3]
         seconds = [D.v(v) for v in uv]+[D.num(k) for k in (1, 2, 3)]+[D.S(D.v(v)) for v in uv]
+        seconds += [t for t in numerals(obs['u']) if t not in seconds]   # the subterm's own constants
         specs = []
         for n in lib1:
             specs.append((n, None, lambda t, n=n: (n, t), None))
@@ -212,10 +222,14 @@ class Inventor(I.Prover):
                         conds.append((s, t == D.T))
                     elif with_eqs:
                         conds.append((('eqn', s, t), True))
-                inner = obs['lg']
+                # ite's branches are naturals: a boolean goal is compared through the indicator
+                lg, rg = obs['lg'], obs['rg']
+                if self.kind(l) == 'bool':
+                    lg, rg = ('ind', lg), ('ind', rg)
+                inner = lg
                 for c, pol in reversed(conds):
-                    inner = ('ite', c, inner, obs['rg']) if pol else ('ite', c, obs['rg'], inner)
-                cand = (inner, obs['rg']) if plain else (('ite', pg, inner, obs['rg']), obs['rg'])
+                    inner = ('ite', c, inner, rg) if pol else ('ite', c, rg, inner)
+                cand = (inner, rg) if plain else (('ite', pg, inner, rg), rg)
                 if plain and not conds:
                     continue
                 if self.plausible(*cand, trials=40):
@@ -261,7 +275,16 @@ class Inventor(I.Prover):
                 except I.Budget:
                     c = None
                 return c and wrap(c)
-            if i1 is None:
+            boolean = self.kind(l) == 'bool'
+            if boolean and i1 is not None:
+                return self.reject(entry, 'a boolean goal with a conditional property', saved, name, new)
+            if boolean:
+                # the instance gives ind(l) = ind(r); split on l, so each branch closes by rewriting or absurdity
+                ht = hyps+((l, D.T),)+(((l[1], l[2]),) if l[0] == 'eqn' else ())
+                hf = hyps+((l, D.F),)
+                ct, cf = close(ht+(inst2,)), close(hf+(inst2,))
+                cert = ct and cf and ('cases', l, ('inst', i2, b, ct), ('inst', i2, b, cf))
+            elif i1 is None:
                 c = close(hyps+(inst2,))
                 cert = c and ('inst', i2, b, c)
             else:
@@ -273,6 +296,8 @@ class Inventor(I.Prover):
                 return self.reject(entry, 'the instance did not close the goal', saved, name, new)
             entry['kept'] = True
             self.record['kept'].append(entry)
+            if not plain:
+                self.uses.append((name, u))
             return cert
         finally:
             self.inventing = False
@@ -319,6 +344,23 @@ def captures(u, l, r, hyps):
     for t in (l, r)+tuple(x for h in hyps for x in h):
         rest |= set(D.variables(I.replace(t, u, g)))
     return any(v not in rest for v in D.variables(u))
+
+
+def numerals(t, out=None):
+    """Maximal numeral subterms (S(...(0)) chains) of a term."""
+    out = [] if out is None else out
+    if t[0] == 'v':
+        return out
+    k, u = 0, t
+    while u[0] == 'S':
+        k, u = k+1, u[1]
+    if u == D.Z and k > 0:
+        if t not in out:
+            out.append(t)
+        return out
+    for a in t[1:]:
+        numerals(a, out)
+    return out
 
 
 def invented(name):

@@ -13,7 +13,9 @@ module shares no code with it. It accepts a proof only after replaying every mov
 * A case split must be on a boolean term; induction must be on a variable no hypothesis mentions, with a fresh
   variable for the predecessor; cases on a natural (Z or S(m), m fresh) may be on any variable, and substitute into
   the hypotheses too; a hypothesis whose sides start with different constructors closes a branch; eqn(s, t) = true
-  gives s = t; an instance of an earlier lemma may be added as a hypothesis; generalisation must use a fresh variable and replace the term everywhere; a
+  gives s = t; an instance of an earlier lemma may be added as a hypothesis; a strengthened induction's
+  hypothesis holds for every value of the goal's other free variables (each must not be fixed by a hypothesis),
+  and a step using it may bind only those quantified variables; generalisation must use a fresh variable and replace the term everywhere; a
   substitution needs a hypothesis var = term with var not in term.
 
 Terms are tuples (head, *args); ('v', name) is a variable; Z, S, true and false are the constructors. Every
@@ -92,8 +94,18 @@ def match(p, t, b):
     return all(match(x, y, b) for x, y in zip(p[1:], t[1:]))
 
 
-def ground_equal(p, t):
-    return p == t
+def match_some(p, t, b, bindable):
+    """Match binding only the given variables; every other variable must be the same variable."""
+    if is_var(p) and p[1] in bindable:
+        if p[1] in b:
+            return b[p[1]] == t
+        b[p[1]] = t
+        return True
+    if is_var(p) or is_var(t):
+        return p == t
+    if p[0] != t[0] or len(p) != len(t):
+        return False
+    return all(match_some(x, y, b, bindable) for x, y in zip(p[1:], t[1:]))
 
 
 class Checker:
@@ -172,54 +184,80 @@ class Checker:
         self.order.append(name)
 
     # ------------------------------------------------------------ steps
-    def equation(self, label, lemmas, hyps):
+    def equation(self, label, lemmas, hyps, qh=()):
         kind = label[0]
         if kind == 'def':
             need(label[1] in self.defs and 0 <= label[2] < len(self.defs[label[1]]), 'unknown definition')
             l, r = self.defs[label[1]][label[2]]
-            return l, r, True
+            return l, r, None
         if kind == 'lemma':
             need(0 <= label[1] < len(lemmas), 'lemma not available here')
             l, r = lemmas[label[1]]
-            return l, r, True
+            return l, r, None
         if kind == 'hyp':
             need(0 <= label[1] < len(hyps), 'no such hypothesis')
             s, t = hyps[label[1]]
-            return s, t, False
+            return s, t, set()
+        if kind == 'qhyp':
+            need(0 <= label[1] < len(qh), 'no such quantified hypothesis')
+            s, t, q = qh[label[1]]
+            return s, t, set(q)
         raise Bad('unknown label')
 
-    def step(self, t, st, lemmas, hyps):
+    def step(self, t, st, lemmas, hyps, qh=()):
         label, d, path = st
-        l, r, schematic = self.equation(label, lemmas, hyps)
+        l, r, bindable = self.equation(label, lemmas, hyps, qh)
         need(d in ('lr', 'rl'), 'bad direction')
         src, dst = (l, r) if d == 'lr' else (r, l)
         u = at(t, tuple(path))
-        if schematic:
+        if bindable is None:                     # a definition or lemma: every variable is universal
             b = {}
             need(match(src, u, b), f'step does not match: {label}')
             need(vars_of(dst) <= set(b), 'step leaves a variable unbound')
             w = subst(dst, b)
-        else:
-            need(ground_equal(src, u), f'hypothesis does not match: {label}')
-            w = dst
+        else:                                     # a hypothesis: only its quantified variables may be bound
+            b = {}
+            need(match_some(src, u, b, bindable), f'hypothesis does not match: {label}')
+            need((vars_of(dst) & bindable) <= set(b), 'step leaves a variable unbound')
+            w = subst(dst, b)
         return put(t, tuple(path), w)
 
-    def run(self, t, steps, lemmas, hyps):
+    def run(self, t, steps, lemmas, hyps, qh=()):
         for st in steps:
-            t = self.step(t, st, lemmas, hyps)
+            t = self.step(t, st, lemmas, hyps, qh)
         return t
 
     # ------------------------------------------------------------ proofs
-    def proof(self, goal, cert, lemmas, hyps, depth=0):
+    def proof(self, goal, cert, lemmas, hyps, depth=0, qh=[]):
         need(depth < 400, 'proof too deep')
         l, r = goal
         tag = cert[0]
+        d = depth+1
+
+        def fixed():
+            out = set()
+            for s_, t_ in hyps:
+                out |= vars_of(s_) | vars_of(t_)
+            for s_, t_, q in qh:
+                out |= (vars_of(s_) | vars_of(t_)) - set(q)
+            return out
+
+        def allvars():
+            out = vars_of(l) | vars_of(r)
+            for s_, t_ in hyps:
+                out |= vars_of(s_) | vars_of(t_)
+            for s_, t_, q in qh:
+                out |= vars_of(s_) | vars_of(t_) | set(q)
+            return out
+
+        def on_qh(f):
+            return [(f(s_), f(t_), q) for s_, t_, q in qh]
         if tag == 'join':
-            need(self.run(l, cert[1], lemmas, hyps) == self.run(r, cert[2], lemmas, hyps), 'sides do not meet')
+            need(self.run(l, cert[1], lemmas, hyps, qh) == self.run(r, cert[2], lemmas, hyps, qh), 'sides do not meet')
             return
         if tag == 'rw':
-            self.proof((self.run(l, cert[1], lemmas, hyps), self.run(r, cert[2], lemmas, hyps)), cert[3], lemmas,
-                       hyps, depth+1)
+            self.proof((self.run(l, cert[1], lemmas, hyps, qh), self.run(r, cert[2], lemmas, hyps, qh)), cert[3],
+                       lemmas, hyps, d, qh)
             return
         if tag == 'cases':
             c = cert[1]
@@ -227,64 +265,75 @@ class Checker:
             ht = hyps+[(c, T)]
             if c[0] == 'eqn':
                 ht = ht+[(c[1], c[2])]
-            self.proof(goal, cert[2], lemmas, ht, depth+1)
-            self.proof(goal, cert[3], lemmas, hyps+[(c, F)], depth+1)
+            self.proof(goal, cert[2], lemmas, ht, d, qh)
+            self.proof(goal, cert[3], lemmas, hyps+[(c, F)], d, qh)
             return
-        if tag == 'induct':
+        if tag in ('induct', 'sinduct'):
             u, m = cert[1], cert[2]
-            hv = set()
-            for s, t in hyps:
-                hv |= vars_of(s) | vars_of(t)
-            need(u not in hv, 'induction on a variable a hypothesis mentions')
-            need(m not in hv | vars_of(l) | vars_of(r) and m != u, 'predecessor variable not fresh')
-            self.proof((subst(l, {u: Z}), subst(r, {u: Z})), cert[3], lemmas, hyps, depth+1)
-            ih = (subst(l, {u: ('v', m)}), subst(r, {u: ('v', m)}))
+            qmap = cert[3] if tag == 'sinduct' else {}
+            cb, cs = (cert[4], cert[5]) if tag == 'sinduct' else (cert[3], cert[4])
+            fx = fixed()
+            need(u not in fx, 'induction on a variable a hypothesis mentions')
+            av = allvars()
+            need(m not in av and m != u, 'predecessor variable not fresh')
+            for w, q in qmap.items():
+                need(w != u and w not in fx, 'a quantified variable is fixed by a hypothesis')
+                need(q not in av and q != m, 'quantified variable not fresh')
+            need(len(set(qmap.values())) == len(qmap), 'quantified names repeat')
+            self.proof((subst(l, {u: Z}), subst(r, {u: Z})), cb, lemmas, hyps, d, qh)
             sm = ('S', ('v', m))
-            self.proof((subst(l, {u: sm}), subst(r, {u: sm})), cert[4], lemmas, hyps+[ih], depth+1)
+            if tag == 'induct':
+                ih = (subst(l, {u: ('v', m)}), subst(r, {u: ('v', m)}))
+                self.proof((subst(l, {u: sm}), subst(r, {u: sm})), cs, lemmas, hyps+[ih], d, qh)
+            else:
+                b = {u: ('v', m), **{w: ('v', q) for w, q in qmap.items()}}
+                qih = (subst(l, b), subst(r, b), tuple(qmap.values()))
+                self.proof((subst(l, {u: sm}), subst(r, {u: sm})), cs, lemmas, hyps, d, list(qh)+[qih])
             return
         if tag == 'gen':
             term, g = cert[1], cert[2]
-            hv = set()
-            for s, t in hyps:
-                hv |= vars_of(s) | vars_of(t)
-            need(g not in hv | vars_of(l) | vars_of(r), 'generalised variable not fresh')
+            need(g not in allvars(), 'generalised variable not fresh')
             need(self.nat_term(term) == 'nat', 'generalised term is not a natural')
+            for s_, t_, q in qh:
+                need(not (vars_of(term) & set(q)), 'generalised term mentions a quantified variable')
             gv = ('v', g)
             self.proof((replace_all(l, term, gv), replace_all(r, term, gv)), cert[3], lemmas,
-                       [(replace_all(s, term, gv), replace_all(t, term, gv)) for s, t in hyps], depth+1)
+                       [(replace_all(s_, term, gv), replace_all(t_, term, gv)) for s_, t_ in hyps], d,
+                       on_qh(lambda x: replace_all(x, term, gv)))
             return
         if tag == 'subst':
             k = cert[1]
             need(0 <= k < len(hyps), 'no such hypothesis')
-            s, t = hyps[k]
-            if is_var(s) and s[1] not in vars_of(t):
-                a, b = s, t
-            elif is_var(t) and t[1] not in vars_of(s):
-                a, b = t, s
+            s_, t_ = hyps[k]
+            if is_var(s_) and s_[1] not in vars_of(t_):
+                a, b = s_, t_
+            elif is_var(t_) and t_[1] not in vars_of(s_):
+                a, b = t_, s_
             else:
                 raise Bad('substitution needs var = term')
+            for _, _, q in qh:
+                need(a[1] not in q and not (vars_of(b) & set(q)), 'substitution touches a quantified variable')
             bb = {a[1]: b}
             self.proof((subst(l, bb), subst(r, bb)), cert[2], lemmas, [(subst(x, bb), subst(y, bb)) for x, y in hyps],
-                       depth+1)
+                       d, on_qh(lambda x: subst(x, bb)))
             return
         if tag == 'hypnorm':
             k = cert[1]
             need(0 <= k < len(hyps), 'no such hypothesis')
-            s, t = hyps[k]
+            s_, t_ = hyps[k]
             nh = list(hyps)
-            nh[k] = (self.run(s, cert[2], lemmas, hyps), self.run(t, cert[3], lemmas, hyps))
-            self.proof(goal, cert[4], lemmas, nh, depth+1)
+            nh[k] = (self.run(s_, cert[2], lemmas, hyps, qh), self.run(t_, cert[3], lemmas, hyps, qh))
+            self.proof(goal, cert[4], lemmas, nh, d, qh)
             return
         if tag == 'natcases':                     # a natural is Z or S(m); hypotheses may mention it
             u, m = cert[1], cert[2]
-            hv = set()
-            for s_, t_ in hyps:
-                hv |= vars_of(s_) | vars_of(t_)
-            need(m not in hv | vars_of(l) | vars_of(r) and m != u, 'predecessor variable not fresh')
+            need(m not in allvars() and m != u, 'predecessor variable not fresh')
+            for _, _, q in qh:
+                need(u not in q, 'cases on a quantified variable')
             for val, c in ((Z, cert[3]), (('S', ('v', m)), cert[4])):
                 bb = {u: val}
                 self.proof((subst(l, bb), subst(r, bb)), c, lemmas, [(subst(x, bb), subst(y, bb)) for x, y in hyps],
-                           depth+1)
+                           d, on_qh(lambda x, bb=bb: subst(x, bb)))
             return
         if tag == 'absurd':                       # a hypothesis no values can satisfy
             k = cert[1]
@@ -295,7 +344,7 @@ class Checker:
             need(0 <= k < len(hyps), 'no such hypothesis')
             e, v = hyps[k]
             need(v == T and not is_var(e) and e[0] == 'eqn', 'not an eqn hypothesis')
-            self.proof(goal, cert[2], lemmas, hyps+[(e[1], e[2])], depth+1)
+            self.proof(goal, cert[2], lemmas, hyps+[(e[1], e[2])], d, qh)
             return
         if tag == 'inst':                         # an instance of an earlier lemma as a hypothesis
             i, b = cert[1], cert[2]
@@ -303,7 +352,7 @@ class Checker:
             for term in b.values():
                 need(self.nat_term(term) == 'nat', 'instance term is not a natural')
             ll, lr = lemmas[i]
-            self.proof(goal, cert[3], lemmas, hyps+[(subst(ll, b), subst(lr, b))], depth+1)
+            self.proof(goal, cert[3], lemmas, hyps+[(subst(ll, b), subst(lr, b))], d, qh)
             return
         raise Bad(f'unknown move {tag}')
 

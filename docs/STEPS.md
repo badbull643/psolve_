@@ -153,6 +153,12 @@ lemmas, so a failed proof still returns what it established.
     follows. With no predicates supplied it invented x < 2, x ≠ y and x = 0, and built x < 3 from its own x < 2.
     Frozen run on 22 bound tasks: 15 with invention, 6 without; the 20 old tasks are unchanged at 16
     ([results](../harness/bench/RESULTS_INVENT.md)). The checker caught one ill-kinded lemma it produced.
-13. Next: proving that values have a property under a branch's hypotheses, which blocked x < 4 and x < y; induction
-    hypotheses over more than one variable; subtraction from the ground up; then wiring derivation and invention
-    into the stage-1 tasks.
+13. **Done:** genesis on the B nucleus ([unification notes](UNIFICATION.md)). Theories, lemmas, certificates and the
+    prover's move order are B objects with a portable wire. Induction hypotheses can range over the other variables
+    (eqn symmetry is now proved). Abstraction across inventions anti-unifies their uses and fits one parameterised
+    definition. On the frozen run it never fired: the engine's two inventions were not one concept. Keeping each
+    solved statement after the boundary's check raised the curriculum from 16 to 21 of 22 and held-out tasks from
+    3 to 6 of 10 ([results](../harness/bench/RESULTS_ABSTRACT.md)).
+14. Next: lemmas about quot and mod of sums (quot(r + k, k) = quot(r, k) + 1) and bounds on sums and products of
+    bounded values; a learner for the strategy object (the claim prover's tactic learner); questions from the
+    V105 term language (`engine/psolve/terms.py`), so stage-1 missions go straight in.

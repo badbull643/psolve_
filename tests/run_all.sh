@@ -53,3 +53,4 @@ python3 harness/theory/number_tower.py > /dev/null
 python3 -m unittest -v tests.test_genesis
 python3 -m unittest -v tests.test_derive
 python3 -m unittest -v tests.test_invent
+python3 -m unittest -v tests.test_unify
