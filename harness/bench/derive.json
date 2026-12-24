@@ -1,0 +1,1480 @@
+{
+ "fingerprint": "85124b7eba9deff9",
+ "tasks": [
+  "count(x, integers(1, N), x % a == 0)",
+  "total(x, integers(1, n), 2 * x)",
+  "total(x, integers(0, n - 1), 2 * x + 1)",
+  "total(x, integers(1, n), x)",
+  "total(x, integers(0, n - 1), 2 ** x)",
+  "total(x, integers(1, n), x * (x + 1))",
+  "total(x, integers(1, n), x * x)",
+  "count(x, integers(0, N - 1), x % 2 == 0)",
+  "total(x, integers(1, n), x * x * x)",
+  "total(x, integers(1, n), a)",
+  "total(x, integers(1, n), a * x + b)",
+  "total(x, integers(0, n - 1), 3 ** x)",
+  "count(x, integers(1, N), x % 2 == 0)",
+  "count(x, integers(1, N), True)",
+  "total(x, integers(1, n), x * a + x)",
+  "total(x, integers(0, n - 1), 2 * x + 2)",
+  "total(x, integers(1, n), x * 2 ** x)",
+  "total(x, integers(0, n - 1), a ** x)",
+  "total(x, integers(0, n - 1), x * x)",
+  "count(x, integers(1, N), x % 3 == 0)"
+ ],
+ "dev": 9,
+ "arms": [
+  {
+   "arm": "explored",
+   "exploration": {
+    "seconds": 7.56,
+    "work": 57034,
+    "lemmas": 63,
+    "active": 26,
+    "checked": 63,
+    "unproved": 31
+   },
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "params": [
+      "N",
+      "a"
+     ],
+     "candidates": 7,
+     "tried": [
+      "q1(N, a) = quot(N, a)"
+     ],
+     "solved": true,
+     "statement": "q1(N, a) = quot(N, a)",
+     "closed_form": true,
+     "work": 22,
+     "seconds": 9.69,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))"
+     ],
+     "solved": true,
+     "statement": "q1(n) = mul(n, S(n))",
+     "closed_form": true,
+     "work": 23,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, n)"
+     ],
+     "solved": true,
+     "statement": "q1(n) = mul(n, n)",
+     "closed_form": true,
+     "work": 16,
+     "seconds": 0.43,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, q1(n)) = mul(n, S(n))"
+     ],
+     "solved": true,
+     "statement": "mul(2, q1(n)) = mul(n, S(n))",
+     "closed_form": false,
+     "work": 89,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(q1(n), 1) = pow(2, n)"
+     ],
+     "solved": true,
+     "statement": "add(q1(n), 1) = pow(2, n)",
+     "closed_form": false,
+     "work": 29,
+     "seconds": 0.49,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(3, q1(n)) = mul(n, mul(S(n), n+2))"
+     ],
+     "solved": true,
+     "statement": "mul(3, q1(n)) = mul(n, mul(S(n), n+2))",
+     "closed_form": false,
+     "work": 149,
+     "seconds": 0.47,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "mul(6, q1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "solved": true,
+     "statement": "mul(6, q1(n)) = mul(n, mul(S(n), S(add(n, n))))",
+     "closed_form": false,
+     "work": 262,
+     "seconds": 0.52,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(S(N), 2)",
+      "add(q1(N), 1) = S(quot(S(N), 2))",
+      "mul(2, q1(N)) = add(N, mod(N, 2))",
+      "add(mul(2, q1(N)), 1) = S(add(N, mod(N, 2)))"
+     ],
+     "solved": false,
+     "work": 131,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(4, q1(n)) = pow(mul(n, S(n)), 2)"
+     ],
+     "solved": true,
+     "statement": "mul(4, q1(n)) = pow(mul(n, S(n)), 2)",
+     "closed_form": false,
+     "work": 388,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n, a) = mul(n, a)"
+     ],
+     "solved": true,
+     "statement": "q1(n, a) = mul(n, a)",
+     "closed_form": true,
+     "work": 7,
+     "seconds": 9.34,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "params": [
+      "n",
+      "a",
+      "b"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 60.41,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(mul(2, q1(n)), 1) = pow(3, n)"
+     ],
+     "solved": true,
+     "statement": "add(mul(2, q1(n)), 1) = pow(3, n)",
+     "closed_form": false,
+     "work": 54,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(N, 2)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 2)",
+     "closed_form": true,
+     "work": 25,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "params": [
+      "N"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(N) = N"
+     ],
+     "solved": true,
+     "statement": "q1(N) = N",
+     "closed_form": true,
+     "work": 6,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 3,
+     "tried": [
+      "mul(2, q1(n, a)) = mul(n, mul(S(n), S(a)))"
+     ],
+     "solved": true,
+     "statement": "mul(2, q1(n, a)) = mul(n, mul(S(n), S(a)))",
+     "closed_form": false,
+     "work": 76,
+     "seconds": 10.25,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))"
+     ],
+     "solved": true,
+     "statement": "q1(n) = mul(n, S(n))",
+     "closed_form": true,
+     "work": 23,
+     "seconds": 0.47,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 9.56,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 2,
+     "tried": [
+      "q1(N) = quot(N, 3)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 3)",
+     "closed_form": true,
+     "work": 26,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    }
+   ],
+   "seconds": 113.8
+  },
+  {
+   "arm": "carried",
+   "exploration": null,
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "params": [
+      "N",
+      "a"
+     ],
+     "candidates": 7,
+     "tried": [
+      "q1(N, a) = quot(N, a)"
+     ],
+     "solved": true,
+     "statement": "q1(N, a) = quot(N, a)",
+     "closed_form": true,
+     "work": 27,
+     "seconds": 9.3,
+     "lemmas_made": 2
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 308,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, n)",
+      "add(q1(n), 1) = S(mul(n, n))",
+      "mul(2, q1(n)) = mul(n, add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, add(n, n)))",
+      "mul(3, q1(n)) = mul(n, add(n, add(n, n)))",
+      "mul(4, q1(n)) = mul(add(n, n), add(n, n))"
+     ],
+     "solved": false,
+     "work": 230,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, q1(n)) = mul(n, S(n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, S(n)))",
+      "mul(4, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(4, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(6, q1(n)) = mul(S(n), add(n, add(n, n)))"
+     ],
+     "solved": false,
+     "work": 145,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(q1(n), 1) = pow(2, n)"
+     ],
+     "solved": true,
+     "statement": "add(q1(n), 1) = pow(2, n)",
+     "closed_form": false,
+     "work": 24,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(3, q1(n)) = mul(n, mul(S(n), n+2))",
+      "add(mul(3, q1(n)), 1) = S(mul(n, mul(S(n), n+2)))"
+     ],
+     "solved": false,
+     "work": 105,
+     "seconds": 0.47,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "mul(6, q1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.47,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(S(N), 2)",
+      "add(q1(N), 1) = S(quot(S(N), 2))",
+      "mul(2, q1(N)) = add(N, mod(N, 2))",
+      "add(mul(2, q1(N)), 1) = S(add(N, mod(N, 2)))"
+     ],
+     "solved": false,
+     "work": 66,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(4, q1(n)) = pow(mul(n, S(n)), 2)",
+      "add(mul(4, q1(n)), 1) = S(pow(mul(n, S(n)), 2))"
+     ],
+     "solved": false,
+     "work": 137,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n, a) = mul(n, a)",
+      "add(q1(n, a), 1) = S(mul(n, a))",
+      "mul(2, q1(n, a)) = mul(n, add(a, a))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, add(a, a)))",
+      "mul(3, q1(n, a)) = mul(n, add(a, add(a, a)))",
+      "mul(4, q1(n, a)) = mul(add(n, n), add(a, a))"
+     ],
+     "solved": false,
+     "work": 196,
+     "seconds": 10.19,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "params": [
+      "n",
+      "a",
+      "b"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 70.55,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(mul(2, q1(n)), 1) = pow(3, n)"
+     ],
+     "solved": false,
+     "work": 54,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(N, 2)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 2)",
+     "closed_form": true,
+     "work": 21,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "params": [
+      "N"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(N) = N"
+     ],
+     "solved": true,
+     "statement": "q1(N) = N",
+     "closed_form": true,
+     "work": 5,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 3,
+     "tried": [
+      "mul(2, q1(n, a)) = mul(n, mul(S(n), S(a)))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, mul(S(n), S(a))))",
+      "mul(4, q1(n, a)) = mul(S(n), mul(S(a), add(n, n)))"
+     ],
+     "solved": false,
+     "work": 169,
+     "seconds": 12.68,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 278,
+     "seconds": 0.65,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 12.71,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 2,
+     "tried": [
+      "q1(N) = quot(N, 3)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 3)",
+     "closed_form": true,
+     "work": 22,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    }
+   ],
+   "seconds": 123.53
+  },
+  {
+   "arm": "fresh",
+   "exploration": null,
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "params": [
+      "N",
+      "a"
+     ],
+     "candidates": 7,
+     "tried": [
+      "q1(N, a) = quot(N, a)"
+     ],
+     "solved": true,
+     "statement": "q1(N, a) = quot(N, a)",
+     "closed_form": true,
+     "work": 27,
+     "seconds": 11.18,
+     "lemmas_made": 2
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 296,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, n)",
+      "add(q1(n), 1) = S(mul(n, n))",
+      "mul(2, q1(n)) = mul(n, add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, add(n, n)))",
+      "mul(3, q1(n)) = mul(n, add(n, add(n, n)))",
+      "mul(4, q1(n)) = mul(add(n, n), add(n, n))"
+     ],
+     "solved": false,
+     "work": 207,
+     "seconds": 0.49,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, q1(n)) = mul(n, S(n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, S(n)))",
+      "mul(4, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(4, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(6, q1(n)) = mul(S(n), add(n, add(n, n)))"
+     ],
+     "solved": false,
+     "work": 145,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(q1(n), 1) = pow(2, n)"
+     ],
+     "solved": false,
+     "work": 40,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(3, q1(n)) = mul(n, mul(S(n), n+2))",
+      "add(mul(3, q1(n)), 1) = S(mul(n, mul(S(n), n+2)))"
+     ],
+     "solved": false,
+     "work": 93,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "mul(6, q1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(S(N), 2)",
+      "add(q1(N), 1) = S(quot(S(N), 2))",
+      "mul(2, q1(N)) = add(N, mod(N, 2))",
+      "add(mul(2, q1(N)), 1) = S(add(N, mod(N, 2)))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(4, q1(n)) = pow(mul(n, S(n)), 2)",
+      "add(mul(4, q1(n)), 1) = S(pow(mul(n, S(n)), 2))"
+     ],
+     "solved": false,
+     "work": 137,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n, a) = mul(n, a)",
+      "add(q1(n, a), 1) = S(mul(n, a))",
+      "mul(2, q1(n, a)) = mul(n, add(a, a))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, add(a, a)))",
+      "mul(3, q1(n, a)) = mul(n, add(a, add(a, a)))",
+      "mul(4, q1(n, a)) = mul(add(n, n), add(a, a))"
+     ],
+     "solved": false,
+     "work": 143,
+     "seconds": 10.9,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "params": [
+      "n",
+      "a",
+      "b"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 61.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(mul(2, q1(n)), 1) = pow(3, n)"
+     ],
+     "solved": false,
+     "work": 70,
+     "seconds": 0.43,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(N, 2)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 2)",
+     "closed_form": true,
+     "work": 27,
+     "seconds": 0.44,
+     "lemmas_made": 2
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "params": [
+      "N"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(N) = N"
+     ],
+     "solved": true,
+     "statement": "q1(N) = N",
+     "closed_form": true,
+     "work": 8,
+     "seconds": 0.43,
+     "lemmas_made": 1
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 3,
+     "tried": [
+      "mul(2, q1(n, a)) = mul(n, mul(S(n), S(a)))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, mul(S(n), S(a))))",
+      "mul(4, q1(n, a)) = mul(S(n), mul(S(a), add(n, n)))"
+     ],
+     "solved": false,
+     "work": 173,
+     "seconds": 10.48,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 266,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 8.94,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.44,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 2,
+     "tried": [
+      "q1(N) = quot(N, 3)"
+     ],
+     "solved": true,
+     "statement": "q1(N) = quot(N, 3)",
+     "closed_form": true,
+     "work": 28,
+     "seconds": 0.44,
+     "lemmas_made": 2
+    }
+   ],
+   "seconds": 109.85
+  },
+  {
+   "arm": "bare",
+   "exploration": null,
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "params": [
+      "N",
+      "a"
+     ],
+     "candidates": 7,
+     "tried": [
+      "q1(N, a) = quot(N, a)",
+      "add(q1(N, a), 1) = S(quot(N, a))",
+      "mul(2, q1(N, a)) = add(quot(N, a), quot(N, a))",
+      "add(mul(2, q1(N, a)), 1) = S(add(quot(N, a), quot(N, a)))",
+      "mul(3, q1(N, a)) = mul(quot(N, a), 3)",
+      "add(mul(3, q1(N, a)), 1) = S(mul(quot(N, a), 3))"
+     ],
+     "solved": false,
+     "work": 313,
+     "seconds": 11.94,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 224,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, n)",
+      "add(q1(n), 1) = S(mul(n, n))",
+      "mul(2, q1(n)) = mul(n, add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, add(n, n)))",
+      "mul(3, q1(n)) = mul(n, add(n, add(n, n)))",
+      "mul(4, q1(n)) = mul(add(n, n), add(n, n))"
+     ],
+     "solved": false,
+     "work": 143,
+     "seconds": 0.58,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, q1(n)) = mul(n, S(n))",
+      "add(mul(2, q1(n)), 1) = S(mul(n, S(n)))",
+      "mul(4, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(4, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(6, q1(n)) = mul(S(n), add(n, add(n, n)))"
+     ],
+     "solved": false,
+     "work": 145,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(q1(n), 1) = pow(2, n)"
+     ],
+     "solved": false,
+     "work": 19,
+     "seconds": 0.46,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(3, q1(n)) = mul(n, mul(S(n), n+2))",
+      "add(mul(3, q1(n)), 1) = S(mul(n, mul(S(n), n+2)))"
+     ],
+     "solved": false,
+     "work": 93,
+     "seconds": 0.52,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "mul(6, q1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(S(N), 2)",
+      "add(q1(N), 1) = S(quot(S(N), 2))",
+      "mul(2, q1(N)) = add(N, mod(N, 2))",
+      "add(mul(2, q1(N)), 1) = S(add(N, mod(N, 2)))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.55,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 2,
+     "tried": [
+      "mul(4, q1(n)) = pow(mul(n, S(n)), 2)",
+      "add(mul(4, q1(n)), 1) = S(pow(mul(n, S(n)), 2))"
+     ],
+     "solved": false,
+     "work": 137,
+     "seconds": 0.45,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n, a) = mul(n, a)",
+      "add(q1(n, a), 1) = S(mul(n, a))",
+      "mul(2, q1(n, a)) = mul(n, add(a, a))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, add(a, a)))",
+      "mul(3, q1(n, a)) = mul(n, add(a, add(a, a)))",
+      "mul(4, q1(n, a)) = mul(add(n, n), add(a, a))"
+     ],
+     "solved": false,
+     "work": 135,
+     "seconds": 10.55,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "params": [
+      "n",
+      "a",
+      "b"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 68.61,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 1,
+     "tried": [
+      "add(mul(2, q1(n)), 1) = pow(3, n)"
+     ],
+     "solved": false,
+     "work": 27,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 4,
+     "tried": [
+      "q1(N) = quot(N, 2)",
+      "add(q1(N), 1) = S(quot(N, 2))",
+      "add(mul(2, q1(N)), 1) = add(N, mod(S(N), 2))",
+      "mul(2, q1(N)) = mul(2, quot(N, 2))"
+     ],
+     "solved": false,
+     "work": 88,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "params": [
+      "N"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(N) = N",
+      "add(q1(N), 1) = S(N)",
+      "mul(2, q1(N)) = add(N, N)",
+      "add(mul(2, q1(N)), 1) = S(add(N, N))",
+      "mul(3, q1(N)) = add(N, add(N, N))",
+      "add(mul(3, q1(N)), 1) = S(add(N, add(N, N)))"
+     ],
+     "solved": false,
+     "work": 72,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 3,
+     "tried": [
+      "mul(2, q1(n, a)) = mul(n, mul(S(n), S(a)))",
+      "add(mul(2, q1(n, a)), 1) = S(mul(n, mul(S(n), S(a))))",
+      "mul(4, q1(n, a)) = mul(S(n), mul(S(a), add(n, n)))"
+     ],
+     "solved": false,
+     "work": 173,
+     "seconds": 12.9,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "params": [
+      "n"
+     ],
+     "candidates": 8,
+     "tried": [
+      "q1(n) = mul(n, S(n))",
+      "add(q1(n), 1) = S(mul(n, S(n)))",
+      "mul(2, q1(n)) = mul(S(n), add(n, n))",
+      "add(mul(2, q1(n)), 1) = S(mul(S(n), add(n, n)))",
+      "mul(3, q1(n)) = mul(S(n), add(n, add(n, n)))",
+      "add(mul(4, q1(n)), 1) = pow(S(add(n, n)), 2)"
+     ],
+     "solved": false,
+     "work": 188,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.63,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "params": [
+      "n",
+      "a"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 12.86,
+     "lemmas_made": 0
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "params": [
+      "n"
+     ],
+     "candidates": 0,
+     "tried": [],
+     "solved": false,
+     "work": 0,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "params": [
+      "N"
+     ],
+     "candidates": 2,
+     "tried": [
+      "q1(N) = quot(N, 3)",
+      "add(q1(N), 1) = S(quot(N, 3))"
+     ],
+     "solved": false,
+     "work": 53,
+     "seconds": 0.64,
+     "lemmas_made": 0
+    }
+   ],
+   "seconds": 125.42
+  },
+  {
+   "arm": "blackbox",
+   "exploration": null,
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "solved": false,
+     "seconds": 10.03,
+     "result": "out of time"
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "solved": false,
+     "seconds": 0.11,
+     "program": "add(in0, mul(in0, in0))",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "solved": false,
+     "seconds": 0.01,
+     "program": "mul(in0, in0)",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "solved": false,
+     "seconds": 2.81,
+     "program": "mul(in0, div(add(in0, 1), 2))",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "solved": false,
+     "seconds": 7.75,
+     "result": "nothing found"
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "solved": false,
+     "seconds": 7.66,
+     "result": "nothing found"
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "solved": false,
+     "seconds": 7.49,
+     "result": "nothing found"
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "solved": false,
+     "seconds": 9.19,
+     "result": "nothing found"
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "solved": false,
+     "seconds": 8.14,
+     "result": "nothing found"
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "solved": false,
+     "seconds": 0.01,
+     "program": "mul(in0, in1)",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "solved": false,
+     "seconds": 0.34,
+     "program": "mul(in0, add(in1, in2))",
+     "wrong_at_more_values": 348,
+     "result": "fits the examples, wrong elsewhere"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "solved": false,
+     "seconds": 7.63,
+     "result": "nothing found"
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "solved": false,
+     "seconds": 3.67,
+     "program": "fold(sub(x, acc), 0, range(in0))",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "solved": false,
+     "seconds": 0.0,
+     "program": "in0",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "solved": false,
+     "seconds": 10.04,
+     "result": "out of time"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "solved": false,
+     "seconds": 0.09,
+     "program": "add(in0, mul(in0, in0))",
+     "wrong_at_more_values": 0,
+     "result": "fits the examples; not proved"
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "solved": false,
+     "seconds": 7.36,
+     "result": "nothing found"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "solved": false,
+     "seconds": 10.06,
+     "result": "out of time"
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "solved": false,
+     "seconds": 7.39,
+     "result": "nothing found"
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "solved": false,
+     "seconds": 7.34,
+     "result": "nothing found"
+    }
+   ],
+   "seconds": 107.16
+  }
+ ]
+}

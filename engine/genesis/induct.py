@@ -1,0 +1,623 @@
+"""Moves on definitions: unfold, rewrite with proved equations, split on a condition, generalise, and split a natural
+into Z or S(m) (induction). Lemmas are found by the engine itself, by evaluating small terms and proving the
+equalities they suggest (theory exploration), and on the fly when a proof is stuck. Nothing about arithmetic is
+supplied beyond the definitions in defs.py.
+
+Every proof is a certificate, a tree of the moves above with each rewrite step recorded (equation, direction,
+position), so that a checker that shares no code with this file can replay it (boundary/induction.py).
+
+Rewriting is ordered: an equation is used in whichever direction makes the term smaller in a lexicographic path
+order (later definitions above earlier ones, function symbols above S, Z and the variables). That makes rewriting
+terminate, and with commutativity and associativity among the lemmas it sorts sums and products into a normal form.
+
+Certificate nodes:
+    ('join', steps_l, steps_r)            both sides rewrite to the same term
+    ('rw', steps_l, steps_r, c)           rewrite both sides, then c proves the new goal
+    ('cases', cond, c_true, c_false)      cond is true or false; in the first branch the hypotheses gain cond = true
+                                          (and s = t when cond is eqn(s, t)), in the second cond = false
+    ('induct', var, m, c_base, c_step)    var := Z; var := S(m) with the hypothesis goal[var := m]
+    ('gen', term, fresh, c)               replace every occurrence of term, in goal and hypotheses, by a new variable
+    ('subst', k, c)                       hypothesis k is var = term: replace var by term everywhere
+    ('hypnorm', k, steps_l, steps_r, c)   rewrite hypothesis k's sides
+A step is (label, direction, path); label is ('def', name, i), ('lemma', i) or ('hyp', k); direction 'lr' or 'rl'.
+"""
+import itertools
+import random
+
+from . import defs as D
+
+ARITH = {'add', 'mul', 'S', 'Z'}
+
+
+class Budget(Exception):
+    pass
+
+
+def args(t):
+    return () if t[0] == 'v' else t[1:]
+
+
+def match(p, t, b, qvars):
+    if p[0] == 'v' and p[1] in qvars:
+        if p[1] in b:
+            return b[p[1]] == t
+        b[p[1]] = t
+        return True
+    if p[0] != t[0] or len(p) != len(t):
+        return False
+    if p[0] == 'v':
+        return p == t
+    return all(match(pi, ti, b, qvars) for pi, ti in zip(p[1:], t[1:]))
+
+
+def occurs(u, t):
+    return t == u or (t[0] != 'v' and any(occurs(u, a) for a in t[1:]))
+
+
+def replace(t, u, w):
+    if t == u:
+        return w
+    if t[0] == 'v':
+        return t
+    return (t[0],)+tuple(replace(a, u, w) for a in t[1:])
+
+
+def size(t):
+    return 1 if t[0] == 'v' else 1+sum(size(a) for a in t[1:])
+
+
+class Order:
+    """Lexicographic path order, with variables (fixed in a goal) as the smallest constants."""
+
+    def __init__(self, th):
+        self.idx = {name: i for i, name in enumerate(th.order)}
+        self.cache = {}
+
+    def key(self, t):
+        h = t[0]
+        if h == 'v':
+            return (0, t[1])
+        if h in ('Z', 'true', 'false'):
+            return (1, h)
+        if h == 'S':
+            return (2, '')
+        return (3, self.idx.get(h, len(self.idx)), h)
+
+    def gt(self, s, t):
+        if s == t:
+            return False
+        k = (s, t)
+        if k in self.cache:
+            return self.cache[k]
+        r = self._gt(s, t)
+        if len(self.cache) > 400_000:
+            self.cache.clear()
+        self.cache[k] = r
+        return r
+
+    def _gt(self, s, t):
+        sa, ta = args(s), args(t)
+        if any(si == t or self.gt(si, t) for si in sa):
+            return True
+        ks, kt = self.key(s), self.key(t)
+        if ks > kt:
+            return all(self.gt(s, tj) for tj in ta)
+        if ks == kt:
+            for si, ti in zip(sa, ta):
+                if si != ti:
+                    return self.gt(si, ti) and all(self.gt(s, tj) for tj in ta)
+        return False
+
+
+class Rules:
+    """Definitions, lemmas and hypotheses as rewrite rules, with innermost normalisation that records its steps."""
+
+    def __init__(self, prover, hyps, forced=None, base=None):
+        self.p = prover
+        self.order = prover.order
+        self.by_head = {}
+        if base is not None:
+            self.by_head = {h: list(rs) for h, rs in base.by_head.items()}
+        else:
+            for lab, l, r in prover.th.equations():
+                self.add(lab, 'lr', l, r, set(D.variables(l)), 'always')
+            for i, (l, r) in enumerate(prover.lemmas):
+                if i in prover.inactive:
+                    continue
+                q = set(D.variables(l)) | set(D.variables(r))
+                self.add(('lemma', i), 'lr', l, r, q, 'ordered')
+                self.add(('lemma', i), 'rl', r, l, q, 'ordered')
+        for k, (s, t) in enumerate(hyps):
+            if s == t:
+                continue
+            mode = (forced or {}).get(k)
+            if mode == 'lr' or (mode is None and self.order.gt(s, t)):
+                self.add(('hyp', k), 'lr', s, t, set(), 'always')
+            elif mode == 'rl' or (mode is None and self.order.gt(t, s)):
+                self.add(('hyp', k), 'rl', t, s, set(), 'always')
+        self.cache = {}
+
+    def add(self, lab, d, src, dst, q, kind):
+        if src[0] == 'v' and src[1] in q:
+            return
+        if not {u for u in D.variables(dst) if u in q} <= set(D.variables(src)):
+            return
+        rs = self.by_head.setdefault(src[0], [])
+        if lab[0] == 'hyp':
+            rs.insert(0, (lab, d, src, dst, q, kind))
+        else:
+            rs.append((lab, d, src, dst, q, kind))
+
+    def root(self, u):
+        for lab, d, src, dst, q, kind in self.by_head.get(u[0], ()):
+            b = {}
+            if match(src, u, b, q):
+                w = D.subst(dst, b) if q else dst
+                if w == u:
+                    continue
+                if kind == 'ordered' and not self.order.gt(u, w):
+                    continue
+                return lab, d, w
+        return None
+
+    def nf(self, t):
+        if t in self.cache:
+            return self.cache[t]
+        if t[0] == 'v':
+            return t, []
+        steps, kids = [], []
+        for i, a in enumerate(t[1:]):
+            na, sa = self.nf(a)
+            steps += [(lab, d, (i+1,)+p) for lab, d, p in sa]
+            kids.append(na)
+        u = (t[0],)+tuple(kids)
+        r = self.root(u)
+        if r is not None:
+            self.p.spend(1)
+            lab, d, w = r
+            steps.append((lab, d, ()))
+            w, s2 = self.nf(w)
+            steps = steps+s2
+            u = w
+        self.cache[t] = (u, steps)
+        return u, steps
+
+
+def conditions(t, out):
+    if t[0] == 'ite' and t[1] not in (D.T, D.F):
+        out.append(t[1])
+    for a in args(t):
+        conditions(a, out)
+    return out
+
+
+def stuck(t, th, out, pred):
+    """Maximal subterms headed by a defined function (no equation applies) that satisfy pred."""
+    if t[0] == 'v':
+        return out
+    if t[0] in th.eqs and t[0] not in ('ite', 'eqn', 'ind') and pred(t):
+        if t not in out:
+            out.append(t)
+        return out
+    for a in t[1:]:
+        stuck(a, th, out, pred)
+    return out
+
+
+class Prover:
+    def __init__(self, th, lemmas=None, max_work=2_000_000, speculate=True, step_limit=60_000):
+        self.th = th
+        self.order = Order(th)
+        self.lemmas = list(lemmas or [])          # (lhs, rhs) statements, all variables universal
+        self.certs = []                           # certificate of each lemma this prover proved, by index
+        self.inactive = set()                     # lemmas the others cover: kept for proofs, not used to rewrite
+        self.max_work = max_work
+        self.work = 0
+        self.speculate = speculate
+        self.step_limit = step_limit
+        self.fresh_n = 0
+        self.rules_cache = {}
+
+    def child(self, th, **kw):
+        """A prover for an extended theory that starts with this one's lemmas and their certificates."""
+        kw.setdefault('max_work', self.max_work)
+        kw.setdefault('step_limit', self.step_limit)
+        kw.setdefault('speculate', self.speculate)
+        p = Prover(th, self.lemmas, **kw)
+        p.certs = list(self.certs)
+        p.inactive = set(self.inactive)
+        return p
+
+    def library(self):
+        """Every lemma with its certificate, in order, for the checker."""
+        return [(lm, c) for lm, c in zip(self.lemmas, self.certs)]
+
+    def spend(self, k):
+        self.work += k
+        self.local += k
+        if self.work > self.max_work or self.local > self.step_limit:
+            raise Budget
+
+    def fresh(self, base):
+        self.fresh_n += 1
+        return f'{base}{self.fresh_n}'
+
+    def rules(self, hyps, forced=None):
+        k = (len(self.lemmas), tuple(hyps), tuple(sorted((forced or {}).items())))
+        r = self.rules_cache.get(k)
+        if r is None:
+            if len(self.rules_cache) > 200:
+                self.rules_cache = {kk: vv for kk, vv in self.rules_cache.items() if not kk[1]}
+            if hyps or forced:
+                r = Rules(self, list(hyps), forced, base=self.rules(()))
+            else:
+                r = Rules(self, [])
+            self.rules_cache[k] = r
+        return r
+
+    def joinable(self, l, r, robust=False):
+        """Both sides rewrite to one term. Robust: also with the variables replaced by terms of different sizes, in
+        every order, since ordered rewriting can join two sides at plain variables and not at larger instances."""
+        self.local = 0
+        try:
+            R = self.rules(())
+            if R.nf(l)[0] != R.nf(r)[0]:
+                return False
+            if not robust:
+                return True
+            vs = list(dict.fromkeys(D.variables(l)+D.variables(r)))
+            shapes = [D.v('u1'), ('add', D.v('u2'), D.v('u3')), ('mul', ('add', D.v('u4'), D.v('u5')), D.v('u6')),
+                      D.S(D.v('u7'))][:max(len(vs), 1)]
+            for perm in itertools.permutations(shapes, len(vs)):
+                b = dict(zip(vs, perm))
+                if R.nf(D.subst(l, b))[0] != R.nf(D.subst(r, b))[0]:
+                    return False
+            return True
+        except Budget:
+            return False
+
+    # ------------------------------------------------------------ proving
+    def prove(self, l, r, inductions=2, cases=4):
+        """A certificate for the universal statement l = r, or None."""
+        self.local = 0
+        try:
+            return self.attempt(l, r, (), None, inductions, cases, spec=self.speculate)
+        except Budget:
+            return None
+
+    def settle(self, hyps, forced=None):
+        """Rewrite each hypothesis with the others; returns (hyps, wrap) where wrap adds the hypnorm nodes."""
+        hyps = list(hyps)
+        wraps = []
+        for k in range(len(hyps)):
+            others = [h if j != k else (D.T, D.T) for j, h in enumerate(hyps)]
+            R = self.rules(others, forced)
+            s, t = hyps[k]
+            ns, ss = R.nf(s)
+            nt, st = R.nf(t)
+            if ss or st:
+                wraps.append((k, ss, st))
+                hyps[k] = (ns, nt)
+
+        def wrap(c):
+            for k, ss, st in reversed(wraps):
+                c = ('hypnorm', k, ss, st, c)
+            return c
+        return tuple(hyps), wrap
+
+    def attempt(self, l, r, hyps, forced, ind, cases, spec, eqk=frozenset()):
+        R = self.rules(hyps, forced)
+        nl, sl = R.nf(l)
+        nr, sr = R.nf(r)
+        if nl == nr:
+            return ('join', sl, sr)
+
+        def rw(c):
+            return c if c is None or not (sl or sr) else ('rw', sl, sr, c)
+        l, r = nl, nr
+        # a hypothesis var = term: substitute, generalising first what keeps var on both sides
+        for k, (s, t) in enumerate(hyps):
+            if k not in eqk:                        # only equations from a split, never an induction hypothesis
+                continue
+            for a, b in ((s, t), (t, s)):
+                if a[0] != 'v' or a == b:
+                    continue
+                if not occurs(a, b):
+                    goal = (D.subst(l, {a[1]: b}), D.subst(r, {a[1]: b}))
+                    nh = tuple((D.subst(x, {a[1]: b}), D.subst(y, {a[1]: b})) for x, y in hyps)
+                    nh, wrap = self.settle(nh)
+                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk - {k})
+                    return rw(c and ('subst', k, wrap(c)))
+                us = stuck(b, self.th, [], lambda u: occurs(a, u))
+                if us:
+                    u = us[0]
+                    g = self.fresh('g')
+                    gv = D.v(g)
+                    goal = (replace(l, u, gv), replace(r, u, gv))
+                    nh = tuple((replace(x, u, gv), replace(y, u, gv)) for x, y in hyps)
+                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk)
+                    return rw(c and ('gen', u, g, c))
+        # split on a condition
+        conds = conditions(l, [])+conditions(r, [])
+        if conds and cases > 0:
+            c0 = conds[0]
+            out = []
+            for val in (D.T, D.F):
+                nh = hyps+((c0, val),)
+                ek = eqk
+                if val == D.T and c0[0] == 'eqn':
+                    ek = eqk | {len(nh)}
+                    nh = nh+((c0[1], c0[2]),)
+                nh, wrap = self.settle(nh)
+                c = self.attempt(l, r, nh, None, ind, cases-1, spec, ek)
+                if c is None:
+                    return None
+                out.append(wrap(c))
+            return rw(('cases', c0, out[0], out[1]))
+        # induction on a variable the hypotheses do not mention
+        fixed = set()
+        for s, t in hyps:
+            fixed |= set(D.variables(s)) | set(D.variables(t))
+        free = [u for u in D.variables(l)+D.variables(r) if u not in fixed]
+        free = list(dict.fromkeys(free))
+        if ind > 0:
+            for u in free:
+                c = self.induct(l, r, u, hyps, ind, cases, spec)
+                if c is not None:
+                    return rw(c)
+        # speculate a lemma: generalise what is not arithmetic, prove it on its own, keep it
+        if spec and ind > 0:
+            c = self.speculate_lemma(l, r, hyps, forced, ind, cases)
+            if c is not None:
+                return rw(c)
+        return None
+
+    def induct(self, l, r, u, hyps, ind, cases, spec):
+        m = self.fresh('m')
+        mv = D.v(m)
+        base = (D.subst(l, {u: D.Z}), D.subst(r, {u: D.Z}))
+        ih = (D.subst(l, {u: mv}), D.subst(r, {u: mv}))
+        step = (D.subst(l, {u: D.S(mv)}), D.subst(r, {u: D.S(mv)}))
+        saved = self.local
+        try:
+            cb = self.attempt(*base, hyps, None, ind-1, cases, spec)
+        except Budget:
+            if self.work > self.max_work:
+                raise
+            cb = None
+        if cb is None:
+            return None
+        k = len(hyps)
+        for mode in (None, 'lr', 'rl'):
+            self.local = saved
+            try:
+                cs = self.attempt(*step, hyps+(ih,), {k: mode} if mode else None, ind-1, cases, spec)
+            except Budget:
+                if self.work > self.max_work:
+                    raise
+                cs = None
+            if cs is not None:
+                return ('induct', u, m, cb, cs)
+        return None
+
+    def speculate_lemma(self, l, r, hyps, forced, ind, cases):
+        names = {}
+
+        def gen(t):
+            if t[0] == 'v':
+                return t
+            if t[0] not in ARITH:
+                if t not in names:
+                    names[t] = D.v(f'x{len(names)}')
+                return names[t]
+            return (t[0],)+tuple(gen(a) for a in t[1:])
+        gl, gr = gen(l), gen(r)
+        ren = {u: D.v(f'y{i}') for i, u in enumerate(dict.fromkeys(D.variables(gl)+D.variables(gr)))}
+        gl, gr = D.subst(gl, {k: w for k, w in ren.items()}), D.subst(gr, {k: w for k, w in ren.items()})
+        if not D.variables(gl)+D.variables(gr) or not self.plausible(gl, gr):
+            return None
+        saved = self.local
+        self.local = 0
+        try:
+            c = self.attempt(gl, gr, (), None, min(ind, 2), cases, spec=False)
+        except Budget:
+            if self.work > self.max_work:
+                raise
+            c = None
+        self.local = saved
+        if c is None:
+            return None
+        self.add_lemma(gl, gr, c)
+        R = self.rules(hyps, forced)
+        nl, sl = R.nf(l)
+        nr, sr = R.nf(r)
+        return ('join', sl, sr) if nl == nr else None
+
+    def plausible(self, l, r, trials=12):
+        """Test a speculated lemma at small values before trying to prove it."""
+        rng = random.Random(7)
+        vs = list(dict.fromkeys(D.variables(l)+D.variables(r)))
+        ev = self.th.evaluator()
+        for _ in range(trials):
+            env = {u: rng.randint(0, 5) for u in vs}
+            try:
+                if ev(l, env) != ev(r, env):
+                    return False
+            except D.Big:
+                pass
+        return True
+
+    def prune(self):
+        """Retire each lemma (newest first) that the active others already prove by rewriting alone."""
+        out = []
+        for i in reversed(range(len(self.lemmas))):
+            if i in self.inactive:
+                continue
+            self.inactive.add(i)
+            self.rules_cache.clear()
+            if self.joinable(*self.lemmas[i], robust=True):
+                out.append(i)
+            else:
+                self.inactive.discard(i)
+        self.rules_cache.clear()
+        return out
+
+    def add_lemma(self, l, r, cert):
+        self.lemmas.append((l, r))
+        self.certs.append(cert)
+        self.rules_cache.clear()
+        return len(self.lemmas)-1
+
+
+# ---------------------------------------------------------------- theory exploration
+NAT, BOOL = 'nat', 'bool'
+SIGNATURE = {'add': ((NAT, NAT), NAT), 'mul': ((NAT, NAT), NAT), 'pow': ((NAT, NAT), NAT),
+             'eqn': ((NAT, NAT), BOOL)}
+
+
+def fingerprint(th, t, envs):
+    ev = th.evaluator()
+    out = []
+    for e in envs:
+        try:
+            out.append(ev(t, e))
+        except D.Big:
+            return None
+    return tuple(out)
+
+
+def terms_by_size(sig, leaves, max_size, keep, after=None):
+    """Bottom-up enumeration of well-kinded terms; keep(term, kind) says whether a term is a new representative
+    (only representatives are used to build larger terms)."""
+    reps = {}                                     # (kind, size) -> [terms]
+
+    def put(t, k, s):
+        if keep(t, k):
+            reps.setdefault((k, s), []).append(t)
+    for t, k in leaves:
+        put(t, k, 1)
+    for s in range(2, max_size+1):
+        for t in reps.get((NAT, s-1), []):
+            put(D.S(t), NAT, s)
+        for f, (aks, rk) in sig.items():
+            if len(aks) != 2:
+                continue
+            for s1 in range(1, s-1):
+                s2 = s-1-s1
+                for a in reps.get((aks[0], s1), []):
+                    for b in reps.get((aks[1], s2), []):
+                        put((f, a, b), rk, s)
+        if after:
+            after(s)
+    return reps
+
+
+def explore(prover, sig=None, max_size=7, bool_size=5, nvars=3, nsamples=24, seed=1, log=None):
+    """Conjecture equalities between small terms that agree at sample values, and prove them; proved ones become
+    lemmas. Returns a record of conjectures (proved, rejected as already known, or unproved)."""
+    sig = sig or {k: SIGNATURE[k] for k in ('add', 'mul', 'eqn')}
+    rng = random.Random(seed)
+    names = ['x', 'y', 'z'][:nvars]
+    envs = [{u: rng.randint(0, 5) for u in names} for _ in range(nsamples)]
+    envs[:2] = [{u: 0 for u in names}, {u: 1 for u in names}]
+    th = prover.th
+    leaves = [(D.Z, NAT)]+[(D.v(u), NAT) for u in names]+[(D.T, BOOL), (D.F, BOOL)]
+    seen = {}
+    record = dict(proved=[], known=0, refuted=0, unproved=[])
+    more = [{u: rng.randint(0, 9) for u in names} for _ in range(300)]
+
+    def plausible(a, b):
+        return fingerprint(th, a, more) == fingerprint(th, b, more)
+    pending = []
+
+    def keep(t, k):
+        if k == BOOL and size(t) > bool_size:
+            return False
+        fp = fingerprint(th, t, envs)
+        if fp is None:
+            return False
+        key = (k, fp)
+        if key in seen:
+            rep = seen[key]
+            if prover.joinable(rep, t, robust=True):
+                record['known'] += 1
+            elif plausible(rep, t):
+                pending.append((rep, t))
+            else:
+                record['refuted'] += 1
+            return False
+        seen[key] = t
+        return True
+
+    tried = {}
+
+    def retry(_size=None):
+        progress = True
+        while progress and pending:
+            progress = False
+            pending.sort(key=lambda pr: size(pr[0])+size(pr[1]))
+            for pair in list(pending):
+                if progress:
+                    break                          # start again from the smallest
+                rep, t = pair
+                if tried.get(pair) == len(prover.lemmas):
+                    continue                      # nothing new to try it with
+                if prover.joinable(rep, t, robust=True):
+                    pending.remove(pair)
+                    record['known'] += 1
+                    continue
+                tried[pair] = len(prover.lemmas)
+                c = prover.prove(t, rep)
+                if c is not None:
+                    pending.remove(pair)
+                    i = prover.add_lemma(t, rep, c)
+                    record['proved'].append(i)
+                    if log:
+                        log(f'  lemma {i}: {D.show(t)} = {D.show(rep)}')
+                    progress = True
+    spec, prover.speculate = prover.speculate, False
+    try:
+        terms_by_size(sig, leaves, max_size, keep, after=retry)
+    finally:
+        prover.speculate = spec
+    record['retired'] = prover.prune()
+    record['unproved'] = [(D.show(a), D.show(b)) for a, b in pending]
+    return record
+
+
+# ---------------------------------------------------------------- closed forms
+def closed_forms(th, target, params, sig_names=('add', 'mul', 'pow', 'quot', 'mod'), max_size=9, factors=(1, 2, 3, 4, 6),
+                 offsets=(0, 1), envs=None, limit=8):
+    """Terms over the parameters, built only from library definitions, that agree with c * target + d at every
+    sample: statements (c * target + d, term) to be proved, smallest first."""
+    if envs is None:
+        rng = random.Random(3)
+        envs = [{p: (i if j == 0 else rng.randint(0, 4)) for j, p in enumerate(params)} for i in range(0, 11)]
+        envs += [{p: rng.randint(0, 9) for p in params} for _ in range(14)]
+    tv = fingerprint(th, target, envs)
+    sig = {k: ((NAT, NAT), NAT) for k in sig_names}
+    wanted = {}
+    for c in factors:
+        for d in offsets:
+            wanted.setdefault(tuple(c*x+d for x in tv), (c, d))
+    leaves = [(D.Z, NAT)]+[(D.v(p), NAT) for p in params]
+    found = []
+    seen = set()
+
+    def keep(t, k):
+        fp = fingerprint(th, t, envs)
+        if fp is None or fp in seen:
+            return False
+        seen.add(fp)
+        if fp in wanted and len(found) < limit:
+            found.append((wanted[fp], t))
+        return True
+    terms_by_size(sig, leaves, max_size, keep)
+    out = []
+    for (c, d), t in found:
+        lhs = target if c == 1 else ('mul', D.num(c), target)
+        if d:
+            lhs = ('add', lhs, D.num(d))
+        out.append((c, d, lhs, t))
+    out.sort(key=lambda x: (x[0] != 1 or x[1] != 0, size(x[3])))
+    return out

@@ -111,3 +111,10 @@ supplied shortcut: these constructions, run on a fast representation.
   arise from pairs.
 - **The boundary between computing and proving falls at the reals.** Below it, equality is the same-object test on
   cancelled representatives. At the reals it becomes a universal statement.
+
+## From the tower to the engine
+
+The engine now receives questions in this form ([`engine/genesis/defs.py`](../engine/genesis/defs.py)): naturals as
+Z and S, arithmetic as equations by cases, and a question's count or total as a new definition, with the numbers in
+the question kept as symbols. Its moves work on the definitions, and it proves for itself every fact it uses about
+add and mul. See [the derivation results](../harness/bench/RESULTS_DERIVE.md).

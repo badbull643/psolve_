@@ -137,5 +137,15 @@ lemmas, so a failed proof still returns what it established.
     verified 18 against 13 for the default; my hand placement verified 20, and the meta level added nothing
     ([results](../harness/bench/RESULTS_METHODS.md)). In the hub the program learns online: a candidate change is
     tried beside the current program on each claim and promoted after two wins with no loss.
-11. Next: a proposer that connects the moves that succeed to the goals that fail; composite moves named from proofs;
-    moves built by the engine from kernel rules; lemmas beyond inequalities.
+11. **Done:** questions described from the ground up ([`engine/genesis/defs.py`](../engine/genesis/defs.py)):
+    naturals as Z and S, arithmetic as equations, and a question's count or total as a new definition. Moves act on
+    definitions ([`engine/genesis/induct.py`](../engine/genesis/induct.py)): unfold, ordered rewriting, case splits,
+    generalisation and induction. Lemmas come from theory exploration and from speculation when a proof is stuck;
+    none is supplied. Closed forms are conjectured by evaluation and proved. Each proof is a certificate that an
+    independent checker in the boundary replays ([`boundary/induction.py`](../boundary/induction.py)). Frozen run on
+    20 questions: 15 proved with exploration first, 5 with lemmas speculated and kept, 4 with them dropped after
+    each task, 0 with definitions alone, and 0 by black-box search from examples, which fits 8 but proves none
+    ([results](../harness/bench/RESULTS_DERIVE.md)).
+12. Next: induction hypotheses over more than one variable; facts with a bound (N mod 2 < 2) from definitions of
+    order; subtraction from the ground up; relations beyond c·T + d; then wiring derivation into the stage-1
+    tasks, which need closed forms like these at large N.
