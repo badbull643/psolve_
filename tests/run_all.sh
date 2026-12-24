@@ -49,3 +49,5 @@ python3 -m unittest -v tests.test_supplied
 python3 -m unittest -v tests.test_recover
 python3 -m unittest -v tests.test_steps
 python3 -m unittest -v tests.test_prover
+python3 harness/theory/number_tower.py > /dev/null
+python3 -m unittest -v tests.test_genesis
