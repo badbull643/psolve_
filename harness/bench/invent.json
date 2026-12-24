@@ -1,0 +1,2658 @@
+{
+ "fingerprint": "26f28abf22300d0f",
+ "tasks": [
+  "count(x, integers(1, N), x % a == 0)",
+  "total(x, integers(1, n), 2 * x)",
+  "total(x, integers(0, n - 1), 2 * x + 1)",
+  "total(x, integers(1, n), x)",
+  "total(x, integers(0, n - 1), 2 ** x)",
+  "total(x, integers(1, n), x * (x + 1))",
+  "total(x, integers(1, n), x * x)",
+  "count(x, integers(0, N - 1), x % 2 == 0)",
+  "total(x, integers(1, n), x * x * x)",
+  "total(x, integers(1, n), a)",
+  "total(x, integers(1, n), a * x + b)",
+  "total(x, integers(0, n - 1), 3 ** x)",
+  "count(x, integers(1, N), x % 2 == 0)",
+  "count(x, integers(1, N), True)",
+  "total(x, integers(1, n), x * a + x)",
+  "total(x, integers(0, n - 1), 2 * x + 2)",
+  "total(x, integers(1, n), x * 2 ** x)",
+  "total(x, integers(0, n - 1), a ** x)",
+  "total(x, integers(0, n - 1), x * x)",
+  "count(x, integers(1, N), x % 3 == 0)",
+  "total(x, integers(0, n - 1), x % 2)",
+  "total(x, integers(1, n), x % 2)",
+  "count(x, integers(1, N), x % 2 == 1)",
+  "(n % 2) * (n % 2) == n % 2",
+  "(n % 2 + 1) // 2 == n % 2",
+  "(n % a) % a == n % a",
+  "(n % a) // a == 0",
+  "(n % 3) // 3 == 0",
+  "(n % 2) // 2 == 0",
+  "(n % 2 == 2) == False",
+  "count(x, integers(0, N - 1), x % 2 == 1)",
+  "(n % 2) * (n % 2) * (n % 2) == n % 2",
+  "(n % 3 + 3) // 3 == 1",
+  "(n % 4) // 4 == 0",
+  "(n % 2 + n % 2) // 2 == n % 2",
+  "(n % (a + 1)) // (a + 1) == 0",
+  "(n % (a + 1) + a + 1) // (a + 1) == 1",
+  "count(x, integers(1, N), x % 3 == 1)",
+  "total(x, integers(0, n - 1), x % 2 + 1)",
+  "(n % 2 == 3) == False",
+  "(n % 5) // 5 == 0",
+  "((n % 2) * (n % 2) + n % 2) // 2 == n % 2"
+ ],
+ "split": {
+  "old": 20,
+  "dev": 10,
+  "test": 12
+ },
+ "exploration": {
+  "seconds": 6.96,
+  "lemmas": 63,
+  "unproved": 31
+ },
+ "arms": [
+  {
+   "arm": "control",
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "solved": true,
+     "tried": [
+      "t0_1(N, a) = quot(N, a)"
+     ],
+     "statement": "t0_1(N, a) = quot(N, a)",
+     "seconds": 9.04,
+     "work": 22,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "solved": true,
+     "tried": [
+      "t1_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t1_1(n) = mul(n, S(n))",
+     "seconds": 0.44,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "solved": true,
+     "tried": [
+      "t2_1(n) = mul(n, n)"
+     ],
+     "statement": "t2_1(n) = mul(n, n)",
+     "seconds": 0.45,
+     "work": 16,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "solved": true,
+     "tried": [
+      "t3_1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, t3_1(n)) = mul(n, S(n))"
+     ],
+     "statement": "mul(2, t3_1(n)) = mul(n, S(n))",
+     "seconds": 15.65,
+     "work": 75020,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "solved": true,
+     "tried": [
+      "add(t4_1(n), 1) = pow(2, n)"
+     ],
+     "statement": "add(t4_1(n), 1) = pow(2, n)",
+     "seconds": 0.47,
+     "work": 29,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "solved": true,
+     "tried": [
+      "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))"
+     ],
+     "statement": "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))",
+     "seconds": 0.48,
+     "work": 149,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "solved": true,
+     "tried": [
+      "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "statement": "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))",
+     "seconds": 0.52,
+     "work": 262,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t7_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t7_1(N) = quot(S(N), 2)",
+     "seconds": 0.74,
+     "work": 4043,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "solved": true,
+     "tried": [
+      "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)"
+     ],
+     "statement": "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)",
+     "seconds": 0.63,
+     "work": 388,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "solved": true,
+     "tried": [
+      "t9_1(n, a) = mul(n, a)"
+     ],
+     "statement": "t9_1(n, a) = mul(n, a)",
+     "seconds": 9.96,
+     "work": 7,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "solved": false,
+     "tried": [],
+     "seconds": 65.57,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "solved": true,
+     "tried": [
+      "add(mul(2, t11_1(n)), 1) = pow(3, n)"
+     ],
+     "statement": "add(mul(2, t11_1(n)), 1) = pow(3, n)",
+     "seconds": 0.46,
+     "work": 54,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t12_1(N) = quot(N, 2)"
+     ],
+     "statement": "t12_1(N) = quot(N, 2)",
+     "seconds": 0.45,
+     "work": 25,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "solved": true,
+     "tried": [
+      "t13_1(N) = N"
+     ],
+     "statement": "t13_1(N) = N",
+     "seconds": 0.55,
+     "work": 6,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "solved": true,
+     "tried": [
+      "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))"
+     ],
+     "statement": "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))",
+     "seconds": 13.95,
+     "work": 76,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "solved": true,
+     "tried": [
+      "t15_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t15_1(n) = mul(n, S(n))",
+     "seconds": 0.48,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.45,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 13.23,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.69,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "solved": true,
+     "tried": [
+      "t19_1(N) = quot(N, 3)"
+     ],
+     "statement": "t19_1(N) = quot(N, 3)",
+     "seconds": 0.69,
+     "work": 26,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2)",
+     "solved": false,
+     "tried": [
+      "t20_1(n) = quot(n, 2)",
+      "add(t20_1(n), 1) = S(quot(n, 2))",
+      "add(mul(2, t20_1(n)), 1) = add(n, mod(S(n), 2))",
+      "mul(2, t20_1(n)) = mul(2, quot(n, 2))"
+     ],
+     "seconds": 4.31,
+     "work": 40003,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x % 2)",
+     "solved": false,
+     "tried": [
+      "t21_1(n) = quot(S(n), 2)",
+      "add(t21_1(n), 1) = S(quot(S(n), 2))",
+      "mul(2, t21_1(n)) = add(n, mod(n, 2))",
+      "add(mul(2, t21_1(n)), 1) = S(add(n, mod(n, 2)))"
+     ],
+     "seconds": 4.49,
+     "work": 41257,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t22_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t22_1(N) = quot(S(N), 2)",
+     "seconds": 0.99,
+     "work": 3558,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) == n % 2",
+     "solved": false,
+     "tried": [
+      "mul(mod(n, 2), mod(n, 2)) = mod(n, 2)"
+     ],
+     "seconds": 0.45,
+     "work": 4050,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 + 1) // 2 == n % 2",
+     "solved": false,
+     "tried": [
+      "quot(add(mod(n, 2), 1), 2) = mod(n, 2)"
+     ],
+     "seconds": 1.34,
+     "work": 18962,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) % a == n % a",
+     "solved": true,
+     "tried": [
+      "mod(mod(n, a), a) = mod(n, a)"
+     ],
+     "statement": "mod(mod(n, a), a) = mod(n, a)",
+     "seconds": 0.01,
+     "work": 13,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) // a == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, a), a) = 0"
+     ],
+     "seconds": 0.11,
+     "work": 1688,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 3) // 3 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 3), 3) = 0"
+     ],
+     "seconds": 0.09,
+     "work": 2430,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) // 2 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 2), 2) = 0"
+     ],
+     "seconds": 0.07,
+     "work": 2049,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 == 2) == False",
+     "solved": true,
+     "tried": [
+      "eqn(mod(n, 2), 2) = false"
+     ],
+     "statement": "eqn(mod(n, 2), 2) = false",
+     "seconds": 0.01,
+     "work": 17,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t30_1(N) = quot(N, 2)"
+     ],
+     "statement": "t30_1(N) = quot(N, 2)",
+     "seconds": 0.46,
+     "work": 19,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) * (n % 2) == n % 2",
+     "solved": false,
+     "tried": [
+      "mul(mul(mod(n, 2), mod(n, 2)), mod(n, 2)) = mod(n, 2)"
+     ],
+     "seconds": 15.05,
+     "work": 24880,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 3 + 3) // 3 == 1",
+     "solved": false,
+     "tried": [
+      "quot(add(mod(n, 3), 3), 3) = 1"
+     ],
+     "seconds": 4.39,
+     "work": 58620,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 4) // 4 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 4), 4) = 0"
+     ],
+     "seconds": 0.09,
+     "work": 2194,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 + n % 2) // 2 == n % 2",
+     "solved": false,
+     "tried": [
+      "quot(add(mod(n, 2), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "seconds": 4.4,
+     "work": 40508,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % (a + 1)) // (a + 1) == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, add(a, 1)), add(a, 1)) = 0"
+     ],
+     "seconds": 0.21,
+     "work": 3620,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % (a + 1) + a + 1) // (a + 1) == 1",
+     "solved": false,
+     "tried": [
+      "quot(add(add(mod(n, add(a, 1)), a), 1), add(a, 1)) = 1"
+     ],
+     "seconds": 2.83,
+     "work": 33369,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 1)",
+     "solved": true,
+     "tried": [
+      "t37_1(N) = quot(N+2, 3)"
+     ],
+     "statement": "t37_1(N) = quot(N+2, 3)",
+     "seconds": 0.98,
+     "work": 7611,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2 + 1)",
+     "solved": false,
+     "tried": [
+      "t38_1(n) = add(n, quot(n, 2))",
+      "add(t38_1(n), 1) = S(add(n, quot(n, 2)))"
+     ],
+     "seconds": 1.19,
+     "work": 9055,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 == 3) == False",
+     "solved": true,
+     "tried": [
+      "eqn(mod(n, 2), 3) = false"
+     ],
+     "statement": "eqn(mod(n, 2), 3) = false",
+     "seconds": 0.01,
+     "work": 60,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 5) // 5 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 5), 5) = 0"
+     ],
+     "seconds": 0.11,
+     "work": 2215,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "((n % 2) * (n % 2) + n % 2) // 2 == n % 2",
+     "solved": false,
+     "tried": [
+      "quot(add(mul(mod(n, 2), mod(n, 2)), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "seconds": 16.6,
+     "work": 40508,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    }
+   ],
+   "seconds": 193.1,
+   "invented": {},
+   "proposals": 0,
+   "kept": 0,
+   "rejected": 0,
+   "obstructions": 0
+  },
+  {
+   "arm": "invent",
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "solved": true,
+     "tried": [
+      "t0_1(N, a) = quot(N, a)"
+     ],
+     "statement": "t0_1(N, a) = quot(N, a)",
+     "seconds": 9.73,
+     "work": 22,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "solved": true,
+     "tried": [
+      "t1_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t1_1(n) = mul(n, S(n))",
+     "seconds": 0.45,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "solved": true,
+     "tried": [
+      "t2_1(n) = mul(n, n)"
+     ],
+     "statement": "t2_1(n) = mul(n, n)",
+     "seconds": 0.45,
+     "work": 16,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "solved": true,
+     "tried": [
+      "t3_1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, t3_1(n)) = mul(n, S(n))"
+     ],
+     "statement": "mul(2, t3_1(n)) = mul(n, S(n))",
+     "seconds": 15.71,
+     "work": 75025,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 3,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "solved": true,
+     "tried": [
+      "add(t4_1(n), 1) = pow(2, n)"
+     ],
+     "statement": "add(t4_1(n), 1) = pow(2, n)",
+     "seconds": 0.45,
+     "work": 25,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(pow(2, m1), t4_1(m1))) = add(pow(2, m1), pow(2, m1))",
+       "positives": 8,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "solved": true,
+     "tried": [
+      "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))"
+     ],
+     "statement": "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))",
+     "seconds": 0.52,
+     "work": 149,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "solved": true,
+     "tried": [
+      "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "statement": "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))",
+     "seconds": 0.55,
+     "work": 262,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t7_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t7_1(N) = quot(S(N), 2)",
+     "seconds": 1.14,
+     "work": 4043,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "solved": true,
+     "tried": [
+      "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)"
+     ],
+     "statement": "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)",
+     "seconds": 0.7,
+     "work": 388,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "solved": true,
+     "tried": [
+      "t9_1(n, a) = mul(n, a)"
+     ],
+     "statement": "t9_1(n, a) = mul(n, a)",
+     "seconds": 9.4,
+     "work": 7,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "solved": false,
+     "tried": [],
+     "seconds": 57.83,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "solved": true,
+     "tried": [
+      "add(mul(2, t11_1(n)), 1) = pow(3, n)"
+     ],
+     "statement": "add(mul(2, t11_1(n)), 1) = pow(3, n)",
+     "seconds": 0.46,
+     "work": 47,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(pow(3, m1), add(pow(3, m1), add(t11_1(m1), t11_1(m1))))) = add(pow(3, m1), add(pow(3, m1), pow(3, m1)))",
+       "positives": 8,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t12_1(N) = quot(N, 2)"
+     ],
+     "statement": "t12_1(N) = quot(N, 2)",
+     "seconds": 0.52,
+     "work": 25,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "solved": true,
+     "tried": [
+      "t13_1(N) = N"
+     ],
+     "statement": "t13_1(N) = N",
+     "seconds": 0.46,
+     "work": 6,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "solved": true,
+     "tried": [
+      "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))"
+     ],
+     "statement": "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))",
+     "seconds": 8.93,
+     "work": 76,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "solved": true,
+     "tried": [
+      "t15_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t15_1(n) = mul(n, S(n))",
+     "seconds": 0.44,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.44,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 9.1,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.44,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "solved": true,
+     "tried": [
+      "t19_1(N) = quot(N, 3)"
+     ],
+     "statement": "t19_1(N) = quot(N, 3)",
+     "seconds": 0.44,
+     "work": 26,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2)",
+     "solved": true,
+     "tried": [
+      "t20_1(n) = quot(n, 2)"
+     ],
+     "statement": "t20_1(n) = quot(n, 2)",
+     "seconds": 1.32,
+     "work": 11693,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "add(mod(m1, 2), quot(m1, 2)) = quot(m1, 2)",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(m1, 2)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "total(x, integers(1, n), x % 2)",
+     "solved": true,
+     "tried": [
+      "t21_1(n) = quot(S(n), 2)"
+     ],
+     "statement": "t21_1(n) = quot(S(n), 2)",
+     "seconds": 1.1,
+     "work": 4577,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1",
+       "use": "p1(mod(m452, 2))",
+       "stuck": "S(add(mod(m452, 2), quot(m452, 2))) = ite(eqn(0, mod(m452, 2)), S(quot(m452, 2)), quot(m452, 2))",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t22_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t22_1(N) = quot(S(N), 2)",
+     "seconds": 0.95,
+     "work": 3558,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) == n % 2",
+     "solved": true,
+     "tried": [
+      "mul(mod(n, 2), mod(n, 2)) = mod(n, 2)"
+     ],
+     "statement": "mul(mod(n, 2), mod(n, 2)) = mod(n, 2)",
+     "seconds": 0.02,
+     "work": 121,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(mod(m1, 2), add(mod(m1, 2), mod(m1, 2)))) = S(mod(m1, 2))",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 + 1) // 2 == n % 2",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 2), 1), 2) = mod(n, 2)"
+     ],
+     "statement": "quot(add(mod(n, 2), 1), 2) = mod(n, 2)",
+     "seconds": 0.09,
+     "work": 95,
+     "lemmas_made": 4,
+     "invented": [
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 2))",
+       "stuck": "S(quot(mod(n, 2), 2)) = mod(n, 2)",
+       "positives": 4,
+       "negatives": 8,
+       "kept": true
+      },
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 2))",
+       "stuck": "quot(mod(n, 2), 2) = mod(n, 2)",
+       "positives": 4,
+       "negatives": 12,
+       "kept": true
+      }
+     ],
+     "obstructions": 2,
+     "proposed": 2,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) % a == n % a",
+     "solved": true,
+     "tried": [
+      "mod(mod(n, a), a) = mod(n, a)"
+     ],
+     "statement": "mod(mod(n, a), a) = mod(n, a)",
+     "seconds": 0.01,
+     "work": 13,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) // a == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, a), a) = 0"
+     ],
+     "seconds": 2.59,
+     "work": 30556,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 4,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % 3) // 3 == 0",
+     "solved": true,
+     "tried": [
+      "quot(mod(n, 3), 3) = 0"
+     ],
+     "statement": "quot(mod(n, 3), 3) = 0",
+     "seconds": 4.3,
+     "work": 45464,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p2(0, 0) = false; p2(0, S(y)) = true; p2(S(x), 0) = true; p2(S(x), S(y)) = p2(x, y)",
+       "use": "p2(mod(mod(m1, 3), 3), 2)",
+       "stuck": "ite(eqn(2, mod(mod(m1, 3), 3)), 1, 0) = 0",
+       "positives": 6,
+       "negatives": 6,
+       "kept": true
+      }
+     ],
+     "obstructions": 2,
+     "proposed": 3,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(mod(m1, 3), 3)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 2) // 2 == 0",
+     "solved": true,
+     "tried": [
+      "quot(mod(n, 2), 2) = 0"
+     ],
+     "statement": "quot(mod(n, 2), 2) = 0",
+     "seconds": 0.13,
+     "work": 1182,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "ite(eqn(1, mod(mod(m1, 2), 2)), 1, 0) = 0",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 == 2) == False",
+     "solved": true,
+     "tried": [
+      "eqn(mod(n, 2), 2) = false"
+     ],
+     "statement": "eqn(mod(n, 2), 2) = false",
+     "seconds": 0.01,
+     "work": 17,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t30_1(N) = quot(N, 2)"
+     ],
+     "statement": "t30_1(N) = quot(N, 2)",
+     "seconds": 0.45,
+     "work": 19,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) * (n % 2) == n % 2",
+     "solved": true,
+     "tried": [
+      "mul(mul(mod(n, 2), mod(n, 2)), mod(n, 2)) = mod(n, 2)"
+     ],
+     "statement": "mul(mul(mod(n, 2), mod(n, 2)), mod(n, 2)) = mod(n, 2)",
+     "seconds": 0.25,
+     "work": 586,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), add(mul(mod(m1, 2), mod(m1, 2)), add(mul(mod(m1, 2), mod(m1, 2)), mul(mod(m1, 2), mod(m1, 2))))))))) = S(mod(m1, 2))",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 3 + 3) // 3 == 1",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 3), 3), 3) = 1"
+     ],
+     "statement": "quot(add(mod(n, 3), 3), 3) = 1",
+     "seconds": 4.63,
+     "work": 45346,
+     "lemmas_made": 8,
+     "invented": [
+      {
+       "predicate": "p3(0) = true; p3(S(x)) = p1(x)",
+       "use": "p3(mod(n, 3))",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 3,
+       "negatives": 6,
+       "kept": true
+      },
+      {
+       "predicate": "p3",
+       "use": "p3(mod(n, 3))",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 3,
+       "negatives": 3,
+       "kept": true
+      },
+      {
+       "predicate": "p3",
+       "use": "p3(mod(n, 3))",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 2,
+       "negatives": 2,
+       "kept": true
+      },
+      {
+       "predicate": "p3",
+       "use": "p3(mod(n, 3))",
+       "stuck": "ite(eqn(2, mod(mod(n, 3), 3)), S(quot(mod(n, 3), 3)), quot(mod(n, 3), 3)) = 1",
+       "positives": 2,
+       "negatives": 2,
+       "kept": true
+      }
+     ],
+     "obstructions": 4,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p3(0) = true; p3(S(x)) = false",
+       "why": "could not prove p3(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p3(0) = true; p3(S(x)) = eqn(x, 1)",
+       "why": "could not prove p3(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(n, 3)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 4) // 4 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 4), 4) = 0"
+     ],
+     "seconds": 15.95,
+     "work": 138363,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p3",
+       "why": "could not prove p3(mod(mod(m1, 4), 4)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p2",
+       "why": "could not prove p2(mod(mod(m1, 4), 4), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p3",
+       "why": "could not prove p3(mod(ite(eqn(mod(m2145, 4), 3), 0, S(mod(m2145, 4))), 4)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p2",
+       "why": "could not prove p2(mod(ite(eqn(mod(m2145, 4), 3), 0, S(mod(m2145, 4))), 4), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % 2 + n % 2) // 2 == n % 2",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 2), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "statement": "quot(add(mod(n, 2), mod(n, 2)), 2) = mod(n, 2)",
+     "seconds": 2.58,
+     "work": 7067,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1",
+       "use": "p1(mod(m626, 2))",
+       "stuck": "ite(eqn(1, ite(eqn(1, mod(m626, 2)), 0, S(mod(m626, 2)))), S(ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))))), ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))))) = S(ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2))))))",
+       "positives": 1,
+       "negatives": 5,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % (a + 1)) // (a + 1) == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, add(a, 1)), add(a, 1)) = 0"
+     ],
+     "seconds": 20.6,
+     "work": 231553,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p2",
+       "why": "could not prove p2(mod(mod(m1, S(a)), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "p4(0, 0) = false; p4(0, S(y)) = true; p4(S(x), 0) = false; p4(S(x), S(y)) = p4(x, y)",
+       "why": "could not prove p4(mod(mod(m1, S(a)), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p2",
+       "why": "could not prove p2(mod(ite(eqn(mod(m7034, S(a)), a), 0, S(mod(m7034, S(a)))), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "p4(0, 0) = false; p4(0, S(y)) = true; p4(S(x), 0) = false; p4(S(x), S(y)) = p4(x, y)",
+       "why": "could not prove p4(mod(ite(eqn(mod(m7034, S(a)), a), 0, S(mod(m7034, S(a)))), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % (a + 1) + a + 1) // (a + 1) == 1",
+     "solved": false,
+     "tried": [
+      "quot(add(add(mod(n, add(a, 1)), a), 1), add(a, 1)) = 1"
+     ],
+     "seconds": 32.06,
+     "work": 300004,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p4(0) = true; p4(S(x)) = false",
+       "use": "p4(mod(n, 1))",
+       "stuck": "S(quot(mod(n, 1), 1)) = 1",
+       "positives": 8,
+       "negatives": 48,
+       "kept": true
+      }
+     ],
+     "obstructions": 4,
+     "proposed": 7,
+     "rejections": [
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(n, m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p4",
+       "why": "could not prove p4(mod(n, m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p5(0, 0) = true; p5(0, S(y)) = true; p5(S(x), 0) = false; p5(S(x), S(y)) = p5(x, y)",
+       "why": "could not prove p5(mod(n, m5+2), m5) = true under the hypotheses"
+      },
+      {
+       "predicate": "p5(0, 0) = true; p5(0, S(y)) = true; p5(S(x), 0) = false; p5(S(x), S(y)) = p5(x, y)",
+       "why": "could not prove p5(mod(n, m5+2), S(m5)) = true"
+      },
+      {
+       "predicate": "p4",
+       "why": "could not prove p4(quot(add(m5, mod(n, m5+2)), m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 1)",
+     "solved": true,
+     "tried": [
+      "t37_1(N) = quot(N+2, 3)"
+     ],
+     "statement": "t37_1(N) = quot(N+2, 3)",
+     "seconds": 2.49,
+     "work": 7611,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2 + 1)",
+     "solved": true,
+     "tried": [
+      "t38_1(n) = add(n, quot(n, 2))"
+     ],
+     "statement": "t38_1(n) = add(n, quot(n, 2))",
+     "seconds": 0.49,
+     "work": 64,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "S(add(m1, add(mod(m1, 2), quot(m1, 2)))) = S(add(m1, quot(m1, 2)))",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 == 3) == False",
+     "solved": false,
+     "tried": [
+      "eqn(mod(n, 2), 3) = false (rejected: lemma 93: kind error in ite)"
+     ],
+     "seconds": 0.05,
+     "work": 53,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "eqn(2, mod(m1, 2)) = false",
+       "positives": 4,
+       "negatives": 4,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 5) // 5 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 5), 5) = 0"
+     ],
+     "seconds": 8.74,
+     "work": 75255,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 6,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p5(0) = true; p5(S(x)) = p3(x)",
+       "why": "could not prove p5(mod(mod(m1, 5), 5)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p5(0) = true; p5(S(x)) = p3(x)",
+       "why": "could not prove p5(mod(ite(eqn(mod(m1202, 5), 4), 0, S(mod(m1202, 5))), 5)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "((n % 2) * (n % 2) + n % 2) // 2 == n % 2",
+     "solved": false,
+     "tried": [
+      "quot(add(mul(mod(n, 2), mod(n, 2)), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "seconds": 60.76,
+     "work": 300004,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 3,
+     "proposed": 3,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p4",
+       "why": "could not prove p4(quot(add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), mul(mod(m1, 2), mod(m1, 2))))), 2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    }
+   ],
+   "seconds": 277.74,
+   "invented": {
+    "p1": {
+     "definition": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+     "table": "x < 2"
+    },
+    "p2": {
+     "definition": "p2(0, 0) = false; p2(0, S(y)) = true; p2(S(x), 0) = true; p2(S(x), S(y)) = p2(x, y)",
+     "table": "x != y"
+    },
+    "p3": {
+     "definition": "p3(0) = true; p3(S(x)) = p1(x)",
+     "table": "x < 3"
+    },
+    "p4": {
+     "definition": "p4(0) = true; p4(S(x)) = false",
+     "table": "x < 1"
+    }
+   },
+   "proposals": 62,
+   "kept": 18,
+   "rejected": 44,
+   "obstructions": 52
+  },
+  {
+   "arm": "isolated",
+   "results": [
+    {
+     "task": "count(x, integers(1, N), x % a == 0)",
+     "solved": true,
+     "tried": [
+      "t0_1(N, a) = quot(N, a)"
+     ],
+     "statement": "t0_1(N, a) = quot(N, a)",
+     "seconds": 8.76,
+     "work": 22,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), 2 * x)",
+     "solved": true,
+     "tried": [
+      "t1_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t1_1(n) = mul(n, S(n))",
+     "seconds": 0.44,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 1)",
+     "solved": true,
+     "tried": [
+      "t2_1(n) = mul(n, n)"
+     ],
+     "statement": "t2_1(n) = mul(n, n)",
+     "seconds": 0.44,
+     "work": 16,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x)",
+     "solved": true,
+     "tried": [
+      "t3_1(n) = quot(mul(n, S(n)), 2)",
+      "mul(2, t3_1(n)) = mul(n, S(n))"
+     ],
+     "statement": "mul(2, t3_1(n)) = mul(n, S(n))",
+     "seconds": 15.46,
+     "work": 75025,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 3,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 ** x)",
+     "solved": true,
+     "tried": [
+      "add(t4_1(n), 1) = pow(2, n)"
+     ],
+     "statement": "add(t4_1(n), 1) = pow(2, n)",
+     "seconds": 0.44,
+     "work": 25,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(pow(2, m1), t4_1(m1))) = add(pow(2, m1), pow(2, m1))",
+       "positives": 8,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * (x + 1))",
+     "solved": true,
+     "tried": [
+      "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))"
+     ],
+     "statement": "mul(3, t5_1(n)) = mul(n, mul(S(n), n+2))",
+     "seconds": 0.46,
+     "work": 149,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x)",
+     "solved": true,
+     "tried": [
+      "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))"
+     ],
+     "statement": "mul(6, t6_1(n)) = mul(n, mul(S(n), S(add(n, n))))",
+     "seconds": 0.5,
+     "work": 262,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t7_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t7_1(N) = quot(S(N), 2)",
+     "seconds": 1.09,
+     "work": 4043,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * x * x)",
+     "solved": true,
+     "tried": [
+      "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)"
+     ],
+     "statement": "mul(4, t8_1(n)) = pow(mul(n, S(n)), 2)",
+     "seconds": 0.61,
+     "work": 388,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a)",
+     "solved": true,
+     "tried": [
+      "t9_1(n, a) = mul(n, a)"
+     ],
+     "statement": "t9_1(n, a) = mul(n, a)",
+     "seconds": 8.75,
+     "work": 7,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), a * x + b)",
+     "solved": false,
+     "tried": [],
+     "seconds": 52.09,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 3 ** x)",
+     "solved": true,
+     "tried": [
+      "add(mul(2, t11_1(n)), 1) = pow(3, n)"
+     ],
+     "statement": "add(mul(2, t11_1(n)), 1) = pow(3, n)",
+     "seconds": 0.44,
+     "work": 47,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(pow(3, m1), add(pow(3, m1), add(t11_1(m1), t11_1(m1))))) = add(pow(3, m1), add(pow(3, m1), pow(3, m1)))",
+       "positives": 8,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 0)",
+     "solved": true,
+     "tried": [
+      "t12_1(N) = quot(N, 2)"
+     ],
+     "statement": "t12_1(N) = quot(N, 2)",
+     "seconds": 0.44,
+     "work": 25,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), True)",
+     "solved": true,
+     "tried": [
+      "t13_1(N) = N"
+     ],
+     "statement": "t13_1(N) = N",
+     "seconds": 0.44,
+     "work": 6,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * a + x)",
+     "solved": true,
+     "tried": [
+      "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))"
+     ],
+     "statement": "mul(2, t14_1(n, a)) = mul(n, mul(S(n), S(a)))",
+     "seconds": 8.8,
+     "work": 76,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), 2 * x + 2)",
+     "solved": true,
+     "tried": [
+      "t15_1(n) = mul(n, S(n))"
+     ],
+     "statement": "t15_1(n) = mul(n, S(n))",
+     "seconds": 0.44,
+     "work": 23,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(1, n), x * 2 ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.43,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), a ** x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 8.72,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x * x)",
+     "solved": false,
+     "tried": [],
+     "seconds": 0.43,
+     "work": 0,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 0)",
+     "solved": true,
+     "tried": [
+      "t19_1(N) = quot(N, 3)"
+     ],
+     "statement": "t19_1(N) = quot(N, 3)",
+     "seconds": 0.43,
+     "work": 26,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2)",
+     "solved": true,
+     "tried": [
+      "t20_1(n) = quot(n, 2)"
+     ],
+     "statement": "t20_1(n) = quot(n, 2)",
+     "seconds": 1.21,
+     "work": 11693,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "add(mod(m1, 2), quot(m1, 2)) = quot(m1, 2)",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(m1, 2)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "total(x, integers(1, n), x % 2)",
+     "solved": true,
+     "tried": [
+      "t21_1(n) = quot(S(n), 2)"
+     ],
+     "statement": "t21_1(n) = quot(S(n), 2)",
+     "seconds": 1.99,
+     "work": 17052,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(m452, 2))",
+       "stuck": "S(add(mod(m452, 2), quot(m452, 2))) = ite(eqn(0, mod(m452, 2)), S(quot(m452, 2)), quot(m452, 2))",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(m452, 2)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "count(x, integers(1, N), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t22_1(N) = quot(S(N), 2)"
+     ],
+     "statement": "t22_1(N) = quot(S(N), 2)",
+     "seconds": 0.92,
+     "work": 3558,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) == n % 2",
+     "solved": true,
+     "tried": [
+      "mul(mod(n, 2), mod(n, 2)) = mod(n, 2)"
+     ],
+     "statement": "mul(mod(n, 2), mod(n, 2)) = mod(n, 2)",
+     "seconds": 0.01,
+     "work": 121,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(mod(m1, 2), add(mod(m1, 2), mod(m1, 2)))) = S(mod(m1, 2))",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 + 1) // 2 == n % 2",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 2), 1), 2) = mod(n, 2)"
+     ],
+     "statement": "quot(add(mod(n, 2), 1), 2) = mod(n, 2)",
+     "seconds": 0.04,
+     "work": 156,
+     "lemmas_made": 4,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(n, 2))",
+       "stuck": "S(quot(mod(n, 2), 2)) = mod(n, 2)",
+       "positives": 4,
+       "negatives": 8,
+       "kept": true
+      },
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 2))",
+       "stuck": "quot(mod(n, 2), 2) = mod(n, 2)",
+       "positives": 4,
+       "negatives": 12,
+       "kept": true
+      }
+     ],
+     "obstructions": 2,
+     "proposed": 2,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) % a == n % a",
+     "solved": true,
+     "tried": [
+      "mod(mod(n, a), a) = mod(n, a)"
+     ],
+     "statement": "mod(mod(n, a), a) = mod(n, a)",
+     "seconds": 0.01,
+     "work": 13,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % a) // a == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, a), a) = 0"
+     ],
+     "seconds": 1.82,
+     "work": 30556,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 4,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % 3) // 3 == 0",
+     "solved": true,
+     "tried": [
+      "quot(mod(n, 3), 3) = 0"
+     ],
+     "statement": "quot(mod(n, 3), 3) = 0",
+     "seconds": 2.7,
+     "work": 45464,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = true; p1(S(x), S(y)) = p1(x, y)",
+       "use": "p1(mod(mod(m1, 3), 3), 2)",
+       "stuck": "ite(eqn(2, mod(mod(m1, 3), 3)), 1, 0) = 0",
+       "positives": 6,
+       "negatives": 6,
+       "kept": true
+      }
+     ],
+     "obstructions": 2,
+     "proposed": 3,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "why": "could not prove p1(mod(mod(m1, 3), 3)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 2) // 2 == 0",
+     "solved": true,
+     "tried": [
+      "quot(mod(n, 2), 2) = 0"
+     ],
+     "statement": "quot(mod(n, 2), 2) = 0",
+     "seconds": 0.1,
+     "work": 1182,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "ite(eqn(1, mod(mod(m1, 2), 2)), 1, 0) = 0",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2 == 2) == False",
+     "solved": true,
+     "tried": [
+      "eqn(mod(n, 2), 2) = false"
+     ],
+     "statement": "eqn(mod(n, 2), 2) = false",
+     "seconds": 0.01,
+     "work": 17,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "count(x, integers(0, N - 1), x % 2 == 1)",
+     "solved": true,
+     "tried": [
+      "t30_1(N) = quot(N, 2)"
+     ],
+     "statement": "t30_1(N) = quot(N, 2)",
+     "seconds": 0.44,
+     "work": 19,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "(n % 2) * (n % 2) * (n % 2) == n % 2",
+     "solved": true,
+     "tried": [
+      "mul(mul(mod(n, 2), mod(n, 2)), mod(n, 2)) = mod(n, 2)"
+     ],
+     "statement": "mul(mul(mod(n, 2), mod(n, 2)), mod(n, 2)) = mod(n, 2)",
+     "seconds": 0.11,
+     "work": 586,
+     "lemmas_made": 1,
+     "invented": [
+      {
+       "predicate": "none: a conditional lemma",
+       "use": "true",
+       "stuck": "S(add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), add(mul(mod(m1, 2), mod(m1, 2)), add(mul(mod(m1, 2), mod(m1, 2)), mul(mod(m1, 2), mod(m1, 2))))))))) = S(mod(m1, 2))",
+       "positives": 4,
+       "negatives": 0,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % 3 + 3) // 3 == 1",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 3), 3), 3) = 1"
+     ],
+     "statement": "quot(add(mod(n, 3), 3), 3) = 1",
+     "seconds": 2.4,
+     "work": 45569,
+     "lemmas_made": 8,
+     "invented": [
+      {
+       "predicate": "p1(0, 0) = true; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "use": "p1(mod(n, 3), 2)",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 3,
+       "negatives": 6,
+       "kept": true
+      },
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 3), 2)",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 3,
+       "negatives": 3,
+       "kept": true
+      },
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 3), 2)",
+       "stuck": "S(quot(mod(n, 3), 3)) = 1",
+       "positives": 2,
+       "negatives": 2,
+       "kept": true
+      },
+      {
+       "predicate": "p1",
+       "use": "p1(mod(n, 3), 2)",
+       "stuck": "ite(eqn(2, mod(mod(n, 3), 3)), S(quot(mod(n, 3), 3)), quot(mod(n, 3), 3)) = 1",
+       "positives": 2,
+       "negatives": 2,
+       "kept": true
+      }
+     ],
+     "obstructions": 4,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "why": "could not prove p1(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 1)",
+       "why": "could not prove p1(mod(n, 3)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(n, 3), 1) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 4) // 4 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 4), 4) = 0"
+     ],
+     "seconds": 7.26,
+     "work": 138434,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = true; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(mod(m1, 4), 4), 2) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = true; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(mod(m1, 4), 4), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = true; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(ite(eqn(mod(m2145, 4), 3), 0, S(mod(m2145, 4))), 4), 2) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = true; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(ite(eqn(mod(m2145, 4), 3), 0, S(mod(m2145, 4))), 4), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % 2 + n % 2) // 2 == n % 2",
+     "solved": true,
+     "tried": [
+      "quot(add(mod(n, 2), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "statement": "quot(add(mod(n, 2), mod(n, 2)), 2) = mod(n, 2)",
+     "seconds": 2.48,
+     "work": 23592,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "use": "p1(mod(m626, 2))",
+       "stuck": "ite(eqn(1, ite(eqn(1, mod(m626, 2)), 0, S(mod(m626, 2)))), S(ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))))), ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))))) = S(ite(eqn(1, ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2)))), 0, S(ite(eqn(1, mod(m554, 2)), 0, S(mod(m554, 2))))))",
+       "positives": 1,
+       "negatives": 5,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 1,
+     "rejections": []
+    },
+    {
+     "task": "(n % (a + 1)) // (a + 1) == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, add(a, 1)), add(a, 1)) = 0"
+     ],
+     "seconds": 11.0,
+     "work": 231553,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 8,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = true; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(mod(m1, S(a)), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(mod(m1, S(a)), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = true; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(ite(eqn(mod(m7034, S(a)), a), 0, S(mod(m7034, S(a)))), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "p1(0, 0) = false; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(ite(eqn(mod(m7034, S(a)), a), 0, S(mod(m7034, S(a)))), S(a)), a) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "(n % (a + 1) + a + 1) // (a + 1) == 1",
+     "solved": false,
+     "tried": [
+      "quot(add(add(mod(n, add(a, 1)), a), 1), add(a, 1)) = 1"
+     ],
+     "seconds": 15.96,
+     "work": 300004,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "use": "p1(mod(n, 1))",
+       "stuck": "S(quot(mod(n, 1), 1)) = 1",
+       "positives": 8,
+       "negatives": 48,
+       "kept": true
+      }
+     ],
+     "obstructions": 4,
+     "proposed": 7,
+     "rejections": [
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(mod(n, m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p2(0) = true; p2(S(x)) = eqn(x, 0)",
+       "why": "could not prove p2(mod(n, m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "p2(0, 0) = true; p2(0, S(y)) = true; p2(S(x), 0) = false; p2(S(x), S(y)) = p2(x, y)",
+       "why": "could not prove p2(mod(n, m5+2), m5) = true under the hypotheses"
+      },
+      {
+       "predicate": "p2(0, 0) = true; p2(0, S(y)) = true; p2(S(x), 0) = false; p2(S(x), S(y)) = p2(x, y)",
+       "why": "could not prove p2(mod(n, m5+2), S(m5)) = true"
+      },
+      {
+       "predicate": "p1",
+       "why": "could not prove p1(quot(add(m5, mod(n, m5+2)), m5+2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "count(x, integers(1, N), x % 3 == 1)",
+     "solved": true,
+     "tried": [
+      "t37_1(N) = quot(N+2, 3)"
+     ],
+     "statement": "t37_1(N) = quot(N+2, 3)",
+     "seconds": 1.65,
+     "work": 7611,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 0,
+     "proposed": 0,
+     "rejections": []
+    },
+    {
+     "task": "total(x, integers(0, n - 1), x % 2 + 1)",
+     "solved": true,
+     "tried": [
+      "t38_1(n) = add(n, quot(n, 2))"
+     ],
+     "statement": "t38_1(n) = add(n, quot(n, 2))",
+     "seconds": 1.46,
+     "work": 13145,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "S(add(m1, add(mod(m1, 2), quot(m1, 2)))) = S(add(m1, quot(m1, 2)))",
+       "positives": 4,
+       "negatives": 20,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(m1, 2)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 2 == 3) == False",
+     "solved": false,
+     "tried": [
+      "eqn(mod(n, 2), 3) = false (rejected: lemma 64: kind error in ite)"
+     ],
+     "seconds": 0.32,
+     "work": 7450,
+     "lemmas_made": 2,
+     "invented": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = eqn(x, 0)",
+       "use": "p1(mod(m1, 2))",
+       "stuck": "eqn(2, mod(m1, 2)) = false",
+       "positives": 4,
+       "negatives": 4,
+       "kept": true
+      }
+     ],
+     "obstructions": 1,
+     "proposed": 2,
+     "rejections": [
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(mod(m1, 2)) = true under the hypotheses"
+      }
+     ]
+    },
+    {
+     "task": "(n % 5) // 5 == 0",
+     "solved": false,
+     "tried": [
+      "quot(mod(n, 5), 5) = 0"
+     ],
+     "seconds": 3.92,
+     "work": 75270,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 6,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = true; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(mod(m1, 5), 5), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0, 0) = true; p1(0, S(y)) = true; p1(S(x), 0) = false; p1(S(x), S(y)) = p1(x, y)",
+       "why": "could not prove p1(mod(ite(eqn(mod(m1202, 5), 4), 0, S(mod(m1202, 5))), 5), 3) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    },
+    {
+     "task": "((n % 2) * (n % 2) + n % 2) // 2 == n % 2",
+     "solved": false,
+     "tried": [
+      "quot(add(mul(mod(n, 2), mod(n, 2)), mod(n, 2)), 2) = mod(n, 2)"
+     ],
+     "seconds": 60.22,
+     "work": 300001,
+     "lemmas_made": 0,
+     "invented": [],
+     "obstructions": 6,
+     "proposed": 6,
+     "rejections": [
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(quot(add(mod(m1, 2), add(mod(m1, 2), add(mod(m1, 2), mul(mod(m1, 2), mod(m1, 2))))), 2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      },
+      {
+       "predicate": "p1(0) = true; p1(S(x)) = false",
+       "why": "could not prove p1(quot(add(ite(eqn(1, mod(m3141, 2)), 0, S(mod(m3141, 2))), add(ite(eqn(1, mod(m3141, 2)), 0, S(mod(m3141, 2))), add(ite(eqn(1, mod(m3141, 2)), 0, S(mod(m3141, 2))), mul(ite(eqn(1, mod(m3141, 2)), 0, S(mod(m3141, 2))), ite(eqn(1, mod(m3141, 2)), 0, S(mod(m3141, 2))))))), 2)) = true under the hypotheses"
+      },
+      {
+       "predicate": "none: a conditional lemma",
+       "why": "could not prove the goal under the property"
+      }
+     ]
+    }
+   ],
+   "seconds": 225.66,
+   "invented": {},
+   "proposals": 68,
+   "kept": 18,
+   "rejected": 50,
+   "obstructions": 55
+  }
+ ]
+}

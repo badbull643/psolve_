@@ -49,8 +49,11 @@ and closes each branch with lemmas from exploration.
 
 ## Failures
 
-- `count(x, integers(0, N - 1), x % 2 == 0)`: the right closed form, (N + 1) // 2, was conjectured, but the proof
-  needs N mod 2 < 2, which the prover has no way to state.
+- `count(x, integers(0, N - 1), x % 2 == 0)`: the right closed form, (N + 1) // 2, was conjectured but not proved.
+  I first put this down to a missing bound (N mod 2 < 2). That was wrong. The prover split on a condition before
+  inducting, which fixed N in a hypothesis and ruled out induction on it. With a fallback to induction when the
+  split fails, it is proved without any bound ([RESULTS_INVENT.md](RESULTS_INVENT.md), where this benchmark's 20
+  tasks are rerun).
 - `total(x, integers(1, n), a * x + b)`: its relation, 2T = a·n(n + 1) + 2bn, has 12 symbols, beyond the
   9-symbol conjecture search.
 - `x * 2 ** x`, `a ** x` and `total(x, integers(0, n - 1), x * x)`: no candidate, as expected. They need a relation

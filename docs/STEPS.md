@@ -146,6 +146,13 @@ lemmas, so a failed proof still returns what it established.
     20 questions: 15 proved with exploration first, 5 with lemmas speculated and kept, 4 with them dropped after
     each task, 0 with definitions alone, and 0 by black-box search from examples, which fits 8 but proves none
     ([results](../harness/bench/RESULTS_DERIVE.md)).
-12. Next: induction hypotheses over more than one variable; facts with a bound (N mod 2 < 2) from definitions of
-    order; subtraction from the ground up; relations beyond c·T + d; then wiring derivation into the stage-1
-    tasks, which need closed forms like these at large N.
+12. **Done:** definitions invented from failed proofs ([`engine/genesis/invent.py`](../engine/genesis/invent.py)).
+    When a proof is stuck, evaluation finds where the goal stops being true once a stuck subterm is generalised:
+    values the subterm takes are positive examples, failures are negative ones. The engine searches for a small
+    definition separating them and keeps it only when it proves both that the values have it and that the goal
+    follows. With no predicates supplied it invented x < 2, x ≠ y and x = 0, and built x < 3 from its own x < 2.
+    Frozen run on 22 bound tasks: 15 with invention, 6 without; the 20 old tasks are unchanged at 16
+    ([results](../harness/bench/RESULTS_INVENT.md)). The checker caught one ill-kinded lemma it produced.
+13. Next: proving that values have a property under a branch's hypotheses, which blocked x < 4 and x < y; induction
+    hypotheses over more than one variable; subtraction from the ground up; then wiring derivation and invention
+    into the stage-1 tasks.

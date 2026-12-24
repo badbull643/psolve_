@@ -19,10 +19,15 @@ Certificate nodes:
     ('gen', term, fresh, c)               replace every occurrence of term, in goal and hypotheses, by a new variable
     ('subst', k, c)                       hypothesis k is var = term: replace var by term everywhere
     ('hypnorm', k, steps_l, steps_r, c)   rewrite hypothesis k's sides
+    ('natcases', var, m, c_zero, c_succ) var := Z and var := S(m), in goal and hypotheses (var may be fixed)
+    ('absurd', k)                         hypothesis k has different constructors on its two sides
+    ('eqhyp', k, c)                       hypothesis k is eqn(s, t) = true: add s = t
+    ('inst', i, binding, c)               add an instance of lemma i as a hypothesis
 A step is (label, direction, path); label is ('def', name, i), ('lemma', i) or ('hyp', k); direction 'lr' or 'rl'.
 """
 import itertools
 import random
+import time
 
 from . import defs as D
 
@@ -90,7 +95,7 @@ class Order:
         if k in self.cache:
             return self.cache[k]
         r = self._gt(s, t)
-        if len(self.cache) > 400_000:
+        if len(self.cache) > 100_000:
             self.cache.clear()
         self.cache[k] = r
         return r
@@ -136,6 +141,7 @@ class Rules:
             elif mode == 'rl' or (mode is None and self.order.gt(t, s)):
                 self.add(('hyp', k), 'rl', t, s, set(), 'always')
         self.cache = {}
+        self.depth = 0
 
     def add(self, lab, d, src, dst, q, kind):
         if src[0] == 'v' and src[1] in q:
@@ -165,6 +171,15 @@ class Rules:
             return self.cache[t]
         if t[0] == 'v':
             return t, []
+        self.depth += 1
+        try:
+            if self.depth > 1500:
+                raise Budget                      # a rewrite that keeps growing the term
+            return self._nf(t)
+        finally:
+            self.depth -= 1
+
+    def _nf(self, t):
         steps, kids = [], []
         for i, a in enumerate(t[1:]):
             na, sa = self.nf(a)
@@ -179,8 +194,20 @@ class Rules:
             w, s2 = self.nf(w)
             steps = steps+s2
             u = w
+        if len(steps) > 4_000:
+            raise Budget                          # a term that keeps growing wider
+        if len(self.cache) > 5_000:
+            self.cache.clear()
         self.cache[t] = (u, steps)
         return u, steps
+
+
+def clash(s, t):
+    """Two sides that no values can make equal: different constructors at the top."""
+    while s[0] == 'S' and t[0] == 'S':
+        s, t = s[1], t[1]
+    cons = ('Z', 'S', 'true', 'false')
+    return s[0] in cons and t[0] in cons and s[0] != t[0]
 
 
 def conditions(t, out):
@@ -195,7 +222,7 @@ def stuck(t, th, out, pred):
     """Maximal subterms headed by a defined function (no equation applies) that satisfy pred."""
     if t[0] == 'v':
         return out
-    if t[0] in th.eqs and t[0] not in ('ite', 'eqn', 'ind') and pred(t):
+    if t[0] in th.eqs and t[0] not in ('ite', 'eqn', 'ind') and th.kinds.get(t[0]) == 'nat' and pred(t):
         if t not in out:
             out.append(t)
         return out
@@ -205,8 +232,12 @@ def stuck(t, th, out, pred):
 
 
 class Prover:
-    def __init__(self, th, lemmas=None, max_work=2_000_000, speculate=True, step_limit=60_000):
+    def __init__(self, th, lemmas=None, max_work=2_000_000, speculate=True, step_limit=60_000, natural_cases=False):
         self.th = th
+        self.natural_cases = natural_cases        # cases on a natural a hypothesis mentions, absurd hypotheses, eqn
+        self.natcase_depth = 3
+        self.in_step = 0                          # inside the step of an induction
+        self.deadline = None                      # wall-clock limit (time.time()), if any
         self.order = Order(th)
         self.lemmas = list(lemmas or [])          # (lhs, rhs) statements, all variables universal
         self.certs = []                           # certificate of each lemma this prover proved, by index
@@ -223,6 +254,7 @@ class Prover:
         kw.setdefault('max_work', self.max_work)
         kw.setdefault('step_limit', self.step_limit)
         kw.setdefault('speculate', self.speculate)
+        kw.setdefault('natural_cases', self.natural_cases)
         p = Prover(th, self.lemmas, **kw)
         p.certs = list(self.certs)
         p.inactive = set(self.inactive)
@@ -237,6 +269,9 @@ class Prover:
         self.local += k
         if self.work > self.max_work or self.local > self.step_limit:
             raise Budget
+        if self.deadline is not None and self.work % 256 == 0 and time.time() > self.deadline:
+            self.work = self.max_work+1           # out of time: stop everything, like running out of work
+            raise Budget
 
     def fresh(self, base):
         self.fresh_n += 1
@@ -246,7 +281,7 @@ class Prover:
         k = (len(self.lemmas), tuple(hyps), tuple(sorted((forced or {}).items())))
         r = self.rules_cache.get(k)
         if r is None:
-            if len(self.rules_cache) > 200:
+            if len(self.rules_cache) > 16:
                 self.rules_cache = {kk: vv for kk, vv in self.rules_cache.items() if not kk[1]}
             if hyps or forced:
                 r = Rules(self, list(hyps), forced, base=self.rules(()))
@@ -305,7 +340,8 @@ class Prover:
             return c
         return tuple(hyps), wrap
 
-    def attempt(self, l, r, hyps, forced, ind, cases, spec, eqk=frozenset()):
+    def attempt(self, l, r, hyps, forced, ind, cases, spec, eqk=frozenset(), nc=None):
+        nc = self.natcase_depth if nc is None else nc
         R = self.rules(hyps, forced)
         nl, sl = R.nf(l)
         nr, sr = R.nf(r)
@@ -315,6 +351,16 @@ class Prover:
         def rw(c):
             return c if c is None or not (sl or sr) else ('rw', sl, sr, c)
         l, r = nl, nr
+        if self.natural_cases:
+            for k, h in enumerate(hyps):
+                if clash(*h):
+                    return rw(('absurd', k))
+            for k, (s, t) in enumerate(hyps):
+                if t == D.T and s[0] == 'eqn' and (s[1], s[2]) not in hyps and (s[2], s[1]) not in hyps \
+                        and s[1] != s[2]:
+                    nh, wrap = self.settle(hyps+((s[1], s[2]),))
+                    c = self.attempt(l, r, nh, None, ind, cases, spec, eqk | {len(hyps)}, nc)
+                    return rw(c and ('eqhyp', k, wrap(c)))
         # a hypothesis var = term: substitute, generalising first what keeps var on both sides
         for k, (s, t) in enumerate(hyps):
             if k not in eqk:                        # only equations from a split, never an induction hypothesis
@@ -326,7 +372,7 @@ class Prover:
                     goal = (D.subst(l, {a[1]: b}), D.subst(r, {a[1]: b}))
                     nh = tuple((D.subst(x, {a[1]: b}), D.subst(y, {a[1]: b})) for x, y in hyps)
                     nh, wrap = self.settle(nh)
-                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk - {k})
+                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk - {k}, nc)
                     return rw(c and ('subst', k, wrap(c)))
                 us = stuck(b, self.th, [], lambda u: occurs(a, u))
                 if us:
@@ -335,7 +381,7 @@ class Prover:
                     gv = D.v(g)
                     goal = (replace(l, u, gv), replace(r, u, gv))
                     nh = tuple((replace(x, u, gv), replace(y, u, gv)) for x, y in hyps)
-                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk)
+                    c = self.attempt(*goal, nh, None, ind, cases, spec, eqk, nc)
                     return rw(c and ('gen', u, g, c))
         # split on a condition
         conds = conditions(l, [])+conditions(r, [])
@@ -343,17 +389,20 @@ class Prover:
             c0 = conds[0]
             out = []
             for val in (D.T, D.F):
+                if len(out) < (0 if val == D.T else 1):
+                    break
                 nh = hyps+((c0, val),)
                 ek = eqk
                 if val == D.T and c0[0] == 'eqn':
                     ek = eqk | {len(nh)}
                     nh = nh+((c0[1], c0[2]),)
                 nh, wrap = self.settle(nh)
-                c = self.attempt(l, r, nh, None, ind, cases-1, spec, ek)
+                c = self.attempt(l, r, nh, None, ind, cases-1, spec, ek, nc)
                 if c is None:
-                    return None
+                    break
                 out.append(wrap(c))
-            return rw(('cases', c0, out[0], out[1]))
+            if len(out) == 2:
+                return rw(('cases', c0, out[0], out[1]))
         # induction on a variable the hypotheses do not mention
         fixed = set()
         for s, t in hyps:
@@ -365,11 +414,93 @@ class Prover:
                 c = self.induct(l, r, u, hyps, ind, cases, spec)
                 if c is not None:
                     return rw(c)
+        # a missing property, found from where the stuck goal stops being true (invent.py)
+        c = self.stuck_hook(l, r, hyps, ind, cases, eqk)
+        if c is not None:
+            return rw(c)
+        # cases on a natural that blocks a definition, when a hypothesis mentions it
+        if self.natural_cases and nc > 0:
+            c = self.natcases(l, r, hyps, fixed, ind, cases, spec, eqk, nc)
+            if c is not None:
+                return rw(c)
         # speculate a lemma: generalise what is not arithmetic, prove it on its own, keep it
         if spec and ind > 0:
             c = self.speculate_lemma(l, r, hyps, forced, ind, cases)
             if c is not None:
                 return rw(c)
+        return None
+
+    def stuck_hook(self, l, r, hyps, ind, cases, eqk):
+        return None
+
+    def blockers(self, terms):
+        """Variables and stuck subterms at an argument where some equation of the enclosing definition expects a
+        constructor: Z or S(m) there would let the definition unfold."""
+        out = []
+
+        def go(t):
+            if t[0] == 'v' or t[0] in D.CONSTRUCTORS:
+                for a in args(t):
+                    go(a)
+                return
+            for a in t[1:]:
+                go(a)
+            eqs = self.th.eqs.get(t[0], ())
+            for i, a in enumerate(t[1:]):
+                if any(lhs[i+1][0] in D.CONSTRUCTORS for lhs, _ in eqs) and a not in out:
+                    if a[0] == 'v' or (a[0] in self.th.eqs and a[0] not in ('ite', 'eqn', 'ind')
+                                       and self.th.kinds.get(a[0]) == 'nat'):
+                        out.append(a)
+        for t in terms:
+            go(t)
+        return out
+
+    def natcases(self, l, r, hyps, fixed, ind, cases, spec, eqk, nc):
+        # only what a split's own hypotheses mention (a condition, or an equation from eqn), never what only an
+        # induction hypothesis mentions
+        split = [h for k, h in enumerate(hyps) if h[1] in (D.T, D.F) or k in eqk]
+        if not split:
+            return None
+        sv = set()
+        for h in split:
+            for x in h:
+                sv |= set(D.variables(x))
+        terms = [x for h in split for x in h]+[l, r]
+        for b in self.blockers(terms):
+            if b[0] == 'v' and b[1] not in fixed:
+                continue                          # induction covers it
+            if not set(D.variables(b)) & sv:
+                continue
+            wrap_gen = None
+            if b[0] != 'v':
+                if not any(occurs(b, x) for h in hyps for x in h):
+                    continue
+                g = self.fresh('g')
+                gv = D.v(g)
+                l2, r2 = replace(l, b, gv), replace(r, b, gv)
+                hy = tuple((replace(x, b, gv), replace(y, b, gv)) for x, y in hyps)
+                wrap_gen = (b, g)
+                var = gv
+            else:
+                l2, r2, hy, var = l, r, hyps, b
+            m = self.fresh('m')
+            out = []
+            for val in (D.Z, D.S(D.v(m))):
+                bb = {var[1]: val}
+                nh = tuple((D.subst(x, bb), D.subst(y, bb)) for x, y in hy)
+                nh, wrap = self.settle(nh)
+                try:
+                    c = self.attempt(D.subst(l2, bb), D.subst(r2, bb), nh, None, ind, cases, spec, eqk, nc-1)
+                except Budget:
+                    if self.work > self.max_work:
+                        raise
+                    c = None
+                if c is None:
+                    break
+                out.append(wrap(c))
+            if len(out) == 2:
+                c = ('natcases', var[1], m, out[0], out[1])
+                return ('gen', wrap_gen[0], wrap_gen[1], c) if wrap_gen else c
         return None
 
     def induct(self, l, r, u, hyps, ind, cases, spec):
@@ -390,12 +521,15 @@ class Prover:
         k = len(hyps)
         for mode in (None, 'lr', 'rl'):
             self.local = saved
+            self.in_step += 1
             try:
                 cs = self.attempt(*step, hyps+(ih,), {k: mode} if mode else None, ind-1, cases, spec)
             except Budget:
                 if self.work > self.max_work:
                     raise
                 cs = None
+            finally:
+                self.in_step -= 1
             if cs is not None:
                 return ('induct', u, m, cb, cs)
         return None

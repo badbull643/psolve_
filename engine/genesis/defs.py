@@ -92,18 +92,26 @@ class Theory:
         self.eqs = {}
         self.order = []
         self.kinds = {}
+        self._ev = None
         for name, eqs in defs:
             self.define(name, eqs, 'bool' if name in BOOL else 'nat')
 
     def copy(self):
         t = Theory(())
         t.eqs, t.order, t.kinds = dict(self.eqs), list(self.order), dict(self.kinds)
+        t._ev = None
         return t
 
     def define(self, name, eqs, kind='nat'):
         self.eqs[name] = list(eqs)
         self.order.append(name)
         self.kinds[name] = kind
+        self._ev = None
+
+    def undefine(self, name):
+        del self.eqs[name]
+        self.order.remove(name)
+        del self.kinds[name]
         self._ev = None
 
     def signature(self):
@@ -156,7 +164,7 @@ SPEED = True
 def make_evaluator(th, cap=10**12):
     eqs = th.eqs
 
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=100_000)
     def call(name, args):
         for lhs, rhs in eqs[name]:
             b = {}
@@ -265,6 +273,16 @@ def translate(text, theory=None, prefix='q'):
     tree = ast.parse(text, mode='eval').body
     term = go(tree, frozenset())
     return term, th, variables(term)
+
+
+def translate_statement(text, theory=None, prefix='q'):
+    """A statement 'L == R' with each side described from the ground up. Returns (lhs, rhs, theory, params)."""
+    tree = ast.parse(text, mode='eval').body
+    if not (isinstance(tree, ast.Compare) and len(tree.ops) == 1 and isinstance(tree.ops[0], ast.Eq)):
+        raise ValueError('a statement is L == R')
+    l, th, _ = translate(ast.unparse(tree.left), theory, prefix)
+    r, th, _ = translate(ast.unparse(tree.comparators[0]), th, prefix+'r')
+    return l, r, th, list(dict.fromkeys(variables(l)+variables(r)))
 
 
 def subst(t, b):

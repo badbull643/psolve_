@@ -11,7 +11,9 @@ module shares no code with it. It accepts a proof only after replaying every mov
 * A rewrite step names an equation (a definition, an earlier lemma or a hypothesis), a direction and a position;
   the checker matches it there and replaces the subterm itself.
 * A case split must be on a boolean term; induction must be on a variable no hypothesis mentions, with a fresh
-  variable for the predecessor; generalisation must use a fresh variable and replace the term everywhere; a
+  variable for the predecessor; cases on a natural (Z or S(m), m fresh) may be on any variable, and substitute into
+  the hypotheses too; a hypothesis whose sides start with different constructors closes a branch; eqn(s, t) = true
+  gives s = t; an instance of an earlier lemma may be added as a hypothesis; generalisation must use a fresh variable and replace the term everywhere; a
   substitution needs a hypothesis var = term with var not in term.
 
 Terms are tuples (head, *args); ('v', name) is a variable; Z, S, true and false are the constructors. Every
@@ -273,6 +275,36 @@ class Checker:
             nh[k] = (self.run(s, cert[2], lemmas, hyps), self.run(t, cert[3], lemmas, hyps))
             self.proof(goal, cert[4], lemmas, nh, depth+1)
             return
+        if tag == 'natcases':                     # a natural is Z or S(m); hypotheses may mention it
+            u, m = cert[1], cert[2]
+            hv = set()
+            for s_, t_ in hyps:
+                hv |= vars_of(s_) | vars_of(t_)
+            need(m not in hv | vars_of(l) | vars_of(r) and m != u, 'predecessor variable not fresh')
+            for val, c in ((Z, cert[3]), (('S', ('v', m)), cert[4])):
+                bb = {u: val}
+                self.proof((subst(l, bb), subst(r, bb)), c, lemmas, [(subst(x, bb), subst(y, bb)) for x, y in hyps],
+                           depth+1)
+            return
+        if tag == 'absurd':                       # a hypothesis no values can satisfy
+            k = cert[1]
+            need(0 <= k < len(hyps) and clash(*hyps[k]), 'hypothesis is not contradictory')
+            return
+        if tag == 'eqhyp':                        # eqn(s, t) = true gives s = t
+            k = cert[1]
+            need(0 <= k < len(hyps), 'no such hypothesis')
+            e, v = hyps[k]
+            need(v == T and not is_var(e) and e[0] == 'eqn', 'not an eqn hypothesis')
+            self.proof(goal, cert[2], lemmas, hyps+[(e[1], e[2])], depth+1)
+            return
+        if tag == 'inst':                         # an instance of an earlier lemma as a hypothesis
+            i, b = cert[1], cert[2]
+            need(0 <= i < len(lemmas), 'lemma not available here')
+            for term in b.values():
+                need(self.nat_term(term) == 'nat', 'instance term is not a natural')
+            ll, lr = lemmas[i]
+            self.proof(goal, cert[3], lemmas, hyps+[(subst(ll, b), subst(lr, b))], depth+1)
+            return
         raise Bad(f'unknown move {tag}')
 
     def statement(self, l, r):
@@ -281,6 +313,12 @@ class Checker:
         env = {}
         self.kind(l, env)
         self.kind(r, env)
+
+
+def clash(s, t):
+    while s[0] == 'S' and t[0] == 'S':
+        s, t = s[1], t[1]
+    return s[0] in CONS and t[0] in CONS and s[0] != t[0]
 
 
 def depth_one(p):
