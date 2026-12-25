@@ -165,5 +165,12 @@ lemmas, so a failed proof still returns what it established.
     shape, Q(N) = Q(N mod P) + Q(P)·⌊N/P⌋, took training from 3 to 12 of 40 (arithmetic 0 to 6 of 10) as
     conjectures ([results](../harness/stage1/RESULTS_DERIVE_ROUTE.md)). The same runs showed that the official
     runner measures the pre-hub path: the default solver solves all 45 tasks of both generations.
-15. Next: a stage-1 protocol version that measures the default (hub) solver on harder families or sizes; proofs of
-    the reduction shape (mod(g, g + 1) = g); a learner for the prover's strategy object; floor sums.
+15. **Done:** arithmetic from B objects and elementary operations ([`engine/genesis/bkernel.py`](../engine/genesis/bkernel.py)).
+    The only hand-given equations are the kernel's: B constructors, join, removing a child, pairs, same, choose
+    and the connectives. add, mul, pow, sub, ≤, <, quot and mod are B3 programs compiled mechanically into
+    definitions. Exploration rebuilds the arithmetic laws from them. On the derivation benchmark the B base matches
+    the hand-written one (16 of 20) and beats it on definitions alone (6 against 0)
+    ([results](../harness/bench/RESULTS_BBASE.md)).
+16. Next: invention, abstraction and the stage-1 route on the B base; lists of other things (sequences, strings,
+    subsets) with induction on them; a stage-1 protocol version that measures the default (hub) solver on harder
+    families or sizes; proofs of the reduction shape; a learner for the strategy object.

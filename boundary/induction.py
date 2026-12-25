@@ -26,7 +26,8 @@ variable of a statement is a natural.
     lemmas: [((lhs, rhs), certificate)]; goal: ((lhs, rhs), certificate).
 """
 Z, T, F = ('Z',), ('true',), ('false',)
-CONS = {'Z': ((), 'nat'), 'S': (('nat',), 'nat'), 'true': ((), 'bool'), 'false': ((), 'bool')}
+CONS = {'Z': ((), 'nat'), 'S': (('nat',), 'nat'), 'true': ((), 'bool'), 'false': ((), 'bool'),
+        'pair': (('nat', 'nat'), 'pair')}
 EQN = [(('eqn', Z, Z), T), (('eqn', Z, ('S', ('v', 'y'))), F), (('eqn', ('S', ('v', 'x')), Z), F),
        (('eqn', ('S', ('v', 'x')), ('S', ('v', 'y'))), ('eqn', ('v', 'x'), ('v', 'y')))]
 
@@ -175,7 +176,7 @@ class Checker:
                 rec_pos = choices if rec_pos is None else rec_pos & choices
                 need(rec_pos, f'{name}: recursion not on a smaller argument at one position')
         # every case exactly once
-        shapes = [(('Z', 'S') if k == 'nat' else ('true', 'false')) for k in aks]
+        shapes = [{'nat': ('Z', 'S'), 'bool': ('true', 'false'), 'pair': ('pair',)}[k] for k in aks]
         import itertools
         for combo in itertools.product(*shapes):
             hits = sum(all(is_var(p) or p[0] == c for p, c in zip(lhs[1:], combo)) for lhs, _ in eqs)

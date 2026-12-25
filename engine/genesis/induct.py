@@ -87,8 +87,8 @@ class Order:
             return (0, t[1])
         if h in ('Z', 'true', 'false'):
             return (1, h)
-        if h == 'S':
-            return (2, '')
+        if h in ('S', 'pair'):
+            return (2, h)
         return (3, self.idx.get(h, len(self.idx)), h)
 
     def gt(self, s, t):
@@ -98,7 +98,7 @@ class Order:
         if k in self.cache:
             return self.cache[k]
         r = self._gt(s, t)
-        if len(self.cache) > 100_000:
+        if len(self.cache) > 400_000:
             self.cache.clear()
         self.cache[k] = r
         return r
@@ -120,7 +120,7 @@ class Order:
 class Rules:
     """Definitions, lemmas and hypotheses as rewrite rules, with innermost normalisation that records its steps."""
 
-    def __init__(self, prover, hyps, forced=None, base=None):
+    def __init__(self, prover, hyps, forced=None, base=None, lemmas=True):
         self.p = prover
         self.order = prover.order
         self.by_head = {}
@@ -129,7 +129,7 @@ class Rules:
         else:
             for lab, l, r in prover.th.equations():
                 self.add(lab, 'lr', l, r, set(D.variables(l)), 'always')
-            for i, (l, r) in enumerate(prover.lemmas):
+            for i, (l, r) in enumerate(prover.lemmas if lemmas else ()):
                 if i in prover.inactive:
                     continue
                 q = set(D.variables(l)) | set(D.variables(r))
@@ -216,8 +216,11 @@ def clash(s, t):
     return s[0] in cons and t[0] in cons and s[0] != t[0]
 
 
+ITES = ('ite', 'itep', 'iteb')
+
+
 def conditions(t, out):
-    if t[0] == 'ite' and t[1] not in (D.T, D.F):
+    if t[0] in ITES and t[1] not in (D.T, D.F):
         out.append(t[1])
     for a in args(t):
         conditions(a, out)
@@ -228,7 +231,7 @@ def stuck(t, th, out, pred):
     """Maximal subterms headed by a defined function (no equation applies) that satisfy pred."""
     if t[0] == 'v':
         return out
-    if t[0] in th.eqs and t[0] not in ('ite', 'eqn', 'ind') and th.kinds.get(t[0]) == 'nat' and pred(t):
+    if t[0] in th.eqs and t[0] not in ITES+('eqn', 'ind') and th.kinds.get(t[0]) == 'nat' and pred(t):
         if t not in out:
             out.append(t)
         return out
@@ -313,7 +316,20 @@ class Prover:
             self.rules_cache[k] = r
         return r
 
-    def joinable(self, l, r, robust=False):
+    def normal(self, l, r):
+        """Both sides with the definitions unfolded (not the lemmas: those would make a conjecture look trivial at
+        plain variables when it is not true of larger terms)."""
+        self.local = 0
+        try:
+            R = Rules(self, [], lemmas=False)
+            return R.nf(l)[0], R.nf(r)[0]
+        except Budget:
+            return l, r
+
+    def arith(self):
+        return getattr(self.th, 'arith', ARITH)
+
+    def joinable(self, l, r, robust=False, strict=False):
         """Both sides rewrite to one term. Robust: also with the variables replaced by terms of different sizes, in
         every order, since ordered rewriting can join two sides at plain variables and not at larger instances."""
         self.local = 0
@@ -324,10 +340,21 @@ class Prover:
             if not robust:
                 return True
             vs = list(dict.fromkeys(D.variables(l)+D.variables(r)))
+            # terms of different sizes, and terms that sort above every symbol (an uninterpreted head), since
+            # ordered rewriting treats a variable as the smallest term and a real goal may hold larger ones
             shapes = [D.v('u1'), ('add', D.v('u2'), D.v('u3')), ('mul', ('add', D.v('u4'), D.v('u5')), D.v('u6')),
-                      D.S(D.v('u7'))][:max(len(vs), 1)]
-            for perm in itertools.permutations(shapes, len(vs)):
-                b = dict(zip(vs, perm))
+                      D.S(D.v('u7'))]
+            # each larger term in each place on its own, and one assignment of distinct terms to all places
+            cases = [{v: sh} for v in vs for sh in shapes[1:]]
+            cases.append(dict(zip(vs, shapes[1:]+shapes[:1])))
+            if strict:
+                # a term above every symbol (an uninterpreted head) in each place, and in all at once
+                high = [('~h', D.v(f'w{i}')) for i in range(len(vs))]
+                for i, v in enumerate(vs):
+                    cases.append({v: high[i]})
+                    cases.append({v: D.S(high[i])})
+                cases.append(dict(zip(vs, high)))
+            for b in cases:
                 if R.nf(D.subst(l, b))[0] != R.nf(D.subst(r, b))[0]:
                     return False
             return True
@@ -533,7 +560,7 @@ class Prover:
             eqs = self.th.eqs.get(t[0], ())
             for i, a in enumerate(t[1:]):
                 if any(lhs[i+1][0] in D.CONSTRUCTORS for lhs, _ in eqs) and a not in out:
-                    if a[0] == 'v' or (a[0] in self.th.eqs and a[0] not in ('ite', 'eqn', 'ind')
+                    if a[0] == 'v' or (a[0] in self.th.eqs and a[0] not in ITES+('eqn', 'ind')
                                        and self.th.kinds.get(a[0]) == 'nat'):
                         out.append(a)
         for t in terms:
@@ -667,7 +694,7 @@ class Prover:
         def gen(t):
             if t[0] == 'v':
                 return t
-            if t[0] not in ARITH:
+            if t[0] not in self.arith():
                 if t not in names:
                     names[t] = D.v(f'x{len(names)}')
                 return names[t]
@@ -719,7 +746,7 @@ class Prover:
                 continue
             self.inactive.add(i)
             self.rules_cache.clear()
-            if self.joinable(*self.lemmas[i], robust=True):
+            if self.joinable(*self.lemmas[i], robust=True, strict=True):
                 out.append(i)
             else:
                 self.inactive.discard(i)
@@ -737,6 +764,18 @@ class Prover:
 NAT, BOOL = 'nat', 'bool'
 SIGNATURE = {'add': ((NAT, NAT), NAT), 'mul': ((NAT, NAT), NAT), 'pow': ((NAT, NAT), NAT),
              'eqn': ((NAT, NAT), BOOL)}
+
+
+def canonical(pair):
+    """A statement with its variables renamed in order of appearance."""
+    names = {}
+
+    def go(t):
+        if t[0] == 'v':
+            names.setdefault(t[1], f'_{len(names)}')
+            return ('v', names[t[1]])
+        return (t[0],)+tuple(go(a) for a in t[1:])
+    return (go(pair[0]), go(pair[1]))
 
 
 def fingerprint(th, t, envs):
@@ -803,8 +842,9 @@ def explore(prover, sig=None, max_size=7, bool_size=5, nvars=3, nsamples=24, see
         key = (k, fp)
         if key in seen:
             rep = seen[key]
-            if prover.joinable(rep, t, robust=True):
+            if prover.joinable(rep, t):              # cheap now; checked robustly at the end
                 record['known'] += 1
+                known.append((rep, t))
             elif plausible(rep, t):
                 pending.append((rep, t))
             else:
@@ -814,6 +854,7 @@ def explore(prover, sig=None, max_size=7, bool_size=5, nvars=3, nsamples=24, see
         return True
 
     tried = {}
+    known = []                                    # judged already known when they came up
 
     def retry(_size=None):
         progress = True
@@ -829,12 +870,19 @@ def explore(prover, sig=None, max_size=7, bool_size=5, nvars=3, nsamples=24, see
                 if prover.joinable(rep, t, robust=True):
                     pending.remove(pair)
                     record['known'] += 1
+                    known.append(pair)
                     continue
                 tried[pair] = len(prover.lemmas)
-                c = prover.prove(t, rep)
+                # state it in what the definitions unfold to: a lemma about a wrapper (add = join) never fires
+                st = prover.normal(t, rep)
+                if st[0] == st[1]:
+                    pending.remove(pair)          # the same once the definitions are unfolded
+                    record['known'] += 1
+                    continue
+                c = prover.prove(*st)
                 if c is not None:
                     pending.remove(pair)
-                    i = prover.add_lemma(t, rep, c)
+                    i = prover.add_lemma(*st, c)
                     record['proved'].append(i)
                     if log:
                         log(f'  lemma {i}: {D.show(t)} = {D.show(rep)}')
@@ -842,6 +890,24 @@ def explore(prover, sig=None, max_size=7, bool_size=5, nvars=3, nsamples=24, see
     spec, prover.speculate = prover.speculate, False
     try:
         terms_by_size(sig, leaves, max_size, keep, after=retry)
+        # a later lemma can change how terms rewrite, so something judged known earlier may no longer join:
+        # check again, and prove what no longer follows
+        seen_shapes = set()
+        unique = []
+        for pr in known:                          # statements that differ only in variable names: check once
+            k = canonical(pr)
+            if k not in seen_shapes:
+                seen_shapes.add(k)
+                unique.append(pr)
+        known[:] = unique
+        for _ in range(3):
+            again = [pr for pr in known if not prover.joinable(*pr, robust=True)]
+            if not again:
+                break
+            known[:] = [pr for pr in known if pr not in again]
+            record['rechecked'] = record.get('rechecked', 0)+len(again)
+            pending.extend(again)
+            retry()
     finally:
         prover.speculate = spec
     record['retired'] = prover.prune()

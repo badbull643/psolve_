@@ -55,3 +55,4 @@ python3 -m unittest -v tests.test_derive
 python3 -m unittest -v tests.test_invent
 python3 -m unittest -v tests.test_unify
 python3 -m unittest -v tests.test_route
+python3 -m unittest -v tests.test_bkernel

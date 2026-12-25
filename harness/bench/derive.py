@@ -146,7 +146,7 @@ def run_task(text, base, prover):
 
 def blackbox(text):
     t0 = time.time()
-    _, _, params = D.translate(text)
+    _, _, params = D.translate(text, base_theory())
     ex = [(tuple(e[p] for p in params), reference(text, e)) for e in envs_for(params)[:40]]
     ex = [(i, v) for i, v in ex if i[0] <= 8][:16]
     out = dict(task=text, solved=False)
@@ -167,8 +167,18 @@ def blackbox(text):
     return out
 
 
+BASE = 'equations'               # 'b': arithmetic compiled from B3 programs over B objects (genesis/bkernel.py)
+
+
+def base_theory():
+    if BASE == 'b':
+        from genesis import bkernel
+        return bkernel.theory()
+    return D.Theory()
+
+
 def run_arm(arm, log):
-    th = D.Theory()
+    th = base_theory()
     t0 = time.time()
     explore = None
     prover = I.Prover(th, step_limit=20_000, max_work=WORK, speculate=arm != 'bare')
@@ -195,8 +205,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=str(ROOT/'harness'/'bench'/'derive.json'))
     ap.add_argument('--arms', default=','.join(ARMS))
+    ap.add_argument('--base', default='equations', choices=['equations', 'b'])
     a = ap.parse_args()
-    out = dict(fingerprint=fingerprint(), tasks=TASKS, dev=len(DEV), arms=[])
+    global BASE
+    BASE = a.base
+    out = dict(fingerprint=fingerprint(), base=BASE, tasks=TASKS, dev=len(DEV), arms=[])
     for arm in a.arms.split(','):
         out['arms'].append(run_arm(arm, print))
     Path(a.out).write_text(json.dumps(out, indent=1))

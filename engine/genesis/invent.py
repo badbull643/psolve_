@@ -330,7 +330,8 @@ def atoms(t, th, out):
         return out
     for a in t[1:]:
         atoms(a, th, out)
-    if t[0] in th.eqs and t[0] not in I.ARITH | {'ite', 'eqn', 'ind'} and th.kinds.get(t[0]) == 'nat' \
+    if t[0] in th.eqs and t[0] not in set(getattr(th, 'arith', I.ARITH)) | {'ite', 'eqn', 'ind'} \
+            and th.kinds.get(t[0]) == 'nat' \
             and D.variables(t) and t not in out:
         out.append(t)
     return out

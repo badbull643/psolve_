@@ -20,7 +20,7 @@ import sys
 sys.setrecursionlimit(20000)
 
 Z, T, F = ('Z',), ('true',), ('false',)
-CONSTRUCTORS = {'Z', 'S', 'true', 'false'}
+CONSTRUCTORS = {'Z', 'S', 'true', 'false', 'pair'}
 
 
 def S(t):
@@ -100,6 +100,10 @@ class Theory:
         t = Theory(())
         t.eqs, t.order, t.kinds = dict(self.eqs), list(self.order), dict(self.kinds)
         t._ev = None
+        if getattr(self, 'sigs', None):
+            t.sigs = dict(self.sigs)
+        if getattr(self, 'arith', None):
+            t.arith = set(self.arith)
         return t
 
     def define(self, name, eqs, kind='nat'):
@@ -116,6 +120,11 @@ class Theory:
 
     def signature(self):
         """Argument and result kinds of each definition, for the checker."""
+        if getattr(self, 'sigs', None):
+            out = {}
+            for name in self.order:
+                out[name] = self.sigs.get(name) or (('nat',)*(len(self.eqs[name][0][0])-1), self.kinds[name])
+            return out
         special = {'eqn': (('nat', 'nat'), 'bool'), 'ite': (('bool', 'nat', 'nat'), 'nat'), 'ind': (('bool',), 'nat'),
                    'or': (('bool', 'bool'), 'bool'), 'and': (('bool', 'bool'), 'bool'), 'not': (('bool',), 'bool')}
         return {name: special.get(name, (('nat',)*(len(self.eqs[name][0][0])-1), self.kinds[name]))
@@ -152,6 +161,8 @@ def match_value(p, val, b):
         return val is True
     if h == 'false':
         return val is False
+    if h == 'pair':
+        return type(val) is tuple and len(val) == 2 and match_value(p[1], val[0], b) and match_value(p[2], val[1], b)
     raise ValueError(f'not a pattern: {p}')
 
 
@@ -208,8 +219,10 @@ def make_evaluator(th, cap=10**12, meter=None):
             return True
         if h == 'false':
             return False
-        if h == 'ite':
+        if h in ('ite', 'itep', 'iteb'):
             return ev(t[2], e) if ev(t[1], e) else ev(t[3], e)
+        if h == 'pair':
+            return (ev(t[1], e), ev(t[2], e))
         if h == 'add' and SPEED:                # the same equations, read at speed (checked against them in tests)
             return fast(ev(t[1], e)+ev(t[2], e))
         if h == 'mul' and SPEED:
@@ -256,6 +269,15 @@ def translate(text, theory=None, prefix='q'):
                 return num(n.value)
         if isinstance(n, ast.BinOp) and type(n.op) in OPS:
             return (OPS[type(n.op)], go(n.left, bound), go(n.right, bound))
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Sub) and 'sub' in th.eqs:
+            return ('sub', go(n.left, bound), go(n.right, bound))
+        if isinstance(n, ast.Compare) and len(n.ops) == 1 and 'le' in th.eqs and \
+                type(n.ops[0]) in (ast.Lt, ast.LtE, ast.Gt, ast.GtE):
+            l, r = go(n.left, bound), go(n.comparators[0], bound)
+            op = type(n.ops[0])
+            if op in (ast.Gt, ast.GtE):
+                l, r = r, l
+            return ('lt' if op in (ast.Lt, ast.Gt) else 'le', l, r)
         if isinstance(n, ast.Compare) and len(n.ops) == 1 and isinstance(n.ops[0], ast.Eq):
             return ('eqn', go(n.left, bound), go(n.comparators[0], bound))
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ('count', 'total'):
