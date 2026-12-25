@@ -56,9 +56,11 @@ def run(mission, budget, reference=None, max_submissions=3, book=None, log=None,
         if use_hub:
             from campaign import Campaign
             plan = Campaign({}, budget, transient=True)
+        from boundary import induction as induction_checker      # passed in: the engine never imports the boundary
         report = entry.solve(b, budget, book=book, record=record or Path(mission).stem, arm=arm,
                            state=state, invent=invent, prior=prior, ablate=ablate, memory=memory,
-                           representation=representation, observation=observation, policies=policies, use_hub=hub_trial, campaign=plan)
+                           representation=representation, observation=observation, policies=policies, use_hub=hub_trial, campaign=plan,
+                           checks=dict(induction=induction_checker.check))
         for r in report.get('routes', []):
             r.pop('steps_proof', None)
         if plan is None:

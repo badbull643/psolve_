@@ -159,6 +159,11 @@ lemmas, so a failed proof still returns what it established.
     definition. On the frozen run it never fired: the engine's two inventions were not one concept. Keeping each
     solved statement after the boundary's check raised the curriculum from 16 to 21 of 22 and held-out tasks from
     3 to 6 of 10 ([results](../harness/bench/RESULTS_ABSTRACT.md)).
-14. Next: lemmas about quot and mod of sums (quot(r + k, k) = quot(r, k) + 1) and bounds on sums and products of
-    bounded values; a learner for the strategy object (the claim prover's tactic learner); questions from the
-    V105 term language (`engine/psolve/terms.py`), so stage-1 missions go straight in.
+14. **Done:** a derivation route for stage-1 missions ([`engine/genesis/route.py`](../engine/genesis/route.py)),
+    with statement shapes learned between generations from the engine's own training records
+    ([`harness/stage1/learn_shapes.py`](../harness/stage1/learn_shapes.py)). On the official runner, one learned
+    shape, Q(N) = Q(N mod P) + Q(P)·⌊N/P⌋, took training from 3 to 12 of 40 (arithmetic 0 to 6 of 10) as
+    conjectures ([results](../harness/stage1/RESULTS_DERIVE_ROUTE.md)). The same runs showed that the official
+    runner measures the pre-hub path: the default solver solves all 45 tasks of both generations.
+15. Next: a stage-1 protocol version that measures the default (hub) solver on harder families or sizes; proofs of
+    the reduction shape (mod(g, g + 1) = g); a learner for the prover's strategy object; floor sums.

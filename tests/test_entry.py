@@ -97,10 +97,17 @@ class SmallCases(unittest.TestCase):
         import tempfile
         guarded = S.load(ROOT / 'engine' / 'state' / 'b9s4_gen0.json')
         m = dict(schema='psolver-v185', kind='evaluate', parameters=dict(N=5000, m=47), term='total(x, integers(1, N), x % m)')
+        from genesis import route as derive
+        saved = derive.BOOK
         with tempfile.TemporaryDirectory() as td:
-            path = Path(td) / 'summod.json'
-            path.write_text(json.dumps(m))
-            r = solve.run(path, 1_000_000, reference=sum(x % 47 for x in range(1, 5001)), record='summod', state=guarded)
+            derive.BOOK = Path(td) / 'no-shapes.json'      # the guard is about small cases, not derivation
+            try:
+                path = Path(td) / 'summod.json'
+                path.write_text(json.dumps(m))
+                r = solve.run(path, 1_000_000, reference=sum(x % 47 for x in range(1, 5001)), record='summod',
+                              state=guarded)
+            finally:
+                derive.BOOK = saved
         self.assertEqual(r['status'], 'unsolved')
         self.assertEqual(r['boundary']['submissions'], 0)
         self.assertIn('short of the other constants', r['reason'])

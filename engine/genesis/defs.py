@@ -116,7 +116,8 @@ class Theory:
 
     def signature(self):
         """Argument and result kinds of each definition, for the checker."""
-        special = {'eqn': (('nat', 'nat'), 'bool'), 'ite': (('bool', 'nat', 'nat'), 'nat'), 'ind': (('bool',), 'nat')}
+        special = {'eqn': (('nat', 'nat'), 'bool'), 'ite': (('bool', 'nat', 'nat'), 'nat'), 'ind': (('bool',), 'nat'),
+                   'or': (('bool', 'bool'), 'bool'), 'and': (('bool', 'bool'), 'bool'), 'not': (('bool',), 'bool')}
         return {name: special.get(name, (('nat',)*(len(self.eqs[name][0][0])-1), self.kinds[name]))
                 for name in self.order}
 
@@ -161,11 +162,29 @@ class Big(Exception):
 SPEED = True
 
 
-def make_evaluator(th, cap=10**12):
+class Spent(Exception):
+    """The evaluation meter ran out."""
+
+
+class Meter:
+    """Counts evaluation work: one unit per term node evaluated and per equation applied."""
+
+    def __init__(self, limit):
+        self.limit, self.paid = limit, 0
+
+    def pay(self, k=1):
+        self.paid += k
+        if self.paid > self.limit:
+            raise Spent
+
+
+def make_evaluator(th, cap=10**12, meter=None):
     eqs = th.eqs
+    pay = meter.pay if meter is not None else (lambda k=1: None)
 
     @lru_cache(maxsize=100_000)
     def call(name, args):
+        pay()
         for lhs, rhs in eqs[name]:
             b = {}
             if all(match_value(p, a, b) for p, a in zip(lhs[1:], args)):
@@ -174,6 +193,7 @@ def make_evaluator(th, cap=10**12):
 
     def ev(t, env):
         e = dict(env) if not isinstance(env, dict) else env
+        pay()
         h = t[0]
         if h == 'v':
             return e[t[1]]
@@ -240,7 +260,28 @@ def translate(text, theory=None, prefix='q'):
             return ('eqn', go(n.left, bound), go(n.comparators[0], bound))
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ('count', 'total'):
             return binder(n, bound)
+        if isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.Or, ast.And)):
+            name = 'or' if isinstance(n.op, ast.Or) else 'and'
+            connective(name)
+            t = go(n.values[0], bound)
+            for w in n.values[1:]:
+                t = (name, t, go(w, bound))
+            return t
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
+            connective('not')
+            return ('not', go(n.operand, bound))
         raise ValueError(f'cannot describe from the ground up: {ast.unparse(n)}')
+
+    def connective(name):
+        """Boolean connectives, defined by cases on true and false the first time a question uses one."""
+        if name in th.eqs:
+            return
+        if name == 'not':
+            th.define('not', [(('not', T), F), (('not', F), T)], 'bool')
+        elif name == 'or':
+            th.define('or', [(('or', T, y_), T), (('or', F, y_), y_)], 'bool')
+        else:
+            th.define('and', [(('and', T, y_), y_), (('and', F, y_), F)], 'bool')
 
     def binder(n, bound):
         kind = n.func.id

@@ -1,0 +1,413 @@
+{
+ "run": "harness/stage1/runs/gen1_derive-route_cec0f266bdc4d6ba.json",
+ "salt": "cec0f266bdc4d6ba",
+ "mode": "hub (default, no explicit state)",
+ "arm": "strict",
+ "rows": [
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-00",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 40210
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-01",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 47306
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-02",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 8767
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 30136
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "subsets-04",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 9637
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-00",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 3900
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-01",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 575
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-02",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1926
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-03",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1204
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "smallest-04",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1062
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-00",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 8024
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-01",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 10945
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-02",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 15913
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 9866
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "strings-04",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 12552
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-00",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5248
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-01",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 11186
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-02",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5198
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-03",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5570
+  },
+  {
+   "split": "train",
+   "batch": 0,
+   "id": "arithmetic-04",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 7137
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-00",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 19747
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-01",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 39633
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-02",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 7291
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 37050
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "subsets-04",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 26954
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-00",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 3666
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-01",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1641
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-02",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1641
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 192654
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "smallest-04",
+   "status": "solved",
+   "solved_by": "evaluate-first",
+   "evidence": "computed",
+   "paid": 1850
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-00",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 15926
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-01",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 18456
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-02",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 15045
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 30434
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "strings-04",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 10355
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-00",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5358
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-01",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5318
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-02",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5798
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-03",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5388
+  },
+  {
+   "split": "train",
+   "batch": 1,
+   "id": "arithmetic-04",
+   "status": "solved",
+   "solved_by": "shape",
+   "evidence": "computed",
+   "paid": 5502
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-00",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 468671
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-01",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 198705
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-02",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 38515
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-03",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 38515
+  },
+  {
+   "split": "held",
+   "batch": 0,
+   "id": "permutations-04",
+   "status": "solved",
+   "solved_by": "portfolio",
+   "evidence": "computed",
+   "paid": 46417
+  }
+ ]
+}

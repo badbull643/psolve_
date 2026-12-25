@@ -77,7 +77,10 @@ def needs_prover(mission):
 # ---------------------------------------------------------------------------------------------- entry
 
 def solve(boundary, budget, book=None, record='task', arm='strict', state=None, *,
-          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, library=None, use_hub=False, campaign=None):
+          invent=False, prior=(), ablate=False, memory=None, representation='search', observation=None, policies=None, library=None, use_hub=False, campaign=None,
+          checks=None):
+    """checks: checkers the caller passes in from the boundary (the engine never imports it), such as
+    {'induction': boundary.induction.check}."""
     meter = Meter(budget, time.monotonic() + FAR)
     mission = boundary.statement()
     if book is None:
@@ -143,6 +146,15 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
     if use_hub:
         import hub
         hub.register(task, applicable)
+    if task.op in ('term/count', 'term/total') and isinstance(mission.get('term'), str) and observation is None \
+            and memory is None and not invent:
+        # Derivation from ground-up definitions (genesis/route.py). Without the hub nothing else answers these at
+        # stage-1 sizes, and it is cheap when no learned shape applies, so it goes first. In the hub (and the hub
+        # trial), exact
+        # computation answers them with stronger evidence than a conjecture, so derivation comes last.
+        from genesis import route as derive
+        r_ = dict(name='derive', run=derive.route)
+        applicable.append(r_) if (campaign is not None or use_hub) else applicable.insert(0, r_)
     if not applicable:
         report['reason'] = 'no route accepts ' + task.op
         return _finish(report, meter, boundary)
@@ -150,7 +162,7 @@ def solve(boundary, budget, book=None, record='task', arm='strict', state=None, 
     ctx = dict(mission=mission, book=book, record=record, task=task, boundary=boundary, arm=arm, state=state,
                prior=prior, ablate=ablate, memory=memory,
                representation=representation, observation=observation, policies=policies, library=library,
-               task_digest=report['task_digest'])
+               task_digest=report['task_digest'], checks=checks or {})
     if campaign is not None:
         ctx['campaign'] = campaign
         report['budget_rule'] = campaign.budget_rule

@@ -1,0 +1,517 @@
+{
+ "run": "harness/stage1/runs/gen0_derive-route_b1bf993136875047.json",
+ "salt": "b1bf993136875047",
+ "generation": 0,
+ "texts": [
+  "count(S, subsets(integers(1, n)), (count(a, S, a % two == 0) == count(a, S, a % two == 1)))",
+  "count(S, subsets(integers(1, n)), (forall(a, S, not member(a + d, S))) and (card(S) == k))",
+  "count(S, subsets(integers(1, n)), (forall(a, S, not member(a + d, S))) and (count(a, S, a % two == 0) == count(a, S, a % two == 1)))",
+  "count(S, subsets(integers(1, n)), (forall(a, S, not member(a + d, S))) and (total(a, S, a) % m == r))",
+  "count(S, subsets(integers(1, n)), (forall(a, S, not member(a + d, S))))",
+  "count(S, subsets(integers(1, n)), (total(a, S, a) % m == r))",
+  "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1 and s[i + 2] == w2)))",
+  "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - L), not (s[i] == w0 and s[i + 1] == w1)))",
+  "count(s, sequences(integers(0, q - 1), n), forall(i, integers(0, n - r), exists(j, integers(1, r - 1), s[i + j] != s[i])))",
+  "count(x, integers(1, N), (x % a == 0) or (x % b == 0))",
+  "count(x, integers(1, N), (x * x) % m == r)",
+  "total(x, integers(1, N), x % m)",
+  "total(x, integers(1, N), x // k)"
+ ],
+ "learn_seconds": 370.0,
+ "parent_shapes": 0,
+ "candidate_shapes": 1,
+ "shapes": [
+  {
+   "shape": "add(@Q(mod(@N, @P)), mul(@Q(@P), quot(@N, @P)))",
+   "origin": "count(x, integers(1, N), (x * x) % m == r)"
+  }
+ ],
+ "solved_before": 3,
+ "solved_after": 12,
+ "new_wrong": [],
+ "adopted": true,
+ "before": [
+  {
+   "id": "0/subsets-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-02",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/strings-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-04",
+   "status": "wrong",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-00",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/strings-01",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/strings-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  }
+ ],
+ "after": [
+  {
+   "id": "0/subsets-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/subsets-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/smallest-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-02",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/strings-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/strings-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "0/arithmetic-00",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/arithmetic-01",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/arithmetic-02",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/arithmetic-03",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "0/arithmetic-04",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/subsets-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/subsets-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-00",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-01",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/smallest-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-00",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/strings-01",
+   "status": "solved",
+   "solved_by": "small-cases",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/strings-02",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-03",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/strings-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  },
+  {
+   "id": "1/arithmetic-00",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/arithmetic-01",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/arithmetic-02",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/arithmetic-03",
+   "status": "solved",
+   "solved_by": "derive",
+   "evidence": "conjecture"
+  },
+  {
+   "id": "1/arithmetic-04",
+   "status": "unsolved",
+   "solved_by": null,
+   "evidence": null
+  }
+ ]
+}
